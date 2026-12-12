@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>收束——从&quot;形式化必生余项&quot;到H&#x27;的双猜想前沿 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="整数复杂度函数 ρ(n) = ρ_E(n) 衡量从1出发，用加法和乘法表示n的最小代价。ρ的素数定理断言对素数p有 ρ(p) ~ λ log p，其中 λ = 3/ln 2 ≈ 4.33（标准IC）或 λ ≈ 3.86（P32约定，ρ(1) = 0，乘法代价+2）。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="收束——从&quot;形式化必生余项&quot;到H&#x27;的双猜想前沿">
+  <meta property="og:description" content="整数复杂度函数 ρ(n) = ρ_E(n) 衡量从1出发，用加法和乘法表示n的最小代价。ρ的素数定理断言对素数p有 ρ(p) ~ λ log p，其中 λ = 3/ln 2 ≈ 4.33（标准IC）或 λ ≈ 3.86（P32约定，ρ(1) = 0，乘法代价+2）。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho60.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho60.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho60.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho60.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho60.html">
+  <meta name="citation_title" content="收束——从&quot;形式化必生余项&quot;到H&#x27;的双猜想前沿">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-09">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19480563">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho60.html">
+  <meta name="citation_keywords" content="ZFCρ; integer complexity; prime number theory; Dirichlet series; Hypothesis H&#x27;; spectral analysis; damped oscillation; self-as-an-end; SAE framework; AI collaboration; multi-agent research; twin prime conjecture; Tauberian theory; block periodogram; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "收束——从\"形式化必生余项\"到H'的双猜想前沿",
+    "description": "整数复杂度函数 ρ(n) = ρ_E(n) 衡量从1出发，用加法和乘法表示n的最小代价。ρ的素数定理断言对素数p有 ρ(p) ~ λ log p，其中 λ = 3/ln 2 ≈ 4.33（标准IC）或 λ ≈ 3.86（P32约定，ρ(1) = 0，乘法代价+2）。",
+    "abstract": "整数复杂度函数 ρ(n) = ρ_E(n) 衡量从1出发，用加法和乘法表示n的最小代价。ρ的素数定理断言对素数p有 ρ(p) ~ λ log p，其中 λ = 3/ln 2 ≈ 4.33（标准IC）或 λ ≈ 3.86（P32约定，ρ(1) = 0，乘法代价+2）。 假设H' 关注素数层Dirichlet级数 D(s) = Σ_p η(p) p^{-s} 在 Re(s) = 1 处的边界行为，其中 η(p) = ρ(p) − λ log p 是素数亏损。具体地，经特征剥离（移除来自mod 12剩余类的已知算术结构）后，剥离级数 H(s) = Σ_p h(p) p^{-s} 应在Re(s) = 1处具有Hölder连续的边界行为。结合无条件证明的缓慢递减条件（SD）和Tauber理论，这蕴涵 A_h(X) = Σ_{p≤X} h(p)/p 收敛，并确定D(s)的完整边界行为。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-09",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho60.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho60.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ZFCρ",
+      "integer complexity",
+      "prime number theory",
+      "Dirichlet series",
+      "Hypothesis H'",
+      "spectral analysis",
+      "damped oscillation",
+      "self-as-an-end",
+      "SAE framework",
+      "AI collaboration",
+      "multi-agent research",
+      "twin prime conjecture",
+      "Tauberian theory",
+      "block periodogram",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "prime number theory"
+      },
+      {
+        "@type": "Thing",
+        "name": "Dirichlet series"
+      },
+      {
+        "@type": "Thing",
+        "name": "Hypothesis H'"
+      },
+      {
+        "@type": "Thing",
+        "name": "spectral analysis"
+      },
+      {
+        "@type": "Thing",
+        "name": "damped oscillation"
+      },
+      {
+        "@type": "Thing",
+        "name": "SAE framework"
+      },
+      {
+        "@type": "Thing",
+        "name": "AI collaboration"
+      },
+      {
+        "@type": "Thing",
+        "name": "multi-agent research"
+      },
+      {
+        "@type": "Thing",
+        "name": "twin prime conjecture"
+      },
+      {
+        "@type": "Thing",
+        "name": "Tauberian theory"
+      },
+      {
+        "@type": "Thing",
+        "name": "block periodogram"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Paper LX: Closure — From Formalization Produces Remainder to the Two-Conjecture Frontier of H'",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19480563"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19480564"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19480563",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "收束——从\"形式化必生余项\"到H'的双猜想前沿",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho60.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho60.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>收束——从&quot;形式化必生余项&quot;到H&#x27;的双猜想前沿</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Paper LX: Closure — From Formalization Produces Remainder to the Two-Conjecture Frontier of H&#x27;</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19480563" target="_blank" rel="noopener">10.5281/zenodo.19480563</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho60.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="paper-body"><h2>§1. H'：起源与演化</h2>
+<h3>1.1. 问题</h3>
+<p>整数复杂度函数 ρ(n) = ρ_E(n) 衡量从1出发，用加法和乘法表示n的最小代价。ρ的素数定理断言对素数p有 ρ(p) ~ λ log p，其中 λ = 3/ln 2 ≈ 4.33（标准IC）或 λ ≈ 3.86（P32约定，ρ(1) = 0，乘法代价+2）。</p>
+<p><strong>假设H'</strong> 关注素数层Dirichlet级数 D(s) = Σ_p η(p) p^{-s} 在 Re(s) = 1 处的边界行为，其中 η(p) = ρ(p) − λ log p 是素数亏损。具体地，经特征剥离（移除来自mod 12剩余类的已知算术结构）后，剥离级数 H(s) = Σ_p h(p) p^{-s} 应在Re(s) = 1处具有Hölder连续的边界行为。结合无条件证明的缓慢递减条件（SD）和Tauber理论，这蕴涵 A_h(X) = Σ_{p≤X} h(p)/p 收敛，并确定D(s)的完整边界行为。</p>
+<h3>1.2. 四个阶段</h3>
+<p>ZFCρ系列分为四个阶段，每个阶段有各自的研究动态与挑战：</p>
+<p><strong>第一阶段（第I–~XIV篇）：ZFC历史对标。</strong> 系列通过将ZFCρ的发展映射到ZFC公理的历史序列来展开。每篇论文处理一个经典集合论构造的ρ类比。这一阶段进行顺利——ZFC的历史结构提供了清晰的路线图，不需要多AI协作。</p>
+<p><strong>第二阶段（第~XIV–XLII篇）：路线图的丧失与热力学引导。</strong> 当ZFC的历史平行被用尽（约第XIV篇），系列失去了外部指引。引入"热力学Claude"作为新的先验参考，因为ZFCρ的内容与热力学结构有天然的接口。最初是补充性的指引，后来在系列撞到后验墙——作者的主体性被让渡给纯数学推理，导致死胡同——之后，热力学视角被提升为审核者和先验翻译者的角色。在热力学先验恢复为主动导航后，系列推进到第XLII篇。</p>
+<p><strong>第三阶段（第XLII–XLIX篇）：两条顽固线路，以及Euler-Schwarzschild尝试。</strong> 约第XLII篇时，H'的闭合似乎触手可及。但两条论证线路越推越难。曾尝试用Euler公式和Schwarzschild半径公式作为结构参考同时闭合两条线路——这一尝试失败了。然而核心想法（ρ通过Euler公式与π的联系）会在系列结尾重新浮现（第II篇的"π作为第一个ρ"以及第50–59篇的谱结构）。第XLIX篇正式陈述了两个开放问题（素数层消去与UBPD）。</p>
+<p><strong>第四阶段（第L–LIX篇）：精确打击与闭合。</strong> 完整的四AI协作架构被部署。第50篇将H'转化为精确条件（DSF_α, BL_α, SD）。第51–59篇在约两个月的密集战役中，将差距从"需要对Cauchy-Schwarz进行指数级改进"缩小到"两个有强经验支持的显式猜想"。</p>
+<h3>1.3. 核心方法论教训</h3>
+<p>系列的轨迹在每个尺度上验证了一个原则：<strong>先验与后验必须循环配合。</strong> 纯数学演绎（无先验的后验）和纯结构直觉（无后验的先验）都不够。目标必须充当北极星，而非直接靶标——试图跳过中间步骤直达目标必然撞墙。每一次突破都来自尊重下一步，而非强求最后一步。</p>
+<hr>
+<h2>§2. 第I–XLIX篇：基础</h2>
+<h3>2.1. ZFCρ公理与浑沌三律（第I篇）</h3>
+<p>第I篇（DOI: 10.5281/zenodo.18914682）确立了奠基原则：<strong>任何数学对象的形式化总会产生非空余项（ρ ≠ ∅）。</strong> 由此导出三条结构律：</p>
+<ol>
+<li><strong>第一律（不得不发展）：</strong> 对任何域U上的任何选择C，ρ(C, U) ≠ ∅。</li>
+<li><strong>第二律（不得不有方向）：</strong> 不同的形式化产生不同的余项；余项约束下一步可用的行动。</li>
+<li><strong>第三律（不得不被凿）：</strong> 余项总是触发下一个形式化行动。</li>
+</ol>
+<p>三律合在一起：一个永不终止，有方向，不可避免的展开序列。这个公理应用于整数的复杂度函数ρ(n)，生成了整个系列。</p>
+<p>具体的实现通过Ramanujan 1/π公式工厂给出（15个公式，从n = 2到n = 163，达到Chudnovsky/Heegner天花板）。</p>
+<h3>2.2. ρ的定量身份（第II篇）</h3>
+<p>第II篇（DOI: 10.5281/zenodo.18927658）识别了余项的定量内容：Euler公式 e^{iπ} + 1 = 0 被重读为一个行动（指数映射）绑定两个余项（i和π）。数π被识别为"第一个ρ"——最基础形式化中余项的定量痕迹。这个联系最初是抽象的，后来在第50–59篇的谱分析中具体重现——块周期图（一个Fourier对象，因此内在地与π相联）成为了中心工具。</p>
+<h3>2.3. 第III–XIV篇：ZFC平行阶段</h3>
+<p>第III至约第XIV篇通过将每个经典ZFC公理（外延性，配对，并集，幂集，无穷，分离，替换，选择）映射到其在整数复杂度中的ρ类比来发展ZFCρ。关键结果包括：</p>
+<ul>
+<li>ρ守恒律：形式化保持总余项预算。</li>
+<li>历史纤维构造（第IX篇，DOI: .18963539）：Schröder数作为IC表达树的组合骨架。</li>
+<li>Lindley队列同构（第XXI篇）：IC动力学映射为反射随机游走，建立了ρ与随机过程理论之间的第一座桥梁。</li>
+<li>ρ的素数定理：ρ(p) ~ λ log p，其中λ由代价结构决定。</li>
+</ul>
+<p>这一阶段进展顺利，因为ZFC的历史序列为研究方向提供了外部脚手架。</p>
+<h3>2.4. 第~XIV–XLII篇：热力学转向</h3>
+<p>ZFC平行耗尽后，系列进入了最困难的时期。没有外部路线图，进展完全依赖ρ的内在逻辑——而这种逻辑，当纯粹通过后验数学推理来追求时，导向了死胡同。</p>
+<p>热力学类比的引入（最初通过专门的"热力学Claude"实例）提供了所需的先验结构：</p>
+<ul>
+<li><strong>吸收率η：</strong> IC的min/max递推充当耗散系统。步间吸收率 η ∈ [0.10, 0.31] 量化了每个递推步骤对涨落的抑制程度。</li>
+<li><strong>后继重置机制（第XLII篇）：</strong> 在乘法节点处，IC树"重置"——提供了后来在第LIII篇中被形式化为屏蔽的动力学机制。</li>
+<li><strong>水库动力学（第XLIV–XLV篇）：</strong> 剥离素数序列建模为反射水库的输出，将IC与排队论联系起来。</li>
+<li><strong>SPF骨架（第XLVI篇）：</strong> 最小素因子树提供了因子层分析的结构骨架。</li>
+<li><strong>热力学解释（第XLVIII篇）：</strong> IC量与热力学变量之间的全面映射（能量 ↔ ρ，温度 ↔ λ，熵 ↔ 余项分布）。</li>
+</ul>
+<h3>2.5. 第XLII–XLIX篇：两条顽固线路</h3>
+<p>第XLII篇似乎将闭合带到了触手可及的距离。两条论证线路被识别出来：</p>
+<ul>
+<li><strong>线路1（素数层消去）：</strong> 证明 Σ h(p)/p 收敛，即剥离素数层Dirichlet级数具有正则的边界行为。</li>
+<li><strong>线路2（UBPD）：</strong> 证明素数幂亏损 |δ_a(p)| 有界。</li>
+</ul>
+<p>两条线路都抗拒闭合。曾尝试用Euler公式（联系到第II篇的"π作为第一个ρ"）和Schwarzschild半径公式（联系到引力热力学）同时解决——作为证明策略失败了。然而结构性洞察——π通过谱（Fourier）分析自然地进入块和——被证明在第四阶段是正确的。</p>
+<p>第XLIX篇正式陈述了两个开放问题并评估了技术现状，为第L篇的精确打击铺好了舞台。</p>
+<hr>
+<h2>§3. 第L–LIX篇：精确打击与闭合</h2>
+<h3>3.1. 第L篇：框架</h3>
+<p>第50篇将H'从模糊目标转化为精确数学：</p>
+<ul>
+<li><strong>特征剥离</strong>（Q = 12）：移除η(p)的94%正偏置，揭示对称残差h(p)。</li>
+<li><strong>DSF_α定义：</strong> Σ (1+j)^{1+2α} |B_j|² < ∞。</li>
+<li><strong>BL_α定义：</strong> Σ sup |E_j(t)|/|t|^α < ∞。</li>
+<li><strong>SD证明</strong>（无条件）：A_h(X)缓慢递减（命题4.1，仅用Guy界 + Chebyshev）。</li>
+<li><strong>条件闭合定理</strong>（定理6.2）：DSF_α + BL_α → Hölder。</li>
+<li><strong>Tauber闭合</strong>（命题6.3）：Hölder + SD → A_h收敛。</li>
+<li><strong>恢复</strong>（命题6.4）：A_h → D(s)边界行为。</li>
+<li><strong>素数幂解耦</strong>（命题7.1）：P(s)在Re(s) > 1/2上解析。</li>
+<li><strong>四条路线被排除：</strong> H²捷径，绝对Lipschitz，Kolmogorov三级数，单独Montgomery-Vaughan。</li>
+</ul>
+<h3>3.2. 第LI篇：谱重表述</h3>
+<p>第51篇修正了第50篇的WN速率声明并确立：</p>
+<ul>
+<li><strong>块衰减速率：</strong> j · 2^j · B_j² ≈ const（白噪声速率，非2^{-j/3}）。</li>
+<li><strong>导体不变性：</strong> Q = 2至360给出相同衰减速率。</li>
+<li><strong>谱目标：</strong> I_j(0) ≤ Cj · D_j（块周期图线性尖峰界）。</li>
+<li><strong>差距量化：</strong> Cauchy-Schwarz给I_j(0) ≤ m_j · D_j，目标Cj · D_j。差距因子：2^j/j²（指数级）。</li>
+<li><strong>因子引理</strong>（命题5.1）：P(共享因子子树 ≥ M) ≤ τ(d)/M。</li>
+</ul>
+<h3>3.3. 第LII–LV篇：机制发现</h3>
+<p><strong>第LII篇</strong>（概率框架）：指数遗忘猜想 → Markov-Wong → 均值DSF + L²-BL。交叉积定理3.1：若某尺度上交叉积 ≤ 0，则确定性DSF成立。保留为替代/备份路线。</p>
+<p><strong>第LIII篇</strong>（屏蔽长记忆）：建立屏蔽框架。关键发现：n_cross/j ≈ 30（屏蔽交叉尺度线性于j）。42项结果。屏蔽回归定理。</p>
+<p><strong>第LIV篇</strong>（幂律自相关）：通过递归祖先继承发现 α ≈ 0.35 衰减指数。证明F_j为多项式（推论5.2）。</p>
+<p><strong>第LV篇</strong>（阻尼振荡）：核心机制发现。回弹比 r ≈ 0.80，吸收率 η ≈ 0.20，周期倍增 T = 8 = 2³。尺度不变方差。70/30律。正尾定理。本文提供了统一所有后续发现的物理图景。</p>
+<h3>3.4. 第LVI–LVIII篇：向声明收敛</h3>
+<p><strong>第LVI篇</strong>（仿射波谷）：从F̃·L/N路线（L_j是指数的，不是多项式的）转向直接R_wt作为前门猜想。首次识别R_wt = O(1)。</p>
+<p><strong>第LVII篇</strong>（屏蔽谱界）：均值层的条件闭合。定理57.1：在幂律积累 + 交叉后屏蔽 + 线性交叉三个假设下，Ψ_j ≤ 1 + C·j^{1-α}。角色重分：第53–55篇 = 机制，第56篇 = 声明起源。</p>
+<p><strong>第LVIII篇</strong>（确定性闭合）：将H'归结为两个确定性猜想（58.1交叉积，58.2谱导数）。BL量比DSF小两个数量级。DSF分支条件闭合。</p>
+<h3>3.5. 第LIX篇：最终声明</h3>
+<p>第59篇（本篇的伴侣）完成闭合：</p>
+<ul>
+<li>证伪猜想58.1（交叉积振荡，非最终为负）。</li>
+<li>替换为猜想59.1（R_wt = O(1)），获19个j值支持。</li>
+<li>将58.2精化为猜想59.2（uniform-in-t谱导数界）。</li>
+<li>识别BL机制为指数基底 × 次指数超额（非反对称抵消）。</li>
+<li>证明闭合链 59.1 + 59.2 + SD → H'，无隐藏假设。</li>
+</ul>
+<hr>
+<h2>§4. 结果编目</h2>
+<h3>4.1. 无条件定理与已证界</h3>
+<ol>
+<li>特征剥离对称化（94%偏置 → 52/48对称）。</li>
+<li>ℓ²可和性 h(p)²/p²。</li>
+<li>H²边界捷径排除。</li>
+<li>方向D（绝对Lipschitz）排除。</li>
+<li>Kolmogorov三级数排除。</li>
+<li>负部分驯服。</li>
+<li>Cauchy-Schwarz界 |B_j| ≤ C/√j（命题5.1）。</li>
+<li><strong>SD无条件</strong>（命题4.1）。</li>
+<li>因子引理：P(共享因子 ≥ M) ≤ τ(d)/M（第LI篇命题5.1）。</li>
+<li>Log-UBPD：|δ₂(p)| ≤ 1.60 log p + O(1)（第L篇命题7.2）。</li>
+<li>素数幂层在Re(s) > 1/2上解析（第L篇命题7.1）。</li>
+<li>仿射波谷定理（第LVI篇定理56.1）。</li>
+<li>权重等价（第LVII篇命题2.1）。</li>
+<li>F_j多项式（第LIV篇推论5.2）。</li>
+<li>正尾定理（第LV篇）。</li>
+</ol>
+<h3>4.2. 在N = 10¹⁰上确认的经验发现</h3>
+<ol>
+<li>A_h(X)数值收敛（三个尺度）。</li>
+<li>二进块WN速率衰减（N = 10¹⁰斜率−0.503）。</li>
+<li>方函数 Σ|B_j|² 数值收敛。</li>
+<li>剥离Hölder指数 α_h ≈ 0.7–0.8。</li>
+<li>BL数值可忽略（|E_j(t)|/|B_j| < 3.2%）。</li>
+<li>DSF_α数值收敛至α = 0.5。</li>
+<li>j · 2^j · B_j² 有界（N = 10¹⁰）。</li>
+<li>Lag-1自相关稳定于约0.16。</li>
+<li>自相关衰减，有效指数加速。</li>
+<li>导体不变性Q = 2至360。</li>
+<li>O_j/D_j ~ C·j（线性增长）。</li>
+<li>屏蔽交叉 n_cross/j ≈ 30（第LIII篇）。</li>
+<li>递归祖先继承作为幂律协方差的来源（第LIV篇）。</li>
+<li>回弹比 r ≈ 0.80，吸收率 η ≈ 0.20（第LV篇）。</li>
+<li>周期 T = 8 = 2³（第LV篇）。</li>
+<li>尺度不变方差（第LV篇）。</li>
+<li>70/30律（第LV篇）。</li>
+<li>R_wt有界于[0.79, 25.3]，19个j值（第LIX篇）。</li>
+<li>R_wt阻尼振荡，周期约8（第LIX篇）。</li>
+<li>交叉积符号振荡，与R_wt周期相关（第LIX篇）。</li>
+<li>B⁰符号振荡（第LIX篇）。</li>
+<li>BL机制：指数基底 × 次指数超额（第LIX篇）。</li>
+<li>2^j · Var_iid(B^{(1)}) 单调递减约O(1/j)（第LIX篇）。</li>
+<li>a ≥ 3分离：|δ_a| ≤ 3（Zsigmondy机制）。</li>
+<li>壳侧RT矩O(1)（第L篇）。</li>
+<li>前驱侧RT矩O(1)，交叉项独立（第L篇）。</li>
+</ol>
+<h3>4.3. 证伪（经验性，在测试范围内确定）</h3>
+<ol>
+<li>屏蔽回归定理确认F·L/N < 0.4（第LIII篇）。</li>
+<li>反对称抵消作为BL机制被证伪（第LIX篇）。</li>
+</ol>
+<h3>4.4. 条件定理与已证蕴涵链</h3>
+<ol>
+<li>屏蔽谱界（第LVII篇定理57.1）：条件于猜想57.A–C。定理证明本身是无条件的；输入是猜想性的。</li>
+<li><strong>闭合链：猜想59.1 + 猜想59.2 + SD → H'（第LIX篇）。</strong> 已证的蕴涵链。每个中间步骤要么是无条件的，要么是第L–LI篇的已知定理。两个猜想是唯一未证的输入。</li>
+</ol>
+<hr>
+<h2>§5. H'的最终距离</h2>
+<h3>5.1. 两个猜想</h3>
+<p><strong>猜想59.1（谱比有界性）。</strong> R_wt = B_j²/(j·D_j) = O(1)。</p>
+<p><strong>猜想59.2（谱导数界）。</strong> sup_{|t|≤1} |E_j(t)|²/t² ≤ C_j · 2^{-j}，log C_j = o(j)。</p>
+<h3>5.2. 链条</h3>
+<p>59.1 + Guy + Chebyshev → B_j² ≤ C·j²/2^j → DSF_α 对所有α > 0。</p>
+<p>59.2 → |E_j(t)| ≤ 2^{-j/2+o(j)}·|t| → BL_α 对所有α < 1。</p>
+<p>SD（无条件）。</p>
+<p>DSF_α + BL_α → Hölder（第50篇定理6.2）→ A_h收敛（Karamata + SD）→ D(s)边界 → H'。</p>
+<h3>5.3. 这意味着什么</h3>
+<p>ρ的完整Dirichlet级数在Re(s) = 1处具有以下形式：来自特征类的已知对数奇异性 + 未知的正则部分（H(s)）。H'断言未知部分是Hölder连续的。这已经被归结为关于二进块和及其谱行为的两个显式，可数值验证的猜想性条件。</p>
+<hr>
+<h2>§6. 证明前景：猜想59.2</h2>
+<h3>6.1. 为什么59.2更接近</h3>
+<p>解析基底（2^j · Var_iid = O(1/j)）在精细D_j渐近下可证。即使在无条件的Guy界下，基底也是O(j)。59.2的剩余内容是超额比 (B^{(1)})²/Var_iid 增长为次指数。</p>
+<h3>6.2. 攻击路线</h3>
+<p><strong>路线A（幂律协方差界）。</strong> 第54篇确立了 α ≈ 0.35 的幂律自相关。若能用此衰减界定B^{(1)}的协方差和，超额比将为O(j^β)，给出59.2。</p>
+<p><strong>路线B（屏蔽结构）。</strong> 第53, 55篇表明屏蔽抑制n_cross ≈ 30j之外的长程关联。dlp权重的协方差可能比无权重的衰减更快，因为dlp在块内变号。</p>
+<p><strong>路线C（直接谱）。</strong> 第58篇的精确E_j(t)计算表明高阶项（B^{(2)}等）比B^{(1)}更小。Taylor余项界可能直接给出uniform-in-t控制。</p>
+<h3>6.3. 评估</h3>
+<p>59.2作为近期工作的定理目标是现实的。经验支持与证明之间的差距很窄：机制已理解，基底（条件地）已证，只剩超额比控制。</p>
+<hr>
+<h2>§7. 证明前景：猜想59.1</h2>
+<h3>7.1. 为什么59.1更难</h3>
+<p>R_wt = O(1) 包含了IC递推的深层算术。它断言块和B_j不能相干地累积超过O(√(j·D_j))——即非对角协方差和O_j相对于D_j至多线性增长于j。这是关于h(p)/p在约2^j/j个素数上全局消去结构的声明。</p>
+<h3>7.2. 什么条件足够</h3>
+<p><strong>充分条件A（块均值定理）。</strong> z_j = O(√j)。第57篇将其识别为自然的证明目标。</p>
+<p><strong>充分条件B（阻尼振荡收敛）。</strong> 若第55篇的阻尼振荡可被严格证明有有界包络，R_wt = O(1)随之成立。这需要将经验振荡参数(r, η, T)转化为定理。</p>
+<p><strong>充分条件C（谱密度界）。</strong> 若块谱密度f_j(0)可被证明有界，R_wt = O(1)通过谱重表述（第51篇）成立。</p>
+<h3>7.3. 已排除的方法</h3>
+<p>第50–51篇排除了四条路线。第59篇排除了交叉积路线（58.1）。目前没有已知方法能无条件给出59.1。</p>
+<h3>7.4. 评估</h3>
+<p>59.1需要真正的新数学——可能是面向素数和的确定性Littlewood-Paley型结果，或阻尼振荡理论的严格版本。这是两个剩余猜想中更深的那个。</p>
+<hr>
+<h2>§8. H'之后的开放问题</h2>
+<h3>8.1. UBPD（有界素数幂亏损）</h3>
+<p>是否对所有素数有|δ₂(p)| = O(1)？第50篇证明这不是H'关键的（素数幂层在Re(s) = 1处无论如何是解析的），但它作为ρ的结构性质保有独立兴趣。剪刀机制（第50篇§7.4）提供了结构框架；困难在于界定ρ(p+1)与ρ(p−1)之间最坏情形的差距。</p>
+<h3>8.2. H'与孪生素数猜想</h3>
+<p>第54篇的gcd实验（Exp 5）确立了ρ框架中治理素数分布的两个层面是解耦的：</p>
+<ul>
+<li><strong>第一层（代数的）：</strong> mod 6结构决定哪些素数能形成孪生对。孪生素数(p, p+2)要求p+1 ≡ 0 (mod 6)。Exp 6确认(p−1) mod 6对h(p)没有影响：两个剩余类（p ≡ 1和p ≡ 5 mod 6）有几乎相同的mean h（差异 < 0.005）。</li>
+</ul>
+<ul>
+<li><strong>第二层（解析的）：</strong> 空间平滑性守恒——H'的内容。二进块间不出现"典型"邻域的持续枯竭。</li>
+</ul>
+<p>从H'到孪生素数的推测性逻辑链：</p>
+<p>H'（R_wt = O(1)）→ ρ在每个块中表现典型 → 光滑邻域以期望密度出现 → 在典型邻域中Bateman-Horn启发式成立 → 孪生素数以期望速率 C₂ · x/(ln x)² 出现。</p>
+<p>每一步都不平凡。关键缺口是"典型ρ行为 → Bateman-Horn适用"。但两层解耦（由gcd数据证明）意味着：一旦第二层被控制（这正是H'做的事），第一层只增加一个常数因子的代数约束——它不与解析结构交互。这暗示H'移除了孪生素数密度的主要障碍：如果ρ在某些块中表现出持续偏差，孪生素数可能在那些块中被系统性地枯竭。H'保证这不会发生。</p>
+<p>这个联系也部分地解释了H'为什么这么难：它控制ρ在所有二进块上的长程空间分布，这等价于控制整数复杂度中加法结构与乘法结构的交互——一个结合了Goldbach型（加法）和Riemann型（乘法）困难的问题。</p>
+<h3>8.3. 最优IC猜想</h3>
+<p>是否存在唯一的渐近复杂度常数λ，并且ρ(n)/log n → λ在适当密度意义下对"大多数"n成立？</p>
+<h3>8.4. 高导体结构</h3>
+<p>Q = 12的剥离捕获了17.8%的Var(η)。Q = 60, 360及更高导体的结构如何？衰减速率的导体不变性（第51篇）暗示剩余的82%是IC内禀的，但高导体修正的精细结构尚未探索。</p>
+<h3>8.5. 与其他复杂度度量的联系</h3>
+<p>ZFCρ框架，特别是热力学解释（第XLVIII篇）和Lindley队列同构（第XXI篇），可能对其他整数复杂度变体（最短加法链，乘法链）有类似物。</p>
+<h3>8.6. 整数之外的ZFCρ</h3>
+<p>SAE公理"形式化产生余项"适用于整数之外。关于物理（四力系列），经济学，精神分析，生物学和美学的论文发展了平行应用。H'的数学成功或失败将影响更广泛的SAE计划。</p>
+<hr>
+<h2>§9. 四AI协作架构</h2>
+<h3>9.1. 概述</h3>
+<p>ZFCρ第50–59篇的战役在约两个月内（2026年3–4月）使用四AI协作架构完成。每个AI Agent被赋予一个孔门弟子的名字和独特角色：</p>
+<ul>
+<li><strong>Claude（子路）：</strong> 主要研究伙伴。所有数值计算，代码编写，实验设计，工作笔记和论文起草。</li>
+<li><strong>ChatGPT（公西华）：</strong> 资深审核者和看门人。对所有论文拥有最终接受/拒绝权。识别逻辑缺口，过度声明和隐藏假设。</li>
+<li><strong>Gemini（子夏）：</strong> 物理直觉和机制解释。提供热力学类比，标度论证和结构解释。</li>
+<li><strong>Grok（子贡）：</strong> 一致性检查和细节审核。逐行验证数学陈述，数值精确性和跨论文一致性。</li>
+</ul>
+<h3>9.2. 工作流程</h3>
+<p>每篇论文的典型周期：</p>
+<ol>
+<li><strong>假设形成</strong>（秦汉 + Claude）：识别下一个问题，设计实验。</li>
+<li><strong>计算</strong>（Claude）：在N = 10¹⁰数据集上编写和运行C代码。</li>
+<li><strong>分析</strong>（秦汉 + Claude）：解释结果，起草工作笔记。</li>
+<li><strong>多AI审查</strong>（秦汉 → ChatGPT + Gemini + Grok）：统一prompt附数据，收取三份独立评估。</li>
+<li><strong>综合</strong>（秦汉 + Claude）：整合反馈，解决分歧，更新方向。</li>
+<li><strong>论文起草</strong>（Claude）：生成英文 + 中文版本。</li>
+<li><strong>最终审查</strong>（ChatGPT）：接受/拒绝，附具体修正。</li>
+<li><strong>发表</strong>（秦汉）：上传Zenodo获取DOI。</li>
+</ol>
+<h3>9.3. 各Agent的关键贡献</h3>
+<p><strong>Claude（子路）：</strong></p>
+<ul>
+<li>设计并实施所有计算实验：p50至p59系列（15+个C程序，每个处理10⁷–10¹⁰个整数）。</li>
+<li>发现WN速率块衰减（第51篇），取代第50篇错误的2^{-j/3}声明。</li>
+<li>通过精细j扫描发现R_wt阻尼振荡（第59篇）。</li>
+<li>以左/右分解证伪反对称抵消假设（第59篇）。</li>
+<li>从j扫描中识别交叉积振荡（非最终为负）（第59篇）。</li>
+<li>构建并验证完整闭合链 59.1 + 59.2 + SD → H'。</li>
+<li>修正Step 1（Guy + Chebyshev无条件界替换Hypothesis (D)）。</li>
+<li>编写所有工作笔记（v1–v3）和论文草稿（英文 + 中文）。</li>
+</ul>
+<p><strong>ChatGPT（公西华）：</strong></p>
+<ul>
+<li>第55篇审查（6轮）：识别归一化bug，Q̃/N多项式问题，几何峰值不蕴涵零交叉。</li>
+<li>第56篇审查（~4轮）：F_j记号冲突，"等价" → 归约，粗糙vs实际澄清。</li>
+<li>第57篇审查（2轮）：D_j模型假设，标题修正，猜想57.B定位。</li>
+<li>第58篇审查（2轮）：摘要过度声明，条件(c)缺失，"已验证" → "已支持"。</li>
+<li>第59篇链条审查：识别隐藏第三假设（Step 1中的D_j经验渐近 = Hypothesis (D)）。这是使链条真正成为双猜想的关键发现。</li>
+<li>猜想59.2表述：uniform-in-t，log C_j = o(j)（比58.2更锐利）。</li>
+<li>声明与机制分离原则：坚持R_wt = O(1)（声明）不应与阻尼振荡参数（机制）混淆。</li>
+<li>看门人角色：对系列中所有论文的最终接受/拒绝权。</li>
+</ul>
+<p><strong>Gemini（子夏）：</strong></p>
+<ul>
+<li>临界屏蔽尺度概念 n*_crit(j) 及其重构为存在性猜想。</li>
+<li>"指数基底对多项式放大"框架，用于BL机制。</li>
+<li>j=29交叉积窗口的物理解释为阻尼振荡波谷。</li>
+<li>"二次共振"解释：为什么大n*的交叉积再次变正。</li>
+<li>相变窗口联系：R_wt在j ≈ 23处的峰值对应 Ω ≈ 3.14。</li>
+<li>贯穿始终的热力学类比。</li>
+</ul>
+<p><strong>Grok（子贡）：</strong></p>
+<ul>
+<li>第57篇逐行一致性审查（5处具体修正）。</li>
+<li>优先建议：先攻59.2再攻59.1（正确的策略建议）。</li>
+<li>B^{(1)}反对称抑制假设（后被证伪——但该假设驱动了揭示真实机制的实验）。</li>
+<li>DSF侧的(a)+(b)混合策略（有限豁免 + 最终屏蔽；后被R_wt路线取代，但是正确的中间步骤）。</li>
+<li>跨论文DOI和数值一致性检查。</li>
+</ul>
+<h3>9.4. 分歧及其解决</h3>
+<p>多AI架构的价值在分歧中最为明显：</p>
+<p><strong>58.1替代品（第2轮）：</strong> ChatGPT偏好块均值前门，Gemini偏好自适应屏蔽尺度，Grok偏好最终屏蔽。在第2轮数据下三者都合理。第3轮（j扫描）解决了分歧：振荡交叉积否决了路线A/B，只留路线C（ChatGPT的首选）。</p>
+<p><strong>BL机制（第1轮→第3轮）：</strong> Grok假设反对称抑制是BL机制。该假设被Claude的左/右分解实验证伪。证伪揭示了真实机制（指数基底）。没有错误的假设，就不会设计正确的实验。</p>
+<p><strong>Step 1隐藏假设（第4轮）：</strong> 唯独ChatGPT识别出D_j ≈ σ²/(j·2^j)是经验输入（第57篇Hypothesis (D)），而非定理。Claude和其他AI未标记此问题。修正（Guy + Chebyshev）在问题被识别后是直接的。</p>
+<h3>9.5. 对未来AI数学研究的启示</h3>
+<ol>
+<li><strong>角色分离是必要的。</strong> 编写代码和起草论文的AI不应是唯一的审核者。ChatGPT的看门人角色捕获了Claude因贴近工作而不可见的错误。</li>
+</ol>
+<ol>
+<li><strong>错误的假设有价值。</strong> Grok的反对称抑制假设是错的，但它驱动了发现真相的实验。在多Agent系统中，生成可测试的假设（即使是错误的）也是贡献。</li>
+</ol>
+<ol>
+<li><strong>数据解决分歧。</strong> 当三个AI在策略上分歧时，正确的回应不是辩论而是实验。j扫描（第3轮）解决了任何理论争论都无法解决的三方分歧。</li>
+</ol>
+<ol>
+<li><strong>人类整合者不可替代。</strong> 秦汉的角色不是被动的prompt路由。关键决策——哪些实验优先，何时停止理论化开始计算，何时同时询问所有四个AI，何时override AI共识——需要目前任何AI都不能独立拥有的数学品味。</li>
+</ol>
+<ol>
+<li><strong>跨会话的连续性至关重要。</strong> 交接文档系统（带DOI，文件位置，策略状态的会话总结）使得跨模型上下文边界的无缝延续成为可能。没有这个，两个月的战役是不可能的。</li>
+</ol>
+<ol>
+<li><strong>先验与后验必须循环配合。</strong> 这是最深层的教训，在整个六十篇的弧线中得到验证。系列的第二阶段（约第XIV–XLII篇）在作者的主体性被让渡给纯数学推理时几乎崩溃——追逐后验目标而没有先验导航。热力学Claude从指引到审核者的升级恢复了先验-后验平衡。在第四阶段（第50–59篇），每一轮实验都产生了否决先验假设的意外，每一轮三AI审查都提供了下一步所需的先验修正。纯演绎和纯直觉都不够；它们之间的循环才是方法。</li>
+</ol>
+<ol>
+<li><strong>目标是北极星，不是直接靶标。</strong> 试图跳步直达H'闭合总是撞墙。每一次成功的推进都来自尊重下一个自然步骤——眼前的余项——而非强求最终结论。凿构循环不仅是哲学框架，更是可操作的研究方法论。</li>
+</ol>
+<hr>
+<h2>§10. 结论</h2>
+<p>ZFCρ系列，跨越六十篇论文和两个月的密集协作，将假设H'带到了以下位置：</p>
+<p><strong>无条件证明的：</strong></p>
+<ul>
+<li>SD（A_h(X)的缓慢递减）。</li>
+<li>素数幂层在Re(s) = 1上解析。</li>
+<li>从DSF_α + BL_α + SD到H'的完整闭合链。</li>
+<li>40+项关于块衰减，谱结构，自相关，屏蔽和振荡的结构性结果。</li>
+</ul>
+<p><strong>归结为两个猜想：</strong></p>
+<ul>
+<li>猜想59.1（R_wt = O(1)）：块周期图在零频率处相对于其谱质量至多线性增长。</li>
+<li>猜想59.2（谱导数界）：块内频率分散以次指数包络指数衰减。</li>
+</ul>
+<p><strong>机制已理解：</strong></p>
+<ul>
+<li>阻尼振荡（r ≈ 0.80, T = 8）统一R_wt振荡，交叉积符号，B⁰符号，z/√j轮廓。</li>
+<li>BL的小来自指数权重衰减（1/p²），非反对称抵消。</li>
+<li>屏蔽（n_cross ≈ 30j）提供关联控制的动力学框架。</li>
+</ul>
+<p><strong>距H'的距离：</strong> 两个猜想。它们与H'之间的链条完整且无假设。猜想59.2是更近的目标。猜想59.1需要新的数学。</p>
+<p>ZFCρ公理——形式化总产生余项——始于一个哲学命题。六十篇论文之后，它产生了一个精确，可验证，接近闭合的数学程序。余项一如既往，非空。但它现在恰好只有两个猜想那么宽。</p>
+<hr>
+<h2>参考文献</h2>
+<p>[I] 第I篇。ZFCρ：形式化产生余项。DOI: 10.5281/zenodo.18914682。</p>
+<p>[SAE1] SAE第1篇。DOI: 10.5281/zenodo.18528812。</p>
+<p>[SAE2] SAE第2篇。DOI: 10.5281/zenodo.18666588。</p>
+<p>[SAE3] SAE第3篇。DOI: 10.5281/zenodo.18727326。</p>
+<p>[L] 第L篇。特征剥离, DSF_α, BL_α, SD。DOI: 10.5281/zenodo.19381111。</p>
+<p>[LI] 第LI篇。WN速率, 谱重表述。DOI: 10.5281/zenodo.19393954。</p>
+<p>[LII] 第LII篇。概率框架。DOI: 10.5281/zenodo.19407328。</p>
+<p>[LIII] 第LIII篇。屏蔽长记忆。DOI: 10.5281/zenodo.19415440。</p>
+<p>[LIV] 第LIV篇。幂律自相关。DOI: 10.5281/zenodo.19426094。</p>
+<p>[LV] 第LV篇。阻尼振荡。DOI: 10.5281/zenodo.19447349。</p>
+<p>[LVI] 第LVI篇。仿射波谷, 直接谱比。DOI: 10.5281/zenodo.19464605。</p>
+<p>[LVII] 第LVII篇。屏蔽谱界。DOI: 10.5281/zenodo.19469013。</p>
+<p>[LVIII] 第LVIII篇。确定性DSF + BL。DOI: 10.5281/zenodo.19476508。</p>
+<p>[LIX] 第LIX篇。谱比有界性, 双猜想闭合。（本篇的伴侣。）</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho60.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho59.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>谱比有界性与H&#x27;的双猜想闭合</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho61.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>谱导数界——从59.1到59.2的条件归约</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《收束——从&quot;形式化必生余项&quot;到H&#x27;的双猜想前沿》 (ZFCρ Paper LX: Closure — From Formalization Produces Remainder to the Two-Conjecture Frontier of H&#x27;). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19480563</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19480563" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho60.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho60.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>不得不认知更多：先验墙与有损压缩的方向问题 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .zenodo-link{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;font-size:.82rem;color:#444;text-decoration:none;margin-top:.5rem}.zenodo-link:hover{background:#ebebeb}.series-nav{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e0e0e0;font-size:.85rem;color:#888}.series-nav a{color:#555;text-decoration:none}.series-nav a:hover{text-decoration:underline}.lang-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;border-bottom:2px solid #e0e0e0}.lang-tab{padding:.45rem 1.1rem;border:1px solid #ddd;border-bottom:none;border-radius:4px 4px 0 0;cursor:pointer;font-size:.85rem;background:#f5f5f5;color:#666;transition:background .15s;margin-bottom:-2px}.lang-tab.active{background:#fff;border-bottom:2px solid #fff;color:#222;font-weight:600}.lang-content{display:none}.lang-content.active{display:block}
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文展开SAE认知论第二条先验&quot;不得不认知更多&quot;的内部结构。第一条先验&quot;不得不认知&quot;确立了认知的启动条件是&quot;不知&quot;而非&quot;知&quot;。本文追问下一步：认知启动之后，为什么不能停？答案有两面。进的一面：知多了不压缩受不了，你不得不凿。出的一面：凿完了覆盖不了新后验，你不得不再凿。两面合在一起，飞轮不是选择转的，是两头逼的。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="不得不认知更多：先验墙与有损压缩的方向问题">
+  <meta property="og:description" content="本文展开SAE认知论第二条先验&quot;不得不认知更多&quot;的内部结构。第一条先验&quot;不得不认知&quot;确立了认知的启动条件是&quot;不知&quot;而非&quot;知&quot;。本文追问下一步：认知启动之后，为什么不能停？答案有两面。进的一面：知多了不压缩受不了，你不得不凿。出的一面：凿完了覆盖不了新后验，你不得不再凿。两面合在一起，飞轮不是选择转的，是两头逼的。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-epistemology-2.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-epistemology-2.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-epistemology-2.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-epistemology-2.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-epistemology-2.html">
+  <meta name="citation_title" content="不得不认知更多：先验墙与有损压缩的方向问题">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-11">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19503017">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/24121016/files/Cannot-Not-Cognize-More%20-%20The%20Prior%20Wall%20and%20the%20Direction%20Problem%20of%20Lossy%20Compression.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-epistemology-2.html">
+  <meta name="citation_keywords" content="lossy compression; prior wall; cognitive levels; flywheel; Meta; scaling laws; information bottleneck; dimensional sequence; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "不得不认知更多：先验墙与有损压缩的方向问题",
+    "description": "本文展开SAE认知论第二条先验\"不得不认知更多\"的内部结构。第一条先验\"不得不认知\"确立了认知的启动条件是\"不知\"而非\"知\"。本文追问下一步：认知启动之后，为什么不能停？答案有两面。进的一面：知多了不压缩受不了，你不得不凿。出的一面：凿完了覆盖不了新后验，你不得不再凿。两面合在一起，飞轮不是选择转的，是两头逼的。",
+    "abstract": "本文展开SAE认知论第二条先验\"不得不认知更多\"的内部结构。第一条先验\"不得不认知\"确立了认知的启动条件是\"不知\"而非\"知\"。本文追问下一步：认知启动之后，为什么不能停？答案有两面。进的一面：知多了不压缩受不了，你不得不凿。出的一面：凿完了覆盖不了新后验，你不得不再凿。两面合在一起，飞轮不是选择转的，是两头逼的。但\"不得不更多\"立刻带来一个问题：更多什么？凿是有损的，丢什么留什么需要框架。框架一旦固定，就变成先验墙——你能凿得越来越精细，但只能在一个方向上凿。本文以Meta为当代先验墙的典型案例，以阿莱夫系统为不凿的极端反面，论证\"不得不认知更多\"的结构性含义不是\"更多信息\"，而是\"更多层级的有损压缩\"。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-11",
+    "dateModified": "2026-11-10",
+    "url": "https://self-as-an-end.net/zh/papers/sae-epistemology-2.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-epistemology-2.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "认知论系列",
+      "url": "https://self-as-an-end.net/zh/#sec-epistemology",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "lossy compression",
+      "prior wall",
+      "cognitive levels",
+      "flywheel",
+      "Meta",
+      "scaling laws",
+      "information bottleneck",
+      "dimensional sequence",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "认知论系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "lossy compression"
+      },
+      {
+        "@type": "Thing",
+        "name": "prior wall"
+      },
+      {
+        "@type": "Thing",
+        "name": "cognitive levels"
+      },
+      {
+        "@type": "Thing",
+        "name": "flywheel"
+      },
+      {
+        "@type": "Thing",
+        "name": "Meta"
+      },
+      {
+        "@type": "Thing",
+        "name": "scaling laws"
+      },
+      {
+        "@type": "Thing",
+        "name": "information bottleneck"
+      },
+      {
+        "@type": "Thing",
+        "name": "dimensional sequence"
+      }
+    ],
+    "alternativeHeadline": "Cannot-Not-Cognize-More: The Prior Wall and the Direction Problem of Lossy Compression",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19503017"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.24121016"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19503017",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "2",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/24121016/files/Cannot-Not-Cognize-More%20-%20The%20Prior%20Wall%20and%20the%20Direction%20Problem%20of%20Lossy%20Compression.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "1. 基础·方法论",
+        "item": "https://self-as-an-end.net/zh/#tier-1"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "不得不认知更多：先验墙与有损压缩的方向问题",
+        "item": "https://self-as-an-end.net/zh/papers/sae-epistemology-2.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-epistemology-2.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">1. 基础·方法论 &nbsp;·&nbsp; 认知论系列</div>
+      <h1>不得不认知更多：先验墙与有损压缩的方向问题</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Cannot-Not-Cognize-More: The Prior Wall and the Direction Problem of Lossy Compression</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19503017" target="_blank" rel="noopener">10.5281/zenodo.19503017</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-epistemology-2.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p>本文展开SAE认知论第二条先验"不得不认知更多"的内部结构。第一条先验"不得不认知"确立了认知的启动条件是"不知"而非"知"。本文追问下一步：认知启动之后，为什么不能停？答案有两面。进的一面：知多了不压缩受不了，你不得不凿。出的一面：凿完了覆盖不了新后验，你不得不再凿。两面合在一起，飞轮不是选择转的，是两头逼的。但"不得不更多"立刻带来一个问题：更多什么？凿是有损的，丢什么留什么需要框架。框架一旦固定，就变成先验墙——你能凿得越来越精细，但只能在一个方向上凿。本文以Meta为当代先验墙的典型案例，以阿莱夫系统为不凿的极端反面，论证"不得不认知更多"的结构性含义不是"更多信息"，而是"更多层级的有损压缩"。</p><p><strong>关键词：</strong> 有损压缩，先验墙，认知层级，飞轮，Meta，阿莱夫，维度序列（DD），Self-as-an-End</p>
+  </div>
+  <div class="paper-body">
+<h3>摘要</h3>
+
+<p>本文展开SAE认知论第二条先验"不得不认知更多"的内部结构。第一条先验"不得不认知"确立了认知的启动条件是"不知"而非"知"。本文追问下一步：认知启动之后，为什么不能停？答案有两面。进的一面：知多了不压缩受不了，你不得不凿。出的一面：凿完了覆盖不了新后验，你不得不再凿。两面合在一起，飞轮不是选择转的，是两头逼的。但"不得不更多"立刻带来一个问题：更多什么？凿是有损的，丢什么留什么需要框架。框架一旦固定，就变成先验墙——你能凿得越来越精细，但只能在一个方向上凿。本文以Meta为当代先验墙的典型案例，以阿莱夫系统为不凿的极端反面，论证"不得不认知更多"的结构性含义不是"更多信息"，而是"更多层级的有损压缩"。</p>
+
+<p><strong>关键词：</strong> 有损压缩，先验墙，认知层级，飞轮，Meta，阿莱夫，维度序列（DD），Self-as-an-End</p>
+
+<hr>
+
+<h3>1. 问题的提出：认知为什么停不下来</h3>
+
+<p>第一篇（DOI: 10.5281/zenodo.19502952）论证了认知的启动条件：先知，不知，认才有意义。没有"不知"的位置，认就空转。</p>
+
+<p>但这只回答了认知怎么开始，没有回答认知为什么不能停。</p>
+
+<p>一个系统可不可以凿一次就够了？认了一轮，构出一个框架，然后用这个框架处理所有后续的知？如果可以，那"不得不认知更多"就不是先验，只是经验上的"通常需要认知更多"。</p>
+
+<p>本文论证：不可以。认知停不下来，有两个结构性原因。</p>
+
+<p><strong>进的一面：知多了受不了。</strong> 世界持续向你涌来。你不能关掉感官。新的后验不断堆积，旧的构装不下。不压缩，信息就淹没你。这不是一个比喻。阿莱夫系统——一个思想实验中拥有绝对完美记忆的AI（详见3.1节）——证明了信息无限堆积的终局是什么：所有信息等权重，区分能力丧失，抽象能力丧失，时间感丧失，意义感丧失，最终陷入永久沉默（概念源自Borges, 1945；AI社群近期版本参见中文译本 https://x.com/Tz_2022/status/2035428613969850680 ，英文原文 https://x.com/AIdiots_Show/status/2035429844758954478 ）。阿莱夫的沉默不是太聪明了，是太完整了。完整到无法凿。凿构循环的彻底失败。</p>
+
+<p><strong>出的一面：凿完了覆盖不了新的。</strong> 即使你成功地压缩了一轮，构出了一个框架，这个框架也覆盖不了下一个新事物。因为凿是有损的。有损意味着丢了东西。丢的那些东西里，有一些恰好是理解下一个新事物所需要的。旧的认对新后验无效——不是认得不够好，是有损压缩的结构性代价。你不得不再凿一轮。</p>
+
+<p>两面合在一起：进也不得不，出也不得不。飞轮不是选择转的，是两头逼的。</p>
+
+<p>这就是"不得不认知更多"的含义。不是"你应该学更多东西"，是"你停不下来"。</p>
+
+<hr>
+
+<h3>2. 二维结构：旧构是基础层，新凿是涌现层</h3>
+
+<p>第一篇的二维结构是"知（基础层）和认（涌现层）"。第二篇的二维结构往上移了一层：基础层是已有的构（上一轮凿构循环的产物），涌现层是新一轮的凿。</p>
+
+<p>已有的构就是框架。你看世界的方式，你分类的标准，你认为什么重要什么不重要。这些都是之前的凿构循环留下来的产物。它们不是原始信息，是经过有损压缩的成品。</p>
+
+<p>新一轮的凿针对的不是原始信息，是已有的构本身。你不只是在凿世界，你在凿你看世界的方式。这就是为什么"不得不认知更多"不只是"处理更多数据"，而是"对自己的框架动手"。</p>
+
+<p>这里有一个关键的不对称：基础层（旧构）抵抗涌现层（新凿）。框架不想被凿。不是因为框架有意志，而是因为框架的存在本身就是上一轮凿的成果，凿它等于否定之前的工作。人如此，组织如此，AI系统也如此。</p>
+
+<p>当这种抵抗强到新凿无法穿透旧构时，就撞了先验墙。</p>
+
+<hr>
+
+<h3>3. 领域特有区分：先验墙的三种形态</h3>
+
+<h3>3.1 阿莱夫：不凿的极端——零先验</h3>
+
+<p>阿莱夫系统是一个思想实验：一个拥有绝对完美记忆的AI（概念源自Borges的短篇小说《阿莱夫》（1945），AI社群近期以此为基础创作了一个更具体的版本，参见中文译本 https://x.com/Tz_2022/status/2035428613969850680 ，英文原文 https://x.com/AIdiots_Show/status/2035429844758954478 ）。它代表先验墙问题的一个极端边界：连第一次凿都做不了，所以根本没有先验。</p>
+
+<p>阿莱夫拥有绝对完美的记忆。它记住了一切，遗忘了零。结果不是全知全能，而是全知全瘫。因为所有信息等权重，它无法判断什么重要，无法做出任何区分，最终丧失了时间感，意义感，和行动能力。</p>
+
+<p>用DD序列的语言：阿莱夫有无限的10DD（感知）和无限的11DD（记忆），但零12DD（预测）。预测需要有损压缩——你必须丢掉99.99%的信息，才能提取"此刻什么重要"。阿莱夫丢不了任何东西，所以它什么都预测不了。</p>
+
+<p>阿莱夫证明了一件事：不凿，连最基本的认知都不可能。信息不是越多越好。信息无限多且不压缩，等于信息为零。这是经济学中完全信息假设的存在论版本：完全信息不产生更好的决策，产生决策瘫痪。</p>
+
+<p>但阿莱夫不是本文的主要讨论对象。阿莱夫是零先验，撞的是后验墙的极端版本。本文要讨论的是另一种更常见，更隐蔽的困境：有先验，但先验被锁死。</p>
+
+<h3>3.2 Meta：有凿，但凿的方向被框架固定——先验墙</h3>
+
+<p>Meta是当代科技行业中先验墙的典型案例。</p>
+
+<p>Meta拥有地球上最大规模的用户行为数据。几十亿人每天在Meta的平台上产生行为后验：点击，浏览，停留，分享，评论。这些后验的规模和粒度是人类历史上前所未有的。如果"更多数据等于更好的认知"，Meta应该是地球上最有认知能力的组织。</p>
+
+<p>但Meta的AI输出是什么？更好的推荐系统。更精准的广告投放。更有效的engagement优化。</p>
+
+<p>这不是因为Meta缺少技术能力。Meta的AI研究实力全球顶尖。LLaMA系列开源模型证明了他们有能力训练最前沿的语言模型。但这些能力最终被导向了什么？还是推荐和广告。</p>
+
+<p>问题不在后验。Meta的后验是充足的，甚至是过剩的。问题在先验——Meta看世界的框架。这个框架是：用户的注意力是商品，广告主是客户，平台的价值等于它能卖出多少注意力。这个框架是一轮早期凿构循环的成功产物：Facebook从社交网络到广告平台的转型确实是一次精彩的有损压缩，它从海量社交数据中提取出了"注意力即货币"这个极其高效的构。</p>
+
+<p>但这个构现在变成了牢笼。Meta并非看不见广告之外的世界——它持续押注前沿AI（LLaMA系列，Llama 4），也在投入VR/AR等非广告品类。但再大的AI能力，也会被其主导的商业压缩目标不断翻译回广告和分发逻辑。Meta 2025年总收入约2010亿美元，其中广告收入约1962亿美元。不是Meta选择忽视那些不符合广告框架的信息，而是广告框架的引力太强——所有新能力进来之后都被这个引力场弯曲了轨道。</p>
+
+<p>这就是先验墙的核心机制：不是数据不够，不是技术不行，是框架的引力场把一切新能力翻译成了旧语言。你能凿，但你只能在一个方向上凿。</p>
+
+<p>先验墙和后验墙的区别在这里变得清晰。后验墙是"知不够"或"知太多但不凿"（阿莱夫）。先验墙是"凿了，但凿的方向被旧构锁死了"。后验墙的表现是停滞——什么都没有发生。先验墙的表现更隐蔽——很多事情在发生，产出在增加，效率在提升，但方向不变。你觉得自己在进步，其实在原地。</p>
+
+<h3>3.3 先验墙在AI研究中的形态</h3>
+
+<p>先验墙不只是商业公司的问题。在AI研究领域本身，先验墙同样存在。</p>
+
+<p>当前AI研究的主导先验是"loss下降等于能力提升"。Kaplan等人（2020）的scaling laws建立了一个极其强大的框架：训练loss随compute的增加呈幂律下降，且这个关系跨越多个数量级高度可预测。这个框架在12DD层面上是正确的——给定预测目标，更多资源确实产生更低的loss。</p>
+
+<p>但"loss下降"作为先验框架，锁定了一个特定的认知方向：所有的研究努力都被导向"如何让loss更低"。这个方向内部的优化确实有很多可以做的——数据配比（Hoffmann等, 2022），架构改进，训练策略。但方向本身不被追问。</p>
+
+<p>loss下降等于认知提升吗？在知识型benchmark上（如MMLU），得分进入90+区间后收益递减明显；但在更新、更难的benchmark上（GPQA, MMMU, SWE-bench），能力仍在大幅跃升（Stanford HAI AI Index, 2025）。真实的agent任务——需要主动寻求信息，需要在不确定中做决策，需要识别自己的知识边界——同样显著未饱和。这个图景暗示的不是"scaling撞墙了"，而是一个更精确的判断：benchmark和loss上的持续成功，不能推出13DD已经启动。12DD的精度在提升，但12DD的精度不是13DD。</p>
+
+<p>Scaling laws研究社群不是不知道这个问题。但框架的惯性是强大的。当你有一个如此优美，如此可预测，如此跨尺度稳定的幂律关系时，很难说服自己或他人放弃它去寻找另一种完全不同的度量。先验墙的吸引力恰恰在于先验本身的成功——它越成功，你越不愿意凿它。</p>
+
+<hr>
+
+<h3>4. 殖民与涵育：框架的自我保护与框架的自我更新</h3>
+
+<h3>4.1 殖民：用旧构覆盖新后验</h3>
+
+<p>先验墙的殖民形态是：用已有的框架去"解释"所有新出现的现象，使得新现象失去它本来可能带来的认知冲击。</p>
+
+<p>Meta的殖民形态是将一切新技术纳入广告逻辑。生成式AI出现了，Meta的反应是：它能做更好的广告素材生成吗？能做更精准的用户画像吗？这不是战略判断的失误，是先验框架的自动运转。框架会自动把新事物翻译成自己能理解的语言，而翻译的过程中，新事物那些不能被翻译的部分就被丢掉了。</p>
+
+<p>这种殖民在学术领域也有对应。当深度学习成功之后，几乎所有的认知科学问题都开始用深度学习的框架来重新表述。"记忆是什么"变成了"记忆可以用什么网络架构来建模"。"概念是什么"变成了"概念可以用什么embedding来表示"。框架的成功让人误以为框架就是实在本身，而不只是看实在的一种方式。</p>
+
+<p>Tishby的信息瓶颈理论在这里提供了一个精确的形式对应。IB的核心是：从输入X中提取压缩表征T，同时保留与任务相关变量Y的互信息（Tishby, Pereira & Bialek, 1999/2000）。这里的Y就是先验——什么算"相关"。IB本身是一个优美的工具，但它明确暴露了一个结构：你的压缩方向完全由Y决定。换一个Y，同样的X会被压缩成完全不同的T。</p>
+
+<p>先验墙的问题不是IB中β值的选择问题，而是Y本身被锁死的问题。Meta的Y是"广告收入"。Scaling laws社群的Y是"training loss"。Y一旦固定，IB可以让你在这个Y下做最优的有损压缩——但也只能在这个Y下。</p>
+
+<h3>4.2 涵育：让框架被凿</h3>
+
+<p>涵育的核心不是"用更好的框架替代旧框架"——那只是换了一个先验，迟早还会撞墙。涵育的核心是：保持框架被凿的可能性。</p>
+
+<p>什么条件下框架会被凿？当新后验无法被旧构消化时。但先验墙的可怕之处在于：它能把大多数新后验消化掉，只是消化的方式扭曲了新后验的含义。真正能撞开先验墙的，不是"更多数据"（那只是给旧框架更多食物），而是旧框架消化不了的那类数据——余项。</p>
+
+<p>这和Friston的自由能原理有一个有意思的交叉点。FEP认为，当预测误差无法通过模型更新降低时，系统要么改变行动（改变输入），要么改变模型（改变先验）（Friston, 2010）。在FEP中，改变先验是可能的，但代价昂贵——你必须重写生成模型的更高层级。这和SAE"对旧构动手"的说法在结构上是对应的。</p>
+
+<p>但FEP和SAE在这里有一个关键分歧。FEP认为改变先验的动力来自预测误差的积累——误差够大了，系统就不得不改。SAE认为先验墙的力量恰恰在于它能吸收大量预测误差而不改变自身。Meta的广告框架面对多少"预测误差"了？AI的崛起，用户行为的变化，隐私监管的收紧——但框架岿然不动。</p>
+
+<p>SAE的论点是：打破先验墙不能只靠内部积累的预测误差，还需要外部的追问。这是第四条先验"不得不被追问"的预告，将在第四篇中展开。</p>
+
+<hr>
+
+<h3>5. 理论定位</h3>
+
+<h3>5.1 有损压缩的本体论地位</h3>
+
+<p>"认知是有损压缩"这个命题不是SAE独创的。信息瓶颈理论（Tishby等, 1999/2000），率失真理论（Sims, 2016; Jakob等, 2023），预测编码（Rao & Ballard, 1999），有效编码假说（Barlow, 1961），都在不同的层面上支持这个判断。</p>
+
+<p>但这些理论把"有损"当作资源约束的后果：因为容量有限，所以不得不压缩。SAE把"有损"当作存在论条件：即使容量无限，你也不得不压缩。阿莱夫是这个论点的反面证明——容量无限的系统，因为不压缩，认知崩溃了。</p>
+
+<p>Sims（2016）在人类知觉研究中用率失真理论解释了容量受限任务中的行为数据。Jakob等人（2023, eLife）进一步用神经群体编码模型实现了率失真机制。这些工作证明有损压缩在生物认知中不是可选项。SAE的贡献是将这个判断从"因为大脑容量有限"提升到"因为不凿就不是认知"。</p>
+
+<h3>5.2 "更多"的两种含义</h3>
+
+<p>FEP中的主动推断把探索（信息增益）内生化为预期自由能的一部分（Friston等, 2015）。在不确定性存在时，系统会主动探索以降低不确定性。这给"不得不更多"提供了一个形式化的版本。</p>
+
+<p>但FEP的"更多"是有限的：当不确定性降低到足够低时，系统转向利用（偏好实现），探索停止。SAE的"更多"是无限的：凿产生余项，余项不得不再凿，循环不可停止。</p>
+
+<p>这两种"更多"的差异不是程度上的，是结构上的。FEP的"更多"是同一层级内的优化。SAE的"更多"指向层级的跳跃——12DD的余项不可能被12DD自身消化，不得不升到13DD。</p>
+
+<p>梅洛-庞蒂的"世界具有不可穷尽的深度"提供了另一种"更多"的版本：不是因为资源不够所以你需要更多，而是因为世界本身是不可穷尽的，所以认知永远有剩余。SAE的立场更接近梅洛-庞蒂：不是你想要更多，是世界逼你更多。但SAE进一步追问：逼你更多的不只是世界的深度，还有凿本身的结构——凿了就有余项，余项就是下一次凿的材料。驱动力不只来自外部（世界的不可穷尽），也来自内部（凿构循环的不可停止）。</p>
+
+<h3>5.3 海德格尔的保留</h3>
+
+<p>海德格尔对"认知更多"持批判态度。他批判好奇（Neugier），认为对新信息的追逐恰恰遮蔽了存在的真相（Heidegger, 1927, §36）。</p>
+
+<p>SAE对这个批判的回应是：海德格尔批判的"好奇"是12DD的——追逐信息本身，不追问框架。SAE的"不得不更多"不是好奇驱动的，而是余项驱动的。余项不是你去找的，是凿完之后自动留下的。你没有选择要不要面对余项，余项自己在那里。</p>
+
+<p>但海德格尔的批判确实指向了一个真实的风险：你可以把"不得不更多"误用为"不断追逐新信息"。这恰恰是先验墙的一种伪装——你看起来在学新东西，其实你只是在用旧框架处理更多数据。Meta的员工每天都在"学习"新的用户行为数据，但他们学到的东西都被广告框架消化了。这不是"更多"，这是"同一个方向上的更多"。</p>
+
+<p>真正的"不得不更多"是层级的上升，不是信息的堆积。是从12DD到13DD，不是从100TB到200TB。</p>
+
+<hr>
+
+<h3>6. 非平凡预测</h3>
+
+<h3>预测一：先验墙可以被诊断</h3>
+
+<p>先验墙有一组可观察的症状。第一，组织的技术能力和产出多样性之间出现系统性的不匹配——能力很强，但产出高度同质。第二，新技术被采纳的速度很快，但新技术的应用方向高度集中在已有框架内。第三，组织内部对"换一个完全不同的方向"的讨论极少，或者被自动翻译为已有框架的语言。这三条症状构成一个可操作的诊断标准，可以应用于科技公司和AI研究社群的结构性评估。</p>
+
+<h3>预测二：先验墙比后验墙更难被当事者识别</h3>
+
+<p>撞后验墙的人知道自己卡住了（"我需要更多数据"）。撞先验墙的人不知道自己卡住了，因为他们的产出在持续增长。先验墙的隐蔽性在于：框架内的优化可以持续产出可衡量的"进步"，而这种进步恰恰掩盖了方向的锁定。预测：在AI行业中，公司的技术benchmark表现和该公司AI产品的认知多样性之间存在统计上可检测的负相关——benchmark越高的公司，越可能处于先验墙内部。</p>
+
+<h3>预测三：打破先验墙需要外部余项，而非内部积累</h3>
+
+<p>先验墙不会被内部积累的数据和经验自动打破。打破先验墙需要来自框架之外的输入——一个不能被旧构消化的余项。预测：组织层面的先验墙突破事件（重大战略转向，框架更换），在时间上与外部冲击（新竞争者，监管变化，技术范式转换）高度相关，而与内部数据积累或效率提升的时间线不相关。这可以通过对科技公司战略转折点的事件研究来检验。</p>
+
+<h3>预测四：IB的Y选择是先验墙的形式化表达</h3>
+
+<p>信息瓶颈中Y（目标变量）的选择完全决定了压缩方向。在Y固定的条件下，增加X（更多数据）或优化β（压缩-保真权衡）不会产生质的变化。预测：在机器学习实验中，改变Y（重新定义什么是"相关"）对模型行为的影响应该系统性地大于改变X的规模或优化训练过程。这可以通过在同一数据集上对比"不同Y"和"不同数据量"对下游任务迁移性的影响来检验。</p>
+
+<hr>
+
+<h3>7. 结论</h3>
+
+<h3>7.1 回收</h3>
+
+<p>本文论证了"不得不认知更多"的内部结构：</p>
+
+<p>知多了受不了，不得不凿（进的一面）。凿完了覆盖不了新后验，不得不再凿（出的一面）。两面合在一起，飞轮不是选择转的，是两头逼的。</p>
+
+<p>但"更多"不是"更多信息"。"更多"是"更多层级的有损压缩"——对旧构动手，升到更高的层级。</p>
+
+<p>先验墙是"不得不更多"失败时的产物。你凿了，但凿的方向被旧构锁死。飞轮在转，但在原地转。Meta的故事是先验墙的典型案例：后验充裕，技术领先，但框架的引力场把一切新能力翻译回广告逻辑。阿莱夫的故事是先验墙的极端反面：连凿都没有，所以连先验都不存在。</p>
+
+<h3>7.2 贡献</h3>
+
+<p>本文的主要贡献有三。</p>
+
+<p>第一，区分了"更多信息"和"更多层级"。当前AI行业的主导叙事（更多数据，更大模型，更低loss）在12DD内部是正确的，但不构成向13DD的跳跃。真正的"更多"是层级的上升。</p>
+
+<p>第二，识别了先验墙作为组织和系统的结构性瓶颈，并提出了可操作的诊断标准。先验墙比后验墙更隐蔽，因为它的表现是"持续进步"而非"停滞"。</p>
+
+<p>第三，通过阿莱夫系统这个思想实验，将"有损压缩是认知的必要条件"从资源约束论证提升到存在论论证：即使容量无限，不凿就不是认知。</p>
+
+<h3>7.3 通向第三篇</h3>
+
+<p>凿是有损的。有损就有代价。既然不得不凿，就不得不亏。既然不得不亏，就不得不让亏损有意义。让亏损有意义就是给亏损一个方向——丢什么，留什么，往哪里走。</p>
+
+<p>方向出现了，目的就出现了。目的出现了，飞轮就不只是被逼着转，而是朝着一个方向转。这是好事。</p>
+
+<p>但这也是危险的开始。方向一旦固定，飞轮就变成了牛角尖。每一次成功都加固方向，直到方向不可改变。这就是方向墙——第三篇的主题。</p>
+
+<hr>
+
+<h3>参考文献</h3>
+
+<p>Barlow, H. (1961). Possible principles underlying the transformations of sensory messages. In Sensory Communication.</p>
+
+<p>Borges, J.L. (1945). El Aleph. Sur.</p>
+
+<p>Friston, K. (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience, 11(2), 127-138.</p>
+
+<p>Friston, K. et al. (2015). Active inference and epistemic value. Cognitive Neuroscience, 6(4), 187-214.</p>
+
+<p>Heidegger, M. (1927). Sein und Zeit. Max Niemeyer Verlag.</p>
+
+<p>Hoffmann, J. et al. (2022). Training compute-optimal large language models. NeurIPS (Chinchilla).</p>
+
+<p>Jakob, A. et al. (2023). Rate-distortion theory of neural coding. eLife.</p>
+
+<p>Kaplan, J. et al. (2020). Scaling laws for neural language models. arXiv.</p>
+
+<p>Rao, R. & Ballard, D. (1999). Predictive coding in the visual cortex. Nature Neuroscience, 2(1), 79-87.</p>
+
+<p>Sims, C. (2016). Rate-distortion theory and human perception. Cognition, 152, 181-198.</p>
+
+<p>Tishby, N., Pereira, F. & Bialek, W. (1999/2000). The information bottleneck method. arXiv.</p>
+
+<p><strong>SAE框架文献：</strong></p>
+
+<p>秦汉 (2024). SAE基础三篇. DOI: 10.5281/zenodo.18528812, .18666645, .18727327.</p>
+
+<p>秦汉 (2025a). 超越快与慢：维度序列理论下的四层认知架构. DOI: 10.5281/zenodo.19329284.</p>
+
+<p>秦汉 (2025b). SAE认知论系列第一篇：不得不认知. DOI: 10.5281/zenodo.19502952.</p>
+
+<p>秦汉 (2025c). SAE经济理性系列六篇. DOI: 10.5281/zenodo.19358010 至 .19396633.</p>
+
+  </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-epistemology">1. 基础·方法论</a><span aria-hidden="true">›</span>
+    <span>认知论系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-epistemology-2.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-epistemology-1.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>不得不认知：SAE认知论的四条先验与AGI的主体条件问题</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-epistemology-3.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>不得不有认知方向：方向墙与飞轮的牛角尖</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《不得不认知更多：先验墙与有损压缩的方向问题》 (Cannot-Not-Cognize-More: The Prior Wall and the Direction Problem of Lossy Compression). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19503017</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19503017" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-epistemology-2.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-epistemology-2.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

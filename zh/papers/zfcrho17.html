@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>单调性、粗糙度稳定性与接力架构的收窄 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      tags: 'none'
+    },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+  };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .thesis-box p + p { margin-top: 0.5rem; }
+    .math-formula { font-family: 'Courier New', Courier, monospace; font-size: 0.92rem; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; line-height: 1.7; }
+    .appendix-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: #2c2c8c; text-transform: uppercase; margin-top: 2.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ol li { margin-bottom: 0.3rem; }
+    .struct-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+    .struct-table th, .struct-table td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
+    .struct-table th { background: #f0f0f0; font-weight: 600; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .key-line { background: #f8f8ff; border-left: 3px solid #888; padding: 0.7rem 1rem; margin: 1.2rem 0; font-style: italic; border-radius: 0 4px 4px 0; }
+    .abstract-box { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 5px; padding: 1.1rem 1.3rem; margin-bottom: 1.8rem; }
+    .abstract-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
+    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
+    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文大幅收窄了论文 16 接力引擎的开放输入，证明了四个命题，推导了一个条件闭合，并报告了三个数值观测。 严格命题。 (1) 前驱-跳跃恒等式 $A(n) = j(n) - 1$（命题 J），将 A-tail 归约为 $\mathrm{Var}(G \mid \Omega = k) = O(1)$（A-集中性）。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="单调性、粗糙度稳定性与接力架构的收窄">
+  <meta property="og:description" content="本文大幅收窄了论文 16 接力引擎的开放输入，证明了四个命题，推导了一个条件闭合，并报告了三个数值观测。 严格命题。 (1) 前驱-跳跃恒等式 $A(n) = j(n) - 1$（命题 J），将 A-tail 归约为 $\mathrm{Var}(G \mid \Omega = k) = O(1)$（A-集中性）。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho17.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho17.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho17.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho17.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho17.html">
+  <meta name="citation_title" content="单调性、粗糙度稳定性与接力架构的收窄">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-14">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19016958">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/19016959/files/Monotonicity%2C%20Roughness%20Stability%2C%20and%20the%20Narrowing%20of%20the%20Relay%20Architecture.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho17.html">
+  <meta name="citation_keywords" content="integer complexity; ρ-arithmetic; ZFCρ; insertion monotonicity; roughness stability; relay mechanism; bridge term; scale term; predecessor-jump identity; Cauchy-Schwarz; Sathe-Selberg; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "单调性、粗糙度稳定性与接力架构的收窄",
+    "description": "本文大幅收窄了论文 16 接力引擎的开放输入，证明了四个命题，推导了一个条件闭合，并报告了三个数值观测。 严格命题。 (1) 前驱-跳跃恒等式 $A(n) = j(n) - 1$（命题 J），将 A-tail 归约为 $\\mathrm{Var}(G \\mid \\Omega = k) = O(1)$（A-集中性）。",
+    "abstract": "本文大幅收窄了论文 16 接力引擎的开放输入，证明了四个命题，推导了一个条件闭合，并报告了三个数值观测。 严格命题。 (1) 前驱-跳跃恒等式 $A(n) = j(n) - 1$（命题 J），将 A-tail 归约为 $\\mathrm{Var}(G \\mid \\Omega = k) = O(1)$（A-集中性）。(2) 粗糙度稳定性（命题 C）：在壳方差界 $\\mathrm{Var}(G_{\\mathrm{spf}} \\mid \\Omega = k) = O_k(1)$ 下，条件壳均值满足 $|\\mu_k(X, p) - \\mu_k(X)| \\leq \\sqrt{V_k} \\cdot \\sqrt{\\beta_{<p}/(1 - \\beta_{<p})}$，对 $p = 3, 5$ 给出 $O_k((\\ln\\ln X)^{-1/2})$ 控制。(3) 分 regime 分解：高 $k$（$q^{k+1} > X$）时全部插入质量落在素数 $p \\leq P_0$ 上（命题 B）；固定 $k$ 时小素数主导性失败（命题 A）。 条件闭合。 (4) 子引理 I-b：在 scale term 单调性和壳方差下，$\\mu_k(X/p, p) \\geq \\mu_k(X) - O_k((\\ln\\ln X)^{-1/2})$。 数值观测。 (S) Scale term $X \\mapsto \\mu_k(X, p)$ 在 18 个采样点严格递减，零例外。(K) 桥接项 $E_{\\mathcal{I}_k}[K_p]$ 在 $k \\geq 6$ 时转正，推翻论文 16 数值观测 8。(E) 素数幂修正 $\\varepsilon_p(2) \\in [-6, 2]$；B-bound 不可升级。 剩余开放输入： 四个主要接力输入——(i) scale term 单调性，(ii) $\\sigma(G \\mid \\Omega = k) = O(1)$，(iii) B-bound，(iv) 固定 $k$ 的 I-a——加上 Lemma II 的定理级强化；下游，SPF-正性收敛（论文 15）仍为额外开放输入。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-14",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho17.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho17.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "ρ-arithmetic",
+      "ZFCρ",
+      "insertion monotonicity",
+      "roughness stability",
+      "relay mechanism",
+      "bridge term",
+      "scale term",
+      "predecessor-jump identity",
+      "Cauchy-Schwarz",
+      "Sathe-Selberg",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "ρ-arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "insertion monotonicity"
+      },
+      {
+        "@type": "Thing",
+        "name": "roughness stability"
+      },
+      {
+        "@type": "Thing",
+        "name": "relay mechanism"
+      },
+      {
+        "@type": "Thing",
+        "name": "bridge term"
+      },
+      {
+        "@type": "Thing",
+        "name": "scale term"
+      },
+      {
+        "@type": "Thing",
+        "name": "predecessor-jump identity"
+      },
+      {
+        "@type": "Thing",
+        "name": "Cauchy-Schwarz"
+      },
+      {
+        "@type": "Thing",
+        "name": "Sathe-Selberg"
+      }
+    ],
+    "alternativeHeadline": "Monotonicity, Roughness Stability, and the Narrowing of the Relay Architecture",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19016958"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19016959"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19016958",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/19016959/files/Monotonicity%2C%20Roughness%20Stability%2C%20and%20the%20Narrowing%20of%20the%20Relay%20Architecture.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "单调性、粗糙度稳定性与接力架构的收窄",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho17.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho17.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>单调性、粗糙度稳定性与接力架构的收窄</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Monotonicity, Roughness Stability, and the Narrowing of the Relay Architecture</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19016958" target="_blank" rel="noopener">10.5281/zenodo.19016958</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho17.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p>本文大幅收窄了论文 16 接力引擎的开放输入，证明了四个命题，推导了一个条件闭合，并报告了三个数值观测。<strong>严格命题。</strong> (1) 前驱-跳跃恒等式 $A(n) = j(n) - 1$（命题 J），将 A-tail 归约为 $\mathrm{Var}(G \mid \Omega = k) = O(1)$（A-集中性）。(2) 粗糙度稳定性（命题 C）：在壳方差界 $\mathrm{Var}(G_{\mathrm{spf}} \mid \Omega = k) = O_k(1)$ 下，条件壳均值满足 $|\mu_k(X, p) - \mu_k(X)| \leq \sqrt{V_k} \cdot \sqrt{\beta_{&lt;p}/(1 - \beta_{&lt;p})}$，对 $p = 3, 5$ 给出 $O_k((\ln\ln X)^{-1/2})$ 控制。(3) 分 regime 分解：高 $k$（$q^{k+1} &gt; X$）时全部插入质量落在素数 $p \leq P_0$ 上（命题 B）；固定 $k$ 时小素数主导性失败（命题 A）。<strong>条件闭合。</strong> (4) 子引理 I-b：在 scale term 单调性和壳方差下，$\mu_k(X/p, p) \geq \mu_k(X) - O_k((\ln\ln X)^{-1/2})$。<strong>数值观测。</strong> (S) Scale term $X \mapsto \mu_k(X, p)$ 在 18 个采样点严格递减，零例外。(K) 桥接项 $E_{\mathcal{I}_k}[K_p]$ 在 $k \geq 6$ 时转正，推翻论文 16 数值观测 8。(E) 素数幂修正 $\varepsilon_p(2) \in [-6, 2]$；B-bound 不可升级。<strong>剩余开放输入：</strong>四个主要接力输入——(i) scale term 单调性，(ii) $\sigma(G \mid \Omega = k) = O(1)$，(iii) B-bound，(iv) 固定 $k$ 的 I-a——加上 Lemma II 的定理级强化；下游，SPF-正性收敛（论文 15）仍为额外开放输入。</p>
+    <p><strong>关键词：</strong>整数复杂度，ρ-算术，插入单调性，粗糙度稳定性，接力机制，桥接项，scale term，前驱-跳跃恒等式</p>
+  </div>
+
+  <div class="paper-body">
+
+  <h2>§1. 引言</h2>
+
+  <h3>§1.1. 背景</h3>
+  <p>论文 16（DOI: 10.5281/zenodo.19013602）建立了猜想 H' 的代数引擎：插入恒等式、方差分裂、桥接项恒等式、双参数壳均值归约和条件增长准则。四个输入留为开放：A-tail、B-bound、Lemma I（插入非压缩）和 Lemma II（桥接下界）。本文证明了四个命题，大幅收窄这些缺口，并报告了三个重塑证明格局的数值观测。本文不声称关闭 $D(N) \to 1$ 的证明；它将剩余距离缩减至四个主要接力输入加 Lemma II，SPF-正性收敛留在下游。</p>
+
+  <h3>§1.2. 记号</h3>
+  <p>$N_k(X) = \#\{n \leq X : \Omega(n) = k\}$。$\mu_k(X) = E[G_{\mathrm{spf}}(m) \mid \Omega(m) = k, m \leq X]$。$\mu_k(X, p) = E[G_{\mathrm{spf}}(m) \mid \Omega(m) = k, m \leq X, P^-(m) \geq p]$。$\omega_{k,X}(p) = \Phi_k(X/p, p)/N_{k+1}(X)$，其中 $\Phi_k(X, p) = \#\{m \leq X : \Omega(m) = k, P^-(m) \geq p\}$。$\beta_{&lt;p}(k, X) = P(P^-(m) &lt; p \mid \Omega(m) = k, m \leq X) = 1 - \Phi_k(X, p)/N_k(X)$。$\mu_G(k) = E[G(n) \mid \Omega(n) = k]$（论文 13 模型均值，$\approx -1.93 + 2.21\ln k$）。</p>
+
+  <h3>§1.3. 主要结果</h3>
+
+  <div class="thesis-box">
+    <p><strong>命题 J</strong>（前驱-跳跃恒等式）。对所有 $n \geq 2$，$A(n) = j(n) - 1$。</p>
+    <p><strong>推论</strong>（A-集中性）。假设"$\mathrm{Var}(A \mid \Omega = k) = O(1)$ 关于 $k$ 和 $N$ 一致"由 $\mathrm{Var}(G \mid \Omega = k) = O(1)$ 推出，使论文 16 的无中心 A-tail 表述不再必要。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>命题 A</strong>（固定小素数主导性失败）。对固定 $k$ 和 $P_0$，$\sum_{p \leq P_0} \omega_{k,X}(p) \to 0$（$X \to \infty$）。</p>
+    <p><strong>命题 B</strong>（精确支撑截断）。若 $q^{k+1} &gt; X$（$q$ 为大于 $P_0$ 的最小素数），则 $\sum_{p \leq P_0} \omega_{k,X}(p) = 1$。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>命题 C</strong>（粗糙度稳定性）。在 $\mathrm{Var}(G_{\mathrm{spf}} \mid \Omega = k) \leq V_k$ 下，</p>
+    <p>$$|\mu_k(X, p) - \mu_k(X)| \leq \sqrt{V_k} \cdot \sqrt{\frac{\beta_{&lt;p}}{1 - \beta_{&lt;p}}}$$</p>
+    <p>其中 $\beta_{&lt;p} = P(P^-(m) &lt; p \mid \Omega = k, m \leq X)$。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>数值观测 S</strong>（Scale Term 单调性）。$X \mapsto \mu_k(X, p)$ 在 18 个采样点（$10^4$ 至 $10^7$）上对所有测试 $(k, p)$ 严格递减，拟合 $a - b/\ln X$。</p>
+    <p><strong>数值观测 K</strong>（桥接项符号反转）。$E_{\mathcal{I}_k}[K_p]$ 从负（$k = 4$ 时 $\approx -0.3$）过渡到 $k \geq 6$ 时为正（$k = 6$: $+0.29$，$k = 12$: $+1.72$），跨五个窗口稳定。推翻论文 16 数值观测 8。</p>
+    <p><strong>数值观测 E</strong>（素数幂修正）。$\varepsilon_p(2) \in [-6, 2]$，大素数处有负值（如 $p = 1439$: $\varepsilon = -6$）。$\varepsilon_p(3) \in [0, 2]$，无负值。B-bound 不可升级。</p>
+  </div>
+
+  <h2>§2. 前驱-跳跃恒等式</h2>
+
+  <h3>§2.1. 陈述与证明</h3>
+
+  <div class="thesis-box">
+    <p><strong>命题 J.</strong> 对所有 $n \geq 2$，$A(n) = j(n) - 1$，其中 $j(n) = \max(G(n), 0)$。</p>
+    <p>证明。DP 递推给出 $\rho_E(n) = \rho_E(n-1) + 1 - j(n)$。因此 $A(n) = \rho_E(n-1) - \rho_E(n) = j(n) - 1$。$\square$</p>
+  </div>
+
+  <h3>§2.2. 对 A-集中性的推论</h3>
+  <p>由 $A = j - 1 = \max(G, 0) - 1$ 且 $h(x) = \max(x, 0)$ 是 1-Lipschitz 的，有：</p>
+  <p>$$\mathrm{Var}(A \mid \Omega = k) = \mathrm{Var}(\max(G, 0) \mid \Omega = k) \leq \mathrm{Var}(G \mid \Omega = k).$$</p>
+  <p>（证明：$\mathrm{Var}(h(X)) = \frac{1}{2}E[(h(X) - h(X'))^2] \leq \frac{1}{2}E[(X - X')^2] = \mathrm{Var}(X)$，$X, X'$ 为独立同分布副本。）</p>
+  <p>论文 13 的 Gaussian 模型给出 $\mathrm{Var}(G \mid \Omega = k) \approx \sigma^2 \approx 1$ 跨所有 $k$。因此 A-集中性（$\mathrm{Var}(A) = O(1)$）是 $\sigma(G) = O(1)$ 的直接推论。</p>
+
+  <h3>§2.3. 无中心 A-tail 为何失败</h3>
+  <p>$E[A \mid \Omega = k] = E[j \mid \Omega = k] - 1 \approx \mu_G(k) - 1 \to \infty$（论文 13）。</p>
+
+  <div class="thesis-box">
+    <p><strong>条件引理。</strong> 若 $E[A \mid \Omega = k] \to \infty$ 且 $\mathrm{Var}(A \mid \Omega = k) = O(1)$（$k \to \infty$），则不存在固定 $C, \alpha &gt; 0$ 使 $P(A &gt; t \mid \Omega = k) \leq Ce^{-\alpha t}$ 关于 $k$ 一致成立。</p>
+    <p>证明。设 $t_k = \frac{1}{2}E[A \mid \Omega = k]$。由 Chebyshev，$P(A \leq t_k \mid \Omega = k) \to 0$，故 $P(A &gt; t_k) \to 1$。但 $Ce^{-\alpha t_k} \to 0$（$t_k \to \infty$）。矛盾。$\square$</p>
+  </div>
+
+  <h3>§2.4. 数值确认</h3>
+  <p>$N = 10^7$ 下，$P(A &gt; 3 \mid \Omega = k) &lt; 0.001$ 对 $k = 3$ 至 $12$。$\mathrm{Var}(A \mid \Omega = k) \in [0.7, 1.1]$ 跨 $k = 2$ 至 $18$，确认 $O(1)$ 一致性。</p>
+
+  <h2>§3. 插入测度的 Regime 分解</h2>
+
+  <h3>§3.1. 固定小素数主导性失败（命题 A）</h3>
+
+  <div class="thesis-box">
+    <p><strong>命题 A.</strong> 对任意固定 $k$ 和 $P_0$，$\sum_{p \leq P_0} \omega_{k,X}(p) \to 0$（$X \to \infty$）。</p>
+    <p>证明。由 Sathe-Selberg，$\omega_{k,X}(p) \leq N_k(X/p)/N_{k+1}(X) \sim k/(p \cdot \ln\ln X)$。对 $p \leq P_0$ 求和：$\leq (k \cdot \sum_{p \leq P_0} 1/p) / \ln\ln X \to 0$。$\square$</p>
+  </div>
+  <p><strong>推论。</strong>论文 16 Theorem 4 的归约不能作为固定 $k$，$X \to \infty$ 的 Lemma I 证明路线。</p>
+
+  <h3>§3.2. 精确支撑截断（命题 B）</h3>
+
+  <div class="thesis-box">
+    <p><strong>命题 B.</strong> 若 $q^{k+1} &gt; X$（$q$ 为大于 $P_0$ 的最小素数），则所有 $\Omega = k+1$ 的合数 $n \leq X$ 满足 $P^-(n) \leq P_0$，因此 $\sum_{p \leq P_0} \omega_{k,X}(p) = 1$。</p>
+    <p>证明。若 $P^-(n) \geq q$，则 $n \geq q^{k+1} &gt; X$，矛盾。$\square$</p>
+  </div>
+  <p><strong>$X = 10^7$ 下的应用：</strong>$k \geq 8$：仅 $p = 2, 3, 5$。$k \geq 10$：仅 $p = 2, 3$。$k \geq 14$：仅 $p = 2$。</p>
+
+  <h3>§3.3. 两个 Regime</h3>
+  <table class="struct-table">
+    <thead><tr><th>Regime</th><th>I-a 状态</th><th>证明路线</th></tr></thead>
+    <tbody>
+      <tr><td>高 $k$：$q^{k+1} &gt; X$</td><td><strong>已证</strong>（命题 B）</td><td>精确支撑</td></tr>
+      <tr><td>固定 $k$，$X \to \infty$</td><td><strong>开放</strong></td><td>增长截断或直接协方差界</td></tr>
+    </tbody>
+  </table>
+
+  <h2>§4. 粗糙度稳定性</h2>
+
+  <h3>§4.1. 陈述与证明</h3>
+
+  <div class="thesis-box">
+    <p><strong>命题 C.</strong> 设 $Y = G_{\mathrm{spf}}(m)$ 在壳 $\{m \leq X : \Omega(m) = k\}$ 上取均匀分布，$A_p = \{P^-(m) \geq p\}$，$\alpha_p = P(A_p)$，$\beta_{&lt;p} = 1 - \alpha_p$。若 $\mathrm{Var}(Y) \leq V_k$，则</p>
+    <p>$$|\mu_k(X, p) - \mu_k(X)| \leq \sqrt{V_k} \cdot \sqrt{\frac{\beta_{&lt;p}}{1 - \beta_{&lt;p}}}.$$</p>
+    <p>证明。$\alpha_p(\mu_k(X,p) - \mu) = E[(Y-\mu)(\mathbf{1}_{A_p} - \alpha_p)]$。由 Cauchy-Schwarz：$|\alpha_p(\mu_k(X,p) - \mu)| \leq \sqrt{\mathrm{Var}(Y)} \cdot \sqrt{\alpha_p \beta_{&lt;p}}$。除以 $\alpha_p$。$\square$</p>
+  </div>
+
+  <h3>§4.2. 对 $p = 3$ 的应用</h3>
+  <p>$\beta_{&lt;3}(k, X) = N_{k-1}(X/2)/N_k(X)$。由 Sathe-Selberg：$\beta_{&lt;3} \sim (k-1)/(2\ln\ln X)$。</p>
+  <p>因此：$\mu_k(X, 3) \geq \mu_k(X) - O_k((\ln\ln X)^{-1/2})$。</p>
+
+  <h3>§4.3. 对 $p = 5$ 的应用</h3>
+  <p>$\beta_{&lt;5} \leq (N_{k-1}(X/2) + N_{k-1}(X/3))/N_k(X) = O_k((\ln\ln X)^{-1})$。</p>
+  <p>因此：$\mu_k(X, 5) \geq \mu_k(X) - O_k((\ln\ln X)^{-1/2})$。</p>
+
+  <h2>§5. Scale Term 单调性</h2>
+
+  <h3>§5.1. 条件闭合</h3>
+
+  <div class="thesis-box">
+    <p><strong>子引理 I-b.</strong> 若 $X \mapsto \mu_k(X, p)$ 对固定 $k, p$ 非增，则 $\mu_k(X/p, p) \geq \mu_k(X, p)$。结合命题 C：</p>
+    <p>$$\mu_k(X/p, p) \geq \mu_k(X) - R_{k,p}(X)$$</p>
+    <p>其中 $R_{k,p}(X) = O_k((\ln\ln X)^{-1/2})$（$p = 3, 5$）。</p>
+    <p>证明。$X/p &lt; X$ 加单调性给出 $\mu_k(X/p, p) \geq \mu_k(X, p)$。加命题 C。$\square$</p>
+  </div>
+
+  <h3>§5.2. 数值证据</h3>
+  <p>$N = 10^7$ 下，18 点扫描跨 $(k, p) \in \{(3,2), (3,3), (5,2), (5,3), (8,2)\}$ 显示 $\mu_k(X, p)$ 关于 $X$ 严格单调递减，零例外。拟合：$\mu_k(X, p) \approx a - b/\ln X$，$b \in [0.039, 0.083]$。</p>
+
+  <h3>§5.3. 单调性为何应成立</h3>
+  <p>$X$ 在 $k$ 固定下增大时，$\Omega = k$ 壳上的合数容许更大素因子（Sathe-Selberg）。更大的素数产生更差的 SPF 分裂，平均地拉低 $G_{\mathrm{spf}}$，从而拉低 $\mu_k(X, p)$。</p>
+  <div class="note-box"><strong>开放问题。</strong>证明 $X \mapsto \mu_k(X, p)$ 对固定 $k, p$ 非增。</div>
+
+  <h2>§6. 桥接项符号反转</h2>
+
+  <h3>§6.1. 数据</h3>
+  <table class="struct-table">
+    <thead><tr><th>$k$</th><th>$E_{\mathcal{I}_k}[K_p]$（完整 $[4, 10^7]$）</th><th>窗口稳定性</th></tr></thead>
+    <tbody>
+      <tr><td>3</td><td>$-0.19$</td><td>稳定负</td></tr>
+      <tr><td>4</td><td>$-0.29$</td><td>稳定负</td></tr>
+      <tr><td>5</td><td>$\approx 0$</td><td>近零</td></tr>
+      <tr><td>6</td><td>$+0.29$</td><td>稳定正</td></tr>
+      <tr><td>8</td><td>$+0.76$</td><td>稳定正</td></tr>
+      <tr><td>10</td><td>$+1.17$</td><td>稳定正</td></tr>
+      <tr><td>12</td><td>$+1.72$</td><td>稳定正</td></tr>
+    </tbody>
+  </table>
+  <p>五窗口分析（$[4, 10^7]$ 分为等宽段）：所有窗口确认符号和近似大小。过渡非边界效应。</p>
+
+  <h3>§6.2. 机制</h3>
+  <p>由论文 16 Theorem 3：$K_p = A(pm) + B(pm) - A(m)$，故 $E_{\mathcal{I}_k}[K_p]$ 的符号取决于 $E_{\mathcal{I}_k}[A(pm)]$ 与 $E_{\mathcal{I}_k}[A(m)] + |E_{\mathcal{I}_k}[B(pm)]|$ 之间的平衡。在插入测度层面的定量解释目前仍开放。</p>
+
+  <h3>§6.3. 对论文 16 的修正及 Lemma II 的状态</h3>
+  <div class="note-box">
+    <p>论文 16 数值观测 8（"$E_{\mathcal{I}_k}[K_p] \approx -0.7$（大 $k$）"）<strong>不正确</strong>。正确描述：$E_{\mathcal{I}_k}[K_p]$ 在 $k \leq 5$ 时为负（$k = 4$ 时 $\approx -0.3$），$k \geq 6$ 时为正（$k = 12$ 时增长至 $+1.7$）。</p>
+  </div>
+  <p><strong>Lemma II 的状态。</strong>数值上，$E_{\mathcal{I}_k}[K_p]$ 在所有测试 $k$ 上保持在 $\approx -0.3$ 以上，$k \geq 6$ 时为正。定理级一致下界仍待形式化。</p>
+
+  <h2>§7. 素数幂修正 $\varepsilon_p$</h2>
+
+  <h3>§7.1. 数据</h3>
+  <p>$\varepsilon_p(2) = \rho_E(p^2) - 2\rho_E(p)$：所有 $p \leq 3162$ 上值域 $[-6, 2]$。负值存在（如 $p = 1439$: $\varepsilon = -6$）。</p>
+  <p>$\varepsilon_p(3) = \rho_E(p^3) - \rho_E(p) - \rho_E(p^2)$：值域 $[0, 2]$，无负值。</p>
+
+  <h3>§7.2. 含义</h3>
+  <p>$\varepsilon_p(2) &lt; 0$ 发生在 $\rho_E(p^2) &lt; 2\rho_E(p)$ 时，通过后继路线：$p^2 - 1$ 可能有非常有利的因子结构，允许 $\rho_E(p^2) = \rho_E(p^2 - 1) + 1 \ll 2\rho_E(p)$。</p>
+  <p>由于 $\varepsilon_p(2)$ 可负至 $-6$，B-bound 不能仅通过 $f + r + \varepsilon_p$ 分解升级为无条件定理。数值上，$E[B \mid v \geq 2, \Omega = k] \approx -0.9$ 稳定，$\mathrm{Var}(B \mid \Omega = k) \in [0.4, 0.6]$ 稳定。</p>
+
+  <h2>§8. 修正后的证明全景图</h2>
+
+  <h3>§8.1. 状态表</h3>
+  <p><strong>严格命题（本文证明）：</strong></p>
+  <ul>
+    <li>(a) <strong>命题 J</strong>：$A = j - 1$。</li>
+    <li>(b) <strong>命题 A</strong>：固定 $k$，$X \to \infty$ 时固定小素数主导性失败。</li>
+    <li>(c) <strong>命题 B</strong>：高 $k$ 时精确支撑截断。</li>
+    <li>(d) <strong>命题 C</strong>：粗糙度稳定性，显式界。</li>
+  </ul>
+  <p><strong>条件闭合（在所述假设下）：</strong></p>
+  <ul>
+    <li>(e) <strong>子引理 I-b</strong>：$\mu_k(X/p, p) \geq \mu_k(X) - O_k((\ln\ln X)^{-1/2})$，条件于 scale term 单调性和壳方差界。$O_k$ 常数依赖于 $k$；这是固定 $k$ 的结果，非关于 $k$ 一致。</li>
+  </ul>
+  <p><strong>数值观测（强证据，无证明）：</strong></p>
+  <ul>
+    <li>(f) <strong>观测 S</strong>：scale term 单调性（18 点，零例外）。</li>
+    <li>(g) <strong>观测 K</strong>：$E_{\mathcal{I}_k}[K_p]$ 在 $k \geq 6$ 时符号反转（五窗口稳定）。</li>
+    <li>(h) <strong>观测 E</strong>：$\varepsilon_p(2) \in [-6, 2]$。</li>
+  </ul>
+  <p><strong>仍开放：</strong></p>
+  <ul>
+    <li>(i) Scale term 单调性：定理级证明。</li>
+    <li>(j) $\sigma(G \mid \Omega = k) = O(1)$：论文 13 的形式化。</li>
+    <li>(k) B-bound：数值假设，不可升级。</li>
+    <li>(l) 固定 $k$ 的 I-a：增长截断或直接协方差界。</li>
+    <li>(m) Lemma II：定理级一致下界（数值良性）。</li>
+  </ul>
+
+  <h3>§8.2. 四个主要开放输入（加 Lemma II）</h3>
+  <p>接力架构现在留下四个主要开放输入，加上 Lemma II 的定理级强化。SPF-正性收敛（论文 15）仍为额外开放输入。</p>
+  <ul>
+    <li><strong>（Scale term 单调性）</strong>$X \mapsto \mu_k(X, p)$ 对固定 $k, p$ 非增。18 点数值证据，零例外。理论证明需要 Sathe-Selberg 对 $(P^-, \Omega)$-条件壳上 $G_{\mathrm{spf}}$ 边际均值的精细控制。</li>
+    <li><strong>（$\sigma(G) = O(1)$）</strong>论文 13 Gaussian 模型的形式化。经命题 J 关闭 A-集中性，并产出命题 C 的壳方差输入。</li>
+    <li><strong>（B-bound）</strong>$\mathrm{Var}(B \mid \Omega = k) = O_k(1)$。数值假设；$\varepsilon_p$ 的负值阻止代数证明。</li>
+    <li><strong>（固定 $k$ 的 I-a）</strong>固定 $k$，$X \to \infty$ regime 中对素数的平均。命题 B 处理高 $k$；固定 $k$ 需要增长截断或直接协方差界。</li>
+    <li><strong>（Lemma II）</strong>桥接下界。数值良性：$E[K_p] \geq -0.3$ 跨所有 $k$，$k \geq 6$ 时为正。</li>
+  </ul>
+
+  <h3>§8.3. 证明依赖图</h3>
+  <p>标 (T) 者已在本文或论文 16 中证明；(N) 者为数值/开放。</p>
+  <p>$$\sigma(G \mid \Omega = k) = O(1) \text{ (N)} \xrightarrow{\text{命题 J (T)}} \text{A-集中性}$$</p>
+  <p>$$\text{A-集中性} + \text{B-bound (N)} \longrightarrow \mathrm{Var}(G_{\mathrm{spf}} \mid \Omega = k) = O_k(1)$$</p>
+  <p>$$\mathrm{Var}(G_{\mathrm{spf}}) + \text{命题 C (T)} + \text{Scale 单调性 (N)} \longrightarrow \text{I-b（条件）}$$</p>
+  <p>$$\text{I-b} + \text{I-a: 高-}k\text{ (T) / 固定-}k\text{ (N)} \longrightarrow \text{Lemma I}$$</p>
+  <p>$$\text{Lemma I} + \text{Lemma II (N)} + \text{B-bound (N)} \longrightarrow \text{Thm 5（论文 16）}$$</p>
+  <p>$$\text{Thm 5} + \text{SPF-正性收敛 (N)} + \text{Sathe-Selberg (T)} \longrightarrow D(N) \to 1$$</p>
+
+  <h2>§9. 对论文 16 的修正</h2>
+
+  <h3>§9.1. 数值观测 8</h3>
+  <div class="note-box">
+    <p><strong>替换：</strong>"$E_{\mathcal{I}_k}[K_p] \approx -0.7$（大 $k$）"</p>
+    <p><strong>改为：</strong>"$E_{\mathcal{I}_k}[K_p]$ 在 $k \leq 5$ 时为负（$k = 4$ 时 $\approx -0.3$），$k \geq 6$ 时为正（$k = 12$ 时增长至 $+1.7$）。桥接项仅在低 $k$ 时为拖累，高 $k$ 时成为正贡献。"</p>
+  </div>
+
+  <h3>§9.2. 数值假设 A-tail</h3>
+  <div class="note-box">
+    <p><strong>替换：</strong>"$P(A &gt; t \mid \Omega = k) \leq Ce^{-\alpha t}$，universal $C, \alpha$"</p>
+    <p><strong>改为：</strong>"A-集中性：$\mathrm{Var}(A \mid \Omega = k) = O(1)$ 关于 $k$ 和 $N$ 一致。由 $A = j - 1$（命题 J）和 $\mathrm{Var}(G \mid \Omega = k) = O(1)$ 推出。"</p>
+  </div>
+
+  <h3>§9.3. Squarefree-主导叙事</h3>
+  <p>"$&gt;95\%$ 的 $\Omega = k$ 合数有 $v_{P^-} = 1$"的断言对 $k \leq 5$ 成立但 $k \geq 8$ 时失效（$v = 1$ 比例在 $k = 8$ 降至 10%，$k = 15$ 降至 0.09%）。尽管如此，$E[B \mid v \geq 2, \Omega = k] \approx -0.9$ 稳定，$\mathrm{Var}(B \mid \Omega = k)$ 保持 $O_k(1)$。</p>
+
+  <h3>§9.4. §11 位置</h3>
+  <p>论文 16 的四 AI 协作方法论（§11）应移至附录或补充文件，以在正文中保持对数学内容的聚焦。</p>
+
+  <h2>参考文献</h2>
+  <ol class="references">
+    <li>H. Qin，"The insertion identity, variance splitting, and the relay engine of Conjecture H'"（论文 16），Zenodo，DOI: <a href="https://doi.org/10.5281/zenodo.19013602" target="_blank" rel="noopener">10.5281/zenodo.19013602</a>。</li>
+    <li>H. Qin，"Sieve structure, compositeness discount, and the architecture of Conjecture H'"（论文 15），Zenodo，DOI: <a href="https://doi.org/10.5281/zenodo.19007312" target="_blank" rel="noopener">10.5281/zenodo.19007312</a>。</li>
+    <li>H. Qin，"Zero-inflated lattice normal model"（论文 13），Zenodo，DOI: <a href="https://doi.org/10.5281/zenodo.18991986" target="_blank" rel="noopener">10.5281/zenodo.18991986</a>。</li>
+    <li>H. Qin，"The formal framework of ZFCρ"（论文 1），Zenodo，DOI: <a href="https://doi.org/10.5281/zenodo.18914682" target="_blank" rel="noopener">10.5281/zenodo.18914682</a>。</li>
+    <li>A. Selberg，"Note on a paper by L. G. Sathe," J. Indian Math. Soc. 18 (1954), 83–87。</li>
+    <li>G. Tenenbaum，<em>Introduction to Analytic and Probabilistic Number Theory</em>，3rd ed., AMS, 2015。</li>
+    <li>P. Erdős and M. Kac，"The Gaussian law of errors in the theory of additive number theoretic functions," Amer. J. Math. 62 (1940), 738–742。</li>
+  </ol>
+</div><!-- .paper-body -->
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho17.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho16.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>插入恒等式、方差分裂与猜想 H&#x27; 的接力引擎</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho18.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>反相关引擎：ρ_E 的方差结构与整数复杂度的局部光滑性</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《单调性、粗糙度稳定性与接力架构的收窄》 (Monotonicity, Roughness Stability, and the Narrowing of the Relay Architecture). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19016958</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19016958" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho17.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho17.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

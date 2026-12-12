@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>双河同步与谱比有界性的精确重述——从 P+R 分解到 Conjecture 59.1 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="对二进块 j = 14 至 32（N = 10¹⁰，4.55 亿素数）的加法/乘法路径分解揭示了 B_j 的内部结构：B_j = B_add + B_mult，其中 B_add &gt; 0 恒正（加法路径 p-1 的贡献），B_mult &lt; 0 恒负（乘法路径 p-1 的贡献），路径比例 α = 25.6% 在所有测试块上稳定。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="双河同步与谱比有界性的精确重述——从 P+R 分解到 Conjecture 59.1">
+  <meta property="og:description" content="对二进块 j = 14 至 32（N = 10¹⁰，4.55 亿素数）的加法/乘法路径分解揭示了 B_j 的内部结构：B_j = B_add + B_mult，其中 B_add &gt; 0 恒正（加法路径 p-1 的贡献），B_mult &lt; 0 恒负（乘法路径 p-1 的贡献），路径比例 α = 25.6% 在所有测试块上稳定。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho62.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho62.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho62.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho62.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho62.html">
+  <meta name="citation_title" content="双河同步与谱比有界性的精确重述——从 P+R 分解到 Conjecture 59.1">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-20">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19656365">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho62.html">
+  <meta name="citation_keywords" content="integer complexity; addition chain; prime number theory; spectral analysis; Mertens theorem; two-river synchronization; P+R decomposition; k-uniformity; H&#x27; conjecture; ZFCρ; SAE framework; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "双河同步与谱比有界性的精确重述——从 P+R 分解到 Conjecture 59.1",
+    "description": "对二进块 j = 14 至 32（N = 10¹⁰，4.55 亿素数）的加法/乘法路径分解揭示了 B_j 的内部结构：B_j = B_add + B_mult，其中 B_add > 0 恒正（加法路径 p-1 的贡献），B_mult < 0 恒负（乘法路径 p-1 的贡献），路径比例 α = 25.6% 在所有测试块上稳定。",
+    "abstract": "对二进块 j = 14 至 32（N = 10¹⁰，4.55 亿素数）的加法/乘法路径分解揭示了 B_j 的内部结构：B_j = B_add + B_mult，其中 B_add > 0 恒正（加法路径 p-1 的贡献），B_mult < 0 恒负（乘法路径 p-1 的贡献），路径比例 α = 25.6% 在所有测试块上稳定。定义 C₁(j) = j·B_add，C₂(j) = j·|B_mult|，代数恒等式给出 R_wt = (C₁−C₂)²/(j³·D_j)，因此 59.1 等价于 |C₁−C₂| = O(j^{3/2}·√D_j)；在经验对角线规律 D_j ~ 1/(j·2^j) 下简化为 |C₁−C₂| = O(j·2^{-j/2})。在 j = 14 至 32 的数据中，C₁ 和 C₂ 显示出向同一常数 L ≈ 0.092 汇合的强迹象，归一化差分 Y_j/√R_wt = √(j·2^j·D_j) 在 19 个 j 值上稳定为 σ_ρ ≈ 0.62（由对角线规律支持）。证明了固定 k、短 lag 下的几何-算术局部正交性（局部 GAO），并将 Paper 61 的 k 一致性问题归约为 ACF tail-control。线性递推、screening-CLT、负协方差等路线均被实验否决。H' 的剩余距离精确定位为双河同步精度的证明——一个均值层面的算术平衡问题，而非方差层面的统计对消问题。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-20",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho62.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho62.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "addition chain",
+      "prime number theory",
+      "spectral analysis",
+      "Mertens theorem",
+      "two-river synchronization",
+      "P+R decomposition",
+      "k-uniformity",
+      "H' conjecture",
+      "ZFCρ",
+      "SAE framework",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "addition chain"
+      },
+      {
+        "@type": "Thing",
+        "name": "prime number theory"
+      },
+      {
+        "@type": "Thing",
+        "name": "spectral analysis"
+      },
+      {
+        "@type": "Thing",
+        "name": "Mertens theorem"
+      },
+      {
+        "@type": "Thing",
+        "name": "two-river synchronization"
+      },
+      {
+        "@type": "Thing",
+        "name": "P+R decomposition"
+      },
+      {
+        "@type": "Thing",
+        "name": "k-uniformity"
+      },
+      {
+        "@type": "Thing",
+        "name": "H' conjecture"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "SAE framework"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Paper LXII: Two-River Synchronization and the Precise Restatement of Spectral Ratio Boundedness — From P+R Decomposition to Conjecture 59.1",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19656365"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19656366"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19656365",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "双河同步与谱比有界性的精确重述——从 P+R 分解到 Conjecture 59.1",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho62.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho62.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>双河同步与谱比有界性的精确重述——从 P+R 分解到 Conjecture 59.1</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Paper LXII: Two-River Synchronization and the Precise Restatement of Spectral Ratio Boundedness — From P+R Decomposition to Conjecture 59.1</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19656365" target="_blank" rel="noopener">10.5281/zenodo.19656365</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho62.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>对二进块 j = 14 至 32（N = 10¹⁰，4.55 亿素数）的加法/乘法路径分解揭示了 B_j 的内部结构：B_j = B_add + B_mult，其中 B_add > 0 恒正（加法路径 p-1 的贡献），B_mult < 0 恒负（乘法路径 p-1 的贡献），路径比例 α = 25.6% 在所有测试块上稳定。定义 C₁(j) = j·B_add，C₂(j) = j·|B_mult|，代数恒等式给出 R_wt = (C₁−C₂)²/(j³·D_j)，因此 59.1 等价于 |C₁−C₂| = O(j^{3/2}·√D_j)；在经验对角线规律 D_j ~ 1/(j·2^j) 下简化为 |C₁−C₂| = O(j·2^{-j/2})。在 j = 14 至 32 的数据中，C₁ 和 C₂ 显示出向同一常数 L ≈ 0.092 汇合的强迹象，归一化差分 Y_j/√R_wt = √(j·2^j·D_j) 在 19 个 j 值上稳定为 σ_ρ ≈ 0.62（由对角线规律支持）。证明了固定 k、短 lag 下的几何-算术局部正交性（局部 GAO），并将 Paper 61 的 k 一致性问题归约为 ACF tail-control。线性递推、screening-CLT、负协方差等路线均被实验否决。H' 的剩余距离精确定位为双河同步精度的证明——一个均值层面的算术平衡问题，而非方差层面的统计对消问题。</p>
+      
+    </div>
+    <div class="paper-body"><h2>§1. 引言</h2>
+<h3>1.1. Paper 61 之后的状态</h3>
+<p>Paper 61 将猜想 59.2 归约为 59.1 加 k 一致性的条件推论。H' 的闭合链变为：</p>
+<p>59.1 + k 一致性 + SD(无条件) → H'</p>
+<p>本文的任务是双重的：(a) 证明固定 k、短 lag 下的局部几何-算术正交性，并将 Paper 61 的 k 一致性问题归约为 Tail-k Control；(b) 通过实验和分析揭示 59.1 的精确数学结构。</p>
+<h3>1.2. 本文的贡献</h3>
+<p>(i) <strong>局部几何-算术正交性（§2）。</strong> 证明固定 k、短 lag 下 ACF(x · dlp^k) = ACF(x) · (1 + o(1))，并将 Paper 61 的 k 一致性问题归约为 ACF tail-control gap。</p>
+<p>(ii) <strong>P+R 分解（§3）。</strong> 发现 B_j = B_add + B_mult 的内部结构：B_add 恒正，B_mult 恒负，路径比例 α = 0.256 为 p-1 特有常数。</p>
+<p>(iii) <strong>双河汇合（§4）。</strong> 在 j = 14 至 32 数据中，C₁(j) = B_add · j 和 C₂(j) = |B_mult| · j 显示出向同一常数 L ≈ 0.092 汇合的强迹象。</p>
+<p>(iv) <strong>Y_j 恒等式（§5）。</strong> 精确代数恒等式 Y_j / √R_wt = √(j · 2^j · D_j)；在经验对角线规律下该量稳定为 σ_ρ ≈ 0.62（19 个 j 值）。59.1 的无条件精确等价为 |Δ_j| = O(j^{3/2} · √D_j)。</p>
+<p>(v) <strong>路线否决与 gap 定位（§6-§7）。</strong> 线性递推、screening-CLT、负协方差路线均被实验杀死。剩余 gap 精确定位为双河同步精度的控制。</p>
+<h3>1.3. 核心陈述</h3>
+<p><strong>59.1（R_wt = O(1)）等价于：加法路径和乘法路径的 p-1 在 dyadic block 级别上的 Mertens 和的差模达到 O(j^{3/2}·√D_j) 精度（在经验对角线规律 D_j ~ 1/(j·2^j) 下等价于 O(j · 2^{-j/2})）。</strong> 两条河 C₁(j) = B_add · j 和 C₂(j) = |B_mult| · j 在数据中显示出向同一常数 L ≈ 0.092 汇合的强迹象（common mode 进入 L 附近窄带并小幅回摆），R_wt 的有界性等价于它们的差（differential mode）以 j^{3/2}·√D_j 精度对消。H' 从"谱比控制问题"被翻译为"IC 递推中加法/乘法通道的算术平衡问题"——一个均值层面的精细对消，而非方差层面的统计对消。</p>
+<h3>1.4. 记号</h3>
+<p>沿用 Paper 59/61。h(p) = ρ(p) − λ · ln p − μ₁₂(p mod 12)，λ = 3.856763。</p>
+<p>对素数 p > 2：ρ(p) = ρ(p-1) + 1（素数只走加法路径）。故 h(p) = ρ(p-1) + 1 − λ · ln p − μ₁₂(p mod 12)。</p>
+<p>p-1 的路径类型：</p>
+<ul>
+<li><strong>加法路径：</strong> ρ(p-1) = ρ(p-2) + 1</li>
+<li><strong>乘法路径：</strong> ρ(p-1) = min_{a·b=p-1} [ρ(a) + ρ(b) + 2]</li>
+</ul>
+<hr>
+<h2>§2. k 一致性引理</h2>
+<h3>2.1. 命题与假设</h3>
+<p><strong>命题 2.1（局部几何-算术正交性）。</strong> 对固定 K ≥ 0，0 ≤ k ≤ K，和短 lag l ≤ L_j（其中 L_j · j / 2^j → 0），若 h(p)/p 序列的 autocovariance 近似 stationary，则归一化局部 ACF 满足：</p>
+<p>γ_{j,k}(l) / Viid_j^{(k)} = γ_{j,0}(l) / Viid_j^{(0)} · (1 + o(1))</p>
+<p>实测数据确认：n_cross(j) / j 从 3.7（j=20）增长到 90.3（j=29），对应有效指数 β(j) = log(n_cross)/log(j) 在 2 到 3 之间缓慢增长。条件 n_cross(j) · j / 2^j → 0 由数据强支持。在 β(j) = 10 的极端保守模型下，j^{11}/2^j 仍然渐近趋零，但在 j ≈ 50 附近并不小；该模型只能作为渐近充分性说明，不能解释当前数据区间的小量性。实测有效指数 β(j) ≤ 3.1 时，j^{β(j)+1}/2^j 已在当前范围内快速变小（j=29 时 j^{4.1}/2^j ≈ 10^{-3}）。</p>
+<p><strong>假设 2.2（Tail-k Control）。</strong> ACF 尾部（lag > L_j）对 R_j^{(k)} 的贡献在 0 ≤ k ≤ K 上一致可控。</p>
+<p>若命题 2.1 和假设 2.2 同时成立，则局部 GAO 升级为全局 k 一致性：R_j^{(k)} = R_j^{(0)} · (1 + o(1))。</p>
+<h3>2.2. 实验基础</h3>
+<p>对 j = 22, 23, 24, 25, 26, 28, 29，计算 k = 0, 1, 2, 3, 4 的 ACF 和 screening 长度。</p>
+<p><strong>ACF 不变性：</strong> j = 28, lag = 100 处的 ACF 值：</p>
+<table>
+<thead><tr>
+<th>k</th>
+<th>ACF@lag=100</th>
+</tr></thead><tbody>
+<tr><td>0</td><td>0.040057</td></tr>
+<tr><td>1</td><td>0.040093</td></tr>
+<tr><td>2</td><td>0.040221</td></tr>
+<tr><td>3</td><td>0.040316</td></tr>
+<tr><td>4</td><td>0.040458</td></tr>
+</tbody></table>
+<p>偏差 < 1%。在所有测试的 j 和 lag 上均如此。</p>
+<p><strong>Screening 长度不变性：</strong> j = 28 的 n_cross（|ACF| 首次 < 0.01 的 lag）：</p>
+<table>
+<thead><tr>
+<th>k</th>
+<th>n_cross</th>
+<th>n_cross/j</th>
+</tr></thead><tbody>
+<tr><td>0</td><td>1693</td><td>60.5</td></tr>
+<tr><td>1</td><td>1693</td><td>60.5</td></tr>
+<tr><td>2</td><td>1690</td><td>60.4</td></tr>
+<tr><td>3</td><td>1670</td><td>59.6</td></tr>
+<tr><td>4</td><td>1557</td><td>55.6</td></tr>
+</tbody></table>
+<p>变化 < 9%。j = 29 上变化 < 6%。</p>
+<h3>2.3. 证明</h3>
+<p><strong>核心论证。</strong> 令 a_r = x_r · dlp_r^k。其 autocovariance：</p>
+<p>Cov(a_r, a_{r+l}) = dlp_r^k · dlp_{r+l}^k · Cov(x_r, x_{r+l}) + 低阶项</p>
+<p>在 block I_j 内，对 lag l ≤ n_cross：</p>
+<p>对 l = n_cross(j)，令 β(j) = log(n_cross)/log(j) 为有效指数。实测 β(j) 从约 1.4（j=17）增长到约 3.1（j=29）。全局幂律拟合给出 β ≈ 10（高估，因为拟合了增长最快的区间）。无论取哪个值：</p>
+<p>在 β(j) = 10 的最坏情况下，j^{11}/2^j 在 j ≥ 37 后 < 1，j ≥ 50 后 < 10^{-4}。实测范围 β(j) ≤ 3.1 时，j^{4.1}/2^j 在 j ≥ 20 后已快速趋零。</p>
+<p>因此 dlp_{r+l}^k ≈ dlp_r^k · (1 + O(k · j^{β(j)+1} / 2^j))。</p>
+<p>ACF 比值：</p>
+<p>ACF(x · dlp^k, lag l) / ACF(x, lag l) = 1 + O(k · j^{β(j)+1} / 2^j)</p>
+<p>在条件 (II)（j^{β(j)+1}/2^j → 0）下此为 1 + o(1)。</p>
+<p><strong>尾部处理。</strong> 超过 n_cross 的 lag 区域是局部 GAO 升级为全局 k 一致性的剩余 gap（见注 3 和假设 2.2）。</p>
+<p>R_j^{(k)} = 1 + 2 Σ_{l≥1} γ_k(l) / Viid(B^{(k)})。由 ACF 不变性（主贡献来自 l ≤ n_cross 的项）：</p>
+<p>γ_k(l) / Viid(B^{(k)}) ≈ γ_0(l) / Viid(B^{(0)}) · (1 + o(1))</p>
+<p>故短 lag 区域满足局部 GAO（命题 2.1）。若再假设 2.2（Tail-k Control）成立，即长 lag 尾部对 0 ≤ k ≤ K 一致可控，则局部 GAO 升级为 R_j^{(k)} = R_j^{(0)} · (1 + o(1))。不使用假设 2.2 时，本文只证明命题 2.1 的局部结论。</p>
+<p><strong>注 1。</strong> 此论证不需要 R_j^{(0)} 有界（即不需要 59.1）。它是关于 ACF 结构的比值恒等式。</p>
+<p><strong>注 2。</strong> "低阶项"在 stationary + dlp 与 x 独立的理想情形下严格为零。若放弃 stationary，会出现 E[x_r · dlp_r^k] · E[x_{r+l} · dlp_{r+l}^k] 型交叉项。由 h(p) 的特征剥离（均值为零）和 dlp 的对称性（关于 block 中点反对称），这些项在 block 内求和后自行对消。严格的一般性估计留待后续工作。</p>
+<p><strong>注 3。</strong> 尾部处理是 k 一致性从局部 GAO 升级为全局结论的剩余 gap。ACF 在 lag > n_cross 后 |ACF| < 0.01（by screening 定义），但其累积效应在 m_j 项求和后是否可控，需要独立估计。这正是假设 2.2 所涵盖的内容。</p>
+<h3>2.4. 对 59.2 的推论</h3>
+<p><strong>推论 2.3。</strong> 在 59.1 + 命题 2.1 + 假设 2.2 下，59.2 成立。</p>
+<p><em>证明。</em> Paper 61 定理 1.1 假设 59.1 和 k 一致性。命题 2.1 + 假设 2.2 给出 k 一致性。故 59.1 + 局部 GAO + Tail-k Control ⇒ 59.2。□</p>
+<p><strong>注。</strong> 本文证明了局部 GAO（命题 2.1），并将 k 一致性问题归约为假设 2.2（Tail-k Control）。将假设 2.2 提升为定理——即证明 ACF tail 对 k 一致可控——是后续工作的目标。本文不声称 k 一致性已无条件证明。</p>
+<hr>
+<h2>§3. P+R 分解</h2>
+<h3>3.1. 定义</h3>
+<p>对 block I_j 中的素数 p，按 p-1 的 IC 最优路径类型分割：</p>
+<p>B_j = B_add + B_mult</p>
+<p>其中：</p>
+<ul>
+<li>B_add = Σ_{p∈I_j, ρ(p-1)=ρ(p-2)+1} h(p)/p</li>
+<li>B_mult = Σ_{p∈I_j, ρ(p-1)=min[ρ(a)+ρ(b)+2]} h(p)/p</li>
+</ul>
+<p>若加法路径与乘法路径同时达到最优（ρ(p-1) = ρ(p-2)+1 且存在 a·b = p-1 使得 ρ(a)+ρ(b)+2 = ρ(p-1)），实验代码采用固定 tie-breaking 规则：归入加法路径类。实验中 tie 发生的比例约为加法类的大部分（因为 ρ(p-1) = ρ(p-2)+1 对加法类总是成立，tie 意味着乘法路径恰好也达到同一最优值）。B_add + B_mult = B_j 是互斥分割。</p>
+<h3>3.2. 结构常数</h3>
+<p><strong>表 1. P+R 分解的结构常数（j = 14–32，19 个 block）。</strong></p>
+<table>
+<thead><tr>
+<th>量</th>
+<th>值</th>
+<th>稳定性</th>
+</tr></thead><tbody>
+<tr><td>α = add 比例</td><td>0.256</td><td>± 0.002（所有 j）</td></tr>
+<tr><td>1-α = mult 比例</td><td>0.744</td><td>± 0.002</td></tr>
+<tr><td>B_add 符号</td><td>恒正</td><td>19/19</td></tr>
+<tr><td>B_mult 符号</td><td>恒负</td><td>19/19</td></tr>
+<tr><td><η>_add</td><td>≈ −0.62</td><td>缓慢趋向 −0.61</td></tr>
+<tr><td><η>_mult</td><td>≈ −1.47</td><td>缓慢趋向 −1.47</td></tr>
+</tbody></table>
+<h3>3.3. α = 0.256 的来源</h3>
+<p>α 是 p-1 特有的结构常数，不是一般偶数的。</p>
+<p><strong>表 2. 一般偶数 n 的加法路径比例（非 p-1）。</strong></p>
+<table>
+<thead><tr>
+<th>范围</th>
+<th>add_frac</th>
+<th>样本量</th>
+</tr></thead><tbody>
+<tr><td>[10⁵, 10⁶]</td><td>0.266</td><td>450k</td></tr>
+<tr><td>[10⁶, 10⁷]</td><td>0.266</td><td>4.5M</td></tr>
+<tr><td>[10⁷, 10⁸]</td><td>0.537</td><td>5M (采样)</td></tr>
+<tr><td>[10⁸, 10⁹]</td><td>0.192</td><td>5M (采样)</td></tr>
+<tr><td>[10⁹, 2×10⁹]</td><td>0.019</td><td>5M (采样)</td></tr>
+<tr><td>[4×10⁹, 5×10⁹]</td><td>0.019</td><td>5M (采样)</td></tr>
+</tbody></table>
+<p><strong>注。</strong> [10⁷, 10⁸] 一行的 0.537 与相邻范围不单调，原因待查。可能的来源：(a) 该范围的采样步长恰好与某种乘法结构周期同步；(b) 一般偶数的 add/mult 比例本身具有非平凡的尺度依赖性。无论原因如何，核心结论不受影响：<strong>一般大偶数的加法路径比例在 2% 到 54% 之间大幅波动，而 p-1 在所有 j 上稳定在 25.6 ± 0.2%。</strong> p-1 的稳定性而非一般偶数的行为是本文的关键事实。</p>
+<h3>3.4. 为什么 B_add 恒正，B_mult 恒负</h3>
+<p>h(p) = ρ(p-1) + 1 − λ · ln p − μ₁₂。</p>
+<ul>
+<li><strong>加法路径的 p-1：</strong> ρ(p-1) = ρ(p-2) + 1，即 p-1 没有找到好的乘法分解。ρ(p-1) 相对于基线偏高 → h 偏正 → h/p > 0。</li>
+<li><strong>乘法路径的 p-1：</strong> ρ(p-1) 通过乘法分解被优化。ρ(p-1) 相对于基线偏低 → h 偏负 → h/p < 0。</li>
+</ul>
+<p>类均值直接确认：<η>_add ≈ −0.62 > <η>_mult ≈ −1.47。</p>
+<h3>3.5. 协方差结构</h3>
+<p><strong>表 3. Sub-block 协方差 Corr(S_add, S_mult) 在不同 W 和 j 下的值。</strong></p>
+<table>
+<thead><tr>
+<th>j</th>
+<th>W=100</th>
+<th>W=500</th>
+<th>W=2000</th>
+<th>W=10000</th>
+</tr></thead><tbody>
+<tr><td>20</td><td>+0.54</td><td>+0.39</td><td>−0.07</td><td>—</td></tr>
+<tr><td>23</td><td>+0.61</td><td>+0.56</td><td>+0.36</td><td>+0.08</td></tr>
+<tr><td>27</td><td>+0.64</td><td>+0.72</td><td>+0.65</td><td>+0.43</td></tr>
+<tr><td>29</td><td>+0.65</td><td>+0.74</td><td>+0.70</td><td>+0.55</td></tr>
+<tr><td>32</td><td>+0.65</td><td>+0.75</td><td>+0.73</td><td>+0.64</td></tr>
+</tbody></table>
+<p>强正相关（≈ +0.65），随 j 在大 W 上增强。B_add 和 B_mult 共享同一个 ρ 景观——局部 ρ 偏高时两类素数的 h(p) 都偏高。<strong>方差减小路线不可行。</strong></p>
+<hr>
+<h2>§4. 双河汇合的实验现象</h2>
+<h3>4.1. C₁(j) 和 C₂(j) 的收敛</h3>
+<p>定义 C₁(j) = B_add · j，C₂(j) = |B_mult| · j。</p>
+<p><strong>表 4. 双河标度量的收敛。</strong></p>
+<table>
+<thead><tr>
+<th>j</th>
+<th>C₁(j)</th>
+<th>C₂(j)</th>
+<th>C₊(j)</th>
+<th>C₋(j)</th>
+<th>z_j</th>
+</tr></thead><tbody>
+<tr><td>14</td><td>0.0474</td><td>0.2482</td><td>0.1478</td><td>−0.2008</td><td>−2.95</td></tr>
+<tr><td>17</td><td>0.0646</td><td>0.1801</td><td>0.1223</td><td>−0.1155</td><td>−3.98</td></tr>
+<tr><td>20</td><td>0.0783</td><td>0.1353</td><td>0.1068</td><td>−0.0570</td><td>−4.69</td></tr>
+<tr><td>23</td><td>0.0858</td><td>0.1110</td><td>0.0984</td><td>−0.0251</td><td>−5.03</td></tr>
+<tr><td>26</td><td>0.0911</td><td>0.0952</td><td>0.0931</td><td>−0.0041</td><td>−2.05</td></tr>
+<tr><td>27</td><td>0.0918</td><td>0.0931</td><td>0.0924</td><td>−0.0013</td><td>−0.89</td></tr>
+<tr><td>28</td><td>0.0928</td><td>0.0913</td><td>0.0920</td><td>+0.0015</td><td>+1.39</td></tr>
+<tr><td>29</td><td>0.0927</td><td>0.0903</td><td>0.0915</td><td>+0.0024</td><td>+2.98</td></tr>
+<tr><td>30</td><td>0.0929</td><td>0.0902</td><td>0.0916</td><td>+0.0026</td><td>+4.51</td></tr>
+<tr><td>31</td><td>0.0926</td><td>0.0912</td><td>0.0919</td><td>+0.0013</td><td>+3.14</td></tr>
+<tr><td>32</td><td>0.0920</td><td>0.0925</td><td>0.0922</td><td>−0.0005</td><td>−1.64</td></tr>
+</tbody></table>
+<p>其中 C₊ = (C₁ + C₂)/2（common mode），C₋ = C₁ − C₂（differential mode）。</p>
+<h3>4.2. Common mode 和 differential mode 的行为</h3>
+<p><strong>Common mode C₊(j)：</strong> 在早期（j = 14-27）快速下降，随后进入 L ≈ 0.092 附近的窄带（0.0915-0.0922）。后期不是严格单调——C₊(30) = 0.0916 > C₊(29) = 0.0915，C₊(32) = 0.0922 > C₊(31) = 0.0919——而是在 L 附近小幅回摆。</p>
+<p><strong>Differential mode C₋(j)：</strong> 从 −0.20（j=14）穿零到 +0.003（j=29-30），再回到 −0.0005（j=32）。C₋ 的符号与 z_j 的符号完全一致（C₋ < 0 ⟺ z_j < 0，C₋ > 0 ⟺ z_j > 0），零交叉位置相同（j = 27→28 和 j = 31→32）。这是定义层面的必然：C₋ = C₁ − C₂ = B_j · j，而 z_j = B_j / √(j·D_j)，两者符号相同。振幅对应关系由 §5 的 Y_j 恒等式精确给出。</p>
+<h3>4.3. 与 Paper 59 阻尼振荡的交叉验证</h3>
+<p>Paper 59 识别 R_wt 的阻尼振荡周期 T ≈ 8（in j），回弹比 r ≈ 0.80。表 4 的 C₋ 数据（j = 14-32，19 个 block）覆盖约 2.25 个振荡周期。</p>
+<p><strong>零交叉：</strong> C₋ 的零交叉出现在 j ≈ 27-28 和 j ≈ 31-32。间隔约 4-5 个 j 值，对应半周期。全周期 T ≈ 8-10，与 Paper 59 的 T ≈ 8 一致（考虑到 C₋ 和 R_wt 的零交叉位置略有偏移——C₋ 穿零对应 B_j 穿零，而 R_wt 的谷对应 |z_j| 最小值，两者位置一致）。</p>
+<p><strong>振幅衰减：</strong> C₋ 的极值序列：|C₋(j=21)| ≈ 0.046 → |C₋(j=30)| ≈ 0.0026。比值约 0.057，对应 9 个 j 步的几何衰减率 r_C ≈ 0.057^{1/9} ≈ 0.72。这略小于 Paper 59 报告的 r ≈ 0.80，可能因为 C₋ = B_j · j 比 R_wt = B_j²/(j·D_j) 多一个 j 归一化和平方操作。考虑到 R_wt ∝ C₋²，r_R ≈ r_C² ≈ 0.52，而 Paper 59 的 r 是 R_wt 序列本身的回弹比而非幅度比。两者在量级上一致，精确对应关系需要更多数据点确认。</p>
+<p><strong>结论：</strong> 双河同步框架与 Paper 55/59 的阻尼振荡机制在周期和衰减趋势上一致。C₋ 的振荡就是 R_wt 阻尼振荡在 P+R 分解语言中的表达。</p>
+<h3>4.4. 极限 L 的估计</h3>
+<p>从 j ≥ 28 的 C₊ 均值：L = 0.0918 ± 0.0004。</p>
+<h3>4.5. 误差项衰减</h3>
+<table>
+<thead><tr>
+<th>j范围</th>
+<th>log₂ |C₂ − L|</th>
+<th>每 j 的衰减率</th>
+</tr></thead><tbody>
+<tr><td>14→20</td><td>−2.68 → −4.52</td><td>−0.31/j</td></tr>
+<tr><td>20→26</td><td>−4.52 → −8.23</td><td>−0.62/j</td></tr>
+<tr><td>26→32</td><td>−8.23 → −10.64</td><td>−0.40/j</td></tr>
+</tbody></table>
+<p>近指数衰减，局部有效指数约 0.3-0.6。这说明多项式 Mertens 收敛图像太弱，但有限数据尚不能区分 2^{−0.45j}、j·2^{−j/2}、或带振荡修正的混合模型。注意 2^{-0.45j} 比 59.1 所需的 2^{-j/2} = 2^{-0.5j} 慢——单河误差的衰减速率接近但尚未达到 59.1 的要求。59.1 真正需要控制的是差模 C₁ − C₂（而非单河误差），且需要证明两河共享同一个主修正 Q_j（见 §7.1）。</p>
+<hr>
+<h2>§5. Y_j 恒等式与 59.1 的精确重述</h2>
+<h3>5.1. 归一化差分</h3>
+<p>定义：</p>
+<p>Y_j = |C₁(j) − C₂(j)| · 2^{j/2} / j</p>
+<h3>5.2. Y_j 与 √R_wt 的比例恒等式</h3>
+<p><strong>表 5. Y_j / √R_wt 的实测值。</strong></p>
+<table>
+<thead><tr>
+<th>j</th>
+<th>Y_j</th>
+<th>√R_wt</th>
+<th>Y_j / √R_wt</th>
+</tr></thead><tbody>
+<tr><td>14</td><td>1.836</td><td>2.955</td><td>0.621</td></tr>
+<tr><td>17</td><td>2.460</td><td>3.983</td><td>0.618</td></tr>
+<tr><td>20</td><td>2.916</td><td>4.689</td><td>0.622</td></tr>
+<tr><td>23</td><td>3.166</td><td>5.030</td><td>0.630</td></tr>
+<tr><td>26</td><td>1.298</td><td>2.052</td><td>0.632</td></tr>
+<tr><td>27</td><td>0.565</td><td>0.889</td><td>0.635</td></tr>
+<tr><td>28</td><td>0.887</td><td>1.393</td><td>0.637</td></tr>
+<tr><td>29</td><td>1.901</td><td>2.978</td><td>0.638</td></tr>
+<tr><td>30</td><td>2.878</td><td>4.506</td><td>0.639</td></tr>
+<tr><td>31</td><td>2.009</td><td>3.137</td><td>0.641</td></tr>
+<tr><td>32</td><td>1.053</td><td>1.643</td><td>0.641</td></tr>
+</tbody></table>
+<p><strong>Y_j / √R_wt = 0.62 ± 0.02。</strong> 19 个 j 值无例外。标记此常数为 σ_ρ。</p>
+<h3>5.3. σ_ρ 的恒等式推导</h3>
+<p><strong>以下推导的前半部分是严格代数恒等式（无条件）。σ_ρ 为常数的声明依赖于经验对角线规律 D_j ≈ σ²/(j·2^j)。在无条件 Guy/Chebyshev 粗界下，只能得到 Y_j/√R_wt = O(j)，因而 59.1 只推出 Y_j = O(j)，不能推出 Y_j = O(1)。Y_j = O(1) 与 59.1 的等价性需要额外的对角线双边规律 D_j ~ 1/(j·2^j)。</strong></p>
+<p>R_wt = B_j² / (j · D_j)。B_j = (C₁ − C₂)/j。故：</p>
+<p>R_wt = (C₁ − C₂)² / (j³ · D_j)</p>
+<p>√R_wt = |C₁ − C₂| / (j^{3/2} · √D_j)</p>
+<p>Y_j = |C₁ − C₂| · 2^{j/2} / j</p>
+<p>Y_j / √R_wt = j^{3/2} · √D_j · 2^{j/2} / j = √(j · D_j · 2^j) = √(j · 2^j · D_j)</p>
+<p>这是<strong>精确代数恒等式</strong>，不依赖任何假设。</p>
+<p>在经验对角线规律 D_j ≈ σ² / (j · 2^j) 下：</p>
+<p>Y_j / √R_wt = √(j · 2^j · σ² / (j · 2^j)) = σ = σ_ρ ≈ 0.62</p>
+<p>表 5 数据支持此规律（Y_j/√R_wt 从 0.621 到 0.641，缓慢漂移约 3%，与 D_j 拟合精度一致）。</p>
+<p>在无条件 Guy+Chebyshev 粗界 D_j ≤ C_Guy · j / 2^j 下：</p>
+<p>Y_j / √R_wt ≤ √(C_Guy · j²) = O(j)</p>
+<p>因此，无条件的精确等价是：</p>
+<p>59.1 ⟺ |Δ_j| = O(j^{3/2} · √D_j)</p>
+<p>Y_j = O(1) 与 59.1 的等价性需要额外的对角线双边规律 D_j ~ 1/(j·2^j)。在仅有 Guy 粗上界时，59.1 只能推出 Y_j = O(j)，而不能推出 Y_j = O(1)。反向蕴涵也需要 D_j 的下界。对角线规律影响的是 Y_j 与 R_wt 之间的精确换算，不影响 §5.4 的无条件代数重述。</p>
+<h3>5.4. 59.1 的精确重述</h3>
+<p><strong>定理 5.1（代数重述，无条件）。</strong> 令 Δ_j = C₁(j) − C₂(j) = j · B_j。则</p>
+<p>R_wt(j) = Δ_j² / (j³ · D_j)</p>
+<p>因此 59.1（R_wt = O(1)）精确等价于：</p>
+<p>这是完全无条件的代数恒等式。</p>
+<p><strong>推论 5.2（对角线规律下）。</strong> 若另有经验对角线规律 D_j ~ σ²/(j·2^j)，则 59.1 等价于：</p>
+<p>等价地：Y_j = O(1)。</p>
+<p><strong>弱猜想 W-59.1（足以关闭 H'）。</strong> 对任意 ε > 0，存在 J 使得对所有 j > J：</p>
+<p>等价地：log R_wt = o(j)。在对角线规律下简化为 |C₁ − C₂| ≤ 2^{εj} · j · 2^{-j/2}。</p>
+<p><strong>注。</strong> 在无条件 Guy 粗界 D_j ≤ C_Guy · j/2^j 下，59.1 蕴涵 |Δ_j| = O(j² · 2^{-j/2})。反向蕴涵需要 D_j 的下界，这目前只有实验支持。</p>
+<hr>
+<h2>§6. 路线否决</h2>
+<h3>6.1. Route A（线性递推）</h3>
+<p><strong>动机。</strong> 若 z_j = B_j/√(j·D_j) 满足低阶常系数线性递推 z_{j+1} = a·z_j + b·z_{j-1} + c + ε_j 且递推算子的谱半径 < 1，则 z_j 的有界性（从而 R_wt = O(1)）可直接从线性稳定性证明。Paper 55 的 76% ancestor inheritance 和阻尼振荡 r ≈ 0.80 提示了这种递推结构的可能性。</p>
+<p><strong>否决。</strong> z_j 序列（j = 14-32）的二阶线性拟合：z_{j+1} = 2.11 · z_j − 1.44 · z_{j-1} − 1.13。</p>
+<p>Companion matrix 特征值：1.05 ± 0.57i，|λ| = 1.199 > 1。谱半径大于 1。残差最大 1.45。</p>
+<p><strong>结论：</strong> 低阶常系数线性收缩模型不可行。更复杂的非线性或高维隐藏状态模型不被此检验排除。</p>
+<h3>6.2. Route C 原版（screening-CLT）</h3>
+<p>n_cross 的增长：</p>
+<table>
+<thead><tr>
+<th>j</th>
+<th>n_cross</th>
+<th>n_cross/j</th>
+</tr></thead><tbody>
+<tr><td>20</td><td>74</td><td>3.7</td></tr>
+<tr><td>23</td><td>272</td><td>11.8</td></tr>
+<tr><td>26</td><td>1159</td><td>44.6</td></tr>
+<tr><td>29</td><td>2618</td><td>90.3</td></tr>
+</tbody></table>
+<p>当前区间的有效幂指数很高（全局幂律拟合给出约 j^{10}），足以否决 Paper 53 的 "n_cross ≈ 30j" 或任何 O(j) 线性 screening 图像；但有限数据不能断言真正超多项式增长。</p>
+<p>Sub-block 方差放大 Ψ(n_cross)/j 随 j 增长：0.23（j=20）→ 2.19（j=29）。</p>
+<p><strong>结论：</strong> Screening 在大 j 上越来越弱。简单 CLT 不给 R_wt = O(1)。</p>
+<h3>6.3. 负协方差路线</h3>
+<p>Cov(S_add, S_mult) ≈ +0.65（正，不是负）。方差不缩减。</p>
+<p><strong>结论：</strong> B_add 和 B_mult 共享同一个 ρ 景观。局部波动正相关。</p>
+<h3>6.4. Mertens 速率路线</h3>
+<p>B_add = O(1/j) 和 |B_mult| = O(1/j) 各自的 Mertens 收敛只给 B_j = o(1/j)——太弱。59.1 需要 |B_j| = O(2^{-j/2}/√j)，即两条河的同步精度必须以指数速率提高。</p>
+<p><strong>结论：</strong> 仅证 Mertens 收敛不够。需要证两条河共享同一个振荡修正。</p>
+<hr>
+<h2>§7. 59.1 的剩余 gap</h2>
+<h3>7.1. 双河同步定理（目标）</h3>
+<p>如果 C₁(j) 和 C₂(j) 共享同一个振荡修正 Q_j：</p>
+<p>C₁(j) = L + Q_j + ε_j⁺ C₂(j) = L + Q_j + ε_j⁻</p>
+<p>则 C₋(j) = C₁ − C₂ = ε_j⁺ − ε_j⁻。</p>
+<p>59.1 ⟺ |ε_j⁺ − ε_j⁻| = O(j^{3/2} · √D_j)。</p>
+<p>在经验对角线规律 D_j ~ 1/(j·2^j) 下，简化为 |ε_j⁺ − ε_j⁻| = O(j · 2^{-j/2})。</p>
+<p>W-59.1 ⟺ |ε_j⁺ − ε_j⁻| = O(j^{3/2} · √D_j · 2^{o(j)})。</p>
+<h3>7.2. 误差项衰减的实验支持</h3>
+<p>误差项 |C_i − L| 的衰减速率约 2^{-0.45j}，接近但尚未达到 59.1 所需的 2^{-j/2} = 2^{-0.5j}。C₊ 在 L ≈ 0.092 附近的窄带内回摆，C₋ 的振荡幅度在衰减。59.1 需要更强的共模同步：主修正 Q_j 在两河中相同，差模 |ε⁺ − ε⁻| 达到 j · 2^{-j/2}（或更精确地 j^{3/2}·√D_j）尺度。</p>
+<h3>7.3. gap 的精确定位</h3>
+<p>59.1 的证明需要回答一个精确的问题：</p>
+<p><strong>为什么 add-path 和 mult-path 的 Mertens 和共享同一个振荡修正？</strong></p>
+<p>物理解释（来自 SAE 公理"余项守恒"）：全局 λ 平衡强制 Σ h(p)/p = 0，即 B_add + B_mult = 0 在全局极限。block 级别的偏差是有限样本波动。两条河共享振荡修正是因为它们被同一个 ρ 景观驱动（Cov > 0 确认），而 ρ 景观本身在 block 尺度上的偶极矩（add/mult 不对称）以指数速率衰减。</p>
+<p>数学形式化需要： (a) IC min 操作在 block 尺度上的路径平衡定理 (b) p-1 的因子化结构与素数分布的交叉控制 (c) 精细 Mertens 型估计，精度达到 O(2^{-j/2})</p>
+<h3>7.4. ChatGPT 的替代框架</h3>
+<p>一个可能更短的路线：不分别证 C₁ 和 C₂ 的收敛，而是直接构造 add-path 素数和 mult-path 素数之间的<strong>确定性 transport</strong>（配对），使得配对后的带权残差以 O(2^{-j/2}) 的精度对消。具体地，寻找 block 内的配对方案 π_j(p_add, p_mult)，使得 Σ π_j · [h(p_add)/p_add + h(p_mult)/p_mult] 为小量。这把证明从"两个和独立收敛"转化为"项之间的配对对消"——一种图论/最优传输视角的算术平衡证明。</p>
+<hr>
+<h2>§8. 闭合链更新</h2>
+<pre><code>局部 GAO（本文命题 2.1）+ Tail-k Control（待证）
+  → k 一致性 → 59.2 退出独立猜想
+59.1 + Guy/Chebyshev → DSF_α ∀α &gt; 0   （Paper 59 §7.1）
+59.2 → BL_α ∀α &lt; 1                     （Paper 59 §7.2）
+SD（无条件，Paper 50）
+  → Hölder → A_h 收敛 → D(s) 边界 → H'</code></pre>
+<p><strong>当前状态：</strong> 本文证明了局部 GAO（固定 k、短 lag 的 ACF 不变性），并将 Paper 61 的 k 一致性问题归约为 ACF tail-control。若 tail-k gap 被关闭，则 59.2 不再需要作为独立猜想，H' 的剩余距离为单一猜想 59.1。</p>
+<p><strong>注。</strong> 本文不声称已无条件证明 k 一致性或 59.2 已退出猜想列表。k 一致性从"完全独立假设"缩小为"tail-control gap"是本文的贡献。</p>
+<p>59.1 的无条件精确内容：两条 Mertens 河的差模 |Δ_j| = |C₁ − C₂| 达到 O(j^{3/2} · √D_j) 精度。在经验对角线规律 D_j ~ 1/(j·2^j) 下，这等价于 |C₁ − C₂| = O(j · 2^{-j/2})。</p>
+<hr>
+<h2>§9. 结论</h2>
+<p>P+R 分解将猜想 59.1 从一个不透明的谱比有界性声明，转化为一个精确的双河同步问题：R_wt(j) = Δ_j²/(j³·D_j)，其中 Δ_j = C₁(j) − C₂(j) = j·B_j。59.1 等价于 |Δ_j| = O(j^{3/2}·√D_j)。B_j 是两条各自向 L ≈ 0.092 汇合的 Mertens 型和之间的精细残差——在 j ≥ 27 上对消度达 99% 以上。</p>
+<p>局部几何-算术正交性将 Paper 61 的 k 一致性问题从完全独立假设缩小为 ACF tail-control gap。若此 gap 被关闭，59.2 退出独立猜想列表，H' 的剩余距离为单一猜想 59.1。</p>
+<p>59.1 的精确含义现在是：IC 递推中加法路径和乘法路径在 p-1 上的 Mertens 和共享同一个振荡修正 Q_j，差模 |ε⁺ − ε⁻| 达到 j^{3/2}·√D_j 尺度。这个平衡的来源是 SAE 公理"余项守恒"在 block 尺度上的表达。证明它，就是证明整数的构造成本——余项——在加法和乘法两条通道之间，以指数精度维持平衡。</p>
+<hr>
+<h2>参考文献</h2>
+<p>[50] 第 L 篇。特征剥离, DSF_α, BL_α, SD, 闭合链。DOI: 10.5281/zenodo.19381111。 [58] 第 LVIII 篇。确定性 DSF + BL。DOI: 10.5281/zenodo.19476508。 [59] 第 LIX 篇。谱比有界性与 H' 的双猜想闭合。DOI: 10.5281/zenodo.19480518。 [60] 第 LX 篇。系列闭合。DOI: 10.5281/zenodo.19480563。 [61] 第 LXI 篇。谱导数界的条件归约。DOI: 10.5281/zenodo.19605749。</p>
+<hr>
+<h2>AI 贡献</h2>
+<p>Claude（子路）：全部数值实验设计与实现（paper62_exp.c, paper62_cde.c, paper62_fgh.c, paper62_jkl.c 四轮实验），P+R 分解的发现，α = 0.256 结构常数的识别，Y_j 恒等式的推导与验证，k 一致性引理的构建，C₊/C₋ common/differential mode 分析，四条路线的实验否决（Route A 谱半径计算, screening 增长律, Cov 正性, Mertens 速率不足），working notes v1-v3，独立评审与修正。ChatGPT（公西华）：双河同步框架（Two-River Synchronization）的提出，Y_j 归一化修正（识别漏掉的 j 因子），确定性 transport 作为替代证明路线，弱猜想 W-59.1 的形式化（log R_wt = o(j) 足以关闭 H'），分兵策略（Track 1 / Track 2），block-mean 定理重述（z_j = O(√j)），P+∇Z cross-term 机制，对 Paper 62 三轮 prompt 的战略评估。Grok（子贡）：Two-River Structural Balance 框架，硬饱和非线性（bang-bang 控制）识别，紧吸引子框架建议，min 操作作为饱和源的诊断，Paper 62 prompt v1–v3 的战略输入。Gemini（子夏）：Topological Debt Clearing 机制命名，Lyapunov 函数方法建议，delay-coordinate embedding 实验设计，additive path ratio tracking 实验设计，误差项 log-linear 衰减诊断（识别指数 vs 多项式衰减的判据），Mertens 型收敛与经典解析数论的连接。</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho62.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho61.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>谱导数界——从59.1到59.2的条件归约</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho63.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>余项增量二阶正交性与SAE公理的交汇——从确定性配对到零模Pinning</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《双河同步与谱比有界性的精确重述——从 P+R 分解到 Conjecture 59.1》 (ZFCρ Paper LXII: Two-River Synchronization and the Precise Restatement of Spectral Ratio Boundedness — From P+R Decomposition to Conjecture 59.1). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19656365</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19656365" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho62.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho62.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>固与选（一）——因果律封闭区分 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Georgia', serif;
+      background: #faf9f7;
+      color: #1a1a1a;
+      line-height: 1.7;
+    }
+    header {
+      background: #1a1a1a;
+      color: #faf9f7;
+      padding: 2rem 2rem 1.5rem;
+    }
+    header .site-title {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 0.4rem;
+    }
+    header .site-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    header .site-title a:hover { opacity: 1; }
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    header .series-label {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+    .lang-toggle {
+      display: flex;
+      gap: 0;
+      margin: 1.5rem 2rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .lang-toggle button {
+      background: none;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: #666;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .lang-toggle button.active {
+      color: #1a1a1a;
+      border-bottom-color: #1a1a1a;
+      font-weight: 600;
+    }
+    .lang-toggle button:hover { color: #1a1a1a; }
+    .content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .meta {
+      font-size: 0.82rem;
+      color: #888;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e8e8e8;
+      line-height: 1.6;
+    }
+    .meta strong { color: #555; }
+    .abstract {
+      background: #f2f0eb;
+      border-left: 3px solid #1a1a1a;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2.5rem;
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+    .abstract .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.5rem;
+    }
+    .keywords {
+      margin-top: 0.8rem;
+      font-size: 0.82rem;
+      color: #888;
+    }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 1.8rem 0 0.7rem;
+      color: #333;
+    }
+    p { margin-bottom: 1rem; font-size: 0.95rem; }
+    .core-thesis {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+      padding-left: 1rem;
+      border-left: 2px solid #ccc;
+    }
+    .contributions ol, .open-questions ol {
+      padding-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .contributions li, .open-questions li {
+      margin-bottom: 0.7rem;
+      font-size: 0.92rem;
+    }
+    .references {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e8e8e8;
+      font-size: 0.82rem;
+      color: #777;
+      line-height: 1.6;
+    }
+    .references p { margin-bottom: 0.4rem; font-size: 0.82rem; }
+    .doi-link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.5rem 1.2rem;
+      background: #1a1a1a;
+      color: #faf9f7;
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .doi-link:hover { background: #444; }
+    .nav-links {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e8e8e8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .nav-links a {
+      color: #555;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: #1a1a1a; }
+    .nav-links .next {
+      text-align: right;
+    }
+    .series-nav {
+      margin-top: 2rem;
+      padding: 1rem 1.2rem;
+      background: #f2f0eb;
+      font-size: 0.82rem;
+    }
+    .series-nav .label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.5rem;
+    }
+    .series-nav a {
+      display: block;
+      color: #555;
+      text-decoration: none;
+      padding: 0.2rem 0;
+    }
+    .series-nav a:hover { color: #1a1a1a; }
+    .series-nav a.current { color: #1a1a1a; font-weight: 600; }
+    .writing-statement {
+      font-size: 0.8rem;
+      color: #999;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin: 1.5rem 0;
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 0.5rem 0.7rem;
+      text-align: left;
+    }
+    th { background: #f2f0eb; font-weight: 600; }
+    tr:nth-child(even) { background: #faf9f7; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="生命周期表（上中下三篇）给出了四轮×四步的 DD 尺度结构。本系列（固与选）追问每一轮内部的同一个现象：第四步（固）封闭第一步（选）。封闭既是 bug 也是 feature——没有封闭就没有结构和余项，但封闭在本轮内部是真实的自由度压缩，不可逆，不可被美化。两面同时成立，不可调和。小桥解决的是下一轮的问题，不解决本轮的损失。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="固与选（一）——因果律封闭区分">
+  <meta property="og:description" content="生命周期表（上中下三篇）给出了四轮×四步的 DD 尺度结构。本系列（固与选）追问每一轮内部的同一个现象：第四步（固）封闭第一步（选）。封闭既是 bug 也是 feature——没有封闭就没有结构和余项，但封闭在本轮内部是真实的自由度压缩，不可逆，不可被美化。两面同时成立，不可调和。小桥解决的是下一轮的问题，不解决本轮的损失。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/fixed-selected-1.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/fixed-selected-1.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/fixed-selected-1.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/fixed-selected-1.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/fixed-selected-1.html">
+  <meta name="citation_title" content="固与选（一）——因果律封闭区分">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-04">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.18859362">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/fixed-selected-1.html">
+  <meta name="citation_keywords" content="Fixation and Selection; causal law; distinction; true randomness; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "固与选（一）——因果律封闭区分",
+    "description": "生命周期表（上中下三篇）给出了四轮×四步的 DD 尺度结构。本系列（固与选）追问每一轮内部的同一个现象：第四步（固）封闭第一步（选）。封闭既是 bug 也是 feature——没有封闭就没有结构和余项，但封闭在本轮内部是真实的自由度压缩，不可逆，不可被美化。两面同时成立，不可调和。小桥解决的是下一轮的问题，不解决本轮的损失。",
+    "abstract": "生命周期表（上中下三篇）给出了四轮×四步的 DD 尺度结构。本系列（固与选）追问每一轮内部的同一个现象：第四步（固）封闭第一步（选）。封闭既是 bug 也是 feature——没有封闭就没有结构和余项，但封闭在本轮内部是真实的自由度压缩，不可逆，不可被美化。两面同时成立，不可调和。小桥解决的是下一轮的问题，不解决本轮的损失。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-04",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/fixed-selected-1.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/fixed-selected-1.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "生物学·演化",
+      "url": "https://self-as-an-end.net/zh/#sec-biology",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Fixation and Selection",
+      "causal law",
+      "distinction",
+      "true randomness",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "生物学·演化",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Fixation and Selection"
+      },
+      {
+        "@type": "Thing",
+        "name": "causal law"
+      },
+      {
+        "@type": "Thing",
+        "name": "distinction"
+      },
+      {
+        "@type": "Thing",
+        "name": "true randomness"
+      }
+    ],
+    "alternativeHeadline": "Fixation and Selection (I) — Causal Law Forecloses Distinction",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.18859362"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.18859363"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.18859362",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "9. 生物哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-9"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "固与选（一）——因果律封闭区分",
+        "item": "https://self-as-an-end.net/zh/papers/fixed-selected-1.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/fixed-selected-1.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">9. 生物哲学 &nbsp;·&nbsp; 生物学·演化</div>
+      <h1>固与选（一）——因果律封闭区分</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Fixation and Selection (I) — Causal Law Forecloses Distinction</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18859362" target="_blank" rel="noopener">10.5281/zenodo.18859362</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/fixed-selected-1.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="meta">
+      <strong>作者：</strong>Han Qin（秦汉）&nbsp;|&nbsp;
+      <strong>系列：</strong>Self-as-an-End 理论 · 固与选系列 &nbsp;|&nbsp;
+      <strong>DOI：</strong><a href="https://zenodo.org/records/18859363" target="_blank" style="color:#555">10.5281/zenodo.18859362</a>
+    </div>
+    <div class="writing-statement">写作声明：本篇由作者与 Claude（Anthropic）协作完成初稿，经 Gemini Pro、ChatGPT 和 Grok review 后修订。所有思想决策、框架设计和最终编辑判断均由作者本人做出。</div>
+
+    <div class="abstract">
+      <div class="label">摘要</div>
+      <p>生命周期表（上中下三篇）给出了四轮×四步的 DD 尺度结构。本系列（固与选）追问每一轮内部的同一个现象：第四步（固）封闭第一步（选）。封闭既是 bug 也是 feature——没有封闭就没有结构和余项，但封闭在本轮内部是真实的自由度压缩，不可逆，不可被美化。两面同时成立，不可调和。小桥解决的是下一轮的问题，不解决本轮的损失。</p>
+      <p>本篇（第一篇）建立这条通用律，然后展开第一轮（1DD-4DD）：因果律（4DD）如何封闭区分（1DD）。第一轮的封闭是物理的——你感觉不到，因果律在意识之外运转。物理定律就是这个封闭的具体形态。打破第一轮封闭的唯一结构性出口是小桥 1（4DD→5DD）：true randomness 涌现出复制。第一轮是四轮中封闭最彻底的，也是唯一完全没有"从内部打破"路径的一轮。</p>
+      <div class="keywords"><strong>关键词：</strong>固与选，通用律，因果律，区分，物理定律，量子测量，true randomness</div>
+    </div>
+<a href="fixed-selected-1.html" class="current">一——因果律封闭区分</a>
+      <a href="fixed-selected-2.html">二——繁殖律封闭复制</a>
+      <a href="fixed-selected-3.html">三——预测律封闭选择</a>
+      <a href="fixed-selected-4.html">四——双向不疑封闭自意识</a>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-biology">9. 生物哲学</a><span aria-hidden="true">›</span>
+    <span>生物学·演化</span><span aria-hidden="true">·</span>
+    <a href="/papers/fixed-selected-1.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-next" href="fixed-selected-2.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>固与选（二）——繁殖律封闭复制</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《固与选（一）——因果律封闭区分》 (Fixation and Selection (I) — Causal Law Forecloses Distinction). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18859362</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.18859362" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/fixed-selected-1.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/fixed-selected-1.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

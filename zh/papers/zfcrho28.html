@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>普适 Scale Attenuation、Weighted Attenuation 分解与下反射的三段式 Program — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$','$'],['\\(','\\)']],
+        displayMath: [['$$','$$'],['\\[','\\]']],
+        tags: 'none'
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    function switchLang(lang) {
+      document.querySelectorAll('.lang-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.lang-content').forEach(c => c.classList.remove('active'));
+      document.querySelector('.lang-tab[data-lang="' + lang + '"]').classList.add('active');
+      document.getElementById('lang-' + lang).classList.add('active');
+      if (lang === 'en') {
+        document.title = 'Universal Scale Attenuation, Weighted Attenuation Decomposition, and a Three-Step Framework for Lower Reflection — ZFCρ Paper XXVIII — Han Qin';
+      } else {
+        document.title = '普适 Scale Attenuation、Weighted Attenuation 分解与下反射的三段式 Program — ZFCρ 论文 XXVIII — 秦汉';
+      }
+      if (window.MathJax) MathJax.typesetPromise();
+    }
+  </script>
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .thesis-box p + p { margin-top: 0.5rem; }
+    .milestone-box { background: #f4fbf4; border-left: 3px solid #2a7a2a; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .milestone-box p { margin: 0; }
+    .milestone-box p + p { margin-top: 0.5rem; }
+    .proof-box { background: #f0f4ff; border: 1px solid #c8d4f0; border-radius: 4px; padding: 0.9rem 1.2rem; margin: 1rem 0; }
+    .proof-box p { margin: 0; }
+    .proof-box p + p { margin-top: 0.5rem; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .abstract-box { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 5px; padding: 1.1rem 1.3rem; margin-bottom: 1.8rem; }
+    .abstract-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ol li { margin-bottom: 0.3rem; }
+    .struct-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+    .struct-table th, .struct-table td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
+    .struct-table th { background: #f0f0f0; font-weight: 600; }
+    .lang-tabs { display: flex; gap: 0; margin-bottom: 0; border-bottom: 2px solid #e0e0e0; }
+    .lang-tab { padding: 0.45rem 1.2rem; font-size: 0.82rem; cursor: pointer; border: 1px solid transparent; border-bottom: none; border-radius: 4px 4px 0 0; color: #888; background: transparent; }
+    .lang-tab.active { color: #222; background: #fff; border-color: #e0e0e0; border-bottom-color: #fff; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="我们研究 Erdős 加法复杂度递推中 height ratio $H(n) = \rho_E(n)/\ln n$ 在不同尺度之间的相关衰减（scale attenuation），并将其应用于上反射 criterion surplus 的稳定性分析和下反射的解析框架。 建立两项代数结果。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="普适 Scale Attenuation、Weighted Attenuation 分解与下反射的三段式 Program">
+  <meta property="og:description" content="我们研究 Erdős 加法复杂度递推中 height ratio $H(n) = \rho_E(n)/\ln n$ 在不同尺度之间的相关衰减（scale attenuation），并将其应用于上反射 criterion surplus 的稳定性分析和下反射的解析框架。 建立两项代数结果。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho28.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho28.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho28.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho28.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho28.html">
+  <meta name="citation_title" content="普适 Scale Attenuation、Weighted Attenuation 分解与下反射的三段式 Program">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-17">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19078654">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/19078902/files/Universal%20Scale%20Attenuation%2C%20Weighted%20Attenuation%20Decomposition%2C%20and%20a%20Three-Step%20Framework%20for%20Lower%20Reflection.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho28.html">
+  <meta name="citation_keywords" content="additive complexity; scale attenuation; weighted attenuation; lower reflection; three-step framework; criterion surplus; integer complexity; ZFCρ; number theory; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "普适 Scale Attenuation、Weighted Attenuation 分解与下反射的三段式 Program",
+    "description": "我们研究 Erdős 加法复杂度递推中 height ratio $H(n) = \\rho_E(n)/\\ln n$ 在不同尺度之间的相关衰减（scale attenuation），并将其应用于上反射 criterion surplus 的稳定性分析和下反射的解析框架。 建立两项代数结果。",
+    "abstract": "我们研究 Erdős 加法复杂度递推中 height ratio $H(n) = \\rho_E(n)/\\ln n$ 在不同尺度之间的相关衰减（scale attenuation），并将其应用于上反射 criterion surplus 的稳定性分析和下反射的解析框架。 建立两项代数结果。（ 命题 1 ）精确恒等式 $\\delta(n) = 1 - j(n)$，将 $\\rho$-increment 与跳跃函数直接联系。（ 命题 2 ）Weighted attenuation 分解：$\\Delta_2(n) = W_2(n) + B_2(n)$（逐点精确），其中 $W_2 = (H(n-1)-H(n/2))\\cdot\\ln(n/2)$ 是带对数权重的 attenuation 贡献，$B_2$ 渐近趋向 $H(n-1)\\cdot\\ln 2 - 2$。由 $E[(\\Delta_2)^+] \\geq E[\\Delta_2] = E[W_2] + E[B_2]$ 得到偶子族 surplus 的精确下界；再通过条件密度 $d_2(C) \\approx 0.66$ 聚合为整体 criterion surplus 的下界。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-17",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho28.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho28.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "additive complexity",
+      "scale attenuation",
+      "weighted attenuation",
+      "lower reflection",
+      "three-step framework",
+      "criterion surplus",
+      "integer complexity",
+      "ZFCρ",
+      "number theory",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "additive complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "scale attenuation"
+      },
+      {
+        "@type": "Thing",
+        "name": "weighted attenuation"
+      },
+      {
+        "@type": "Thing",
+        "name": "lower reflection"
+      },
+      {
+        "@type": "Thing",
+        "name": "three-step framework"
+      },
+      {
+        "@type": "Thing",
+        "name": "criterion surplus"
+      },
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "number theory"
+      }
+    ],
+    "alternativeHeadline": "Universal Scale Attenuation, Weighted Attenuation Decomposition, and a Three-Step Framework for Lower Reflection",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19078654"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19078902"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19078654",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "2",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/19078902/files/Universal%20Scale%20Attenuation%2C%20Weighted%20Attenuation%20Decomposition%2C%20and%20a%20Three-Step%20Framework%20for%20Lower%20Reflection.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "普适 Scale Attenuation、Weighted Attenuation 分解与下反射的三段式 Program",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho28.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho28.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>普适 Scale Attenuation、Weighted Attenuation 分解与下反射的三段式 Program</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Universal Scale Attenuation, Weighted Attenuation Decomposition, and a Three-Step Framework for Lower Reflection</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19078654" target="_blank" rel="noopener">10.5281/zenodo.19078654</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho28.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="paper-body">
+
+      <div class="abstract-box">
+        <div class="abstract-label">摘要</div>
+        <p>我们研究 Erdős 加法复杂度递推中 height ratio $H(n) = \rho_E(n)/\ln n$ 在不同尺度之间的相关衰减（scale attenuation），并将其应用于上反射 criterion surplus 的稳定性分析和下反射的解析框架。</p>
+        <p>建立两项代数结果。（<strong>命题 1</strong>）精确恒等式 $\delta(n) = 1 - j(n)$，将 $\rho$-increment 与跳跃函数直接联系。（<strong>命题 2</strong>）Weighted attenuation 分解：$\Delta_2(n) = W_2(n) + B_2(n)$（逐点精确），其中 $W_2 = (H(n-1)-H(n/2))\cdot\ln(n/2)$ 是带对数权重的 attenuation 贡献，$B_2$ 渐近趋向 $H(n-1)\cdot\ln 2 - 2$。由 $E[(\Delta_2)^+] \geq E[\Delta_2] = E[W_2] + E[B_2]$ 得到偶子族 surplus 的精确下界；再通过条件密度 $d_2(C) \approx 0.66$ 聚合为整体 criterion surplus 的下界。</p>
+        <p>报告系统性数值发现（$N = 10^9$ 完整 DP）。Scale attenuation 在六个不同除子（$d=2,3,4,5,6,7$）上全部确认，零例外；衰减强度总体上随 $d$ 增大而增强。固定绝对阈值下 attenuation 不是 quantile 假象。偶子族 surplus $E[(\Delta_2)^+]$ 从 $N=10^4$ 的 2.43 缓慢降至 $N=10^9$ 的 1.80，始终远 $> 1$。$W_2$ 是其中的 attenuation 分量，$B_2$ 提供不依赖 attenuation 的 baseline。整体 criterion surplus $E[(\Delta_{\text{spf}})^+]$ 在测试尺度上（$N \leq 10^7$）始终 $> 1.8$，通过偶子族条件密度 $d_2 \approx 0.66$ 的聚合下界路线维持。</p>
+        <p>对下反射（低 $H$ 正 drift），提出三段式解析 program：(1) 密度下界 $P(H \leq h^-) \geq \alpha > 0$；(2) 无条件 tail 控制 $E[j\cdot\mathbf{1}_{\Omega>K(N)}]/\alpha$；(3) bulk lemma $E[j \mid H \leq h^-, \Omega \leq K(N)] &lt; 1 - c_0$。该 program 避免直接估计条件 Sathe-Selberg 密度，但引入密度下界和 $\Omega$-tail 可控性两个新瓶颈。数值确认无系统性"救火队"现象：低 $H$ 时 $P(j=0) = 73.9\%$，高 $\Omega$ 救火队被 Sathe-Selberg 权重压制。</p>
+        <p>精确刻画上反射与下反射的非对称性：上反射是 $\exists$-引理（存在一个好 split），下反射在证明上表现为 $\forall$-型 family-control 问题（需控制最优 split 的期望行为）。同一 attenuation 现象驱动两个方向，但证明需要不同结构。</p>
+        <p><strong>关键词：</strong>加法复杂度，scale attenuation，weighted attenuation，下反射，三段式 program，criterion surplus</p>
+      </div>
+
+      <hr>
+
+      <h2>§1 引言</h2>
+
+      <h3>1.1 系列背景与本文定位</h3>
+      <p>Paper XXVII 建立了上反射判据：$E[(\Delta_{\text{spf}})^+ \mid H \geq h^+] > 1$ 是高 $H$ 负 drift 的充分条件，并在 $N=10^7$ 下数值验证（$E[(\Delta_{\text{spf}})^+] = 1.82 > 1$）。Paper XXVII 同时识别了两个解析化所需的输入：偶数子族的定量 comparator margin 和条件密度下界。</p>
+      <p>本文做三件事：(1) 将 Paper XXVII 的 $n/2$ scale attenuation 推广为六除子普适族；(2) 通过 weighted attenuation $W_2$ 分解，解释 criterion surplus 为何在 $N$ 增长下稳定；(3) 为下反射（低 $H$ 正 drift）建立三段式解析框架，绕过条件 Sathe-Selberg 密度问题。</p>
+      <p>本文不声称完成上反射或下反射的解析证明。</p>
+
+      <h3>1.2 本文贡献</h3>
+      <p><strong>(A)</strong> 精确恒等式 $\delta = 1 - j$（§2），全文核心代数工具。</p>
+      <p><strong>(B)</strong> 普适 scale attenuation 家族（§3）。六除子零例外 + 固定阈值确认。</p>
+      <p><strong>(C)</strong> Weighted attenuation 分解与偶子族 surplus（§4）。逐点精确恒等式 $\Delta_2 = W_2 + B_2$。偶子族的 $E[(\Delta_2)^+]$ 从 2.43（$N=10^4$）缓慢降至 1.80（$N=10^9$），始终远 $> 1$。由 $E[(\Delta_{\text{spf}})^+] \geq d_2 \cdot E[(\Delta_2)^+]$（$d_2 = P(\text{spf}=2 \mid C) \approx 0.66$），在测试尺度上偶子族单独足以维持整体 criterion surplus $> 1$。</p>
+      <p><strong>(D)</strong> 下反射的三段式 program（§5）。密度下界 + 无条件 tail + bulk lemma。无系统性救火队现象。</p>
+      <p><strong>(E)</strong> 上下反射的非对称量词结构（§6）。$\exists$-引理 vs $\forall$-型 family control。</p>
+
+      <h3>1.3 记号</h3>
+      <p>沿用系列标准记号及 Paper XXVI–XXVII 约定。$\rho_E(n)$，$M_n$，$\delta(n)$，$S(n)$，$H(n)$，$\text{spf}(n)$ 的定义同 Paper XXVII §1.3。$\Delta_{\text{spf}}(n) = [\rho_E(n-1)+1] - [\rho_E(\text{spf}(n)) + \rho_E(n/\text{spf}(n)) + 2]$。本文中条件期望 $E[F(n) \mid n \in C]$ 均指有限集 $\{n \leq N\}$ 上的经验均值。</p>
+
+      <hr>
+
+      <h2>§2 精确恒等式 δ = 1 − j</h2>
+
+      <div class="thesis-box">
+        <p><strong>命题 1.</strong> 对任意 $n \geq 2$（对素数沿用 $M_p = +\infty$ 的系列约定）：</p>
+        <p>$$S(n) = \rho_E(n-1)+1-\rho_E(n) = j(n) = \max(\rho_E(n-1)+1-M_n,\; 0)$$</p>
+        <p>从而 $\delta(n) = 1 - j(n)$。</p>
+      </div>
+
+      <div class="proof-box">
+        <p><strong>证明.</strong> 由 $\rho_E(n) = \min(\rho_E(n-1)+1, M_n)$：</p>
+        <p><em>情形 1</em>（$M_n \geq \rho_E(n-1)+1$）：$\rho_E(n) = \rho_E(n-1)+1$。$S(n) = 0$。又 $\rho_E(n-1)+1-M_n \leq 0$，故 $j(n) = \max(\rho_E(n-1)+1-M_n, 0) = 0$。✓</p>
+        <p><em>情形 2</em>（$M_n &lt; \rho_E(n-1)+1$）：$\rho_E(n) = M_n$。$S(n) = \rho_E(n-1)+1-M_n > 0$。又 $j(n) = \max(\rho_E(n-1)+1-M_n, 0) = \rho_E(n-1)+1-M_n = S(n)$。✓ ∎</p>
+      </div>
+
+      <p><strong>推论.</strong> $E[\delta \mid C] = 1 - E[j \mid C]$ 对任意条件集 $C$。上反射（$E[\delta] &lt; 0$）$\Longleftrightarrow$ $E[j] > 1$。下反射（$E[\delta] > 0$）$\Longleftrightarrow$ $E[j] &lt; 1$。</p>
+
+      <hr>
+
+      <h2>§3 普适 Scale Attenuation 家族</h2>
+
+      <h3>3.1 六除子数据</h3>
+      <p>对 $d = 2, 3, 4, 5, 6, 7$，在高 $H$（Q5）下测量 $E[H(n/d) \mid H(n-1) \in \text{Q5}, d \mid n]$：</p>
+
+      <div class="milestone-box">
+        <p><strong>数值观察 1（普适 attenuation）.</strong></p>
+      </div>
+      <table class="struct-table">
+        <thead><tr><th>除子 d</th><th>E[H(n−1)]</th><th>E[H(n/d)]</th><th>gap</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>3.872</td><td>3.787</td><td>+0.085</td></tr>
+          <tr><td>3</td><td>3.874</td><td>3.782</td><td>+0.092</td></tr>
+          <tr><td>4</td><td>3.875</td><td>3.781</td><td>+0.095</td></tr>
+          <tr><td>5</td><td>3.873</td><td>3.774</td><td>+0.099</td></tr>
+          <tr><td>6</td><td>3.877</td><td>3.778</td><td>+0.099</td></tr>
+          <tr><td>7</td><td>3.872</td><td>3.763</td><td>+0.109</td></tr>
+        </tbody>
+      </table>
+      <p><strong>六尺度全部确认 attenuation，零例外。</strong> Gap 总体上随除子 $d$ 增大而变大（从 $d=2$ 的 0.085 到 $d=7$ 的 0.109），反映 $n/d$ 与 $n$ 的 DP 距离越远，excursion 信息衰减越多。</p>
+
+      <h3>3.2 固定阈值确认</h3>
+      <p><strong>数值观察 2.</strong> 使用固定绝对阈值 $H \geq 3.84$（非 quantile），$d=2$ 的 gap 从 $N=10^4$ 的 $+0.223$ 降到 $N=10^8$ 的 $+0.070$。始终为正，与 quantile-based 结果趋势一致。Scale attenuation 不是 quantile 滑动假象。</p>
+
+      <h3>3.3 除子依赖的不等式族</h3>
+      <p>数据支持一族 band inequalities：对每个除子 $d$，</p>
+      $$E[H(n/d) \mid H(n-1) \geq h^{+},\; d \mid n,\; n \leq N] \leq h^{+} - \eta_d^{+}(N)$$
+      $$E[H(n/d) \mid H(n-1) \leq h^{-},\; d \mid n,\; n \leq N] \geq h^{-} + \eta_d^{-}(N)$$
+      <p>其中 $\eta_d$ 依赖于 $d$ 和 $N$，所有 $d$ 共享近似不动点 $h_0 \approx 3.80$（$N=10^7$）。</p>
+
+      <h3>3.4 物理解读</h3>
+      <p>$\rho_E(n/d)$ 是 DP 在 $n/d$ 处的值，在 $\rho_E(n-1)$ 之前被计算。从 $n/d$ 到 $n-1$ 经历 $n(1-1/d)$ 步演化。height excursion（$\rho_E(n-1)$ 偏高）是在这些步中积累的；$n/d$ 处的 $\rho_E$ 反映 excursion 之前的状态。$d$ 越大，$n/d$ 越远离 $n-1$，excursion 信息衰减越多。</p>
+      <div class="note-box"><strong>注记.</strong> DP 的时间顺序使 scale attenuation 成为自然预期，但时间顺序本身不构成定量证明。</div>
+
+      <hr>
+
+      <h2>§4 Weighted Attenuation W₂ 与 Criterion Surplus 的稳定性</h2>
+
+      <h3>4.1 关键对象的识别</h3>
+      <p>Paper XXVII 关注的裸 attenuation gap $H(n-1) - H(n/2)$ 随 $N$ 衰减。但对 criterion surplus 真正有贡献的是带对数权重的 attenuation。</p>
+      <p>对偶数 $n$（$\text{spf}=2$），$\rho_E(2) = 1$，精确恒等式为：</p>
+      $$\Delta_2(n) = \rho_E(n-1) - \rho_E(n/2) - 2$$
+      <p>改写为 $H$ 的语言（精确版）：</p>
+      $$\Delta_2(n) = \underbrace{(H(n-1)-H(n/2)) \cdot \ln(n/2)}_{W_2(n) \text{（weighted attenuation）}} + \underbrace{H(n-1) \cdot \ln\!\left(\frac{2(n-1)}{n}\right) - 2}_{B_2(n) \text{（baseline 项）}}$$
+      <p>对大 $n$，$\ln(2(n-1)/n) = \ln(2-2/n) \to \ln 2$，故 $B_2(n) \to H(n-1)\cdot\ln 2 - 2$。对有限 $n$，$\ln(2-2/n) &lt; \ln 2$，故逐点 $B_2(n) &lt; H(n-1)\cdot\ln 2 - 2$。定义渐近 baseline 目标 $b(h^+) = h^+\cdot\ln 2 - 2$；有限 $N$ 下应使用 $E[\ln(2-2/n) \mid C]$ 的精确条件期望（见 §4.5），而不是 $b(h^+)$ 本身作为现成下界。在测试尺度 $N \geq 10^4$ 上，$E[\ln(2-2/n) \mid C]$ 与 $\ln 2$ 的差极小（数值 $&lt; 0.001$），但这是经验观察。</p>
+
+      <div class="thesis-box">
+        <p><strong>命题 2（Weighted attenuation 分解——精确恒等式）.</strong> 对偶数合数 $n$：</p>
+        <p>$$\Delta_2(n) = W_2(n) + B_2(n)$$</p>
+        <p>这是逐点精确恒等式。取条件期望（条件集 $C$ 须限制在偶数合数上，即 $C \subseteq \{n : \text{spf}(n)=2\}$），利用 $E[(\Delta_2)^+] \geq E[\Delta_2]$（因为 $(x)^+ \geq x$），得到精确下界：</p>
+        <p>$$E[(\Delta_2)^{+} \mid C] \geq E[W_2 \mid C] + E[B_2 \mid C]$$</p>
+        <p>不需要"$\Delta_2$ 绝大多数为正"的经验假设。</p>
+      </div>
+
+      <h3>4.2 W₂ 的 N 稳定性</h3>
+      <p>以下 $W_2$ 列为逐点 $W_2(n) = (H(n-1)-H(n/2))\cdot\ln(n/2)$ 在条件集 $C_{2,N}(h^+)$ 上的经验均值（非 $E[\text{raw gap}] \times E[\ln(n/2)]$ 的乘积）。$B_2$ 列同理为逐点 $B_2(n)$ 的经验均值。</p>
+
+      <p><strong>数值观察 3.</strong> 条件集 $C = \{n \leq N : n \text{ 为偶数合数}, H(n-1) \geq 3.84\}$。</p>
+      <table class="struct-table">
+        <thead><tr><th>N</th><th>raw gap</th><th>E[ln(n/2)]</th><th>W₂</th><th>B₂</th><th>E[(Δ₂)⁺]</th></tr></thead>
+        <tbody>
+          <tr><td>10⁴</td><td>0.223</td><td>7.8</td><td>1.73</td><td>0.70</td><td>2.43</td></tr>
+          <tr><td>10⁵</td><td>0.150</td><td>10.0</td><td>1.47</td><td>0.69</td><td>2.16</td></tr>
+          <tr><td>10⁶</td><td>0.108</td><td>12.2</td><td>1.31</td><td>0.69</td><td>2.00</td></tr>
+          <tr><td>10⁷</td><td>0.085</td><td>14.5</td><td>1.22</td><td>0.68</td><td>1.90</td></tr>
+          <tr><td>10⁸</td><td>0.070</td><td>16.8</td><td>1.16</td><td>0.68</td><td>1.84</td></tr>
+          <tr><td>10⁹</td><td>0.059</td><td>19.1</td><td>1.11</td><td>0.68</td><td>1.80</td></tr>
+        </tbody>
+      </table>
+      <p>$W_2$ 缓慢衰减（1.73 → 1.11），衰减速率递减（Δ = −0.26, −0.16, −0.09, −0.06, −0.05）。观测 $E[B_2] \approx 0.68$ 稳定（略高于渐近下界目标 $b(h^+) \approx 0.66$）。</p>
+      <p><strong>分解验证：</strong> $E[W_2] + E[B_2] = E[\Delta_2] = 1.9027$，$E[(\Delta_2)^+] = 1.9049$（$N=10^7$）。$E[(\Delta_2)^+] \geq E[\Delta_2]$ 成立（差值 0.0022 来自少量 $\Delta_2 &lt; 0$ 的贡献），确认在高 $H$ 条件下 $\Delta_2$ 绝大多数为正。</p>
+
+      <h3>4.3 为什么偶子族 surplus 不会归零</h3>
+      <p>Raw gap 按大致 $C/\ln N$ 衰减。但 gap 乘以 $\ln(n/2) \approx \ln N$ 后，$W_2 \approx C\cdot\ln N / \ln N = C$——与常数量级相容。数据中 $W_2$ 的衰减递减与此一致。</p>
+      <p>Baseline 下界 $b(h^+) = h^+\cdot\ln 2 - 2 > 0$ 当 $h^+ > 2/\ln 2 \approx 2.885$ 时成立（已知 $h^+ = 3.84 \gg 2.885$）。这是一个不依赖 attenuation 的正底板，来源纯粹是算术：$\ln(n-1) - \ln(n/2) \to \ln 2$。</p>
+      <p>利用精确下界 $E[(\Delta_2)^+] \geq E[W_2] + E[B_2]$：即使 $E[W_2] \to 0$（需要 raw gap 衰减快于 $1/\ln N$，与数据矛盾），$E[B_2]$ 在测试尺度上约为 0.68（渐近下界目标 $b(h^+) = h^+\cdot\ln 2 - 2 \approx 0.66$；观测值略高于此，因条件集上 $E[H(n-1)] > h^+$），仍提供正贡献——只是不够单独超过 1。数据支持 $E[W_2]$ 不趋于 0，且可能趋向正常数（约 1 的量级），使得偶子族 $E[(\Delta_2)^+]$ 在测试尺度上稳定在 $\approx 1.8$ 附近。</p>
+      <p><strong>从偶子族到整体 criterion surplus.</strong> 由 Paper XXVII 的 aggregation 框架：</p>
+      $$E[(\Delta_{\text{spf}})^{+} \mid C_N(h^{+})] \geq d_2(C) \cdot E[(\Delta_2)^{+} \mid C_{2,N}(h^{+})]$$
+      <p>其中 $d_2(C) = P(\text{spf}(n)=2 \mid C_N(h^+))$。数据中 $d_2 \approx 0.66$。故整体 surplus $\geq 0.66 \times 1.80 \approx 1.19 > 1$（$N=10^9$）。</p>
+
+      <h3>4.4 H sub-bin 分解</h3>
+      <p><strong>数值观察 4.</strong></p>
+      <table class="struct-table">
+        <thead><tr><th>H 区间</th><th>W₂</th><th>B₂</th><th>E[(Δ₂)⁺]</th></tr></thead>
+        <tbody>
+          <tr><td>[3.84, 3.89]</td><td>1.00</td><td>0.68</td><td>1.68</td></tr>
+          <tr><td>[3.89, 3.94]</td><td>1.95</td><td>0.71</td><td>2.66</td></tr>
+          <tr><td>[3.94, 4.00]</td><td>3.10</td><td>0.74</td><td>3.84</td></tr>
+          <tr><td>[4.00, 4.05]</td><td>4.35</td><td>0.78</td><td>5.12</td></tr>
+        </tbody>
+      </table>
+      <p>$W_2$ 在测试的四个 $H$ sub-bin 上单调递增。$H$ 越高，weighted attenuation 越强，criterion surplus 越大。</p>
+
+      <h3>4.5 上反射的解析目标</h3>
+      <p><strong>主目标.</strong> 证明存在 $h^+ > 0$, $c > 0$ 使得对充分大的 $N$：</p>
+      $$E[(\Delta_{\text{spf}})^{+} \mid C_N(h^{+})] > 1 + c.$$
+      <p><strong>Even-dominance sufficient route.</strong> 定义 $d_2(C) = P(\text{spf}(n)=2 \mid C_N(h^+))$。由</p>
+      $$E[(\Delta_{\text{spf}})^{+} \mid C_N(h^{+})] \geq d_2(C) \cdot E[(\Delta_2)^{+} \mid C_{2,N}(h^{+})]$$
+      <p>和命题 2 的精确下界 $E[(\Delta_2)^+] \geq E[W_2] + E[B_2]$：</p>
+      <ul>
+        <li>$E[B_2 \mid C] \geq h^+ \cdot E[\ln(2-2/n) \mid C] - 2$（精确，由 $H(n-1) \geq h^+$ 逐点得到）。对大 $N$，$E[\ln(2-2/n) \mid C] \to \ln 2$，故 $E[B_2]$ 渐近趋向 $b(h^+) = h^+\cdot\ln 2 - 2 \approx 0.66$。测试尺度上观测到 $E[B_2] \approx 0.68$，略高于 $b(h^+)$，因为条件集上 $E[H(n-1)] \approx 3.87 > h^+ = 3.84$。</li>
+        <li>需证：$E[W_2(N; h^+)] \geq W_0 > 0$ 对充分大的 $N$。</li>
+        <li>需证：$d_2(C) \geq d_0 > 0$（偶数条件密度有正下界）。</li>
+        <li>合并：$d_0 \cdot (W_0 + b(h^+)) > 1$（数值中 $d_2 \approx 0.66$，$W_2 + B_2 \approx 1.80$，乘积 $\approx 1.19 > 1$，$N=10^9$）。</li>
+      </ul>
+
+      <hr>
+
+      <h2>§5 下反射：数值证据与三段式解析 Program</h2>
+
+      <h3>5.1 跳跃统计</h3>
+      <p><strong>数值观察 5.</strong></p>
+      <table class="struct-table">
+        <thead><tr><th>H bin</th><th>P(j=0)</th><th>E[j]</th><th>E[δ]</th></tr></thead>
+        <tbody>
+          <tr><td>Q1 (low)</td><td>73.9%</td><td>0.30</td><td>+0.70</td></tr>
+          <tr><td>Q3</td><td>33.2%</td><td>0.94</td><td>+0.06</td></tr>
+          <tr><td>Q5 (high)</td><td>5.7%</td><td>2.16</td><td>−1.16</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box"><strong>注记.</strong> §5.1 使用 $H$ quintile 分桶（参考性总览）；§5.2–§5.3 使用固定绝对阈值 $H \leq 3.74$。两者的 $E[j]$ 数值不可直接比较（Q1 的 0.30 vs 固定阈值的 0.17 at $N=10^9$），因为覆盖的 $n$ 集合不同。</div>
+
+      <h3>5.2 无系统性救火队现象</h3>
+      <p><strong>数值观察 6.</strong> 在低 $H$（$H \leq 3.74$）的跳跃合数（$j\geq 1$）中：</p>
+      <ul>
+        <li>最优分裂（达到 $M_n$ 的因子分解 $n=a\cdot b$）不是 spf 分裂的占 73.8%，但赢家极度分散（最频繁的小因子 4 只占 13.9%）。</li>
+        <li>$j=1$ 占 87.3%，几乎无大跳跃。</li>
+        <li>最优分裂的不平衡度 $\min(a,b)/\max(a,b)$ 中位数为 0.0001。</li>
+      </ul>
+
+      <p><strong>数值观察 7（高 Ω 救火队的 Sathe-Selberg 压制）.</strong> $P(j\geq 1 \mid H \leq 3.74, \Omega=k)$：</p>
+      <table class="struct-table">
+        <thead><tr><th>Ω</th><th>P(j≥1)</th><th>占低 H 合数密度</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>6.7%</td><td>28.8%</td></tr>
+          <tr><td>4</td><td>31.8%</td><td>20.9%</td></tr>
+          <tr><td>8</td><td>80.9%</td><td>0.9%</td></tr>
+          <tr><td>12</td><td>98.1%</td><td>0.04%</td></tr>
+        </tbody>
+      </table>
+      <p>高 $\Omega$ 数即使在低 $H$ 也几乎必跳，但 Sathe-Selberg 权重使其密度极小。</p>
+
+      <h3>5.3 三段式 program</h3>
+      <p><strong>目标.</strong> $E[j \mid \text{composite}, H \leq h^-] &lt; 1 - c^-$，即 $E[\delta \mid H \leq h^-] > c^- > 0$。</p>
+
+      <p><strong>Step 1：密度下界.</strong> $\alpha(N) = P(H(n-1) \leq h^- \mid \text{composite}, n \leq N) \geq \alpha_0 > 0$。</p>
+
+      <p><strong>数值观察 8.</strong></p>
+      <table class="struct-table">
+        <thead><tr><th>N</th><th>P(H ≤ 3.74)</th></tr></thead>
+        <tbody>
+          <tr><td>10⁵</td><td>0.425</td></tr>
+          <tr><td>10⁶</td><td>0.288</td></tr>
+          <tr><td>10⁷</td><td>0.181</td></tr>
+          <tr><td>10⁸</td><td>0.106</td></tr>
+          <tr><td>10⁹</td><td>0.064</td></tr>
+        </tbody>
+      </table>
+      <p>$\alpha$ 在下降（因为 $h_0(N)$ 在上升），但 $h^- = 3.74$ 在 $h_0^\infty \approx 3.83$ 以下约 0.09。$\alpha > 0$ 不是一个轻量输入：即使 height 分布中心稳定在 $h_0^\infty$ 附近，如果分布的方差随 $N$ 塌缩，固定阈值 3.74 的质量仍可能消失。因此 Step 1 是下反射整条路线的核心未解决定理之一，需要 height process 的稳态理论（Paper XXI 的 Lindley 同构可能提供接口）。</p>
+
+      <p><strong>Step 2：无条件 tail 控制.</strong> 不直接估计条件 Sathe-Selberg 密度。由条件期望定义和 $\mathbf{1}_{H\leq h^-} \leq 1$：</p>
+      $$E[j \cdot \mathbf{1}_{\Omega > K} \mid H \leq h^{-}] = \frac{E[j \cdot \mathbf{1}_{\Omega > K} \cdot \mathbf{1}_{H \leq h^{-}}]}{P(H \leq h^{-})} \leq \frac{E[j \cdot \mathbf{1}_{\Omega > K}]}{\alpha}$$
+
+      <div class="note-box"><strong>渐近注记：</strong> 由于 $\Omega(n)$ 的 normal order 为 $\log\log n$，对任意固定 $K$，$P(\Omega > K) \to 1$ as $N \to \infty$。因此渐近版本需要 $K = K(N) \to \infty$ 且增长速率足够快，使得 $E[j\cdot\mathbf{1}_{\Omega>K(N)}] / \alpha(N) \to 0$。这要求无条件 tail $E[j\cdot\mathbf{1}_{\Omega>K}]$ 的衰减速率（关于 $K$）快于 $\alpha(N)$ 的衰减速率——一个非平凡的解析输入。以下有限 $N$ 数据仅作为 finite-window 诊断。</div>
+
+      <p><strong>数值观察 9（$N=10^9$，固定 $K$）.</strong></p>
+      <table class="struct-table">
+        <thead><tr><th>K</th><th>E[j·1_{Ω>K}] (unconditional)</th><th>bound / α</th></tr></thead>
+        <tbody>
+          <tr><td>8</td><td>0.081</td><td>1.267</td></tr>
+          <tr><td>9</td><td>0.043</td><td>0.671</td></tr>
+          <tr><td>10</td><td>0.022</td><td>0.348</td></tr>
+        </tbody>
+      </table>
+      <p>$K = 10$ 时 tail bound $\approx 0.35$（$N=10^9$）。</p>
+
+      <p><strong>Step 3：Bulk lemma.</strong> 需证（渐近版本需要 $K = K(N) \to \infty$）：</p>
+      $$E[j \mid H \leq h^{-},\; \Omega \leq K(N)] < 1 - c_0$$
+      <p>由于 $K(N) \to \infty$，bulk 中的 split family size 随 $N$ 增长，控制难度高于固定 $K$ 的版本。</p>
+      <p>由 $E[j \mid H \leq h^-] = E[j\cdot\mathbf{1}_{\Omega\leq K} \mid H \leq h^-] + E[j\cdot\mathbf{1}_{\Omega>K} \mid H \leq h^-]$，第二项已由 Step 2 控制。</p>
+      <p>注意：$E[j\cdot\mathbf{1}_{\Omega\leq K} \mid H \leq h^-] = P(\Omega\leq K \mid H \leq h^-) \cdot E[j \mid H \leq h^-, \Omega\leq K]$。</p>
+      <p><strong>经验验证（非证明的一部分）：</strong> 数据中 $E[j \mid H \leq 3.74] = 0.17$（$N=10^9$）。由 $P(\Omega\leq 9 \mid H \leq h^-) \approx 0.99$，$E[j \mid H \leq h^-, \Omega\leq 9] \leq 0.17/0.99 \leq 0.18$。远 $&lt; 1$。</p>
+      <p><strong>解析路线：</strong> bulk lemma 的证明需要独立于经验均值，通过 scale attenuation 的对称面建立：低 $H$ + 低 $\Omega$ 时 $M_n$ 普遍高于 additive（§5.5(iii)）。</p>
+
+      <h3>5.4 三段式的优势与代价</h3>
+      <p>三段式避免了直接估计 $P(\Omega > K \mid H \leq h^-)$（条件 Sathe-Selberg），但代价是引入两个新的独立瓶颈：$\alpha(N)$ 的正下界（Step 1），以及 $j$-weighted 无条件 $\Omega$-tail 在 $K = K(N) \to \infty$ 下的可控性（Step 2）。这仍然是一个有价值的重定位——把条件密度问题转化为两个更容易分别攻击的输入——但不能写成"问题已经绕过"。</p>
+
+      <h3>5.5 下反射的解析目标</h3>
+      <p><strong>(i) 密度下界 $\alpha > 0$：</strong> 需要 height process 的稳态理论，并排除方差塌缩。这是下反射路线的核心未解决输入。Paper XXI 的 Lindley 同构可能提供接口。</p>
+      <p><strong>(ii) 无条件 tail（$K = K(N) \to \infty$）：</strong> 需要证明 $E[j\cdot\mathbf{1}_{\Omega>K(N)}] / \alpha(N) \to 0$，其中 $K(N) \to \infty$ 足够慢。标准 Sathe-Selberg 权重控制 $P(\Omega > K)$，但 $j$-weighting 增加了难度。</p>
+      <p><strong>(iii) Bulk lemma（$K = K(N) \to \infty$）：</strong> $E[j \mid H \leq h^-, \Omega \leq K(N)] &lt; 1 - c_0$。由于 $K(N) \to \infty$，bulk 中的 split family size 随 $N$ 增长，控制难度高于固定 $K$。一个强的 sufficient route 是：低 $H$ + 低 $\Omega$ 时 $M_n$ 普遍高于 additive（所有可竞争 split 的成本超过 +1 路径）。这可由 scale attenuation 的对称面归约：当 parent 偏低时，children 不跟（接近均值），$M_n > \text{additive}$。</p>
+
+      <hr>
+
+      <h2>§6 上反射与下反射的非对称量词结构</h2>
+
+      <h3>6.1 同一机制，不同引理</h3>
+      <p>Scale attenuation 同时驱动两个方向：</p>
+      <ul>
+        <li>高 $H$ → children 不跟 parent 偏高 → 存在好 split（spf）→ jump → 负 drift。</li>
+        <li>低 $H$ → children 不跟 parent 偏低 → 所有 split 偏贵 → no jump → 正 drift。</li>
+      </ul>
+      <p><strong>上反射（$\exists$-引理）.</strong> 只需存在一个有效 comparator（spf）使得 $E[(\Delta_{\text{spf}})^+] > 1$。单一 witness 的下界。Paper XXVII 已用 spf comparator 建立此路线。</p>
+      <p><strong>下反射（$\forall$-引理）.</strong> 目标量是 $E[j \mid H \leq h^-] &lt; 1$。由于 $j$ 由最优 split 决定，证明上表现为 best-split family 的控制问题：一个强而方便的 sufficient route 是 bulk 中所有可竞争 split 都不够好，稀薄 tail 另行控制。三段式通过 $\Omega$ 截断将这种 family control 分解为"有限 bulk（少分裂选项，全部偏贵）+ 稀薄 tail（高 $\Omega$，多选项但稀疏）"。</p>
+
+      <h3>6.2 Paper XXVII–XXVIII 的分工</h3>
+      <table class="struct-table">
+        <thead><tr><th>结果</th><th>工具</th><th>Paper</th></tr></thead>
+        <tbody>
+          <tr><td>上反射判据 E[(Δ_spf)⁺] &gt; 1</td><td>spf comparator (∃-引理)</td><td>XXVII</td></tr>
+          <tr><td>普适 attenuation 家族</td><td>六除子 + 固定阈值</td><td><strong>XXVIII</strong></td></tr>
+          <tr><td>W₂ 分解 + surplus 稳定性</td><td>weighted attenuation</td><td><strong>XXVIII</strong></td></tr>
+          <tr><td>下反射三段式 program</td><td>密度下界 + 无条件 tail + bulk</td><td><strong>XXVIII</strong></td></tr>
+          <tr><td>上反射解析化</td><td>W₂ 渐近行为 + baseline</td><td>开放</td></tr>
+          <tr><td>下反射解析化</td><td>α &gt; 0 + K(N) tail + bulk lemma</td><td>开放</td></tr>
+          <tr><td>双边反射 → pred gap &gt; τ_k</td><td>occupancy + dyadic 控制</td><td>后续</td></tr>
+        </tbody>
+      </table>
+
+      <hr>
+
+      <h2>§7 讨论</h2>
+
+      <h3>7.1 Weighted attenuation 的物理意义</h3>
+      <p>$W_2 = (H(n-1)-H(n/2))\cdot\ln(n/2)$ 度量的是"height excursion 在 $n/2$ 到 $n-1$ 的 DP 演化中的累积效应"。raw gap 随 $N$ 衰减（因为 $H(n/2)$ 向 $h_0$ 靠拢），但 DP 步数同时增长（$\ln(n/2)$ 增大），两者相乘后 $W_2$ 与常数量级相容。这类似散逸系统中"衰减速率 × 时间尺度"的平衡，但渐近行为尚需解析确认。</p>
+
+      <h3>7.2 与 Chebyshev 界的远期联系</h3>
+      <p>Paper XXVI 建立了 $\rho_E(N) = \pi(N) + S_{\text{comp}}(N)$。如果普适 scale attenuation 最终能推广为对 $S_{\text{comp}}$ 的量级控制（$S_{\text{comp}} = -\Theta(N/\ln N)$），Chebyshev 界 $\pi(N) = \Theta(N/\ln N)$ 将是推论。本文的 $W_2$ 分解是对这个远期目标的一个初步支撑，但跨度仍然很大。</p>
+
+      <h3>7.3 开放问题</h3>
+      <p><strong>(1)</strong> $W_2$ 的渐近行为。数据与正 plateau 相容，但尚不能排除更慢的衰减。解析证明需要 raw gap 的精确衰减速率。</p>
+      <p><strong>(2)</strong> 密度下界 $\alpha > 0$。height 分布的稳态理论，排除方差塌缩。下反射路线的核心瓶颈。</p>
+      <p><strong>(3)</strong> $\Omega$-tail 在 $K(N) \to \infty$ 下的可控性。渐近版三段式需要 $K$ 随 $N$ 增长，使得无条件 tail 衰减快于 $\alpha(N)$ 衰减。</p>
+      <p><strong>(4)</strong> Bulk lemma（$K(N) \to \infty$）。split family size 随 $N$ 增长时的统一控制。</p>
+      <p><strong>(5)</strong> 从双边反射到 pred gap $> \tau_k$。occupancy 控制 + dyadic 尺度平衡。</p>
+
+      <h3>7.4 致谢</h3>
+      <p>ChatGPT 5.4 Pro 识别了 weighted attenuation $W_2$ 为正确的 surplus 对象（§4），提出了三段式下反射框架绕过条件 Sathe-Selberg（§5），以及 $\exists$ vs $\forall$ 的量词精确化（§6）。Gemini 证明了 gap $\propto 1/\ln N$ 乘以 $\ln(n/p)$ 后给出常数级贡献（§4.3），并指出条件 Sathe-Selberg 的测度陷阱（§5.4）。Grok 保证了与前 27 篇的一致性。Claude 编写了全部数值计算脚本并起草了 working notes v1–v3。最终文本由作者独立完成，所有数学判断由作者负责。</p>
+
+      <hr>
+
+      <h2>§8 数据来源与可复现性</h2>
+      <table class="struct-table">
+        <thead><tr><th>脚本</th><th>测量</th><th>§引用</th></tr></thead>
+        <tbody>
+          <tr><td>p28_block123.py</td><td>六除子 attenuation + 下反射机制 + N 稳定性</td><td>§3, §5.1</td></tr>
+          <tr><td>p28_block456.py</td><td>Criterion surplus N 稳定性 + 固定阈值 + 低 H winning split</td><td>§3.2, §4.2, §5.2</td></tr>
+          <tr><td>p28_block78.py</td><td>W₂ + 密度下界 + tail bound</td><td>§4, §5.3</td></tr>
+        </tbody>
+      </table>
+      <p>所有脚本 sanity check 通过：$\rho_E(10^7) = 58$, $\rho_E(10^8) = 66$, $\rho_E(10^9) = 74$。</p>
+
+      <hr>
+
+      <h2>References</h2>
+      <ol>
+        <li>ZFCρ Papers I–XXVII. H. Qin. Paper XXVI DOI: <a href="https://doi.org/10.5281/zenodo.19059834" target="_blank" rel="noopener">10.5281/zenodo.19059834</a>. Paper XXVII DOI: <a href="https://doi.org/10.5281/zenodo.19062684" target="_blank" rel="noopener">10.5281/zenodo.19062684</a>.</li>
+        <li>J. Arias de Reyna. Complexity of natural numbers and arithmetic compact coding. Preprint.</li>
+        <li>K. Cordwell, S. Epstein, A. Hemmady, S. J. Miller, E. Steiner (2018). On the number of 1's needed to represent n. <em>J. Number Theory</em>, 189:17–34.</li>
+        <li>H. Altman (2014). Integer complexity, addition chains, and well-ordering. PhD thesis, Rutgers University.</li>
+        <li>S. P. Meyn, R. L. Tweedie (1993). <em>Markov chains and stochastic stability</em>. Springer-Verlag, London.</li>
+      </ol>
+</div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho28.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho27.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>合数漂移的上反射判据与数值验证</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho29.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>D(N) 与 Dyadic Gap 的概念审计、Height 分布的尺度重构与 Pred Gap 的离散集中</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《普适 Scale Attenuation、Weighted Attenuation 分解与下反射的三段式 Program》 (Universal Scale Attenuation, Weighted Attenuation Decomposition, and a Three-Step Framework for Lower Reflection). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19078654</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19078654" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho28.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho28.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

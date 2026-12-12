@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>插入恒等式、方差分裂与猜想 H&#x27; 的接力引擎 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .thesis-box p + p { margin-top: 0.5rem; }
+    .math-formula { font-family: 'Courier New', Courier, monospace; font-size: 0.92rem; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; line-height: 1.7; }
+    .appendix-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: #2c2c8c; text-transform: uppercase; margin-top: 2.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ol li { margin-bottom: 0.3rem; }
+    .struct-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+    .struct-table th, .struct-table td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
+    .struct-table th { background: #f0f0f0; font-weight: 600; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .key-line { background: #f8f8ff; border-left: 3px solid #888; padding: 0.7rem 1rem; margin: 1.2rem 0; font-style: italic; border-radius: 0 4px 4px 0; }
+    .abstract-box { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 5px; padding: 1.1rem 1.3rem; margin-bottom: 1.8rem; }
+    .abstract-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
+    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
+    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文建立论文 15 所识别的合数折扣背后的代数与解析引擎。三个结构性结果被无条件证明。第一，精确插入恒等式：对任何合数 n = pm（p = P⁻(n)），SPF 增益分解为 G_spf(n) = j(m) + K_p(m)，其中 j(m) = max(G(m), 0) 为上层跳跃…">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="插入恒等式、方差分裂与猜想 H&#x27; 的接力引擎">
+  <meta property="og:description" content="本文建立论文 15 所识别的合数折扣背后的代数与解析引擎。三个结构性结果被无条件证明。第一，精确插入恒等式：对任何合数 n = pm（p = P⁻(n)），SPF 增益分解为 G_spf(n) = j(m) + K_p(m)，其中 j(m) = max(G(m), 0) 为上层跳跃…">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho16.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho16.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho16.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho16.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho16.html">
+  <meta name="citation_title" content="插入恒等式、方差分裂与猜想 H&#x27; 的接力引擎">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-14">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19013602">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/19013603/files/The%20Insertion%20Identity%2C%20Variance%20Splitting%2C%20and%20the%20Relay%20Engine%20of%20Conjecture%20H%27.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho16.html">
+  <meta name="citation_keywords" content="integer complexity; ρ-arithmetic; ZFCρ; insertion identity; variance splitting; relay mechanism; compositeness discount; bridge term; Chebyshev bound; Sathe-Selberg formula; AI-assisted mathematics; parallel exploration protocol; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "插入恒等式、方差分裂与猜想 H' 的接力引擎",
+    "description": "本文建立论文 15 所识别的合数折扣背后的代数与解析引擎。三个结构性结果被无条件证明。第一，精确插入恒等式：对任何合数 n = pm（p = P⁻(n)），SPF 增益分解为 G_spf(n) = j(m) + K_p(m)，其中 j(m) = max(G(m), 0) 为上层跳跃…",
+    "abstract": "本文建立论文 15 所识别的合数折扣背后的代数与解析引擎。三个结构性结果被无条件证明。第一，精确插入恒等式：对任何合数 n = pm（p = P⁻(n)），SPF 增益分解为 G_spf(n) = j(m) + K_p(m)，其中 j(m) = max(G(m), 0) 为上层跳跃，K_p(m) = ρ_E(pm−1) − ρ_E(m−1) − ρ_E(p) − 2 为桥接项。这给出精确递推 μ_{k+1}(x) = E_{I_k}[j(m)] + E_{I_k}[K_p(m)]，将无界均值增益猜想归约为两个子问题。第二，方差分裂分解：令 G_spf = A + B + 1，A(n) = ρ_E(n−1) − ρ_E(n) ≥ −1，B(n) = ρ_E(n) − ρ_E(P⁻(n)) − ρ_E(n/P⁻(n)) − 2 ≤ 0；当 v_{P⁻(n)}(n) = 1 时 B ∈ [−2(k−1), 0]（无条件）。第三，桥接项恒等式：K_p(m) = A(pm) + B(pm) − A(m)（无条件）。在数值假设 A-tail 和 B-bound 下，Var(G_spf | Ω = k) = O_k(1)。数值上（N = 10⁷）：E[G_spf | Ω = k] 以斜率 ≈ 0.26（R² = 0.995）线性增长，Var ∈ [1.21, 1.83]，插入偏差 ≈ +0.31。有限窗口递推在 Lemma I+II 下成立。Bridge Corollary：若 Σ(δ_{j,∞} − C_1 − C_2(j)) → +∞，则 μ_spf,∞(k) → ∞，完成通向 A' 的桥梁。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-14",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho16.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho16.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "ρ-arithmetic",
+      "ZFCρ",
+      "insertion identity",
+      "variance splitting",
+      "relay mechanism",
+      "compositeness discount",
+      "bridge term",
+      "Chebyshev bound",
+      "Sathe-Selberg formula",
+      "AI-assisted mathematics",
+      "parallel exploration protocol",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "ρ-arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "insertion identity"
+      },
+      {
+        "@type": "Thing",
+        "name": "variance splitting"
+      },
+      {
+        "@type": "Thing",
+        "name": "relay mechanism"
+      },
+      {
+        "@type": "Thing",
+        "name": "compositeness discount"
+      },
+      {
+        "@type": "Thing",
+        "name": "bridge term"
+      },
+      {
+        "@type": "Thing",
+        "name": "Chebyshev bound"
+      },
+      {
+        "@type": "Thing",
+        "name": "Sathe-Selberg formula"
+      },
+      {
+        "@type": "Thing",
+        "name": "AI-assisted mathematics"
+      },
+      {
+        "@type": "Thing",
+        "name": "parallel exploration protocol"
+      }
+    ],
+    "alternativeHeadline": "The Insertion Identity, Variance Splitting, and the Relay Engine of Conjecture H'",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19013602"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19013603"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19013602",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/19013603/files/The%20Insertion%20Identity%2C%20Variance%20Splitting%2C%20and%20the%20Relay%20Engine%20of%20Conjecture%20H%27.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "插入恒等式、方差分裂与猜想 H' 的接力引擎",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho16.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho16.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>插入恒等式、方差分裂与猜想 H&#x27; 的接力引擎</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">The Insertion Identity, Variance Splitting, and the Relay Engine of Conjecture H&#x27;</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19013602" target="_blank" rel="noopener">10.5281/zenodo.19013602</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho16.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p>本文建立论文 15 所识别的合数折扣背后的代数与解析引擎。三个结构性结果被无条件证明。第一，精确插入恒等式：对任何合数 n = pm（p = P⁻(n)），SPF 增益分解为 G_spf(n) = j(m) + K_p(m)，其中 j(m) = max(G(m), 0) 为上层跳跃，K_p(m) = ρ_E(pm−1) − ρ_E(m−1) − ρ_E(p) − 2 为桥接项。这给出精确递推 μ_{k+1}(x) = E_{I_k}[j(m)] + E_{I_k}[K_p(m)]，将无界均值增益猜想归约为两个子问题。第二，方差分裂分解：令 G_spf = A + B + 1，A(n) = ρ_E(n−1) − ρ_E(n) ≥ −1，B(n) = ρ_E(n) − ρ_E(P⁻(n)) − ρ_E(n/P⁻(n)) − 2 ≤ 0；当 v_{P⁻(n)}(n) = 1 时 B ∈ [−2(k−1), 0]（无条件）。第三，桥接项恒等式：K_p(m) = A(pm) + B(pm) − A(m)（无条件）。在数值假设 A-tail 和 B-bound 下，Var(G_spf | Ω = k) = O_k(1)。数值上（N = 10⁷）：E[G_spf | Ω = k] 以斜率 ≈ 0.26（R² = 0.995）线性增长，Var ∈ [1.21, 1.83]，插入偏差 ≈ +0.31。有限窗口递推在 Lemma I+II 下成立。Bridge Corollary：若 Σ(δ_{j,∞} − C_1 − C_2(j)) → +∞，则 μ_spf,∞(k) → ∞，完成通向 A' 的桥梁。</p>
+    <p><strong>关键词：</strong>整数复杂度，ρ-算术，插入恒等式，方差分裂，接力机制，合数折扣，桥接项，Chebyshev 界</p>
+  </div>
+
+  <div class="paper-body">
+
+  <h2>§1. 引言</h2>
+  <h3>§1.1 背景</h3>
+  <p>论文 15（DOI: 10.5281/zenodo.19007312）建立了在三个假设下证明 D(N) → 1 的架构：(A) p_k(N) 的单调逐点收敛，(A') p_∞(k) → 1，(B) Sathe-Selberg。本文构建封闭假设 A 和 A' 所需的代数与解析机制。</p>
+  <p>关键进展：论文 15 §6.4 定性识别的接力机制可精确代数化为插入恒等式；Chebyshev 应用所需的方差控制来自利用 ρ_E DP 定义内禀单侧界的分裂引理。</p>
+
+  <h3>§1.2 主要结果</h3>
+
+  <div class="thesis-box">
+    <p><strong>Theorem 1（精确插入恒等式）。</strong>对任何合数 n ≥ 4，设 P⁻(n) = p，m = n/p，</p>
+    <div class="math-formula">G_spf(n) = j(m) + K_p(m)</div>
+    <p>其中 j(m) = max(G(m), 0)，K_p(m) = ρ_E(pm−1) − ρ_E(m−1) − ρ_E(p) − 2。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>Theorem 2（方差分裂）。</strong>G_spf(n) = A(n) + B(n) + 1。(a) A ≥ −1；(b) B ≤ 0；(c) v = 1 时 B ∈ [−2(k−1), 0]（无条件），v ≥ 2 时分离为 B-bound；(d) 条件于 A-tail + B-bound，Var(G_spf | Ω = k) = O_k(1)。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>Theorem 3（桥接项恒等式）。</strong>K_p(m) = A(pm) + B(pm) − A(m)（无条件代数恒等式）。E_{I_k}[K_p] ≥ −C_2(k) 为数值观测/开放输入（Lemma II）。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>Theorem 4（双参数壳均值恒等式）。</strong></p>
+    <div class="math-formula">E_{I_k(x)}[G_spf(m)] = Σ_p Φ_k(x/p, p)·μ_k(x/p, p) / Σ_p Φ_k(x/p, p)</div>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>Theorem 5（有限窗口递推）。</strong>在 Lemma I + II 下，</p>
+    <div class="math-formula">μ_{k+1}(x) ≥ μ_k(x) + δ_k(x) − C_1 − C_2(k)</div>
+    <p>Bridge Corollary：在均匀 Lemma I+II 下，若 Σ(δ_{j,∞} − C_1 − C_2(j)) → +∞，则 μ_spf,∞(k) → ∞。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>Theorem 6（玩具模型）。</strong>有限素数字母表下，P⁻ 单调性蕴含 E^ins[G_spf] ≥ E^amb[G_spf]（Chebyshev 重排）。</p>
+  </div>
+
+  <div class="note-box">
+    <p><strong>数值结果 7（N = 10⁷）。</strong>E[G_spf | Ω = k]：斜率 0.26，R² = 0.995。Var ∈ [1.21, 1.83]，无趋势。插入偏差 +0.31。接力机制定量确认。</p>
+  </div>
+
+  <div class="note-box">
+    <p><strong>数值观测 8。</strong>E_{I_k}[K_p] ≈ −0.7（p = 2 主导 88%）。E[K_p] > 0 <strong>不成立</strong>。</p>
+  </div>
+
+  <h2>§2. 精确插入恒等式</h2>
+  <h3>§2.1 证明</h3>
+  <p>G_spf(n) = ρ_E(pm−1) − ρ_E(p) − ρ_E(m) − 1。由 ρ_E(m) = ρ_E(m−1) + 1 − j(m) 代入即得 G_spf(n) = K_p(m) + j(m)。□</p>
+  <p><strong>注记。</strong>m 为素数时 j(m) = 0，一致。验证：N = 10⁷，k = 3 至 18 精确成立。</p>
+
+  <h3>§2.2 插入递推</h3>
+  <p>(m, p) ↦ pm 给出到 {n ≤ x : Ω(n) = k+1, n 合数} 的双射。精确递推：μ_{k+1}(x) = E_{I_k}[j(m)] + E_{I_k}[K_p(m)]。</p>
+
+  <h3>§2.3 接力机制的形式化</h3>
+  <p>第 (k+1) 层均值增益继承第 k 层跳跃尺寸（经 j(m)），被桥接代价 K_p(m) 增减。</p>
+
+  <h2>§3. 方差分裂引理</h2>
+  <h3>§3.1 A/B 分解与证明</h3>
+  <p>(a) ρ_E(n) ≤ ρ_E(n−1) + 1 → A ≥ −1。(b) ρ_E(n) ≤ ρ_E(P⁻) + ρ_E(n/P⁻) + 2 → B ≤ 0。(c) B(n) = r(n) − r(n/p) + ε_p − 2。v = 1 时 ε_p = 0：B ∈ [−2(k−1), 0]（无条件）；v ≥ 2 时可用下界随 p 恶化，分离为 B-bound。(d) 条件于 A-tail + B-bound，Var = O_k(1)。□</p>
+  <p><strong>直接分析失败的原因。</strong>Var(X) ≈ 20.6，Var(Z) ≈ 23.1，Cov(X,Z) ≈ 19.85——巨额对消源于共享因子 ρ_E(n)。A/B 分解代数移除此共同因子，揭示真实方差由 O(1) 余项控制。</p>
+
+  <h3>§3.2 数值验证</h3>
+  <p>N = 10⁷：Var ∈ [1.21, 1.83]，无增长趋势。k=4，N=10⁶：Var(A) ≈ 0.81，Var(B) ≈ 0.54，Cov(A,B) ≈ −0.05。</p>
+
+  <h2>§4. 桥接项</h2>
+  <h3>§4.1 代数恒等式</h3>
+  <p>K_p(m) = A(pm) + B(pm) − A(m)。证明由直接展开得到。□</p>
+
+  <h3>§4.2 桥接下界状态</h3>
+  <p>代数恒等式无条件成立。单侧界约束 K_p 的值域但不给均值下界——有界方差、非正随机变量仍可有任意负均值。桥接下界 E_{I_k}[K_p] ≥ −C_2(k)（C_2 ≈ 1，N = 10⁷）为数值观测，是 Theorem 5 的开放输入（Lemma II）。</p>
+
+  <h3>§4.3 数值</h3>
+  <p>E_{I_k}[K_p]：−0.19（k=3）至 −0.97（k=18），趋 −0.7。p = 2 权重从 43% 升至 88%。E[K_2] ≈ −0.65，E[K_3] ≈ +0.30，E[K_5] ≈ +0.50。<strong>E[K_p] &gt; 0 不成立。</strong></p>
+
+  <h2>§5. 插入测度及其偏差</h2>
+  <h3>§5.1 Radon-Nikodym 公式</h3>
+  <p>dν^ins/dν^amb = w_x(m)/w̄_{k,x}。E^ins[H] − E^amb[H] = Cov(H, w_x)/E[w_x]。Lemma I 等价于 Cov(G_spf, w_x) ≥ −C_1 · E[w_x]。RN 导数不一致有界（可为 0 或远大于 1）。</p>
+
+  <h3>§5.2 双参数壳均值恒等式</h3>
+  <p>Theorem 4 将插入偏差归约为 μ_k(x/p, p) 在各素数 p 上的加权平均，权重 ω_{k,x}(p) = Φ_k(x/p,p)/N_{k+1}(x)。</p>
+
+  <h3>§5.3 协方差分解</h3>
+  <p>Cov(G, w_x) = Cov(G, π(P⁻)) + Cov(G, r_x)。k ≥ 4 时第一项正；k = 3 时第一项负但尺寸截断项过补偿，总体为正。</p>
+
+  <h3>§5.4 被排除路线：P⁻ 单调性</h3>
+  <p>P⁻ 单调性在 k = 3 不成立。壳均值在 p = 3, 5 后下降。尺寸截断是本质性的。</p>
+
+  <h3>§5.5 数值</h3>
+  <p>j-偏差（E^ins[j] − E^amb[j]）：+0.302 至 +0.421，均值 ≈ +0.31（稳定）。G_spf-偏差 +0.03 至 +0.10（N = 10⁶，全正）。</p>
+
+  <h2>§6. 玩具模型</h2>
+  <p>有限素数字母表下，w_i = i（递增），h_i（P⁻ 单调）→ Chebyshev 重排 → E^ins ≥ E^amb。□ 无限制情形需处理尺寸截断（§5.4 示不可省略）。</p>
+
+  <h2>§7. 条件增长准则</h2>
+  <h3>§7.1 Theorem 5 与 Bridge Corollary</h3>
+  <p>在 Lemma I（E_{I_k}[G_spf] ≥ μ_k − C_1）和 Lemma II（E_{I_k}[K_p] ≥ −C_2(k)）下：</p>
+  <div class="math-formula">μ_{k+1}(x) ≥ μ_k(x) + δ_k(x) − C_1 − C_2(k)</div>
+  <p>证明：j(m) ≥ G_spf(m) + max(−G_spf,0) → E[j] ≥ E[G_spf] + δ_k ≥ (μ_k − C_1) + δ_k。代入 Lemma II 即得。□</p>
+  <p>Bridge Corollary：在均匀 Lemma I+II 下，μ_spf,∞(k+1) ≥ μ_spf,∞(k) + δ_{k,∞} − C_1 − C_2(k)。若 Σ(δ_{j,∞} − C_1 − C_2(j)) → +∞，则 μ_spf,∞(k) → ∞。</p>
+
+  <h3>§7.2–§7.3 增长机制</h3>
+  <p>截断增益 δ_k（δ_3 ≈ 0.45，δ_5 ≈ 0.35，δ_{10} ≈ 0.20），插入偏差（+0.31），桥接拖拽（≈ −0.7）。净 s_k = μ_{k+1} − μ_k ≈ 0.26，在 k = 2 至 20 稳定。</p>
+
+  <h2>§8. N = 10⁷ 数值证据</h2>
+  <table class="struct-table">
+    <thead>
+      <tr><th>k</th><th>E[G_spf | Ω=k]</th><th>Var</th><th>p_k(N)</th><th>E[j(m)]</th><th>E[K_p]</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2</td><td>−0.47</td><td>1.21</td><td>0.229</td><td>0.30</td><td>−0.23</td></tr>
+      <tr><td>5</td><td>1.24</td><td>1.49</td><td>0.752</td><td>1.71</td><td>−0.46</td></tr>
+      <tr><td>10</td><td>2.87</td><td>1.67</td><td>0.970</td><td>3.57</td><td>−0.81</td></tr>
+      <tr><td>20</td><td>4.52</td><td>1.83</td><td>1.000</td><td>4.93</td><td>−0.97</td></tr>
+    </tbody>
+  </table>
+  <p>E[G_spf]：−0.47 至 4.52，斜率 0.26。被排除：E[K_p] &gt; 0（否），P⁻ 单调性（否）。</p>
+
+  <h2>§9. 通向 SPF 正性率收敛</h2>
+  <p>p_k^spf(N) = P(G_spf &gt; 0 | Ω = k) 为实际跳跃率下界。收敛性归约为 (A,B) 联合分布收敛：B 分布由 Sathe-Selberg 控制（v=1 主导）；A 分布连接到移位整数联合分布（Goudout、Mangerel 的双变量 Erdős-Kac 框架）——当前解析数论前沿。</p>
+
+  <h2>§10. 结论</h2>
+  <h3>§10.1 已确立结果</h3>
+  <p>无条件：Thm 1（插入恒等式），Thm 2(a-c 无平方分）, Thm 3（桥接恒等式），Thm 4（双参数归约），Thm 6（玩具模型）。条件性（A-tail + B-bound）：Thm 2(d)（Var = O_k(1)）。数值观测/开放输入：桥接下界（Lemma II），Thm 5（递推 + Bridge Corollary）。</p>
+
+  <h3>§10.2 剩余前沿</h3>
+  <p>四个输入：A-tail（相邻整数光滑性跳跃，需 Barban-Davenport-Halberstam），B-bound（Sathe-Selberg 集中于无平方因子），Lemma I（插入非压缩，数值支持），SPF 正性收敛（移位整数联合分布）。</p>
+
+  <h3>§10.3 证明依赖图</h3>
+  <div class="math-formula">Lemma I+II + Σ(δ_{j,∞} − C_1 − C_2(j)) → +∞
+→ μ_spf,∞ → ∞
++ Thm 2（方差）→ A'
++ SPF 正性收敛 + B
+→ Thm F（论文 15）→ D(N) → 1</div>
+
+  <h3>§10.4 被排除路线</h3>
+  <p>E[K_p] &gt; 0（否），P⁻ 单调性（否），有界 RN 导数（否），p_∞(k) = 1/2（否，Cov ≈ 20 使独立假设失效）。每条锐化了正确表述。</p>
+
+  <h2>§11. 方法论注记：四 AI 并行探索</h2>
+  <h3>§11.1 协议</h3>
+  <p>本文结果通过四个 AI 系统——Claude（Anthropic）、ChatGPT（OpenAI）、Gemini（Google）、Grok（xAI）——的结构化并行探索开发，由作者协调。第一轮按能力分工：ChatGPT（创造性探索 → 无界均值增益），Gemini（数值分析 → 方差控制），Grok（高精度计算 → ρ_E 到 10⁷ + 全线验证），Claude（长链推理 → 假设 A 的最深理论缺口）。每个系统收到包含共享数学背景、具体子问题、攻击向量和报告障碍指令的定制提示。</p>
+
+  <h3>§11.2 各系统贡献</h3>
+  <p><strong>ChatGPT</strong> 发现插入恒等式（Theorem 1）——本文核心代数结果——以及双参数壳均值恒等式（Theorem 4）、协方差分解（§5.3）、玩具模型（Theorem 6）、条件增长准则（Theorem 5）。审稿阶段识别了 f-可加性错误（n=8 反例）、固定 x 量词错误、正部和发散谬误、方差不控制均值缺口、下界恶化与对象发散区别。经八轮修订签字。</p>
+  <p><strong>Gemini</strong> 发现 A/B 方差分裂（Theorem 2）——绕过巨额协方差（≈20）的关键洞见——和桥接项恒等式（Theorem 3）。计算各素数 K_p 表，揭示 p=2 主导 88%，否定 E[K_p] &gt; 0。</p>
+  <p><strong>Grok</strong> 计算 ρ_E 到 N = 10⁷（529 秒，40 MB），精确验证插入恒等式（k=3 至 18），确认线性增长（斜率 0.26，R²=0.995），方差稳定（1.21–1.83），插入偏差（+0.31），否定 p_∞(k) = 1/2（p_2(10⁷) = 0.2288）。</p>
+  <p><strong>Claude</strong> 提出假设 A 的 C1/C2/C3 子猜想框架和自然密度重表述（§9）。提出并撤回 p_∞(k) = 1/2 猜想（被 Gemini 的 Cov ≈ 20 数据和 Grok 数值否定），澄清了 DP 协方差结构的本质角色。</p>
+
+  <h3>§11.3 交叉验证与错误纠正</h3>
+  <p>四个猜想在过程中被否定：(1) E[K_p] &gt; 0（Gemini 否定），(2) p_∞(k) = 1/2（Gemini + Grok 否定），(3) P⁻ 单调性（ChatGPT 否定），(4) 有界 RN 导数（ChatGPT 否定）。每次否定产生正信息。f-可加性错误若未被捕获将是严重的发表错误。ChatGPT 担任主要定理卫生审核者。</p>
+
+  <h3>§11.4 人的角色</h3>
+  <p>作者贡献：(i) 问题选择与方向，(ii) 跨线整合，(iii) 矛盾仲裁，(iv) 终止判断。没有 AI 系统提出四路并行结构、决定轮次边界或判断何时停止探索。</p>
+
+  <h3>§11.5 可复现性</h3>
+  <p>协议完全可复现：提示、轮次摘要和交叉验证步骤均有记录。本质要素：(a) 具有可识别子成分的界定明确问题；(b) 互补能力的 AI 系统；(c) 提供方向、仲裁和终止的人类协调者。</p>
+
+  <h2>参考文献</h2>
+  <ol>
+    <li>H. Qin, "Sieve structure, compositeness discount, and the architecture of Conjecture H'" (Paper 15), Zenodo, DOI: 10.5281/zenodo.19007312.</li>
+    <li>H. Qin, "The formal framework of ZFCρ" (Paper 1), Zenodo, DOI: 10.5281/zenodo.18914682.</li>
+    <li>H. Qin, "Concentration and growth of ρ_E" (Paper 11), Zenodo, 2025.</li>
+    <li>H. Qin, "Telescoping identity and jump statistics" (Paper 12), Zenodo, 2025.</li>
+    <li>H. Qin, "Zero-inflated lattice normal model" (Paper 13), Zenodo, DOI: 10.5281/zenodo.18991986.</li>
+    <li>H. Qin, "Three-component decomposition and variance bounds" (Paper 14), Zenodo, 2026.</li>
+    <li>A. Selberg, "Note on a paper by L. G. Sathe," J. Indian Math. Soc. 18 (1954), 83–87.</li>
+    <li>G. Tenenbaum, <em>Introduction to Analytic and Probabilistic Number Theory</em>, 3rd ed., AMS, 2015.</li>
+    <li>P. Erdős and M. Kac, "The Gaussian law of errors in the theory of additive number theoretic functions," Amer. J. Math. 62 (1940), 738–742.</li>
+    <li>É. Goudout, "Lois de répartition des diviseurs," doctoral thesis, 2018–2021.</li>
+    <li>O. Mangerel, "On the bivariate Erdős–Kac theorem," Proc. London Math. Soc., 2021.</li>
+  </ol>
+</div><!-- .paper-body -->
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho16.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho15.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>筛法结构、合数折扣与猜想 H&#x27; 的证明架构</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho17.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>单调性、粗糙度稳定性与接力架构的收窄</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《插入恒等式、方差分裂与猜想 H&#x27; 的接力引擎》 (The Insertion Identity, Variance Splitting, and the Relay Engine of Conjecture H&#x27;). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19013602</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19013602" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho16.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho16.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

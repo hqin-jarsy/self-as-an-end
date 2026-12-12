@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相变窗口与实验设计：暴露异质性与二元分析在阈值型响应函数下的系统性错配 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="一个干预有效但试验看不到效果，原因可能不在干预本身，而在试验设计与现象结构的不匹配。 具体地说：如果干预的响应函数具有阈值结构，而处理组内部的实际暴露（realized exposure）高度异质，研究又不测量或不利用这个连续暴露状态，那么二元赋值加二元分析会系统性地稀释越过阈值的受试者的信号。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="相变窗口与实验设计：暴露异质性与二元分析在阈值型响应函数下的系统性错配">
+  <meta property="og:description" content="一个干预有效但试验看不到效果，原因可能不在干预本身，而在试验设计与现象结构的不匹配。 具体地说：如果干预的响应函数具有阈值结构，而处理组内部的实际暴露（realized exposure）高度异质，研究又不测量或不利用这个连续暴露状态，那么二元赋值加二元分析会系统性地稀释越过阈值的受试者的信号。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/methodology6.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/methodology6.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/methodology6.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/methodology6.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/methodology6.html">
+  <meta name="citation_title" content="相变窗口与实验设计：暴露异质性与二元分析在阈值型响应函数下的系统性错配">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-08">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19464506">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/19636548/files/Phase-Transition%20Windows%20and%20Experimental%20Design_v3.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/methodology6.html">
+  <meta name="citation_keywords" content="phase transition; experimental design; threshold response; asymmetry ratio; binary design; time-in-zone; exposure heterogeneity; statistical power; Monte Carlo simulation; ZFCρ; Self-as-an-End; SAE; ketogenic diet; ERGO2; implementation fidelity; dose-response; causal inference">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "相变窗口与实验设计：暴露异质性与二元分析在阈值型响应函数下的系统性错配",
+    "description": "一个干预有效但试验看不到效果，原因可能不在干预本身，而在试验设计与现象结构的不匹配。 具体地说：如果干预的响应函数具有阈值结构，而处理组内部的实际暴露（realized exposure）高度异质，研究又不测量或不利用这个连续暴露状态，那么二元赋值加二元分析会系统性地稀释越过阈值的受试者的信号。",
+    "abstract": "一个干预有效但试验看不到效果，原因可能不在干预本身，而在试验设计与现象结构的不匹配。 具体地说：如果干预的响应函数具有阈值结构，而处理组内部的实际暴露（realized exposure）高度异质，研究又不测量或不利用这个连续暴露状态，那么二元赋值加二元分析会系统性地稀释越过阈值的受试者的信号。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-08",
+    "dateModified": "2026-10-22",
+    "url": "https://self-as-an-end.net/zh/papers/methodology6.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/methodology6.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "方法论系列",
+      "url": "https://self-as-an-end.net/zh/#sec-methodology",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "phase transition",
+      "experimental design",
+      "threshold response",
+      "asymmetry ratio",
+      "binary design",
+      "time-in-zone",
+      "exposure heterogeneity",
+      "statistical power",
+      "Monte Carlo simulation",
+      "ZFCρ",
+      "Self-as-an-End",
+      "SAE",
+      "ketogenic diet",
+      "ERGO2",
+      "implementation fidelity",
+      "dose-response",
+      "causal inference"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "方法论系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "phase transition"
+      },
+      {
+        "@type": "Thing",
+        "name": "experimental design"
+      },
+      {
+        "@type": "Thing",
+        "name": "threshold response"
+      },
+      {
+        "@type": "Thing",
+        "name": "asymmetry ratio"
+      },
+      {
+        "@type": "Thing",
+        "name": "binary design"
+      },
+      {
+        "@type": "Thing",
+        "name": "time-in-zone"
+      },
+      {
+        "@type": "Thing",
+        "name": "exposure heterogeneity"
+      },
+      {
+        "@type": "Thing",
+        "name": "statistical power"
+      },
+      {
+        "@type": "Thing",
+        "name": "Monte Carlo simulation"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "ketogenic diet"
+      },
+      {
+        "@type": "Thing",
+        "name": "ERGO2"
+      },
+      {
+        "@type": "Thing",
+        "name": "implementation fidelity"
+      },
+      {
+        "@type": "Thing",
+        "name": "dose-response"
+      },
+      {
+        "@type": "Thing",
+        "name": "causal inference"
+      }
+    ],
+    "alternativeHeadline": "Phase-Transition Windows and Experimental Design",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19464506"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19636548"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19464506",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "3",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/19636548/files/Phase-Transition%20Windows%20and%20Experimental%20Design_v3.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "1. 基础·方法论",
+        "item": "https://self-as-an-end.net/zh/#tier-1"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "相变窗口与实验设计：暴露异质性与二元分析在阈值型响应函数下的系统性错配",
+        "item": "https://self-as-an-end.net/zh/papers/methodology6.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/methodology6.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">1. 基础·方法论 &nbsp;·&nbsp; 方法论系列</div>
+      <h1>相变窗口与实验设计：暴露异质性与二元分析在阈值型响应函数下的系统性错配</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Phase-Transition Windows and Experimental Design</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19464506" target="_blank" rel="noopener">10.5281/zenodo.19464506</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/methodology6.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="paper-body">
+          <h2>一、问题的提出</h2>
+<p>一个干预有效但试验看不到效果，原因可能不在干预本身，而在试验设计与现象结构的不匹配。</p>
+<p>具体地说：如果干预的响应函数具有阈值结构，而处理组内部的实际暴露（realized exposure）高度异质，研究又不测量或不利用这个连续暴露状态，那么二元赋值加二元分析会系统性地稀释越过阈值的受试者的信号。</p>
+<p>这个问题不新。药理学的exposure-response分析（FDA Guidance, ICH E4），MCP-Mod的连续剂量-反应估计，threshold regression和change-point analysis，adaptive enrichment design，教育学和康复科学中的implementation fidelity文献——都在不同角度处理"阈值存在时怎么办"。</p>
+<p>但这些框架有一个共同的盲点：它们关心阈值在哪里，关心阈值前后的效应差，但不关心一个更基本的几何问题——<strong>阈值两侧的距离是否对称</strong>。</p>
+<p>如果从干预开始到阈值的距离（萌芽距离）远大于从阈值到效应完全建立的距离（确立距离），即不对称比r >> 1，则信号稀释不是偶然发生的，而是结构性的。增加样本量不能恢复被稀释的效应量本身，只能更精确地估计一个接近零的数。</p>
+<p>这个不对称比r是本文的核心对象。它的存在和r >> 1的先验预测，来自ZFCρ（一种建立在ZFC集合论上的整数复杂度理论；基础框架见Qin, DOI: 10.5281/zenodo.18914682）动态规划递推中的相变窗口。</p>
+<p>本文的贡献从ZFCρ的数学结构独立推出，与上述已有文献覆盖了部分重叠的领土，但知识路径不同。本文承认这些重叠并明确定位增量贡献，但不声称继承关系。</p>
+<h2>二、定义</h2>
+<h3>定义1：三阶段响应结构</h3>
+<p>设干预的响应函数g(z)依赖于受试者在状态空间中的穿透深度z，具有三段结构：</p>
+<p>g(z) = 0，当z < F（萌芽区：微观层面已有扰动，但宏观净效果为零或为负）</p>
+<p>g(z) = δ · (z - F) / (E - F)，当F ≤ z < E（翻转到确立：净效果从零爬升到最大值）</p>
+<p>g(z) = δ，当z ≥ E（确立后：全效应）</p>
+<p>其中F是翻转点，E是确立点，δ是真实最大效应量。</p>
+<h3>定义2：不对称比r</h3>
+<p>r = F / (E - F)</p>
+<p>r度量萌芽距离与确立距离的比值。r = 1时两侧对称；r >> 1时萌芽距离远大于确立距离。</p>
+<h3>定义3：越翻比π_cross</h3>
+<p>π_cross = P(Z_i ≥ F | treated)</p>
+<p>处理组中实际越过翻转点的受试者比例。当Z_i在处理组内服从指数分布Exp(μ)时，π_cross = exp(-F/μ)。r越大，F越大（固定总窗口宽度），π_cross越小。</p>
+<h2>三、数学来源：ZFCρ相变窗口</h2>
+<h3>3.1 背景</h3>
+<p>在ZFCρ框架中，整数复杂度函数ρ_E(n)度量用加法（successor, n+1）和乘法（因子分解与重组）两类路径表示整数n的最小代价。当整数按Ω（素因子个数，含重数）分层时，动态规划递推在Ω空间中展现出从无序相（successor路径主导）到有序相（乘法路径主导）的相变。这个相变是一个渐进窗口而非sharp boundary。</p>
+<h3>3.2 数据</h3>
+<p>以下数据来自三个独立来源：h(Ω)来自N=10^{10}规模的预筛数值计算，P(J>0)等步间指标来自N=10^7规模的自相关分析程序anticorr.c，两者均随ZFCρ Paper 44（DOI: 10.5281/zenodo.19247859）发布；第六指标z/√j来自ZFCρ Paper 57的谱分析（N=10^{10}）。所有代码和数据可通过各自的Zenodo页面获取。</p>
+<table>
+<thead><tr>
+<th>Ω</th>
+<th>mean h</th>
+<th>P(J>0)</th>
+<th>E[A]</th>
+<th>w_shielded</th>
+<th>Var(A)</th>
+<th>η</th>
+</tr></thead><tbody>
+<tr>
+<td>2</td>
+<td>+0.697</td>
+<td>28.7%</td>
+<td>-0.701</td>
+<td>76.0%</td>
+<td>0.314</td>
+<td>0.103</td>
+</tr>
+<tr>
+<td>3</td>
+<td>+0.361</td>
+<td>57.1%</td>
+<td>-0.326</td>
+<td>70.5%</td>
+<td>0.558</td>
+<td>0.131</td>
+</tr>
+<tr>
+<td>4</td>
+<td>+0.004</td>
+<td>77.1%</td>
+<td>+0.087</td>
+<td>65.1%</td>
+<td>0.720</td>
+<td>0.144</td>
+</tr>
+<tr>
+<td>5</td>
+<td>-0.329</td>
+<td>88.4%</td>
+<td>+0.503</td>
+<td>60.3%</td>
+<td>0.833</td>
+<td>0.155</td>
+</tr>
+<tr>
+<td>6</td>
+<td>-0.615</td>
+<td>93.1%</td>
+<td>+0.896</td>
+<td>57.4%</td>
+<td>0.923</td>
+<td>0.168</td>
+</tr>
+<tr>
+<td>8</td>
+<td>-1.056</td>
+<td>96.8%</td>
+<td>+1.572</td>
+<td>55.4%</td>
+<td>1.093</td>
+<td>0.204</td>
+</tr>
+</tbody></table>
+<p>指标含义：</p>
+<p><strong>mean h（局部凸度）：</strong> h > 0时successor路径在局部仍有竞争力，h < 0时乘法路径局部绝对占优。h = 0标志有序相完全确立。</p>
+<p><strong>P(J>0)（乘法路径胜出概率）：</strong> Ω层内乘法路径净节省J > 0的整数比例。P(J>0) = 50%是从少数变多数的crossover。</p>
+<p><strong>E[A]（净步长期望）：</strong> 乘法路径相对于successor的净代价节省。E[A] = 0是净效果从负变正的翻转点。</p>
+<p><strong>w_shielded（Le Chatelier屏蔽率）：</strong> 涨落被系统频率-强度对冲机制吸收的整数比例。w_shielded = 2/3是自然阈值：低于此值exposed sector主导，Le Chatelier缓冲失效。</p>
+<p><strong>Var(A)（步长方差）：</strong> Var(A) = 1.0标志涨落达到O(1)，属有序相内部特征。</p>
+<h3>3.3 五个Crossover点</h3>
+<p>步间指标的crossover通过相邻Ω值的线性内插计算。谱指标z/√j通过j到Ω的近似映射（Ω_typ ≈ ln j）定位。</p>
+<p><strong>P(J>0) = 50%：</strong> Ω* = 2 + (50 - 28.7)/(57.1 - 28.7) = <strong>2.750</strong>。萌芽。</p>
+<p><strong>z/√j peak（谱crossover）：</strong> z/√j在j=23处达到峰值5.03（Paper 57数据），对应Ω_typ = ln 23 ≈ <strong>3.14</strong>。乘法屏蔽开始压制加法惯性积累。涨落谱强度的peak先于净步长的零交叉——susceptibility先于序参量，和物理相变结构一致。</p>
+<p><strong>w_shielded = 2/3：</strong> Ω* = 3 + (70.5 - 66.7)/(70.5 - 65.1) = <strong>3.710</strong>。Le Chatelier缓冲失效。</p>
+<p><strong>E[A] = 0：</strong> Ω* = 3 + 0.326/(0.326 + 0.087) = <strong>3.790</strong>。翻转（物理上最有意义的crossover）。</p>
+<p><strong>h(Ω) = 0：</strong> Ω* = 4 + 0.004/(0.004 + 0.329) = <strong>4.012</strong>。确立。</p>
+<table>
+<thead><tr>
+<th>指标</th>
+<th>阈值</th>
+<th>Ω*</th>
+<th>阶段</th>
+<th>来源</th>
+</tr></thead><tbody>
+<tr>
+<td>P(J>0) = 50%</td>
+<td>多数</td>
+<td>2.750</td>
+<td>萌芽</td>
+<td>Paper 44</td>
+</tr>
+<tr>
+<td>z/√j peak</td>
+<td>peak</td>
+<td>≈ 3.14</td>
+<td>谱翻转</td>
+<td>Paper 57</td>
+</tr>
+<tr>
+<td>w_shielded = 2/3</td>
+<td>2/3</td>
+<td>3.710</td>
+<td>缓冲失效</td>
+<td>Paper 44</td>
+</tr>
+<tr>
+<td>E[A] = 0</td>
+<td>零</td>
+<td>3.790</td>
+<td>翻转</td>
+<td>anticorr.c</td>
+</tr>
+<tr>
+<td>h(Ω) = 0</td>
+<td>零</td>
+<td>4.012</td>
+<td>确立</td>
+<td>presieve</td>
+</tr>
+</tbody></table>
+<h3>3.4 四阶段结构</h3>
+<p><strong>阶段一：萌芽（Ω ≈ 2.75）。</strong> 乘法路径首次在多数整数上胜出，但净效果仍为负。加法惯性开始积累。</p>
+<p><strong>阶段二：谱翻转（Ω ≈ 3.14）。</strong> z/√j达到peak。加法惯性积累最大值，乘法屏蔽开始介入但还不占优——"散热器刚开机"。涨落控制权从correlation-dominated转为screening-dominated。发生在步间指标翻转之前。</p>
+<p><strong>阶段三：翻转（Ω ≈ 3.79）。</strong> E[A] = 0，净效果从负变正。Le Chatelier屏蔽率几乎同时跌破2/3（Ω ≈ 3.71）。</p>
+<p><strong>阶段四：确立（Ω ≈ 4.01）。</strong> h = 0，successor路径失去局部竞争力。有序相完全确立。</p>
+<h3>3.5 不对称比的提取</h3>
+<p>萌芽到翻转：3.79 - 2.75 = <strong>1.04</strong></p>
+<p>翻转到确立：4.01 - 3.79 = <strong>0.22</strong></p>
+<p>不对称比：r = 1.04 / 0.22 ≈ <strong>4.7</strong>（取整约5）</p>
+<p>窗口总宽度：1.26。翻转-确立占窗口17.5%。</p>
+<h3>3.6 比值的地位</h3>
+<p>r ≈ 5是ZFCρ模型内的数值结果。本文的核心论证只依赖更弱的条件：r >> 1。具体的r值在不同系统中可能不同，需要独立估计。ZFCρ给出的r ≈ 5是先验预测，其跨领域有效性是待检验的经验问题。</p>
+<p>不对称性的结构性直觉：Le Chatelier缓冲在萌芽期全力运转，积累到翻转需要长时间对抗。一旦缓冲被突破，确立很快——因为缓冲机制本身已跌破维持旧pattern的最低要求。</p>
+<h2>四、核心定理：信号稀释</h2>
+<p>设每个受试者i有潜在状态Z_i（穿透深度），受随机分组和个体因素共同影响。结局Y_i = g(Z_i) + ε_i，ε_i ~ N(0, σ²)。</p>
+<p><strong>定理（信号稀释）。</strong> 在二元赋值加二元分析下，ITT平均处理效应ATE = E[g(Z_i) | treated] - E[g(Z_i) | control]。当对照组Z_i ≈ 0时，ATE = E[g(Z_i) | treated]。由于处理组中仅π_cross比例的受试者越过F，ATE被萌芽区的零效果受试者系统性稀释。r越大，π_cross越小，稀释越严重。</p>
+<p><strong>推论1（样本量的局限性）。</strong> 增加n使ATE估计更精确（标准误下降），但不改变ATE本身的被稀释程度。当π_cross很小时，被稀释的ATE可能小到需要不切实际的n才能达到足够power。</p>
+<p><strong>推论2（best responder信号）。</strong> 条件于Z_i ≥ F的子群，平均效应接近δ。这解释了事后子群分析常阳性而整体试验阴性的矛盾。</p>
+<p><strong>推论3（"有前景但证据不足"模式）。</strong> 小样本研究中π_cross因selection on Z偏高，效应接近δ；大规模RCT中π_cross回归群体基率，效应被稀释。这与publication bias表现相似但机制不同。</p>
+<p><strong>Monte Carlo验证（附录B）：</strong> r=5, depth=0.3, n=500/arm时，binary power = 9.3%（真实d = 0.8），TIZ power = 97.7%。1000人的"充分powered"RCT对大效应几乎完全失明。</p>
+<h2>五、主体条件</h2>
+<p>核心定理的成立需要以下条件同时满足：</p>
+<p><strong>条件1：响应函数具有阈值结构。</strong> 不是所有干预都有相变响应。纯线性因果关系（如抗体滴度对疫苗剂量）、一次性急性干预（效应迅速且treatment version统一）、外科/器械类明确procedure vs no-procedure试验，不在本文适用范围内。</p>
+<p><strong>条件2：处理组内部的realized exposure高度异质。</strong> 如果所有受试者达到相同深度，则无论r多大都不存在稀释问题。异质性来源包括依从性差异、生理反应差异、执行质量差异。这在代谢干预、心理治疗、教育改革等复杂干预中几乎必然存在。</p>
+<p><strong>条件3：研究不测量或不利用连续暴露状态。</strong> 如果试验已经做了exposure-response分析或adaptive titration，稀释问题至少部分被缓解。问题出在二元赋值加二元分析的组合上，不是二元随机化本身。</p>
+<p><strong>条件4：结局测量在涌现层而非构层。</strong> 干预作用于基础层（构），结局在更高层级（涌现）显现。如果结局直接在构层测量（如直接测血酮水平而非肿瘤大小），则可能看到连续而非阈值型响应。</p>
+<p>当四个条件同时成立时，信号稀释定理适用。典型强适用领域：代谢干预（酮症饮食、营养干预），康复治疗，心理治疗中的复杂干预，教育中的课程/教学改革，数字健康和行为改变项目，just-in-time adaptive interventions。</p>
+<h2>六、射线</h2>
+<h3>射线1：方法学建议</h3>
+<p><strong>6.1.1 从binary暴露到time-in-zone。</strong> 分析变量应包括"在候选翻转点以上的状态空间中累积停留了多长时间"。因果推断限定：time-in-zone是post-randomization变量，直接替代treatment assignment会牺牲因果可识别性。三种合法用法：</p>
+<p>（a）mechanistic secondary analysis，在ITT主分析之外做探索性exposure-response分析。</p>
+<p>（b）adaptive titration design，在设计层面对暴露强度随机化。</p>
+<p>（c）principal stratum或CACE框架，估计compliers的因果效应。需monotonicity/exclusion restriction假设。</p>
+<p>额外注意immortal time bias：如果time-in-zone以存活或高依从性为前提，则TIZ与未观测正向混杂因素相关，需用时变协变量Cox模型或landmark分析处理。</p>
+<p><strong>6.1.2 监测密度匹配翻转-确立距离。</strong> 翻转到确立仅占窗口17.5%，时间窗口可能很短。监测间隔如果大于这个窗口，无法区分萌芽和已过翻转。监测频率应由翻转-确立距离决定，不由行政便利决定。</p>
+<p><strong>6.1.3 阴性结论的暴露验证前置条件。</strong> 在宣布干预无效之前必须先回答：多大比例的受试者越过了翻转点？维持了多久？如果这个比例很低或不确定，阴性结论说明的是实施方案未达到有效暴露，不是干预机制无效。暴露达标后仍阴性才是对机制的有力证伪。</p>
+<p><strong>6.1.4 先做相变结构的先验检验。</strong> 大规模RCT前用小样本密集监测：追踪状态变量和结局的联合轨迹，用分段回归/threshold regression/change-point detection检验拐点，估计r，据此设计大规模试验。</p>
+<h3>射线2：诊断清单</h3>
+<p>提示性信号（特异性有限，也可能由publication bias或fidelity缺失产生）：</p>
+<p>（1）小样本强效果，大RCT弱/无效果。</p>
+<p>（2）best responder子群总是阳性。</p>
+<p>（3）干预强度跨研究差异大，效果方向不一致。</p>
+<p>（4）领域长期"有前景但证据不足"。</p>
+<p>（5）机制研究强支持但现场试验不复现。</p>
+<p>确认性信号（特异性更高）：</p>
+<p>（6）处理组内部存在可测连续状态变量，outcome对其呈breakpoint/segmented关系。</p>
+<p>（7）best responder与事前定义的"越过翻转点者"高度重合。</p>
+<p>（8）控制fidelity/adherence后，threshold模型系统性优于线性模型。</p>
+<h3>射线3：安全性方向</h3>
+<p>不对称性同样适用于毒性。如果慢性暴露的毒性响应也有r >> 1结构，Phase III中81%受试者可能未越过毒性翻转点，试验报告"安全"。真实世界长期暴露推更多人过翻转点，造成Phase IV failure。暴露验证建议同时适用于疗效和安全性评估。</p>
+<h3>射线4：Worked Example — ERGO2</h3>
+<p>ERGO2是复发性恶性胶质瘤的RCT，比较酮症饮食（KD）+间歇性断食+再放疗 vs 标准饮食+再放疗。PFS未达主要终点，被引用为酮症饮食"缺乏临床获益"的证据。</p>
+<p>本文框架下的重新解读：</p>
+<p>潜在状态变量Z = Glucose-Ketone Index（GKI）。候选翻转点F = GKI ≤ 2.0。干预仅持续约数天，血酮水平跨个体方差大，许多患者未在极低GKI停留足够时间。但best responders（day-6血糖更低、血酮更高）的PFS和OS显著长于low responders——正是推论2预测的pattern。</p>
+<p>五条提示性信号全部成立。三条确认性信号部分成立或待验证（ERGO2有GKI连续数据但未做分段回归；best responder与事前定义的GKI ≤ 2.0 crossers的重合度待检验）。</p>
+<p>具体建议：（a）用"GKI ≤ 2.0累积天数"做secondary exposure-response分析。（b）下一个RCT应随机分配到不同GKI目标（如GKI ≤ 1.5 vs GKI ≤ 3.0 vs 标准饮食）。（c）在verified time-in-zone ≥ 4周、GKI ≤ 2.0条件下仍阴性，才是对机制本身的证伪。</p>
+<h2>七、非平凡预测</h2>
+<h3>预测1：大型阴性RCT中best responder的效应量接近真实效应</h3>
+<p>在任何符合主体条件的领域中，整体阴性的大型RCT内部，条件于越过候选翻转点的子群，其效应量应接近δ（真实最大效应）。</p>
+<p><strong>否证条件：</strong> 在多个预注册研究中，事前定义的crossers子群效应仍然为零。</p>
+<h3>预测2：time-in-zone模型系统性优于binary模型</h3>
+<p>在符合主体条件的试验中，以连续暴露状态变量做exposure-response分析或threshold regression，应系统性优于binary ITT分析（更高R²，更小AIC/BIC，或更大likelihood ratio）。</p>
+<p><strong>否证条件：</strong> prospectively measured time-in-zone模型不优于binary模型，无额外解释力。</p>
+<h3>预测3：不对称比r在多数构-涌现系统中大于1</h3>
+<p>在具有构-涌现层级结构的系统中独立估计r，多数系统应显示r > 1且中位值显著大于1。ZFCρ的先验预测是r ≈ 5。</p>
+<p><strong>否证条件：</strong> 跨领域数据表明r不系统偏斜，r ≈ 1或反向偏斜是常态。如果成立，本文适用范围应大幅收窄。</p>
+<h3>预测4：暴露达标后的阴性试验才是真正的证伪</h3>
+<p>在现有文献中被引用为"酮症饮食对癌症无效"（或其他"干预X对结局Y无效"）的大型阴性试验中，多数试验的处理组应有低π_cross——即多数受试者从未达到有效暴露。如果未来有试验在verified exposure条件下仍阴性，则构成对干预机制本身的强证伪。</p>
+<p><strong>否证条件：</strong> 有相当比例受试者被事前验证越过翻转点，总体效应仍稳定为零。</p>
+<h2>八、结论</h2>
+<p>本文识别并形式化了阈值两侧距离的不对称比r作为影响试验统计功效的关键参数。这个参数有一个独立的数学来源（ZFCρ相变窗口），给出了r ≈ 5的先验预测。Monte Carlo模拟显示，在r = 5、浅穿透条件下，1000人的RCT对大效应（d = 0.8）的检测力仅为9.3%，而time-in-zone设计达97.7%。</p>
+<p>四项方法学建议（time-in-zone、监测密度、暴露验证、先验检验）不依赖r = 5这个具体值，只依赖r >> 1。本文的框架同时适用于疗效和安全性评估。</p>
+<p>开放问题：（1）r的跨领域分布是什么？（2）在教育学和心理治疗领域，r的操作化估计方法是什么？（3）如何把本文的诊断清单嵌入现有的systematic review和meta-analysis方法中？</p>
+<hr>
+<p>与SAE框架的关系：在SAE（Self-as-an-End，自我目的论框架；基础论文见Qin, DOI: 10.5281/zenodo.18528812）中，三阶段结构和不对称性来源于构-涌现关系的普遍几何。"构"（construct）指基础层结构性构件，"涌现"（emergence）指由构件组合在更高层级产生的宏观pattern。Le Chatelier屏蔽决定萌芽期长度；缓冲突破后涌现层迅速响应。这个不对称性是构-涌现层级结构的内在特征，也是本文预测r >> 1跨领域成立的理论基础——但这是一个有待检验的预测，不是已建立的事实。</p>
+<p>代谢肿瘤学中的完整应用见 SAE Biology Note 1: Phase Transition Window in Metabolic Oncology（forthcoming）。</p>
+<hr>
+<h2>附录A：Worked Example完整数据（ERGO2）</h2>
+<p>见正文第六节射线4。</p>
+<h2>附录B：Monte Carlo模拟</h2>
+<h3>设计</h3>
+<p>响应函数：三阶段。真实效应量Cohen's d = 0.8。噪声σ = 1.0。窗口总宽1.26。穿透深度服从指数分布。每条件2000次模拟。比较：binary（t检验）vs TIZ（回归）。总受试者数匹配。</p>
+<h3>结果1：r系统性摧毁binary power</h3>
+<p>n=200/arm，depth=50%。</p>
+<table>
+<thead><tr>
+<th>r</th>
+<th>萌芽距离</th>
+<th>翻转-确立</th>
+<th>越翻%</th>
+<th>Binary</th>
+<th>TIZ</th>
+<th>倍数</th>
+</tr></thead><tbody>
+<tr>
+<td>1.0</td>
+<td>0.630</td>
+<td>0.630</td>
+<td>37%</td>
+<td>0.441</td>
+<td>0.999</td>
+<td>2.3x</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>0.840</td>
+<td>0.420</td>
+<td>26%</td>
+<td>0.335</td>
+<td>0.995</td>
+<td>3.0x</td>
+</tr>
+<tr>
+<td>5.0</td>
+<td>1.050</td>
+<td>0.210</td>
+<td>19%</td>
+<td>0.226</td>
+<td>0.985</td>
+<td>4.4x</td>
+</tr>
+<tr>
+<td>10.0</td>
+<td>1.145</td>
+<td>0.115</td>
+<td>16%</td>
+<td>0.210</td>
+<td>0.976</td>
+<td>4.7x</td>
+</tr>
+</tbody></table>
+<h3>结果2：样本量的局限性</h3>
+<p>r=5，depth=50%。</p>
+<table>
+<thead><tr>
+<th>n/arm</th>
+<th>Binary</th>
+<th>TIZ</th>
+<th>倍数</th>
+</tr></thead><tbody>
+<tr>
+<td>50</td>
+<td>0.102</td>
+<td>0.568</td>
+<td>5.6x</td>
+</tr>
+<tr>
+<td>200</td>
+<td>0.226</td>
+<td>0.985</td>
+<td>4.4x</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0.512</td>
+<td>1.000</td>
+<td>2.0x</td>
+</tr>
+</tbody></table>
+<p>TIZ在n=50时（56.8%）已超过binary在n=500时（51.2%）。</p>
+<h3>结果3：穿透深度是决定性变量</h3>
+<p>r=5，n=200/arm。</p>
+<table>
+<thead><tr>
+<th>深度</th>
+<th>越翻%</th>
+<th>Binary</th>
+<th>TIZ</th>
+<th>倍数</th>
+</tr></thead><tbody>
+<tr>
+<td>0.3</td>
+<td>6%</td>
+<td>0.064</td>
+<td>0.761</td>
+<td>12.0x</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>19%</td>
+<td>0.226</td>
+<td>0.985</td>
+<td>4.4x</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>43%</td>
+<td>0.856</td>
+<td>1.000</td>
+<td>1.2x</td>
+</tr>
+</tbody></table>
+<h3>关键场景</h3>
+<p>r=5，depth=0.3，n=500/arm：Binary power <strong>9.3%</strong>，TIZ <strong>97.7%</strong>，观测d = <strong>0.039</strong>（真实0.8）。</p>
+<h3>代码</h3>
+<p>见附件 monte_carlo_sim.py。</p>
+        </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-methodology">1. 基础·方法论</a><span aria-hidden="true">›</span>
+    <span>方法论系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/methodology6.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-methodology-subject.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>主体作为方法论的结构性条件：十二态传导模型的实战验证与whether功能</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="methodology7.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>否定方法论——Via Negativa与排除律的形式结构</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《相变窗口与实验设计：暴露异质性与二元分析在阈值型响应函数下的系统性错配》 (Phase-Transition Windows and Experimental Design). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19464506</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19464506" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/methodology6.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/methodology6.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

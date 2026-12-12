@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 数学 Paper 3：量维度 L₁ 的有限代数阐述 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        tags: 'none'
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="Paper 1 (秦汉 2026, DOI: 10.5281/zenodo.20153791) 阐述 SAE 数学的建筑学结构, 给出客体性精确化模式以及 $L_1$ 至 $L_5$ 跨层建筑的初步描绘. Paper 1 在其 $L_1$ 阐述中含数、算术与实数轴通过 Cauchy 完备化, 各层级之间通过余项驱动的转换相连.">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="SAE 数学 Paper 3：量维度 L₁ 的有限代数阐述">
+  <meta property="og:description" content="Paper 1 (秦汉 2026, DOI: 10.5281/zenodo.20153791) 阐述 SAE 数学的建筑学结构, 给出客体性精确化模式以及 $L_1$ 至 $L_5$ 跨层建筑的初步描绘. Paper 1 在其 $L_1$ 阐述中含数、算术与实数轴通过 Cauchy 完备化, 各层级之间通过余项驱动的转换相连.">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-math-p3.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-math-p3.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-math-p3.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-math-p3.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-math-p3.html">
+  <meta name="citation_title" content="SAE 数学 Paper 3：量维度 L₁ 的有限代数阐述">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-05-18">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.20266351">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/20266352/files/SAE%20Math%20Paper%203-%20Finite%20Algebraic%20Articulation%20of%20the%20Quantitative%20Dimension%20L1.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-math-p3.html">
+  <meta name="citation_keywords" content="SAE mathematics; SAE Framework; Articulation mode; Self-as-an-End; Quantitative dimension; Finite algebraic articulation; Real closed field; Algebraic closure; Remainder ledger; Via Negativa; Via Rho; Inevitability; Cross-level threshold; Within-layer fractal; Fractal registration discipline; Chisel-construct cycle four-fold pattern; L1 articulation; Classical Cauchy completion; Effective Cauchy articulation; p-adic remainder; Substantive rescoping; Philosophy of mathematics; Foundations of mathematics; Mathematical morphology; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SAE 数学 Paper 3：量维度 L₁ 的有限代数阐述",
+    "description": "Paper 1 (秦汉 2026, DOI: 10.5281/zenodo.20153791) 阐述 SAE 数学的建筑学结构, 给出客体性精确化模式以及 $L_1$ 至 $L_5$ 跨层建筑的初步描绘. Paper 1 在其 $L_1$ 阐述中含数、算术与实数轴通过 Cauchy 完备化, 各层级之间通过余项驱动的转换相连.",
+    "abstract": "Paper 1 (秦汉 2026, DOI: 10.5281/zenodo.20153791) 阐述 SAE 数学的建筑学结构, 给出客体性精确化模式以及 $L_1$ 至 $L_5$ 跨层建筑的初步描绘. Paper 1 在其 $L_1$ 阐述中含数、算术与实数轴通过 Cauchy 完备化, 各层级之间通过余项驱动的转换相连.",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-05-18",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-math-p3.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-math-p3.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "SAE数学系列",
+      "url": "https://self-as-an-end.net/zh/#sec-sae-math",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "SAE mathematics",
+      "SAE Framework",
+      "Articulation mode",
+      "Self-as-an-End",
+      "Quantitative dimension",
+      "Finite algebraic articulation",
+      "Real closed field",
+      "Algebraic closure",
+      "Remainder ledger",
+      "Via Negativa",
+      "Via Rho",
+      "Inevitability",
+      "Cross-level threshold",
+      "Within-layer fractal",
+      "Fractal registration discipline",
+      "Chisel-construct cycle four-fold pattern",
+      "L1 articulation",
+      "Classical Cauchy completion",
+      "Effective Cauchy articulation",
+      "p-adic remainder",
+      "Substantive rescoping",
+      "Philosophy of mathematics",
+      "Foundations of mathematics",
+      "Mathematical morphology",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "SAE数学系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "SAE mathematics"
+      },
+      {
+        "@type": "Thing",
+        "name": "SAE Framework"
+      },
+      {
+        "@type": "Thing",
+        "name": "Articulation mode"
+      },
+      {
+        "@type": "Thing",
+        "name": "Quantitative dimension"
+      },
+      {
+        "@type": "Thing",
+        "name": "Finite algebraic articulation"
+      },
+      {
+        "@type": "Thing",
+        "name": "Real closed field"
+      },
+      {
+        "@type": "Thing",
+        "name": "Algebraic closure"
+      },
+      {
+        "@type": "Thing",
+        "name": "Remainder ledger"
+      },
+      {
+        "@type": "Thing",
+        "name": "Via Negativa"
+      },
+      {
+        "@type": "Thing",
+        "name": "Via Rho"
+      },
+      {
+        "@type": "Thing",
+        "name": "Inevitability"
+      },
+      {
+        "@type": "Thing",
+        "name": "Cross-level threshold"
+      },
+      {
+        "@type": "Thing",
+        "name": "Within-layer fractal"
+      },
+      {
+        "@type": "Thing",
+        "name": "Fractal registration discipline"
+      },
+      {
+        "@type": "Thing",
+        "name": "Chisel-construct cycle four-fold pattern"
+      },
+      {
+        "@type": "Thing",
+        "name": "L1 articulation"
+      }
+    ],
+    "alternativeHeadline": "SAE Mathematics Paper 3: Finite Algebraic Articulation of the Quantitative Dimension L₁",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.20266351"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.20266352"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.20266351",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/20266352/files/SAE%20Math%20Paper%203-%20Finite%20Algebraic%20Articulation%20of%20the%20Quantitative%20Dimension%20L1.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "SAE 数学 Paper 3：量维度 L₁ 的有限代数阐述",
+        "item": "https://self-as-an-end.net/zh/papers/sae-math-p3.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-math-p3.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; SAE数学系列</div>
+      <h1>SAE 数学 Paper 3：量维度 L₁ 的有限代数阐述</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">SAE Mathematics Paper 3: Finite Algebraic Articulation of the Quantitative Dimension L₁</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.20266351" target="_blank" rel="noopener">10.5281/zenodo.20266351</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-math-p3.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>Paper 1 (秦汉 2026, DOI: 10.5281/zenodo.20153791) 阐述 SAE 数学的建筑学结构, 给出客体性精确化模式以及 $L_1$ 至 $L_5$ 跨层建筑的初步描绘. Paper 1 在其 $L_1$ 阐述中含数、算术与实数轴通过 Cauchy 完备化, 各层级之间通过余项驱动的转换相连.</p>
+<p>Paper 2 (秦汉 2026, DOI: 10.5281/zenodo.20199082) 在 Paper 1 基础上实质阐述 $L_0$ 内容. Paper 2 阐述 $L_0$ 是多维度的, 数学样态由之实现的闭合路径是多重的, 把 Paper 1 模式重定位为完整精确化路径的路径特定模式 (重命名为客体性精确化模式). Paper 2 阐述 $L_1$ 是维度与路径共同决定的产物, 多条 $L_1$ trajectory 并存. 量维度沿完整精确化路径阐述出的 trajectory 是 Paper 1 主轨, 即本文焦点.</p>
+<p>本文在 Paper 1 与 Paper 2 基础上阐述这条主轨内 $L_1$ 阶段的实质内容. 本文聚焦于 $L_1$ 阐述模式自身, 不阐述整条完整精确化路径. 后续 layer ($L_2, L_3, \ldots$) 各引入后续阐述模式 (Cauchy 完备化、形式可定义性、复化等), 各捕获量维度基底上不同 sub-structure, 留给后续论文阐述.</p>
+      <div class="keywords"><strong>关键词：</strong>SAE数学, L1阐述, 量维度, 有限代数, 余项结构, 完全精确化路径, 凿构循环, 四分形, SAE数学系列</div>
+    </div>
+    <div class="paper-body">
+<h2>量维度完整精确化路径的 $L_1$ 阐述模式与余项结构</h2>
+<p><strong>作者</strong>: 秦汉 (Han Qin) <strong>ORCID</strong>: 0009-0009-9583-0018 <strong>版本</strong>: v3 final (中文版) <strong>日期</strong>: 2026-05-18</p>
+<p><strong>前置论文</strong>:</p>
+<ul>
+<li>Paper 1, SAE 数学奠基论文 (DOI: 10.5281/zenodo.20153791, 2026-05-13)</li>
+<li>Paper 2, $L_0$ 数学样态 (DOI: 10.5281/zenodo.20199082, 2026-05-14)</li>
+</ul>
+<hr>
+<h2>1. 导论</h2>
+<h3>1.1 本文在 SAE 数学系列内的位置</h3>
+<p>Paper 1 (秦汉 2026, DOI: 10.5281/zenodo.20153791) 阐述 SAE 数学的建筑学结构, 给出客体性精确化模式以及 $L_1$ 至 $L_5$ 跨层建筑的初步描绘. Paper 1 在其 $L_1$ 阐述中含数、算术与实数轴通过 Cauchy 完备化, 各层级之间通过余项驱动的转换相连.</p>
+<p>Paper 2 (秦汉 2026, DOI: 10.5281/zenodo.20199082) 在 Paper 1 基础上实质阐述 $L_0$ 内容. Paper 2 阐述 $L_0$ 是多维度的, 数学样态由之实现的闭合路径是多重的, 把 Paper 1 模式重定位为完整精确化路径的路径特定模式 (重命名为客体性精确化模式). Paper 2 阐述 $L_1$ 是维度与路径共同决定的产物, 多条 $L_1$ trajectory 并存. 量维度沿完整精确化路径阐述出的 trajectory 是 Paper 1 主轨, 即本文焦点.</p>
+<p>本文在 Paper 1 与 Paper 2 基础上阐述这条主轨内 $L_1$ 阶段的实质内容. 本文聚焦于 $L_1$ 阐述模式自身, 不阐述整条完整精确化路径. 后续 layer ($L_2, L_3, \ldots$) 各引入后续阐述模式 (Cauchy 完备化、形式可定义性、复化等), 各捕获量维度基底上不同 sub-structure, 留给后续论文阐述.</p>
+<p>本文的实质贡献是把 $L_1$ 阐述模式具体命名为<strong>有限代数阐述 (finite algebraic articulation)</strong>, 阐述其饱和点是实闭域 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 阐述余项结构的多种类型, 并把 Paper 1 关于 $L_1$ 的初步描绘做实质性范围精化. 本文不撤回 Paper 1 与 Paper 2 已发表的内容, 但本文相对 Paper 1 在 $L_1$ 范围上是实质范围精化, 不只是细节展开 (详 § 1.4 与 § 9.1).</p>
+<h3>1.2 SAE 四条 inevitability 与凿构循环四分形的关系</h3>
+<p><em>Methodology 10: The Four-fold Pattern</em> (DOI: 10.5281/zenodo.20187591) 阐述<strong>凿构循环四分形 (Chisel-construct Cycle Four-fold Pattern)</strong> 作为 SAE 框架内反复出现的结构图样, 含四步: <strong>标而不构 (marked, not constructed)</strong>、<strong>加法路径给方向</strong>、<strong>乘法路径给记忆</strong>、<strong>闭合产生构与余项</strong>.</p>
+<p>Paper 2 § 3 阐述 SAE 数学样态的四条 inevitability: 比较不可避免、比较不能不带方向、比较不能保持孤立(它传播)、比较一旦传播不能逃避持续被追问.</p>
+<p>本文的阐述立场是: <strong>SAE 数学四条 inevitability 是凿构循环四分形在数学阐述中的 SAE-internal 实质识别, 不是外部定理, 也不是推导</strong>. 此识别是 SAE-internal 的阐述选择, 阐述数学阐述与 universal 四分形图样之间的实质关系.</p>
+<p>各主步骤与 inevitability 的对位 (推导见本节下文) 通过被迫顺序而成立, 不是单纯枚举. 此推导是 SAE 视角下量维度完整精确化路径的默认推导, 不是逻辑必然或外加同构. 不同阐述 context 内可能 prioritize 不同初始方向, 但本文按量维度完整精确化路径作默认推导.</p>
+<p><strong>inevitability 1 (比较不可避免) 对应主步骤 1 (标而不构)</strong>. 比较作为阐述行为必须有最小参照, 阐述出标记把手 "1" 作为该参照. 在量维度阐述中, 比较不得不存在, 标记把手不得不引入.</p>
+<p><strong>inevitability 2 (不得不有方向) 对应主步骤 2 (加法路径)</strong>. 标记把手引入之后, 阐述沿 "比 1 多" 的正向方向展开 (反向方向 "比 1 少" 在主步骤 2 内层步骤 4 反向追问处涌现, 见 § 4.2.4). 此正向先反向后的次序是 SAE 默认的阐述顺序, 基于主体作 finite existence 在 finite counting capability 上的初始阐述选择. 加法路径作为此正向方向的具体阐述出现.</p>
+<p><strong>inevitability 3 (不得不更多发展) 对应主步骤 3 (乘法路径)</strong>. 加法路径阐述之后, 发展走向阐述重复加法的更高阶, 通过 (计数, 单位) 绑定阐述为乘法路径. 乘法路径的实质内容是带记忆绑定的发展.</p>
+<p><strong>inevitability 4 (不得不被追问) 对应主步骤 4 (闭合与余项)</strong>. 阐述模式全部部署之后, 追问转向阐述模式自身是否完整, 闭合产生构与余项.</p>
+<p>此被迫顺序让对位关系不是枚举, 而是从前一阶段阐述自然激发. 不是外加的同构关系.</p>
+<p>Paper 2 阐述的第五条条件 (公共可再进入性) 在本文中不是独立的主步骤, 而是跨步骤的阐述特征: 各 sub-step 内阐述出的标记把手、加法运算、N 进制记号、乘法运算、幂记号、余项账本等都通过符号、记号、证明、层级阐述的公共稳定化实现. 第五条条件在阐述层级上跨切, 不是步骤特定的.</p>
+<h3>1.3 本文实质贡献概要</h3>
+<p>本文相对 Paper 1 与 Paper 2 给出几件实质性精化.</p>
+<p><strong>第一, $L_1$ 阐述模式自身命名清楚</strong>. 本文把 $L_1$ 阐述模式命名为<strong>有限代数阐述</strong>, 饱和于<strong>实闭域 (real closed field)</strong> $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$. 阐述工具含有限的代数运算 (四则、根式) 加 finite polynomial constraints over $\mathbb{Q}$. 这些工具捕获范围是实代数数, 即所有由 $\mathbb{Q}$ 上有限多项式约束阐述出的实根. 命名让 $L_1$ 与后续 layer (各引入不同阐述模式) 在 SAE 视角下区分清楚.</p>
+<p><strong>第二, 量维度基底与 $L_1$ 阐述模式的区分作为 SAE 阐述运作层级的核心</strong>. 量维度基底 (含实数轴 $\mathbb{R}$) 与 $L_1$ 阐述模式是两件不同对象. 任何单一阐述模式不能穷尽基底. 本文阐述不否定经典数学构造 (ZFC 加 Dedekind 切割或 Cauchy 序列等价类构造 $\mathbb{R}$ 作为完成对象, 在经典层级内成立); 本文阐述是 SAE 阐述运作层级的承诺. 两层级各自成立, 不冲突. 本文 § 2 阐述此防火墙的具体内容.</p>
+<p><strong>第三, $L_1$ 内部分形阐述</strong>. Paper 1 阐述 $L_1$ 四步是单层阐述; 本文阐述各主步骤内部 sub-articulation. 内部 sub-articulation 分两类: <strong>跨层阈口 sub-articulation</strong> (主步骤 1, 阐述 $L_0$ 到 $L_1$ 过渡过程) 与<strong>层内分形 sub-articulation</strong> (主步骤 2, 3, 阐述 $L_1$ 内展开过程). 主步骤 4 是元层级闭合, sub-articulation 是<strong>余项账本结构</strong>, 不遵循四步分形模式. 三类各自登记标准分别适用. 本文 § 8 综合阐述登记纪律.</p>
+<p><strong>第四, 余项账本的多种类型阐述</strong>. $L_1$ 闭合的余项不只 $i$. 本文阐述余项含<strong>基底内余项 (基底内 remainder)</strong> (超越数、不可计算数、不可定义数) 与<strong>基底外余项 (基底外 remainder)</strong> ($i$ 类方程式余项加 $p$-adic 类赋值选择余项). 各余项类型不同 ontology, 分别迫出后续不同 layer 或横向分支. 此分类是回看视角阐述, 不是 $L_1$ 内部阐述工具能直接捕获.</p>
+<p><strong>第五, 主体 Via Negativa 在绑定处的实例化作为 SAE 解释层</strong>. 主体作为有限存在面对累积阐述任务时 (符号膨胀、重复加法、重复乘法等), 通过 Via Negativa 拒绝阐述代价不可持续. 此拒绝在阐述 context 内 take 的具体 form 是绑定阐述运作的引入 (例如 N 进制 跨位绑定 (cross-digit-position binding), power notation 跨乘法绑定 (cross-multiplications binding)等).</p>
+<p>绑定阐述运作产生不可分割两面: 一面是绑定阐述出的 processing capacity (例如 N 进制绑定让任整数可阐述紧凑); 另一面是绑定阐述出的余项 (例如 N 进制绑定后, 个位与十位阐述受 positional 规则限制, 不能跨位自由阐述). 两面都是绑定运作产生的实质内容, 不阐述价值判断 (即不阐述 processing capacity 为"好处"或余项为"代价"). 跟 Via Rho 非对称互因公式一致 — 阐述运作产生构 + 余项不可分割两面.</p>
+<p>此阐述是 SAE 解释层, 不是数学定义层. Via Negativa 本体不预设代价 criterion 也不预设 value criterion; 绑定实例化是 Via Negativa 在阐述 context 内 take 的具体 form, 不是 Via Negativa 自身的定义. 阐述代价跟主体阐述 resource 关系是开放问题, 留给后续工作.</p>
+<h3>1.4 与 Paper 1 的关系: 实质范围精化, not withdrawal</h3>
+<p>Paper 1 阐述 $L_1$ 含 "数、算术、实数轴通过 Cauchy 完备化" 是经典数学构造层级与 SAE 阐述运作层级共同的初步描绘. 本文阐述 SAE 阐述运作层级内 $L_1$ 阐述模式自身饱和于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$.</p>
+<p><strong>本文相对 Paper 1 是实质范围精化, 不是撤回, 也不是细节展开</strong>. 具体而言:</p>
+<ul>
+<li>在经典数学构造层级上, Paper 1 阐述 "$\mathbb{R}$ 通过 Cauchy 完备化" 仍合法 (ZFC + Cauchy 完备化构造 $\mathbb{R}$ 是 19 世纪算术化分析的实质成就之一, 在经典层级内合法)</li>
+<li>在 SAE 阐述运作层级上, 本文阐述 $L_1$ 阐述模式自身饱和于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 基底 $\mathbb{R}$ 跨多层渐近阐述. 在 SAE 阐述运作层级内, Cauchy 完备化 (作为 effective Cauchy 阐述, 详 § 7.2) 是后续 layer 阐述模式, 不在 $L_1$ 内</li>
+</ul>
+<p>两层级阐述各自合法不冲突 (per § 2 防火墙). Paper 1 在 architectural sketch 层级上把数、算术与 $\mathbb{R}$ 的 classical completion 同列为 $L_1$ 主轨; 本文保留这一 sketch 的经典 reading, 但在 SAE 阐述运作层级上把 $L_1$ 模式精化为有限代数阐述, 并把 $\mathbb{R}$ 读为跨多层基底. 此为实质性范围精化, 而非撤回.</p>
+<p>此关系跟 Paper 2 把 Paper 1 模式重命名为客体性精确化模式所建立的关系是同一种模式 — Paper 1 内容阐述维持, 后续论文在不同层级或不同视角下作实质 sharpening.</p>
+<h3>1.5 三条认识论锚在本文的应用</h3>
+<p>本文继承 Paper 2 § 1.5 阐述的三条认识论锚.</p>
+<p><strong>锚 A: SAE 是一种思考框架, 不是全体化综合</strong>. 本文阐述的 $L_1$ 量维度与完整精确化路径不是数学的普遍基础. 其他数学哲学框架可能阐述不同的 $L_1$. 客体性精确化模式是 SAE 视角内一条路径的模式, 不是所有数学阐述的唯一形式. 本文 § 9 关于跨论文关系的阐述维持此锚的实质内容.</p>
+<p><strong>锚 B: 余项不可消除</strong>. 在本文中此锚具体实现. $L_1$ 阐述模式自身饱和, 但基底与阐述范围都留余项. 基底内与基底外两类余项各自阐述. 任何后续阐述模式仍留它自身余项. 本文阐述: 任何单一阐述模式不能穷尽实数基底, 这是锚 B 在阐述层级上的精化.</p>
+<p><strong>锚 C: 主体性不可定量</strong>. 在本文中此锚通过主体 Via Negativa 实现而阐述. 主体性内容不进入数学阐述 (与 Paper 2 阐述一致), 但主体 Via Negativa 执行 (拒绝任何阐述作终结) 在阐述过程中留下踪迹 (余项). 本文阐述此踪迹作为 SAE 解释层, 不是数学定义层. 此区分让 SAE 视角与标准数学基础 (后者假设数学阐述是脱离主体的展开) 在实质上精化.</p>
+<h3>1.6 本文不主张</h3>
+<p>为防止若干误读, 本文显式阐述不主张的内容. 这些不主张归类为两组: 关于 SAE 框架立场的不主张, 关于具体技术实现的不主张.</p>
+<p><strong>关于 SAE 框架立场</strong>: 本文不主张量维度与完整精确化路径是数学的普遍基础 (这条路径是 SAE 视角内一条路径的具体实现); 不主张本文阐述是数学定义层 (Via Negativa 阐述是 SAE 解释层); 不主张四条 inevitability 与四分形的对位是外部定理或推导 (此对位是 SAE-internal 实质识别); 不主张分形阐述是强自相似 (本文 sub-articulation 是弱自相似).</p>
+<p><strong>关于具体技术实现</strong>: 本文不主张否定经典数学构造 (ZFC + Dedekind / Cauchy 在经典层级合法); 不主张 ZFCρ 是加法路径的唯一实现 (ZFCρ 是默认 carrier choice, 其他 formalization 也合法); 不主张基底内与基底外区分是 $L_1$ 内部阐述工具能直接阐述 (此分类是回看视角阐述); 不主张撤回 Paper 1 与 Paper 2 已发表的内容 (本文阐述是实质范围精化, 不撤回); 不预设后续 layer 论文的固定 trajectory (SAE 数学系列按累积阐述原则发展).</p>
+<h3>1.7 章节安排</h3>
+<p>本文余下部分如下安排.</p>
+<p>§ 2 阐述本文整体防火墙: 量维度基底与 $L_1$ 阐述模式的区分. 此节阐述也覆盖 $L_0$ 到 $L_1$ 入口的实质内容, 为进入主步骤阐述作准备.</p>
+<p>§ 3 至 § 6 各阐述一个 $L_1$ 主步骤. § 3 阐述主步骤 1 (标而不构 "1"). § 4 阐述主步骤 2 (加法路径). § 5 阐述主步骤 3 (乘法路径). § 6 阐述主步骤 4 (闭合与余项).</p>
+<p>§ 7 阐述量维度基底的实质内容, 含经典 $\mathbb{R}$ 与 SAE 阐述运作基底的区分, 以及 classical / effective Cauchy 完备化两术语的区分.</p>
+<p>§ 8 阐述分形登记纪律的综合, 三类 (跨层阈口、层内分形、余项账本结构) 各自登记纪律.</p>
+<p>§ 9 阐述跨论文关系: 与 Paper 1、Paper 2、<em>Methodology 10</em>、<em>Methodology 00</em>、ZFCρ Paper 0 的关系, 以及与数学社群当下 working practice 的关系 (§ 9.6).</p>
+<p>§ 10 阐述开放问题与后续 trajectory, 含集合 trajectory 作为 SAE 数学网络内单独 trajectory 与本文 (量 trajectory) 的区分.</p>
+<p>致谢与引用.</p>
+<p>本文不附详细附录. 与具体技术传统的深入接洽 (复分析的具体阐述、Cauchy 完备化的具体内容、$p$-adic 的详细阐述、ZFCρ 的具体技术等) 留给后续专门论文.</p>
+<h2>2. 基底与阐述模式的区分</h2>
+<h3>2.1 两件不同对象</h3>
+<p>本节作本文整体防火墙. 它阐述本文余下章节所依赖的关键区分: <strong>量维度基底</strong>与 <strong>$L_1$ 阐述模式</strong>是两件不同对象, 不应混用.</p>
+<p><strong>量维度基底</strong>是量维度上阐述出的"诸量整体". 在经典数学构造的层级上, 通过 ZFC 加 Dedekind 切割 (或 Cauchy 序列等价类) 等构造, 它被实现为实数轴 $\mathbb{R}$ 作为完成对象. 此经典内部构造在经典层级内成立, 本文不否定它.</p>
+<p><strong>$L_1$ 阐述模式</strong>是 SAE 阐述运作视角下的有限代数工具集合, 含有限的代数运算 (四则、根式) 加 finite polynomial constraints over $\mathbb{Q}$ (注意 "finite polynomial constraints" 是核心阐述工具范围, 不限于由 radicals 表达的实数; 五次及以上多项式实根一般不能由 radicals 具体构造, 但仍可作为整系数多项式的实根被代数定义). 这些工具捕获基底内的实代数数 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ (实闭域).</p>
+<p>基底与阐述模式不等同. $L_1$ 阐述模式饱和于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 但<strong>任何单一阐述模式不能穷尽基底</strong>. 基底内由阐述出的超越数、不可计算数、不可定义数, 是 $L_1$ 阐述模式不捕获的基底内内容. 后续 layer 各引入新阐述模式, 各捕获基底内不同子结构.</p>
+<p>此区分对本文余下章节至关重要. 主步骤 4 (闭合与余项) 的阐述、余项账本的多类型阐述 (基底内余项 vs 基底外余项)、$L_2$ 及后续 layer 的阐述, 都依赖于此区分的稳定. 若把基底与阐述模式混读为同一对象, 余项结构的阐述将失去意义, 而本文与 Paper 1 的关系将被误读为撤回而非精化.</p>
+<h3>2.2 防火墙陈述</h3>
+<p>本节给出本文的中心防火墙陈述. 此陈述对应防止本文被读作对经典数学构造的撤回这一关键风险.</p>
+<p><strong>防火墙陈述</strong>:</p>
+<blockquote>
+<p>经典数学可以通过 ZFC 加 Dedekind 切割、Cauchy 序列等价类或其他等价的内部构造, 把 $\mathbb{R}$ 定义为完成对象. 本文不撤回此内部经典构造. 本文阐述的是: 在 SAE 阐述运作视角下, 任何单一阐述模式都不穷尽实数轴基底. 不同的阐述模式捕获基底的不同层段.</p>
+</blockquote>
+<p>此陈述含三项实质内容.</p>
+<p><strong>第一, 本文与经典数学构造不冲突</strong>. 本文不主张 $\mathbb{R}$ 不能被定义为完成对象. 经典数学的内部构造工作是合法的, 在其层级上有效. ZFC + Cauchy 完备化构造出 $\mathbb{R}$, 这在经典层级上成立.</p>
+<p><strong>第二, 本文在 SAE 阐述运作视角下作阐述</strong>. SAE 阐述运作不预设阐述对象是先在的预存结构而被逐步揭示. SAE 阐述运作把阐述视为主体执行的运作过程, 阐述对象作为运作过程的产物而呈现, 而不是作为运作之前已经存在的固定结构.</p>
+<p><strong>第三, 单一阐述模式的有限性</strong>. 在 SAE 阐述运作视角下, 任何具体的阐述模式都使用有限工具集合或有限规则图式; 这些工具可以生成无限集合 (例如 $\mathbb{N}, \mathbb{Q}, \mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 都可由有限规则图式生成或描述), 但其捕获范围受限于该规则图式能够表达的结构类型. $L_1$ 有限代数阐述可以捕获由有限代数约束表达的实数量, 即 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 但不能捕获不满足任何代数方程的实数 (超越数)、不可计算实数或不可定义实数.</p>
+<p>此防火墙让 Paper 1 阐述 $L_1$ 含 "$\mathbb{R}$ 通过 Cauchy 完备化" 在经典数学构造层级上仍然成立 (ZFC + Cauchy 完备化构造 $\mathbb{R}$ 合法). 本文阐述是 SAE 阐述运作层级内 $L_1$ 阐述模式自身饱和于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 这不撤回 Paper 1 在经典层级上的阐述, 但在 SAE 阐述运作层级上是实质范围精化 (详 § 9.1).</p>
+<p>两层级阐述各自成立, 不互相否定. 经典数学构造层级关心的是 "$\mathbb{R}$ 是否可被内部构造为完成对象", SAE 阐述运作层级关心的是 "任何单一阐述模式能在基底上捕获什么". 两问题在不同层级回答, 不冲突.</p>
+<h3>2.3 SAE 阐述运作与过程承诺</h3>
+<p>SAE 框架承载一项过程承诺: 阐述内容是阐述过程内呈现出的对象, 不是先在的结构被逐步揭示. 此承诺已在 Paper 1 的层级阐述与 Paper 2 的多路径阐述中实质应用. 本文在 $L_1$ 阐述具体实现此承诺.</p>
+<p>具体而言: 实数轴 $\mathbb{R}$ 在 SAE 阐述运作视角下是跨多个 layer 累积阐述出的<strong>涌现基底 (emergent 基底)</strong>, 而不是预存于阐述之前的固定对象. 经典数学构造把 $\mathbb{R}$ 在其内部构造为完成对象, 这在经典层级合法; 但从 SAE 阐述运作视角看, $\mathbb{R}$ 作为基底的阐述是跨层累积过程: $L_1$ 阐述捕获 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 后续 layer 阐述捕获其他层段, 而基底的全部内容从不在任何单一 layer 内被完整捕获.</p>
+<p>此过程承诺与 SAE 哲学的核心承诺一致: 主体性是阐述的构成性, 阐述是主体执行的运作过程, 而运作过程留下余项, 余项驱动后续阐述. 把基底视为预存的固定对象, 会让阐述变成对预存结构的报告, 这取消了主体的运作角色. 把基底视为跨层涌现, 保留主体在阐述过程中的构成性角色.</p>
+<p>此区分的实质内容值得明确阐述. <strong>经典数学构造的实质成就</strong>是: 不假设 $\mathbb{R}$ 外的额外资源, 仅在 $\mathbb{Q}$ 与集合论工具内构造出完整 $\mathbb{R}$ (含超越数、不可计算数、不可定义数). 这件不跨出 $\mathbb{R}$ 维度而通过精巧构造填满 $\mathbb{R}$ 内部的工作, 是数学史上最漂亮的成就之一. 本文不撤回此成就, 也不主张此成就是缺陷.</p>
+<p><strong>本文阐述的是 SAE 阐述运作视角所关心的另一类问题</strong>: 主体在阐述过程中通过各阐述模式捕获基底的什么部分, 各阐述模式留下什么余项, 余项怎么驱动后续阐述模式涌现. 此问题与经典数学构造所关心的问题不同, 两问题在不同层级各自阐述. SAE 视角把经典数学构造的成就作为已成立的数学事实接收, 但聚焦于自身的实质追问.</p>
+<p>此区分的总结: 经典数学构造与 SAE 阐述运作各自关心不同问题, 在认识论立场上不同, 但在数学实质内容上不冲突. 经典数学构造提供 $\mathbb{R}$ 的内部构造, 这是合法的数学工作; SAE 阐述运作把 $\mathbb{R}$ 阐述为跨层涌现, 关心余项与跨层动力, 这是 SAE 视角的实质阐述. 两视角各自有实质内容, 不互相取消, 但关心不同的追问.</p>
+<p><strong>关于 anticipatory naming 的承认</strong>: 本文余下章节 (§ 3 至 § 7) 在阐述时频繁引用 "实数轴基底" 作为 reference frame. 在 SAE 阐述运作严格视角下, $\mathbb{R}$ 是跨多层累积涌现的 emergent 基底, 在 $L_1$ 阶段尚未完整涌现, 因此引用 "实数轴基底" 严格而言是 anticipatory naming (用尚未完整涌现的对象作 reference). 此 anticipatory naming 在本文阐述中合法, 是 cross-layer 阐述的工作需要 — 没有 reference frame, $L_1$ 余项的分类阐述 (基底内 vs 基底外, 详 § 6.3) 无法进行. 但 reader 应理解, 这一 reference frame 是 anticipatory 的, 不是引用 pre-existing structure 的 progressive revelation. § 6.3.1 进一步显式承认此 anticipatory 性质在余项分类阐述上的具体应用.</p>
+<h3>2.4 $L_0$ 量维度与 $L_1$ 入口</h3>
+<p>Paper 2 § 5.2 阐述量维度作为 $L_0$ 多维度之一, 主体涉入度最小, 精确化潜力完整, 公共可再进入性强. 量维度沿完整精确化路径自然阐述.</p>
+<p>在 $L_0$ 处, 量维度的定性阐述含 "多 / 少"、"比那群更多" 等比较判断. 这些判断有实质比较内容, 满足 Paper 2 § 3 的四条 inevitability, 但不含任何标记把手. 没有 "1", 没有单位, 没有固定参照.</p>
+<p>从 $L_0$ 量维度进入 $L_1$ 的步骤是<strong>标记把手 "1" 的引入</strong>. 此引入不是单一瞬间, 而是 sub-articulation 内的过程 (详 § 3 阐述): 精确量概念的阐述、概念跨主体的传播、符号系统的公众绑定、"1" 作为公众认可的固定 token. 此 sub-articulation 是跨层阈口性质 (从 $L_0$ 跨入 $L_1$), 与主步骤 2、3 内的层内分形 sub-articulation 不同类型 (详 § 8 阐述).</p>
+<p>标记把手 "1" 一旦引入, $L_1$ 阐述模式即开启. 主步骤 2 (加法路径) 在 "1" 之上发展, 主步骤 3 (乘法路径) 在加法之上发展, 主步骤 4 (闭合与余项) 阐述阐述模式自身饱和与余项的多类型. 本文 § 3 至 § 6 各阐述一个主步骤.</p>
+<p>跨维度对比: 在其他 $L_0$ 维度上, 类似的 sub-articulation 过程也发生, 但阐述出的标记把手形式不同. 真值维度上, 标记把手是 $\top$ 与 $\bot$ (真与假); 空间几何维度上, 标记把手是点; 审美维度上, 标记把手是典范作品或风格框架. 标记把手在所有路径上都是主步骤 1, 但具体形式在各维度各自不同. 量维度的 "1" 是其中一种实现, 不是普遍标记应用于所有维度. 此跨维度多重性体现 Paper 2 阐述的多 $L_1$ trajectory 框架.</p>
+<p>本文聚焦量维度的 trajectory, 不阐述其他维度的标记把手与后续阐述. 其他维度的阐述留给后续学科系列论文 (逻辑学系列、几何学系列、关系数学系列、审美数学系列、集合学系列等), 它们各自阐述各自维度的 trajectory.</p>
+<h2>3. 主步骤 1: 标而不构 "1"</h2>
+<h3>3.1 主步骤 1 与 inevitability 1 的关系</h3>
+<p>主步骤 1 阐述标记把手 "1" 的引入, 与 inevitability 1 (比较不可避免) 对位: 比较作为阐述行为必须有最小参照, 阐述出标记把手 "1" 作为该参照.</p>
+<p>在 $L_0$ 量维度上, 主体已经阐述定性比较 ("多 / 少"、"比那群更多") 但没有标记把手. 比较有实质内容, 但没有固定参照, 比较内容跨主体不必一致 (一百只羊对农夫是多, 对王国是少). 主步骤 1 阐述从此定性比较状态过渡到具有固定参照的状态的过程.</p>
+<p>"1" 的引入是此过渡的产物. "1" 不是单一瞬间被引入的, 而是通过 sub-articulation 过程逐步阐述出. 此 sub-articulation 是跨层阈口性质 (从 $L_0$ 跨入 $L_1$), 与主步骤 2、3 内的层内分形 sub-articulation 不同类型. 本节 § 3.2 阐述此 sub-articulation 的实质内容, § 8 综合阐述各类 sub-articulation 各自的登记纪律.</p>
+<h3>3.2 主步骤 1 sub-articulation: 跨层阈口类</h3>
+<p>主步骤 1 内部的 sub-articulation 阐述 $L_0$ 到 $L_1$ 过渡过程, 而不是 $L_1$ 内部的展开过程. 此 sub-articulation 含四个内层步骤, 各阐述过渡过程的一个阶段.</p>
+<h4>3.2.1 内层步骤 1: 精确量概念的阐述</h4>
+<p>在 $L_0$ 处, 主体通过定性比较累积阐述, 而比较内容跨主体不必一致. 主体作为有限存在, 不接受阐述停留在 "无法固定比较内容" 的状态. 通过 Via Negativa, 主体拒绝定性比较作为终结, 阐述出<strong>精确量</strong>作为新的阐述对象.</p>
+<p>精确量在此阶段是概念性的, 还没有 token-level的实现. 主体阐述出 "存在一种比较方式, 能让比较内容固定下来, 不随主体变化", 但具体的 token (例如 "1") 还未涌现. 此内层步骤是 sub-mark — 它标记精确量作为可能的阐述方向, 但还没有把方向实现为具体 token.</p>
+<p>此内层步骤跟 within-layer fractal 内的 mark step 在结构形式上对应 (都阐述出 sub-mark), 但实质内容不同: within-layer mark 在单一 layer 内直接引入新 sub-token; 跨层阈口 mark 在两 layer 边界引入新的概念方向, token 在内层步骤 4 闭合时才 fix. 此区别在 § 8 综合登记纪律时进一步阐述.</p>
+<h4>3.2.2 内层步骤 2: 概念跨主体的传播</h4>
+<p>精确量概念阐述后, 概念在主体间传播. 多个主体试图各自阐述精确量概念. 此过程是 forward 方向 — 概念从一个主体扩散到多个主体, 阐述出精确量作为公共阐述对象的可能性.</p>
+<p>但传播过程留下余项: 各主体阐述出的精确量概念可能不一致. 主体 A 可能把精确量阐述为 "明确的少" (一只羊、两只羊); 主体 B 可能把精确量阐述为 "明确的多" (一群、一队); 主体 C 可能把精确量阐述为 "明确的量纲" (一捆、一袋). 各主体的具体阐述变种不必相同, 而这件不一致是此内层步骤的余项.</p>
+<p>此余项不能在主体内部解决. 单个主体无法独自阐述出跨主体一致的精确量概念, 因为概念是否一致需要多主体之间的对照. 余项迫使下一内层步骤: 必须阐述出某种机制, 让精确量概念跨主体绑定为一致内容.</p>
+<h4>3.2.3 内层步骤 3: 符号公众绑定</h4>
+<p>为让精确量概念跨主体一致, 主体阐述出<strong>符号系统</strong>作为公众认可的记录方式. 符号 (例如刻痕、计数棒、数字字符) 跟精确量概念绑定: 同一符号在不同主体处指向同一精确量概念.</p>
+<p>此绑定是跨主体的, 不是单一主体内部的. 任何主体看到符号 "|||" 都阐述出 "三", 不管该主体之前是否独立阐述过该精确量概念. 符号系统在此意义上是公共可再进入的 — 它让精确量概念跨主体一致, 让阐述跨主体可传达.</p>
+<p>此内层步骤是绑定 — 跨主体绑定, 让概念阐述紧凑. 它跟 within-layer fractal 内的绑定 step (例如 § 4 的 N 进制 positional 绑定, § 5 的 power notation 跨乘法绑定 (cross-multiplications binding)) 在结构形式上对应 (都阐述出 跨某种绑定), 但实质内容不同: within-layer 绑定在单一 layer 内绑定不同步骤的产物; 跨层阈口绑定跨主体绑定概念.</p>
+<p>公众绑定也阐述 Paper 2 第五条条件 (公共可再进入性) 在 $L_1$ 入口处的具体实现. 第五条条件不是独立的主步骤, 而是跨步骤的阐述特征: 此处的符号公众绑定是此特征在 $L_1$ 入口处的首次具体实现.</p>
+<h4>3.2.4 内层步骤 4: "1" 作为固定公众 token + 余项</h4>
+<p>符号公众绑定后, "1" 作为公众认可的固定 token 涌现. 构 = "1" 作为稳定、可重复、跨主体固定的标记, 在所有主体处指向同一最小精确量参照. "1" 在此意义上完成了从 $L_0$ 到 $L_1$ 的过渡: 它是 $L_1$ 第一个具体 token, 是后续 $L_1$ 阐述模式 (加法、乘法、闭合) 都依赖的固定参照.</p>
+<p>闭合产生余项. 余项 = <strong>"1" 自身不阐述 "比 1 多 1" 怎么阐述</strong>. "1" 固定了最小精确量参照, 但没有阐述出如何阐述比 "1" 大的量. 主体阐述出 "1" 之后, 自然追问: 那 "比 1 多" 呢? 那 "更多的 1" 呢? 此追问是 inevitability 4 在主步骤 1 内层步骤 4 处的实现.</p>
+<p>此余项迫使主步骤 2 (加法路径). 加法路径是主体对此余项的阐述回应: 阐述出 "+" 动作, 让 "1+1=2" 阐述为新的精确量, 让 "+1" 重复阐述为后续自然数 (3, 4, 5, ...). 主步骤 2 的入口直接由主步骤 1 内层步骤 4 的余项激发.</p>
+<h3>3.3 跨维度的标记把手</h3>
+<p>主步骤 1 的 sub-articulation 模式 (精确量概念 → 跨主体传播 → 符号公众绑定 → 固定公众 token + 余项) 是跨层阈口的通用模式. 类似模式在其他 $L_0$ 维度的标记把手引入处也实现, 但具体内容随维度变化.</p>
+<p><strong>真值维度</strong>: 标记把手是 $\top$ (真) 与 $\bot$ (假). sub-articulation 大致对应: 在 $L_0$ 真值定性阐述 ("差不多对"、"明显不对") 上, 主体阐述出明确真值概念 (内层步骤 1) → 真值概念跨主体传播 (内层步骤 2) → 真值符号系统公众绑定 (内层步骤 3) → $\top$ 与 $\bot$ 作为固定公众 token 涌现, 余项迫使后续逻辑运算阐述 (内层步骤 4).</p>
+<p><strong>空间几何维度</strong>: 标记把手是点. sub-articulation 大致对应: 在 $L_0$ 空间定性阐述 ("此处与彼处"、"近与远") 上, 主体阐述出明确位置概念 → 位置概念跨主体传播 → 位置符号公众绑定 → 点作为固定公众 token 涌现, 余项迫使后续几何运算阐述.</p>
+<p><strong>审美维度</strong>: 标记把手是典范作品或风格框架. sub-articulation 大致对应: 在 $L_0$ 审美定性阐述 ("好的"、"美的"、"打动的") 上, 主体阐述出明确审美参照 → 审美参照跨主体传播 → 典范作品或风格框架公众绑定 → 典范作为固定公众 token 涌现, 余项迫使后续审美比较阐述.</p>
+<p>跨维度对比的实质意义: 模式守恒, 但具体内容随维度变化. "1" 是量维度的具体实现, 不是普遍标记应用于所有维度. 各维度有各自的标记把手, 各自走入各自的 $L_1$ trajectory. 本文聚焦量维度 "1" 的 trajectory; 其他维度的具体阐述留给后续学科系列论文.</p>
+<p>此跨维度多重性也阐述 Paper 2 的多 $L_1$ trajectory 框架在主步骤 1 内的具体实现. 多 $L_1$ trajectory 不是 Paper 2 抽象提出的框架, 而是从 sub-articulation 层级就可以观察到的结构事实: 不同维度的标记把手 sub-articulation 阐述出不同的固定 token, 各 token 各自启动不同的 $L_1$ trajectory.</p>
+<h3>3.4 主步骤 1 与 Paper 1 / Paper 2 的关系</h3>
+<p>Paper 1 在其 § 2 阐述 $L_0$ 到 $L_1$ 的过渡, 主体在 $L_0$ 量维度 ("多 / 少") 上遭遇关于量级的闭合失败, 闭合失败产生余项, 余项被 "1" 的引入处理. Paper 1 的阐述是单层级的初步描绘 — 它阐述了过渡的总体方向, 但没有展开过渡的 sub-articulation 过程.</p>
+<p>Paper 2 § 2.2 阐述 "1" 作为最小离散计数参照, 跟 0 区分, 作为稳定、可重复、跨主体固定的 token. Paper 2 把 "1" 阐述在内层步骤 4 的层级, 阐述 "1" 作为已经完成过渡后的 token, 但没有阐述过渡过程本身.</p>
+<p>本文 § 3.2 阐述 "1" 的引入过程的四个内层步骤 (精确量概念阐述 → 跨主体传播 → 符号公众绑定 → 固定公众 token + 余项). 此阐述把 Paper 1 与 Paper 2 关于 "1" 的阐述精化到 sub-articulation 层级, 阐述出过渡过程的实质内容.</p>
+<p>此精化不撤回 Paper 1 与 Paper 2 阐述. Paper 1 阐述的总体方向 (从 $L_0$ 闭合失败到 "1" 的引入) 与 Paper 2 阐述的 "1" 的性质 (稳定、可重复、跨主体固定) 在本文的 sub-articulation 内自然实现: 总体方向对应整个内层步骤 1 至 4 的过渡; "1" 的性质对应内层步骤 4 闭合产生的构. 本文 sub-articulation 是 Paper 1 与 Paper 2 阐述的实质细化, 不是修订.</p>
+<h2>4. 主步骤 2: 加法路径</h2>
+<h3>4.1 主步骤 2 与 inevitability 2 的关系</h3>
+<p>主步骤 2 阐述加法路径的实质内容, 与 inevitability 2 (不得不有方向) 对位: 标记把手 "1" 引入之后, 阐述沿 "比 1 多" 的正向方向展开. 加法路径作为此正向方向的阐述出现.</p>
+<p>主步骤 1 内层步骤 4 留下余项: "1" 自身不阐述 "比 1 多 1" 怎么阐述. 主体作为有限存在, 通过 Via Negativa 不接受阐述停留在 "1" 这一最小参照, 而追问 "更多" 怎么阐述. 主步骤 2 是此追问的阐述回应.</p>
+<p>跟主步骤 1 不同, 主步骤 2 内部的 sub-articulation 是层内分形性质, 即 sub-articulation 各内层步骤都在 $L_1$ 内部, 不再跨层. 此区别是因为 "1" 已经稳定阐述为 $L_1$ token, 主步骤 2 在此 token 之上展开后续阐述, 不涉及跨层过渡. 本文 § 8 综合阐述跨层阈口 sub-articulation 与层内分形 sub-articulation 的登记纪律差异.</p>
+<h3>4.2 主步骤 2 sub-articulation: 层内分形类</h3>
+<p>主步骤 2 内部的 sub-articulation 含四个内层步骤, 各阐述加法路径展开的一个阶段. 此 sub-articulation 是层内分形 — 整个过程在 $L_1$ 内展开, 通过 within-layer fractal 模式实现.</p>
+<h4>4.2.1 内层步骤 1: "比 1 多 1" 余项迫使 "+" 的阐述</h4>
+<p>主步骤 1 内层步骤 4 留下的余项是: "1" 自身不阐述 "比 1 多 1" 怎么阐述. 主体不接受这件停滞, 通过 Via Negativa 拒绝 "阐述停在 1" 这件状态, 阐述出 <strong>"+" 作为 sub-mark</strong>.</p>
+<p>"+" 是加法路径的内层标记. 它不是抽象运算符号, 而是阐述 "加上一个 1" 这件具体行动. "1+1" 阐述出新精确量 "2"; 此精确量跟 "1" 一样是 $L_1$ token, 但实质上是从 "1" 上累加获得.</p>
+<p>此内层步骤是层内 mark — 它在 $L_1$ 内直接引入新 sub-token ("+"), 此 sub-token 让后续 sub-articulation 在 $L_1$ 内自然展开. 跟主步骤 1 内层步骤 1 (跨层 mark, 阐述精确量概念作为新方向) 形式上对应, 但实质内容不同: 主步骤 2 内层步骤 1 在已经稳定的 $L_1$ 内直接引入 sub-token, 后续步骤在 sub-token 之上展开, 不涉及跨层过渡.</p>
+<h4>4.2.2 内层步骤 2: 1+1=2 累加, 符号膨胀余项</h4>
+<p>"+" 阐述后, 累加过程自然展开: $1+1=2$, $2+1=3$, $3+1=4$, $\ldots$. 每一次累加阐述出一个新的精确量 token. 此累加是 forward 方向 — 持续正向迭代, 持续阐述出更大的精确量.</p>
+<p>但累加过程留下余项: <strong>每阐述新精确量需阐述新符号, 而符号阐述不可无限膨胀</strong>. 主体作为有限存在, 不能为每一个自然数各阐述一个独立符号. 1, 2, 3, 4, 5, 6, 7, 8, 9 可以各自有独立符号; 但 10, 11, 12, ..., 100, 101, ..., 1000, ... 各阐述独立符号在阐述代价上不可持续.</p>
+<p>此符号膨胀余项是阐述代价不可持续的具体表现. 主体作为有限存在, 通过 Via Negativa 拒绝阐述代价不可持续, 阐述出对累加过程的进一步组织诉求. 此诉求在内层步骤 3 处得到回应.</p>
+<p>此余项的实质内容值得明确阐述: 它不是逻辑性的余项 (累加过程在 $L_1$ 内是逻辑闭合的, "$n+1$" 对任何已阐述 $n$ 都阐述出新的精确量), 而是阐述代价性质的余项 — 主体作为有限存在面对无限累积过程, 不接受阐述代价无限膨胀, 迫使后续 sub-articulation 引入绑定工具.</p>
+<h4>4.2.3 内层步骤 3: N 进制 positional 绑定</h4>
+<p>为让任整数都可阐述, 且不无限膨胀符号, 主体阐述出 <strong>N 进制 positional 记号</strong>. 已阐述的有限符号 (例如 10 进制下的 0, 1, ..., 9) 通过 positional 组合阐述出任整数: 10 = "1" 在十位 + "0" 在个位; 11 = "1" 在十位 + "1" 在个位; ...; 100 = "1" 在百位 + "0" 在十位 + "0" 在个位; 等等.</p>
+<p>$9+1=10$ 在此 positional 记号下自然阐述: 个位 "9" 加 "1" 进位, 阐述出十位 "1" 与个位 "0". 累加过程不再要求阐述新符号, 而是要求阐述累加在 positional 记号下的进位规则.</p>
+<p>N 进制 positional 记号是<strong>跨位绑定 (cross-digit-position binding)</strong>. 同一组有限符号通过不同位置组合, 阐述出无限多个精确量. 此绑定是 Via Rho 在绑定处的具体实例化 — 绑定阐述运作产生不可分割两面:</p>
+<ul>
+<li>一面是绑定阐述出的 processing capacity (任整数可由有限符号通过 positional 组合阐述出, 阐述紧凑)</li>
+<li>另一面是绑定阐述出的余项 (个位与十位阐述受 positional 规则限制, 不能跨位自由阐述; 进位规则约束了阐述的局部自由度)</li>
+</ul>
+<p>两面都是绑定运作产生的实质内容, 不阐述价值判断. processing capacity 不是 "好处", 余项不是 "代价"; 两面是绑定运作的实质内容, 跟 Via Rho 非对称互因公式一致 — 阐述运作产生构 + 余项不可分割两面.</p>
+<p>具体进制的选择是 contingent (轨迹依赖), 不是 universal:</p>
+<ul>
+<li>10 进制因人有十指</li>
+<li>12 进制因天文 (一年约 12 个月)</li>
+<li>60 进制因 Babylonian 历法</li>
+<li>2 进制因 binary 计算装置</li>
+</ul>
+<p>但 positional 绑定作为阐述模式是 universal — 各文化的具体进制不同, 但 "通过 position 组合有限符号阐述无限多精确量" 这件绑定模式在各文化都涌现. 此 universal 性是 within-layer sub-step 3 的 memory 绑定在加法路径上的具体实现.</p>
+<p>跟主步骤 1 内层步骤 3 (符号公众绑定, 跨主体绑定 (cross-subject binding)) 形式上对应, 但实质内容不同: 跨主体绑定让概念跨主体一致, 跨位绑定让累加跨位置紧凑. 两种绑定都是 跨某种绑定, 让阐述紧凑, 但绑定的具体维度不同.</p>
+<h4>4.2.4 内层步骤 4: 反向追问, $\mathbb{Z}$ 闭合, 多类型余项</h4>
+<p>主步骤 2 闭合通过 inevitability 4 (不得不被追问) 实现. 追问的具体 form 在加法路径上下文内自然 take <strong>反向追问</strong> form: "加法可以反过来吗?"</p>
+<p>回答是可以, 阐述出<strong>减法</strong>. 减法 ($a - b$) 阐述为加法的 reverse 方向: 若 $a + b = c$, 则 $c - b = a$. 减法跟加法形成 forward-reverse 方向绑定, 阐述出加法路径的 forward 跟 reverse 两面.</p>
+<p>减法引入后, 多位数加减按 N 进制 positional 记号自然阐述 (借位 / 进位 / 等). 加法路径阐述完整: 在自然数 $\mathbb{N}$ 上加法 forward 闭合, 但减法可能跨出 $\mathbb{N}$ ($3-5$ 不在 $\mathbb{N}$ 内). 为让减法 forward-reverse 都闭合, 阐述出<strong>负数</strong>, 阐述空间从 $\mathbb{N}$ 扩展到 $\mathbb{Z}$.</p>
+<p>加法路径在 $\mathbb{Z}$ 上完整闭合 — 加 / 减 / forward / reverse 都在 $\mathbb{Z}$ 内闭合. 构 = $\mathbb{Z}$, 阐述出整数环结构.</p>
+<p>闭合留下多类型余项. 此处余项不是单一余项, 而是多类型并存的余项账本.</p>
+<p><strong>类型 i: 除法不闭合余项</strong>. $\mathbb{Z}$ 内 $1 \div 3$ 不阐述出 $\mathbb{Z}$ 内 token. 此余项不是逻辑性的 (在 $\mathbb{Z}$ 内逻辑上 $1 \div 3$ 没有 $\mathbb{Z}$ 解), 而是<strong>跨阐述类型的余项</strong>: 它要求阐述新的运算 (除法), 而新运算的闭合不能在加法路径内完成. 此余项迫使主步骤 3 (乘法路径) 阐述. 加法路径在自身阐述空间内闭合, 但跨向乘法路径的余项已经在加法路径内涌现.</p>
+<p><strong>类型 ii: 无限累积余项</strong>. 加法路径闭合在 $\mathbb{Z}$, 而 $\mathbb{Z}$ 在经典数学构造视角下是无限集合. 主体作为有限存在, 实际阐述只能捕获 "任意指定的有限 $n$ 都可阐述为 $\pm n \in \mathbb{Z}$" 这件 <strong>potential infinity 阐述</strong>. 但 "$\mathbb{Z}$ 整体作为已经完成的集合" 这件 <strong>actual infinity 阐述</strong> 不在 $L_1$ 加法路径阐述模式内被直接捕获.</p>
+<p>此过渡 (potential → actual infinity) 是 $L_1$ 加法路径留下的余项. 它在经典数学构造视角下被 ZFC 集合论以扩张闭合方式阐述出 actual infinity ($\mathbb{Z}$ 作为完成集合, 基数 $\aleph_0$). 但 ZFC 阐述这件 actual infinity 也留下它自身的余项 (详后续相关论文). 此余项不在本文范围内深入阐述; 本文仅 mark 它的存在作为加法路径 saturated 后的 multi-type 余项之一.</p>
+<p>两类余项各自迫使不同方向的后续阐述. 类型 i 余项迫使主步骤 3 (乘法路径) 在本文范围内自然展开. 类型 ii 余项迫使后续阐述模式 (具体形式不预设, 可能含集合论概念在量 trajectory 内的引入, 或跨 trajectory 阐述 connection), 不在本文范围内具体阐述.</p>
+<h3>4.3 ZFCρ 作为加法路径的默认实现</h3>
+<p>加法路径在具体数学形式化内的默认实现是 ZFCρ. ZFCρ (秦汉系列 in progress) 阐述 ZFC 集合论的外延闭合留下的具体余项 ρ, 作为 Via Rho 在量 trajectory 加法路径形式化层级的 mathematical carrier.</p>
+<p><strong>ZFCρ 与量 trajectory 的关系需明确阐述</strong>. ZFCρ 不是集合学系列 (即标记把手为 "集合"、走集合 trajectory 的系列) 的论文, 而是<strong>量 trajectory 内 paper 选用集合论 vocabulary 作 formalization carrier 的实例</strong>. 具体而言:</p>
+<ul>
+<li>ZFCρ 阐述的实质内容是量 trajectory 加法路径内容 (加法运算、整数集合、N 进制绑定等), 不是集合 trajectory 内集合概念自身的实质内容</li>
+<li>ZFCρ 选用 ZFC + ρ 作 formalization carrier (set-theoretic vocabulary); 此 carrier choice 是 formalization tool 选择, 不决定 trajectory</li>
+<li>量 trajectory 加法路径的实质内容可由不同 formalization carrier 阐述 (Peano arithmetic, ZFC + ρ, type theory 等); ZFCρ 是默认 choice, 不是唯一</li>
+</ul>
+<p><strong>ZFCρ formalization carrier 的跨 layer 特征</strong>. ZFC 公理系统通过公理化阐述把跨多个 SAE layer 内容统一在同一 set-theoretic 框架内. 这件含 axiom of infinity (阐述 actual infinity, 跨量 trajectory $L_1$ 加法路径实质内容), axiom of power set (阐述 uncountable cardinality, 跨多 layer 内容), axiom of choice (含跨 formal definability layer 内容), axiom of replacement (阐述 large cardinals 等跨多 layer 内容). ZFCρ 作量 trajectory 加法路径 carrier 时, 这些跨 $L_1$ axioms 在 ZFCρ formalization 内阐述 $L_1$ 余项迫使出的内容, 但不改变 $L_1$ proper 实质内容自身.</p>
+<p>具体: § 4.2.4 阐述 actual infinity 是量 trajectory $L_1$ 加法路径余项. ZFCρ formalization 通过 axiom of infinity 在同 formalization carrier 内阐述 actual infinity, 但这件阐述是 ZFCρ formalization 跨 $L_1$ 多 layer 性质的体现, 不是 $L_1$ 阐述模式自身的实质内容. 因此 § 4.2.4 阐述 (actual infinity 是 $L_1$ 余项) 跟 § 4.3 阐述 (ZFCρ formalization 含 axiom of infinity) 不冲突, 各 layer 不同, 互相 coherent.</p>
+<p>经典数学构造的实质成就 (per § 2.3) 含此跨 layer collapse — ZFC 在 single formalization 框架内统一阐述跨多 SAE layer 内容. 这件在数学社群实践上是 high productivity 的 source. 但从 SAE 阐述运作视角看, 这件 collapse 也意味数学社群在 ZFC 内 working 时不自然阐述跨 layer 区分. ZFCρ 阐述这件 collapse 跟 SAE 视角关系, 具体技术内容 (含 ZFC 外延闭合留下的具体余项 ρ, ZFCρ 在长 trajectory 上的 dynamics 等) 留给 ZFCρ 系列后续论文阐述.</p>
+<p>加法路径的实质内容 — "比 1 多" 正向方向、累加 forward iteration、符号膨胀余项、N 进制 positional 绑定、反向追问出减法、$\mathbb{Z}$ 闭合、多类型余项 — 在任何合法实现下都成立. 本文阐述加法路径在此抽象层级, 不依赖具体形式化.</p>
+<h3>4.4 主体 Via Negativa 在加法路径内的绑定实例化</h3>
+<p>主体 Via Negativa 在加法路径内多处具体实现, 都通过绑定阐述运作呈现.</p>
+<p><strong>第一处: 内层步骤 2 到内层步骤 3</strong>. 符号膨胀余项迫使 N 进制 positional 绑定阐述. 主体作为有限存在面对累积阐述, 通过 Via Negativa 拒绝阐述代价不可持续 (符号无限膨胀). 此拒绝在加法路径 context 内 take 的具体 form 是 N 进制绑定阐述运作的引入. N 进制绑定运作产生不可分割两面 (per § 4.2.3 阐述): processing capacity (任整数紧凑阐述) + 余项 (跨位阐述受 positional 规则限制).</p>
+<p><strong>第二处: 内层步骤 4 反向追问</strong>. 单 forward iteration 留下 reverse 方向不闭合余项. 主体通过 Via Negativa 拒绝阐述停在单一 forward 方向 (此拒绝亦是 Via Negativa 不接受阐述作终结的具体形式), 阐述出反向追问, 引入减法. 反向追问阐述运作产生不可分割两面: processing capacity (减法阐述, forward-reverse symmetry, $\mathbb{Z}$ 阐述空间) + 余项 (减法 reverse 在 $\mathbb{N}$ 内不闭合迫使 $\mathbb{N} \to \mathbb{Z}$ 扩展).</p>
+<p><strong>第三处: 主步骤 2 到主步骤 3</strong>. 加法路径闭合在 $\mathbb{Z}$ 后, 多次重复加法累积 (例如 $5+5+5+5+5$) 阐述代价高. 主体通过 Via Negativa 拒绝此阐述代价不可持续, 阐述出乘法作为重复加法的绑定工具. 此过渡在主步骤 3 阐述, 但迫使此过渡的余项已在主步骤 2 内涌现. 乘法绑定运作产生不可分割两面 (详 § 5 阐述).</p>
+<p>加法路径的逻辑闭合不是问题 (加法路径在 $\mathbb{Z}$ 上是真闭合, 加 / 减都在 $\mathbb{Z}$ 内闭合). 主步骤 2 到主步骤 3 的过渡不是 logical necessity, 是<strong>Via Negativa 在阐述代价上 take 的具体 form</strong>. 主体作为有限存在面对越来越大的累积阐述任务, 通过 Via Negativa 反复拒绝阐述代价不可持续, 在每一个阐述代价代价高的节点上阐述出新的绑定阐述运作. 加法路径内多处具体实现这件模式.</p>
+<p><strong>Via Negativa 本体与绑定实例化的区分</strong>. Via Negativa 本体是主体对任何具体阐述作终结的拒绝, 此本体不预设代价 criterion, 也不预设 value criterion. 在主体面对累积阐述任务的具体 context 内, Via Negativa 自然实例化为对阐述代价不可持续的拒绝, 此拒绝在阐述 context 内 take 的具体 form 是绑定阐述运作的引入. 此实例化是 Via Negativa 在阐述 context 内的具体 form, 不是 Via Negativa 自身的定义.</p>
+<p>此区分对 SAE-internal doctrine coherence 重要. 不能把 SAE 视角误读为 utilitarian 效率优化框架 — SAE 不主张 "绑定阐述出 processing capacity 是好处" 也不主张 "绑定阐述出余项是代价". 绑定阐述运作的两面是 Via Rho 非对称互因公式的具体实例化, 不是价值判断.</p>
+<p>此阐述是 SAE 解释层 (per § 1.3 第五条贡献). 绑定实例化在加法路径内的具体实现是 SAE 视角对 "为什么主体阐述出 N 进制 / 减法 / 乘法" 这些过渡的解释. 此阐述不是经典数学构造层级的逻辑推导 (经典数学构造可以独立于此 SAE 解释阐述加法路径的实质内容), 而是 SAE 视角对主体 Via Negativa 在阐述过程中具体实现的阐述.</p>
+<p>主体阐述代价跟主体阐述资源的具体关系是开放问题. 本文不阐述具体的代价度量或资源模型, 仅阐述 Via Rho 在绑定处的实例化作为 SAE 解释层的实质内容. 详细的代价 / 资源关系留给后续 SAE 方法论论文阐述. 此绑定实例化阐述跟 § 1.3 第五条贡献阐述的 Via Negativa 作 SAE 解释层 (不是数学定义层) 一致, § 5.2.3 阐述的 power notation 绑定实例化跟此处阐述模式一致, 都是 Via Rho 在绑定处的具体实现.</p>
+<h2>5. 主步骤 3: 乘法路径</h2>
+<h3>5.1 主步骤 3 与 inevitability 3 的关系</h3>
+<p>主步骤 3 阐述乘法路径的实质内容, 与 inevitability 3 (比较不能保持孤立, 它传播; 不得不更多发展) 对位: 加法路径阐述之后, 发展走向阐述重复加法的更高阶, 通过 (计数, 单位) 绑定阐述为乘法路径.</p>
+<p>主步骤 2 内层步骤 4 留下的余项含跨阐述类型的代价: 多次重复加法累积 ($3+3+3+3+3$, $5+5+5+5+5+5$ 等) 的阐述代价不可持续. 主体作为有限存在, 通过 Via Negativa 不接受此阐述代价不可持续, 阐述出新的绑定阐述运作回应此余项. 此回应是乘法的引入, 主步骤 3 在此基础上展开.</p>
+<p>跟主步骤 2 一样, 主步骤 3 内部的 sub-articulation 是层内分形性质. 整个过程在 $L_1$ 内展开, 各内层步骤都在 $L_1$ 内, 不涉及跨层过渡. 但主步骤 3 内层步骤 4 含<strong>嵌套级联 (nested cascade)</strong> 结构, 让乘法路径的 sub-articulation 在内部深度上比主步骤 2 略深一档. 本文 § 5.3 详细阐述此 asymmetry 的实质意义, 含实闭域 vs 代数闭域的实质区分.</p>
+<h3>5.2 主步骤 3 sub-articulation: 层内分形类</h3>
+<p>主步骤 3 内部的 sub-articulation 含四个内层步骤. 内层步骤 1 至 3 跟主步骤 2 在结构形式上对应, 内容随阐述上下文变化. 内层步骤 4 含嵌套级联, 是主步骤 3 sub-articulation 的实质重点.</p>
+<h4>5.2.1 内层步骤 1: 重复加法代价余项迫使 "×" 的阐述</h4>
+<p>主步骤 2 内多次重复加法累积阐述代价高 (per § 4.4 第三处). 主体不接受这件阐述代价, 通过 Via Negativa 拒绝 "为每一次重复加法各阐述独立 expansion" 这件阐述方式, 阐述出 <strong>"×" 作为 sub-mark</strong>.</p>
+<p>"×" 是乘法路径的内层标记. 它阐述 "重复加法的紧凑阐述": $3 \times 5$ 阐述 "$5$ 重复 $3$ 次" 这件累加, 不展开为 $5+5+5$. 此阐述含两件实质内容:</p>
+<p>第一, <strong>(计数, 单位) 绑定</strong>. "×" 引入后, $a \times b$ 阐述含计数 (重复多少次) 跟单位 (每次重复什么) 两件绑定信息. 此绑定是新的阐述结构, 不在加法路径内自然涌现.</p>
+<p>第二, <strong>commutativity 的涌现</strong>. $3 \times 5$ 跟 $5 \times 3$ 在 (计数, 单位) 绑定结构下阐述出相同精确量, 但阐述视角不同 — 前者把 $5$ 视为单位, $3$ 视为计数; 后者把 $3$ 视为单位, $5$ 视为计数. commutativity 不是公理, 而是 (计数, 单位) 绑定中两件信息可互换性的阐述结果.</p>
+<p>此内层步骤是层内 mark — 它在 $L_1$ 内引入新 sub-token ("×"), 此 sub-token 让后续 sub-articulation 在乘法路径内展开.</p>
+<h4>5.2.2 内层步骤 2: 乘法迭代, 重复乘法代价余项</h4>
+<p>"×" 阐述后, 乘法迭代展开: $a \times 1, a \times 2, a \times 3, \ldots$ 持续阐述. 此 forward 方向 iteration 跟加法路径内 $1+1, 1+1+1, \ldots$ 的累加形式对应, 但实质内容不同 — 乘法迭代每一次阐述出 $a$ 的整数倍, 不是 $a$ 加一次.</p>
+<p>但乘法迭代过程留下余项. 当阐述 $a \times a \times a \times \cdots$ (重复 $k$ 次) 时, 阐述代价又增高 — 跟主步骤 2 内符号膨胀余项形式类似, 但实质内容不同. 此处的余项不是符号膨胀 (符号已经通过 N 进制阐述紧凑), 而是<strong>重复乘法 expansion 阐述代价</strong>: 当 $k$ 增大时, $a \times a \times a \times \ldots$ ($k$ 次) 的阐述长度线性增长, 不可持续.</p>
+<p>主体作为有限存在, 通过 Via Negativa 拒绝此阐述代价不可持续, 在内层步骤 3 处阐述出回应工具.</p>
+<h4>5.2.3 内层步骤 3: Power notation 跨乘法绑定 (cross-multiplications binding)</h4>
+<p>为让重复乘法可阐述紧凑, 主体阐述出 <strong>power notation $a^k$</strong>. 已阐述的两个 token ($a$ 作单位, $k$ 作重复次数) 通过 power notation compose 阐述出 $a \times a \times \cdots \times a$ ($k$ 次). $a^3$ 不必展开为 $a \times a \times a$, $a^{100}$ 不必展开为 100 次乘法.</p>
+<p>Power notation 是 <strong>跨乘法绑定 (cross-multiplications binding)</strong>. 它跨越多次重复乘法的累积, 把累积内容压缩为 (base, exponent) 两件 token 的绑定. 跟 N 进制绑定一样, power notation 绑定也是 Via Rho 在绑定处的具体实例化 — 绑定阐述运作产生不可分割两面:</p>
+<ul>
+<li>一面是绑定阐述出的 processing capacity (重复乘法可由 base + exponent 两 token 紧凑阐述, $a^{100}$ 不展开为 100 次乘法)</li>
+<li>另一面是绑定阐述出的余项 (跨重复乘法阐述受 power notation 规则限制, 不能在绑定内部自由展开每一次重复乘法; 跨 base 跨 exponent 的运算关系 ($a^m \times a^n = a^{m+n}$, $(a^m)^n = a^{mn}$ 等) 阐述出新约束)</li>
+</ul>
+<p>两面都是绑定运作产生的实质内容, 不阐述价值判断.</p>
+<p>Power notation 也阐述出新的运算关系: $(a^m) \times (a^n) = a^{m+n}$, $(a^m)^n = a^{mn}$, 等. 这些关系不是公理, 而是 跨乘法绑定 (cross-multiplications binding)阐述出的自然 consequence. 它们也是后续阐述对数运算的入口, 但对数运算的具体阐述在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 闭合后才可能 (因为对数运算的 codomain 含超越数, 跨出 $L_1$ 范围), 不在本文阐述.</p>
+<p>跟 N 进制 跨位绑定 (cross-digit-position binding)在 跨某种绑定模式上对应, 但绑定的具体维度不同. cross-digit-position 让加法累积紧凑; cross-multiplications 让乘法累积紧凑. 两件绑定都让阐述紧凑, 但作用层次不同.</p>
+<h4>5.2.4 内层步骤 4: 嵌套级联反向追问, $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 闭合</h4>
+<p>主步骤 3 闭合通过追问实现. 追问的具体 form 在乘法路径上下文内自然 take <strong>反向追问</strong> form, 但与主步骤 2 不同, 此处反向追问不是单一一次, 而是<strong>嵌套级联</strong>: 第一次反向追问产生新阐述空间, 此空间内仍有不闭合余项, 进一步反向追问产生第二层级阐述空间. 两层级追问构成嵌套级联结构.</p>
+<p><strong>第一层级反向追问: 乘法可以反过来吗?</strong></p>
+<p>回答是可以, 阐述出<strong>除法</strong>. 除法 ($a \div b$) 阐述为乘法的 reverse 方向: 若 $a \times b = c$, 则 $c \div b = a$. 除法跟乘法形成 forward-reverse 方向绑定.</p>
+<p>除法引入后, $\mathbb{Z}$ 内乘法 forward 闭合, 但除法 reverse 不在 $\mathbb{Z}$ 内闭合 ($1 \div 3$ 不在 $\mathbb{Z}$ 内). 为让除法 reverse 闭合, 阐述出<strong>分数</strong>, 阐述空间从 $\mathbb{Z}$ 扩展到 $\mathbb{Q}$ (有理数). $\mathbb{Q}$ 内乘 / 除 forward-reverse 全闭合, 阐述出有理数域结构.</p>
+<p>但第一层级闭合在 $\mathbb{Q}$ 后, 第二层级问题暴露: power notation 的反向运算在 $\mathbb{Q}$ 内不闭合.</p>
+<p><strong>第二层级反向追问: power 可以反过来吗?</strong></p>
+<p>回答是可以, 阐述出<strong>开方与多项式求根</strong>. $x^2 = 2$ 的解 ($\sqrt{2}$) 是 $\mathbb{Q}$ 内某 polynomial 的根, 但 $\sqrt{2}$ 自身不在 $\mathbb{Q}$ 内 (Pythagoras 学派的发现 — $\sqrt{2}$ 是无理数). 为让 polynomial 求根 reverse 闭合, 阐述出<strong>实代数数</strong>, 阐述空间从 $\mathbb{Q}$ 扩展到 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ (实代数数全体).</p>
+<p><strong>关于阐述工具的精化</strong>. 第二层级反向追问引入的工具不仅是开方 (radicals). 五次及以上多项式的实根一般不能由四则运算加 radicals 具体构造 (Abel-Ruffini 定理), 但仍可作为整系数多项式的实根被代数定义. 因此 $L_1$ 阐述工具的核心范围不是 "由 radicals 具体构造", 而是 <strong>finite polynomial constraints over $\mathbb{Q}$</strong> — 任由 $\mathbb{Q}$ 上有限多项式约束 (具体形式可含 radicals 或隐式 polynomial 关系) 阐述出的实根都在 $L_1$ 范围内. Radicals 是 $L_1$ 工具的常见实例, 但不限于此.</p>
+<p><strong>$\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 作为实闭域</strong>. $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 在数学结构上是 <strong>实闭域 (real closed field)</strong>. 它的实质性质含:</p>
+<ul>
+<li>对四则运算闭合 (加、减、乘、除)</li>
+<li>对正实数开平方闭合 (任意正实代数数的平方根仍是实代数数)</li>
+<li>每个奇次多项式 (系数在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 内) 有实根</li>
+<li>每个 real algebraic 多项式方程的所有实根仍在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 内</li>
+</ul>
+<p><strong>但 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 不是 algebraically closed field</strong> (代数闭域). 代数闭域要求每个非常数多项式都有根, 含非实代数根. 例如 $x^2 + 1 = 0$ 的根 $i = \sqrt{-1}$ 是某 $\mathbb{Z}[x]$ polynomial 的根, 但 $i$ 不在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 内 — 它是基底外余项 (详 § 6 阐述). 代数闭域 $\overline{\mathbb{Q}}$ (有理数代数闭包) 严格 contains $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 作为子结构, 并含跨实数轴的代数 token (含 $i = \sqrt{-1}$, $\sqrt{-2}$, primitive roots of unity 等). $\overline{\mathbb{Q}}$ 作为 $\mathbb{R}$-vector space 同构于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}} + i \cdot \mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 但作为 algebraic 结构 $\overline{\mathbb{Q}}$ 内 algebraic relations 跨越 real / imaginary parts, 不能 cleanly split.</p>
+<p><strong>实闭域 vs 代数闭域的实质区分跟 SAE $L_1$ 阐述模式 boundary 的对应</strong>: 主步骤 3 乘法路径闭合在实闭域, 因为乘法路径阐述工具在量维度基底 ($\mathbb{R}$) 内 sub-substrate上阐述, 不跨出实数轴. 代数闭域含跨实数轴的根 ($i$ 等), 跨主步骤 3 闭合范围, 是基底外余项, 迫使后续 layer 主轴复化阐述. 此区分是 $L_1$ 阐述模式 boundary 的关键标识 — $L_1$ 闭合在实闭域, 跨实闭域的代数 token (含 $i$ 等) 在 SAE 视角下属后续 layer 阐述内容, 不在 $L_1$ 内.</p>
+<p>主步骤 3 在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 上闭合 — 乘 / 除 / power / 实代数 polynomial 求根都在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 内闭合. 构 = $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$.</p>
+<p>闭合留下余项. 此处余项再次是多类型并存的余项账本:</p>
+<p>第一, <strong>非实代数根余项</strong> ($x^2 + 1 = 0$ 的根 $i$ 类): 多项式求根 reverse 在实数轴内不能闭合 — 部分多项式 (例如 $x^2 + 1$) 在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 内无根. 此余项不能在乘法路径内通过引入更多 sub-articulation 解决 (因为 reverse 方向在实数轴内已穷尽), 是<strong>跨阐述类型的余项</strong>.</p>
+<p>第二, <strong>超越数余项</strong> ($\pi, e$ 等): 超越数在量维度基底 $\mathbb{R}$ 内, 但不是任何 $\mathbb{Z}[x]$ polynomial 的根, 不在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 内. 此余项也是 $L_1$ 阐述模式不捕获的, 但跟 $i$ 类余项不同 type — $\pi, e$ 在量维度基底内, $i$ 跨出量维度基底.</p>
+<p>第三, <strong>不可计算 / 不可定义余项</strong>: 实数轴内大部分点不能由有限 algorithm 计算或有限 formula 定义. 在 $L_1$ 有限代数阐述模式下完全不捕获.</p>
+<p>这三类余项的具体分类跟跨 layer / 横向分支驱动结构在 § 6 (主步骤 4) 详细阐述. 此处仅阐述它们的存在作为乘法路径闭合产生的余项账本.</p>
+<h3>5.3 乘法路径 sub-fractal depth asymmetry 与实闭域 vs 代数闭域的实质区分</h3>
+<p>主步骤 3 sub-articulation 内层步骤 4 含嵌套级联 (除法 → $\mathbb{Q}$, 开方 / 多项式求根 → $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$). 此嵌套让乘法路径 sub-fractal 在内层步骤 4 处比主步骤 2 sub-fractal 同位置略深一档.</p>
+<p>主步骤 2 内层步骤 4 单一反向追问 (加法 → 减法) + $\mathbb{Z}$ 闭合 + 多类型余项. 主步骤 3 内层步骤 4 双层级反向追问 (乘法 → 除法 → $\mathbb{Q}$; power → 开方 / 多项式求根 → $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$) + 实闭域闭合 + 多类型余项.</p>
+<p>此 sub-fractal depth asymmetry 不是阐述 artifact, 而是实质真实. 它跟一件实质数学事实对应: <strong>完整精确化路径内代数阐述的最大实质内容在乘法路径内涌现</strong>. 代数闭包阐述、域扩张、polynomial 求根理论等都在乘法路径内自然展开. 乘法路径携带比加法路径多的代数实质内容, sub-articulation 也相应展开更深的层级.</p>
+<p>具体而言, 实闭域 vs 代数闭域的区分是此实质真实的 sharp 标识. 实闭域 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 是主步骤 3 在实数轴 sub-substrate上的闭合 — 它含所有有限多项式约束阐述出的实根, 但不含跨实数轴的代数 token (含 $i$ 等). 代数闭域 $\overline{\mathbb{Q}}$ (有理数代数闭包) 严格 contains $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 作为子结构, 并含跨实数轴的代数 token ($i, \sqrt{-2}$, primitive roots of unity 等); $\overline{\mathbb{Q}}$ 作 $\mathbb{R}$-vector space 同构于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}} + i \cdot \mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 但作 algebraic 结构 $\overline{\mathbb{Q}}$ 内 algebraic relations 跨越 real / imaginary parts (跟 § 5.2.4 阐述一致).</p>
+<p>主步骤 3 闭合在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 而非 $\overline{\mathbb{Q}}$ 的实质理由: 主步骤 3 阐述工具在量维度基底 ($\mathbb{R}$) 上, 跨出 $\mathbb{R}$ 的代数 token (含 $i$) 不在主步骤 3 阐述范围内. $i$ 作为 $\mathbb{R}$ 外代数余项迫使后续 layer 主轴复化阐述 (阐述 $\mathbb{C}$ 平面, 引入虚轴作为正交方向). 主步骤 3 闭合的 boundary 是基底 boundary, 不是代数 token 边界.</p>
+<p>此区分在 SAE 视角下的实质含义: 乘法路径 sub-fractal 深度比加法路径深, 不只是实质 math 内容多的 reflection, 也阐述出实数轴 sub-substrate的 algebraic 闭合 ($\mathbb{Q}^{\rm alg}_{\mathbb{R}}$) 跟全部代数闭包 ($\overline{\mathbb{Q}}$) 之间的实质 gap. 此 gap 是 $L_1$ 阐述模式与后续 layer (复化阐述模式) 之间的实质 boundary, 不是阐述 depth 的 quantitative 差异.</p>
+<p>跟 <em>Methodology 6: Phase-Transition Windows</em> (DOI: 10.5281/zenodo.19464506) 阐述的 $r \approx 5$ 拓扑不对称在模式上一致 — 四步并不均匀, 中间步骤 (主步骤 2 与 3) 撑开阐述空间, 末步骤 (主步骤 4) 收口. 乘法路径在中间步骤位置上撑得更开, 跟它携带的代数实质内容 (含跨实数轴的代数 token 边界) 相称.</p>
+<p>跟主步骤 2 绑定实例化一致模式, 主步骤 3 内的多处 sub-articulation 过渡也是主体 Via Negativa 通过绑定阐述运作的实例:</p>
+<ul>
+<li>重复加法代价余项迫使 "×" 引入: Via Negativa 拒绝阐述代价不可持续, 引入 (计数, 单位) 绑定</li>
+<li>重复乘法代价余项迫使 power notation: Via Negativa 拒绝阐述代价不可持续, 引入 跨乘法绑定 (cross-multiplications binding)</li>
+<li>第一层级反向追问迫使 $\mathbb{Q}$ 阐述: Via Negativa 拒绝阐述停在单一 forward 方向, 阐述出乘 / 除 forward-reverse 绑定的两面</li>
+<li>第二层级反向追问迫使 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 阐述: Via Negativa 拒绝阐述停在单一 forward 方向, 阐述出 power / 开方 forward-reverse 绑定的两面</li>
+</ul>
+<p>每一处过渡都不是 logical necessity, 都是主体作为有限存在通过 Via Negativa 在阐述 context 内 take 的具体 form, 阐述运作产生绑定跟它的不可分割两面 (processing capacity + 余项), 不阐述价值判断.</p>
+<p>乘法路径的实质内容 — 重复加法的紧凑阐述、(计数, 单位) 绑定、commutativity 涌现、power notation 跨乘法绑定 (cross-multiplications binding)、嵌套级联反向追问、$\mathbb{Q}$ 跟 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 闭合、实闭域 vs 代数闭域区分 — 都在 $L_1$ 有限代数阐述模式内自然涌现, 不依赖于具体形式化的选择. 经典数学构造层级跟 SAE 阐述运作层级在乘法路径内各自有合法阐述: 经典数学构造阐述 $\mathbb{Q}$ 作为分数域, $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 作为实闭域的内部构造; SAE 阐述运作阐述这些 token 在主体 Via Negativa 通过绑定阐述运作自然涌现的过程. 两层级各自合法, 不冲突.</p>
+<h2>6. 主步骤 4: 闭合与余项账本</h2>
+<h3>6.1 主步骤 4 与 inevitability 4 的关系</h3>
+<p>主步骤 4 阐述 $L_1$ 阐述模式自身的闭合与余项账本, 与 inevitability 4 (不得不被追问) 对位: 阐述模式全部部署之后, 追问转向阐述模式自身是否完整, 闭合产生构与余项账本.</p>
+<p>主步骤 4 在结构性质上跟主步骤 1、2、3 不同. 主步骤 1 阐述跨层阈口过渡 (从 $L_0$ 跨入 $L_1$). 主步骤 2、3 阐述 $L_1$ 内层内分形展开 (加法路径、乘法路径). 主步骤 4 阐述 $L_1$ 阐述模式整体的元层级闭合 — 它不再阐述 $L_1$ 内的新具体阐述工具, 而是回过头追问 $L_1$ 阐述模式自身的边界、构、余项.</p>
+<p>此结构性差异让主步骤 4 内的 sub-articulation 不再遵循主步骤 2、3 的四步层内分形模式. 主步骤 4 sub-articulation 是<strong>余项账本结构</strong> (remainder ledger structure), 不是四步分形循环. 此区分在 § 8 综合阐述登记纪律时进一步阐述. 本节按主步骤 4 sub-articulation 自身的实质内容组织: § 6.2 阐述饱和事件与 Via Rho 非对称互因, § 6.3 阐述余项账本的多类型, § 6.4 阐述跨 layer / 横向分支的驱动结构.</p>
+<h3>6.2 饱和事件与方法论 00 非对称互因</h3>
+<p>主步骤 4 的 sub-articulation 起点是 <strong>饱和事件</strong> (saturation event). 主步骤 3 内层步骤 4 阐述闭合在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 此闭合事件不仅产生构 ($\mathbb{Q}^{\rm alg}_{\mathbb{R}}$), 还产生 $L_1$ 阐述模式整体饱和这件元层级事件. 饱和事件是主步骤 4 阐述的入口.</p>
+<p>饱和事件的形式化结构在 <em>Methodology 00: Via Rho</em> (DOI: 10.5281/zenodo.19657439) 中阐述. 方法论 00 § 4.5 给出非对称互因 (asymmetric mutual causation) 的精化公式:</p>
+<p>$$\mathcal{N} \xrightarrow{\text{op}_i} (C_i, \rho_i) \xrightarrow{\rho_i \text{ 驱动}} \mathcal{N} \xrightarrow{\text{op}_{i+1}} (C_{i+1}, \rho_{i+1})$$</p>
+<p>其中 $\mathcal{N}$ 是 Via Negativa (作主体执行的拒绝运作), $C_i$ 是第 $i$ 次运作产生的构, $\rho_i$ 是该运作留下的余项. 公式的实质内容: 构跟余项是同一次运作的两面 (不可分割 in operation), 但驱动后续运作的不是构, 而是余项. 构是运作完成的产物; 余项是运作未完成部分的标记, 是后续运作的入口.</p>
+<p>主步骤 4 在 $L_1$ 量维度内具体化此精化公式:</p>
+<p>$$\mathcal{N} \xrightarrow{\text{op}_{L_1}} (\mathbb{Q}^{\rm alg}_{\mathbb{R}}, \rho_{L_1}) \xrightarrow{\rho_{L_1} \text{ 驱动}} \text{后续阐述模式}$$</p>
+<p>其中:</p>
+<ul>
+<li>$\text{op}_{L_1}$ 是 $L_1$ 阐述模式整体作为单一运作的具体内容 (含主步骤 1 至 3 全部 sub-articulation)</li>
+<li>$\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 是 $L_1$ 运作产生的构 (实闭域, 主步骤 3 内层步骤 4 闭合的产物)</li>
+<li>$\rho_{L_1}$ 是 $L_1$ 运作产生的余项账本 (本节 § 6.3 详细阐述)</li>
+<li>后续阐述模式由 $\rho_{L_1}$ 驱动涌现 (本节 § 6.4 阐述驱动结构)</li>
+</ul>
+<p>构跟余项的非对称互因关系在 $L_1$ 内具体内容: $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ (实闭域) 是 $L_1$ 阐述模式完成的产物 — 它阐述出有限代数阐述模式所能捕获的全部精确量. 但 $\rho_{L_1}$ 是 $L_1$ 阐述模式未完成部分的标记 — 它阐述出 $L_1$ 模式不捕获的内容. 两者不可分割: 没有 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 这件闭合, 余项无法成立 (余项是 "闭合后未捕获" 的标记); 没有 $\rho_{L_1}$ 这件余项, 闭合也不真闭合 (在 SAE 阐述运作视角下, 任何闭合都留余项, "无余项的闭合" 不成立).</p>
+<p>驱动后续 op 的不是 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$. 实闭域作为已完成的构, 它自身不驱动后续阐述 — 它 "已经在那里", 是阐述模式完成的产物. 驱动后续阐述的是 $\rho_{L_1}$ — 余项作为未完成标记, 迫使主体阐述出新的阐述模式来捕获一部分余项. 此迫使是后续 layer (或横向分支) 涌现的实质动力.</p>
+<p>此非对称互因关系也是 SAE 余项 doctrine 的核心. Anchor B (余项不可消除) 在主步骤 4 具体实例: $L_1$ 阐述模式饱和后, 余项不能通过 $L_1$ 内的进一步阐述消除 ($L_1$ 已经穷尽它能捕获的内容); 余项只能通过引入新阐述模式部分捕获, 而新阐述模式仍留它自身余项. 余项作为数学发展源动力的实质内容在主步骤 4 此处具体化.</p>
+<h3>6.3 余项账本的多类型阐述</h3>
+<h4>6.3.1 回看视角的承认</h4>
+<p>主步骤 4 sub-articulation 阐述余项账本时, 需要先明确一件认识论性质. <strong>此余项账本使用的分类工具 (基底内余项 vs 基底外余项, 方程式余项 vs 赋值选择余项, 等) 借助后续 layer 阐述工具来组织 $L_1$ 余项视角</strong>. $L_1$ 内部阐述工具自身不区分这些 ontology 类型.</p>
+<p>具体: 在 $L_1$ 有限代数阐述模式下, $\pi$ (超越数) 跟 $i$ (非实代数根) 同样阐述为 "超出有限代数阐述工具范围" — $L_1$ 工具不区分它们的 ontology 类型. $\pi$ 不满足任何 $\mathbb{Z}[x]$ polynomial 这件性质需要超越数理论 ($L_2$ Cauchy 完备化 / 拓扑阐述模式或更后续) 才能阐述. $i$ 是某 $\mathbb{Z}[x]$ polynomial 的根但不在 $\mathbb{R}$ 内这件性质需要复化阐述模式 (后续 layer 主轨) 才能阐述. 这些区分都在 $L_1$ 饱和<strong>之后</strong>才可阐述.</p>
+<p>但从 $L_1$ 饱和之后回看 (retrospective vantage), 可以阐述出 $L_1$ 余项的具体结构. 后续阐述模式涌现并捕获一部分余项, 这件涌现过程使主步骤 4 阐述者能回看 $L_1$ 余项, 把余项按不同后续阐述模式所捕获的内容进行分类. 此回看视角阐述是合法的, 但需要明确承认它是回看视角, 不是 $L_1$ 内部直接阐述.</p>
+<p>此承认是 SAE 阐述运作的诚实承认 (诚实承认). $L_1$ 自身阐述工具有它的边界; 跨边界的阐述需要借助后续 layer 工具. 不承认此回看视角, 把分类视为 $L_1$ 内部直接阐述, 会让阐述失去诚实. 承认此回看视角, 阐述仍可进行, 但每一次分类都伴随认识论标记.</p>
+<h4>6.3.2 基底内余项账本</h4>
+<p><strong>基底内余项</strong> (基底内 remainder) 是在量维度基底 (实数轴 $\mathbb{R}$) 内的对象, 但 $L_1$ 有限代数阐述工具不捕获. 从回看视角看, 基底内余项含三类具体类型, 形成嵌套结构.</p>
+<p><strong>超越数余项</strong> ($\pi, e, e^\pi, \ln 2, \ldots$): 实数, 但不满足任何 $\mathbb{Z}[x]$ polynomial. 它们在 $\mathbb{R}$ 内, 但不在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 内. 后续 effective Cauchy 阐述模式 (per § 7.2) 捕获它们的一部分 (即可计算超越数), 留下不可计算超越数继续作余项.</p>
+<p><strong>不可计算数余项</strong> (Chaitin's $\Omega$ 类等): 实数, 由某 logical formula 唯一定义, 但不由任何 algorithm 任意精度可计算. 它们在 $\mathbb{R}$ 内, 但既不在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 内 (它们一般是超越的), 也不被 effective Cauchy 阐述模式捕获 (Cauchy 序列的极限点不是任意精度可计算的). 后续 formal / definability 阐述模式捕获它们的一部分 (即可定义不可计算数), 留下不可定义数继续作余项.</p>
+<p><strong>不可定义数余项</strong>: 实数, 不由任何 finite formula in fixed formal language 定义. 在任何 countable formal language 下, 实数轴上几乎所有点是不可定义的 (cardinality 论证: 实数轴基数 $2^{\aleph_0}$, 任何 countable formal language 内 formulas 总数最多 $\aleph_0$, 所以不可定义数构成全体实数的 "几乎所有"). 此余项不被任何 countable formal language 阐述工具捕获.</p>
+<p>三类基底内余项形成嵌套结构. 为提高 readability, 以下 table 显式阐述嵌套结构与各阐述模式捕获范围之间的对应:</p>
+<table>
+<thead><tr>
+<th>阐述模式</th>
+<th>捕获范围</th>
+<th>留下余项</th>
+</tr></thead><tbody>
+<tr>
+<td>$L_1$ 有限代数阐述</td>
+<td>$\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ (实代数数)</td>
+<td>超越数 ⊋ 不可计算数 ⊋ 不可定义数</td>
+</tr>
+<tr>
+<td>后续 effective Cauchy 阐述</td>
+<td>可计算实数 (实代数数加可计算超越数, 如 $\pi, e$)</td>
+<td>不可计算数 ⊋ 不可定义数</td>
+</tr>
+<tr>
+<td>后续 formal definability 阐述</td>
+<td>可定义实数 (可计算实数加可定义不可计算数, 如 Chaitin's $\Omega$)</td>
+<td>不可定义数 (跨任何 countable formal language 阐述模式都不捕获, 永久余项)</td>
+</tr>
+</tbody></table>
+<p><strong>关于不可定义性的技术限定</strong>. "不可定义" 的精确含义需要明确技术限定: 不可定义指<strong>相对于固定可数形式语言、且不允许任意实数参数</strong>的不可定义性. 若允许任意实数作 parameter, 每个实数都可由公式 $x = a$ "定义", definability 概念 trivialize. 本文阐述的不可定义性是 standard 数学逻辑意义下的 parameter-free definability — 在任何固定 countable formal language 下, 实数轴上几乎所有点是这件不可定义性意义下的不可定义数.</p>
+<p>此余项作为永久余项的实质内容值得明确阐述. SAE Anchor B (余项不可消除) 在不可定义数余项处达到最强实例: 不可定义数不仅是 "某个具体阐述模式不捕获", 而是 "任何 countable formal language 阐述模式都不捕获" (在 parameter-free definability 意义下). 此余项是基底内余项的极致, 是 SAE 阐述运作视角下的永久未捕获内容.</p>
+<h4>6.3.3 基底外余项账本: 两类型区分</h4>
+<p><strong>基底外余项</strong> (基底外 remainder) 不在量维度基底 (实数轴 $\mathbb{R}$) 内. 这些余项迫使阐述跨出实数轴基底, 进入新的阐述方向. 基底外余项含两个不同 ontology 的类型, 各自不同驱动方向.</p>
+<p>为明确两类型的实质区分, 以下 table 显式阐述:</p>
+<table>
+<thead><tr>
+<th>余项</th>
+<th>类型</th>
+<th>跨出基底的方式</th>
+<th>后续驱动方向</th>
+</tr></thead><tbody>
+<tr>
+<td>$i = \sqrt{-1}$</td>
+<td>方程式余项 (equation remainder in ordered real-line 基底)</td>
+<td>$x^2 + 1 = 0$ 在有序实数轴内无解, 迫使跨出实数轴引入虚轴</td>
+<td>主轴复化 (complexification), 迫使 $\mathbb{C}$ 阐述 (后续 layer 主轨候选)</td>
+</tr>
+<tr>
+<td>$p$-adic</td>
+<td>赋值选择余项 (valuation choice remainder in $\mathbb{Q}$ 层级)</td>
+<td>$\mathbb{Q}$ 上绝对值不唯一, Archimedean 与 $p$-adic 各自给出不同完备化</td>
+<td>横向分支 (横向分支), 迫使 $\mathbb{Q}_p$ 阐述 (与主轨平行的非阿基米德完备化)</td>
+</tr>
+</tbody></table>
+<p>两类型的实质区分值得展开:</p>
+<p><strong>类型 α: 方程式余项 in ordered real-line 基底</strong>. $i = \sqrt{-1}$ 类. $x^2 + 1 = 0$ 这件方程在有序实数轴基底内无解 (因为任何实数的平方非负). 此余项不能在实数轴内通过引入更多 sub-articulation 解决 — reverse 方向 (开方) 已在主步骤 3 内引入, 但 $\sqrt{-1}$ 跨出实数轴, 不在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 内, 也不在 $\mathbb{R}$ 内.</p>
+<p>类型 α 余项的实质内容: 它阐述出<strong>主轴复化 extension 方向</strong> — 实数轴需要扩展为复数平面 $\mathbb{C} = \mathbb{R} + i \mathbb{R}$, 让 $i$ 阐述为新的正交方向. 此 extension 不是实数轴内部细化, 而是跨出实数轴, 进入新 ontology — 引入虚轴作为正交方向. 此 extension 迫使后续 layer 主轨的复化阐述模式涌现.</p>
+<p>类型 α 余项是 $L_1$ 到后续 layer 主轨复化的核心迫使. 它跟 inevitability 4 (不得不被追问) 在主步骤 4 处的具体实现一致 — 追问 "$L_1$ 阐述模式自身是否完整" 时, 主体阐述出 $i$ 这件具体 token, 阐述出实数轴的不完整性, 迫使跨出实数轴.</p>
+<p><strong>类型 β: 赋值选择余项 in $\mathbb{Q}$ 层级</strong>. $p$-adic 类. 此类型余项不是在实数轴内的方程式不闭合, 而是 $\mathbb{Q}$ 在多个不同绝对值选择下产生多个不同完备化. 具体内容: 在 $\mathbb{Q}$ 上, 通常的 Archimedean 绝对值 $|\cdot|_\infty$ 给出 Cauchy 完备化阐述出 $\mathbb{R}$ 方向. 但 $\mathbb{Q}$ 上还有其他绝对值 — 对每个素数 $p$, 存在 $p$-adic 绝对值 $|\cdot|_p$, 它给出 $\mathbb{Q}$ 的另一种完备化, 阐述出 $\mathbb{Q}_p$ ($p$-adic 数). Ostrowski 定理阐述 $\mathbb{Q}$ 上 (非平凡) 绝对值仅有 Archimedean 与 $p$-adic (对各素数 $p$) 这些类型. 各 $p$-adic 完备化跟 Archimedean 完备化都是 $\mathbb{Q}$ 的合法完备化, 但完备化路径不同.</p>
+<p>类型 β 余项的实质内容: 它不是 $L_1$ 到后续 layer 主轨延伸, 而是量维度完整精确化路径内的<strong>横向分支 (横向分支)</strong>. 完整精确化路径内, 主轨沿 Archimedean 绝对值通过 Cauchy 完备化阐述实数轴 ($\mathbb{R}$ 方向); 横向分支沿 $p$-adic 绝对值通过完备化阐述 $\mathbb{Q}_p$ 等非阿基米德结构. 横向分支跟主轨平行, 不是后续 layer.</p>
+<p>类型 β 余项的具体阐述 ($p$-adic 数论结构、$p$-adic 分析等) 留给后续非阿基米德专题论文阐述. 本文仅阐述类型 β 余项的存在跟它跟主轨的关系: 主轨阐述 Archimedean 方向 (后续阐述模式含复化与 effective Cauchy 阐述); 横向分支阐述非阿基米德方向 (横向 paper, 跟主轨平行).</p>
+<p><strong>关于 valuation 选择余项实质性质的开放问题</strong>: $p$-adic 余项作为 valuation 选择余项 — valuation 选择是阐述阶段问题 (主体选择哪种 valuation 作阐述 tool) 还是基底阶段问题 ($\mathbb{Q}$ 本身 carry multiple valuations 是基底 property) — 是开放问题. 列入 § 10.1 open questions, 详细阐述留 non-Archimedean 横向分支专题论文.</p>
+<p>两类型基底外余项各自迫使不同的阐述 extension. 类型 α (方程式余项 $i$) 迫使后续 layer 主轨复化; 类型 β (赋值选择余项 $p$-adic) 迫使横向分支. 两类型的实质区分不是 $L_1$ 内部阐述工具能直接阐述的 (per § 6.3.1 回看视角承认), 而是从后续阐述模式涌现的视角回看才能阐述清楚.</p>
+<h3>6.4 跨 layer 与横向分支的驱动结构</h3>
+<p>主步骤 4 sub-articulation 末段阐述余项迫使后续阐述模式涌现的具体结构. 各余项迫使不同阐述模式, 但 mapping (哪余项 → 哪阐述模式 → 哪 layer 或横向分支) 不预设, 由后续 SAE 数学系列论文逐步阐述出.</p>
+<p>按 § 6.3 余项账本分类, 驱动结构的具体候选 mapping 如下.</p>
+<p><strong>类型 α (方程式余项 $i$) → 后续 layer 主轨复化阐述模式</strong>. $i$ 作为方程式余项迫使跨出实数轴的复化 extension. 复化阐述模式捕获 $i$ 作为新阐述工具, 阐述出 $\mathbb{C}$ 平面, 进而阐述出 holomorphic structure (解析函数 / 留数 / 周期 / 单值化等). 此迫使是 $L_1$ 到 $L_2$ 主轨的核心. 主轴复化作为 $L_2$ 阐述模式跟 Paper 1 + SAE 数学奠基论文已稳定的 $L_2$ 阐述一致 ($L_2$ = complexification / holomorphic defect ledger, 含 $i, \hat\infty$, residue / period / monodromy / Stokes 等).</p>
+<p><strong>基底内可计算超越数余项 → effective Cauchy 阐述模式</strong>. 超越数中可计算的部分 ($\pi, e, \ln 2$ 等, 由有限 algorithm 任意精度可计算) 迫使 effective Cauchy 阐述模式涌现. 注意 effective Cauchy 阐述模式跟经典 Cauchy 完备化模式区分 (详 § 7.2 阐述). effective Cauchy 阐述模式捕获可计算实数 (含可计算超越数), 但仍留下不可计算数继续作余项. effective Cauchy 阐述是 $L_1$ 之后的一个分析性完备化分支 (post-$L_1$ articulation candidate); 是否作为 $L_2$ 主轨某 sub-articulation、$L_{1 \to 2}$ bridge, 或与复化主轨并行的 side-branch, 本文不预设, 留后续 layer paper 阐述.</p>
+<p><strong>基底内可定义不可计算余项 → formal / definability 阐述模式</strong>. 可定义但不可计算的实数 (Chaitin's $\Omega$ 类) 不被 effective Cauchy 阐述模式捕获, 但可由 formal logic / definability 阐述模式捕获 — 它们由 logical formula 唯一定义, 即使不可任意精度计算. 此阐述模式捕获可定义不可计算数, 但仍留下不可定义数继续作余项. formal definability 阐述模式作 post-$L_1$ articulation candidate, 具体 layer 归属不预设.</p>
+<p><strong>基底内不可定义余项 → 不被任何 countable formal language 阐述模式捕获</strong>. 此余项永久留余项, 迫使阐述视角整体反思 — 它阐述出 SAE 阐述运作的根本限制. 此余项的存在是 Anchor B (余项不可消除) 在量维度内的最强实例.</p>
+<p><strong>类型 β (赋值选择余项 $p$-adic) → 横向分支非阿基米德阐述模式</strong>. $p$-adic 余项迫使横向分支阐述, 不进入主轨后续 layer. 横向分支跟主轨平行发展, 各自有自己的 layer 结构 ($L_1^{\text{non-Arch}}, L_2^{\text{non-Arch}}, \ldots$). 横向分支的具体阐述留给后续非阿基米德专题论文, 在 SAE 数学系列内跟主轨平行存在.</p>
+<p>整体上, $L_1$ 余项账本通过多种迫使驱动多种后续阐述模式涌现. 后续主轨阐述模式 ($L_2$ 复化 + 后续 layers) 捕获一部分余项, 留下其他余项继续迫使后续 layer 或永久留余项. effective Cauchy / formal definability 作 post-$L_1$ articulation candidate 各自具体在哪 layer 或 bridge 阐述留后续 layer paper. 横向分支阐述模式捕获另一部分余项, 沿不同路径 develop. 整 SAE 数学系列在 layer tower + 横向分支网络中渐进阐述, 不预设固定 trajectory.</p>
+<p>此驱动结构跟 Paper 2 阐述的多 $L_1$ trajectory 框架在主步骤 4 处的具体实现一致 — 多 trajectory 不仅在 $L_0$ 维度间产生 (量维度 / 真值维度 / 几何维度等), 也在 $L_1$ 余项迫使后续阐述模式时通过分流产生 (主轨复化 / effective Cauchy 完备化 / formal definability / 非阿基米德横向分支). SAE 数学的网络结构跟此分流结构一致.</p>
+<p>主步骤 4 闭合于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, 余项账本迫使后续阐述模式涌现. $L_1$ 阐述模式自身的阐述至此完成. 本文 § 7 进一步阐述实数轴基底的实质内容 (经典 $\mathbb{R}$ vs SAE 阐述运作基底的区分, 含 classical / effective Cauchy 两术语区分); § 8 综合阐述分形登记纪律 (跨层阈口 / 层内分形 / 余项账本结构三类 sub-articulation 各自登记标准); § 9 阐述跨论文关系; § 10 阐述开放问题.</p>
+<h2>7. 量维度基底</h2>
+<h3>7.1 经典 $\mathbb{R}$ 与 SAE 阐述运作基底的区分</h3>
+<p>本文 § 2 已经 establish 经典数学构造层级跟 SAE 阐述运作层级的防火墙. § 7 在主步骤 1 至 4 阐述之后, 在阐述具体内容层级重申此区分的实质含义.</p>
+<p>经典数学构造层级把 $\mathbb{R}$ 构造为完成对象 (通过 ZFC + Dedekind 切割或 Cauchy 序列等价类等内部构造). 此内部构造在经典层级合法, 实质内容是 $\mathbb{R}$ 作为一个集合, 含全部 (实) 数, 满足全体序公理与连续公理. 经典数学构造视角下 $\mathbb{R}$ 是已完成的对象, 数学家在此对象上操作.</p>
+<p>SAE 阐述运作层级把 $\mathbb{R}$ 视为跨多 layer 涌现基底, 不预存在阐述之前. 主步骤 1 至 4 内的具体阐述都按 SAE 阐述运作层级展开: "1" 通过跨层阈口 sub-articulation 涌现, 加法路径在 $L_1$ 内层内分形阐述, 乘法路径在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 上闭合, 主步骤 4 阐述余项账本驱动后续阐述模式. 这些阐述都不是对预存 $\mathbb{R}$ 的 progressive revelation, 而是 SAE 视角下主体阐述过程内自然涌现.</p>
+<p>两层级各自合法 (per § 2.2 防火墙陈述). 经典数学构造关心的是 $\mathbb{R}$ 的内部构造性质 (完成对象的实质内容); SAE 阐述运作关心的是阐述模式捕获基底的过程性质 (各阐述模式的余项与驱动结构). 两视角在不同层级各自阐述实质内容.</p>
+<h3>7.2 不同阐述模式捕获不同层段: classical vs effective Cauchy 区分</h3>
+<p>实数轴作为量维度涌现基底, 不同阐述模式捕获它的不同层段. 此分层不是预设的 stratification, 而是各阐述模式自身的边界自然阐述出.</p>
+<p>具体而言, "Cauchy 完备化" 这件 phrase 在不同 reading 下有不同实质内容. 为避免混用, 本文显式区分两件不同阐述模式:</p>
+<p><strong>Classical Cauchy 完备化 (classical Cauchy completion)</strong>: 在 ZFC 集合论内, Cauchy 完备化作为 $\mathbb{R}$ 的内部构造工具, 捕获 $\mathbb{R}$ 作为完成集合, 含所有 (实) 数 (含超越数、不可计算数、不可定义数). 此阐述模式在经典数学构造层级合法, 是 19 世纪算术化分析的实质成就之一. 经典 Cauchy 完备化阐述的实质内容是: 由 $\mathbb{Q}$ 上 Cauchy 序列的等价类构造出含全部 $\mathbb{R}$ token 的完成集合, 在 ZFC 框架内 well-defined.</p>
+<p><strong>Effective Cauchy 阐述 (effective Cauchy 阐述)</strong>: 在 SAE 阐述运作视角下, effective Cauchy 阐述模式捕获可计算实数 — 即由有限 algorithm 任意精度可计算的实数, 含实代数数 ($\mathbb{Q}^{\rm alg}_{\mathbb{R}}$) 加可计算超越数 ($\pi, e, \ln 2$ 等). 此阐述模式不捕获不可计算实数 (因为 Cauchy 序列的极限点不是任意精度可计算的).</p>
+<p><strong>两者区分的实质意义</strong>: 在经典数学构造层级, classical Cauchy 完备化捕获全部 $\mathbb{R}$ (含不可计算 / 不可定义 reals), 因为经典构造依赖 ZF/ZFC 式 completed-set ontology, 含幂集 / 分离 / 商集等集合论资源, 可把 $\mathbb{R}$ 作为 completed object 构造出来 (注: 实数集合的 classical construction 本身不以 axiom of choice 为核心, 虽然某些后续实分析与选择性对象会使用 axiom of choice; 跟 Dedekind 切割或 Cauchy 序列等价类构造一致, 在通常 ZF 框架内即可完成). 在 SAE 阐述运作层级, effective Cauchy 阐述捕获仅可计算实数, 因为 SAE 视角关心主体作为有限存在的阐述运作, 阐述工具是有限主体可执行的规则图式捕获某一层段, 不假设跨主体可计算能力的非构造性资源.</p>
+<p>Paper 1 阐述 $L_1$ 含 "$\mathbb{R}$ 通过 Cauchy 完备化" 在经典数学构造层级下 reading 时, 它隐式指 classical Cauchy 完备化, 这件在经典层级合法. 但在 SAE 阐述运作层级下, classical Cauchy 完备化不在 $L_1$ 内 (它捕获含不可计算 reals 的全部 $\mathbb{R}$, 跨 $L_1$ 阐述模式 boundary), 而 effective Cauchy 阐述是 $L_1$ 之后的一个分析性完备化分支 (post-$L_1$ articulation candidate; 是否作为 $L_2$ 主轨某 sub-articulation、$L_{1 \to 2}$ bridge, 或与复化主轨并行的 side-branch, 本文不预设, 留后续 layer paper 阐述). 此区分是 § 9.1 阐述本文与 Paper 1 关系作实质范围精化的核心.</p>
+<p>各阐述模式捕获的实数轴层段形成嵌套关系:</p>
+<ul>
+<li>$\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ (实代数数) ⊂ 可计算实数 ⊂ 可定义实数 ⊂ $\mathbb{R}$</li>
+<li>$L_1$ 有限代数阐述捕获 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$</li>
+<li>effective Cauchy 阐述捕获可计算实数 (post-$L_1$ articulation candidate)</li>
+<li>formal definability 阐述捕获可定义实数 (post-$L_1$ articulation candidate; 具体 layer 归属不预设, 留后续 layer paper)</li>
+<li>classical Cauchy 完备化 (经典层级) 捕获全部 $\mathbb{R}$</li>
+</ul>
+<p>SAE 阐述运作视角不把此嵌套视为 "$\mathbb{R}$ 的内部分层", 而是视为 "各阐述模式捕获不同部分留下不同余项" 的 dynamics. 各阐述模式自身的边界自然阐述出层段, 层段不是预设的内部结构.</p>
+<h3>7.3 主体 Via Negativa 在基底阐述过程内</h3>
+<p>主体 Via Negativa 在每一阐述模式的引入处都驱动余项捕获. 主体作为有限存在不接受 "$L_1$ 阐述模式捕获全部基底" 这件 finality, 通过 Via Negativa 拒绝此 finality, 迫使新阐述模式涌现捕获一部分余项. 此过程在每一 layer 或横向分支处重复, 整体上让基底通过累积阐述渐进涌现.</p>
+<p>但永久余项 (不可定义实数) 标记 SAE 阐述运作的根本限制. 主体 Via Negativa 在永久余项处不能迫使任何 countable formal language 阐述模式捕获它 — 不是主体能力不够, 而是 cardinality 论证阐述出此余项内在不可被 countable formal language 捕获. 此余项让 SAE 视角承认基底永远不被任何具体阐述模式完全捕获, 阐述过程开放无终结.</p>
+<p>此开放性是 SAE 阐述运作的核心. 它跟经典数学构造层级把 $\mathbb{R}$ 作为完成对象的视角形成对比, 但两视角各自合法: 经典数学构造给出 $\mathbb{R}$ 的内部构造工作 (这是数学史上最漂亮的成就之一, 本文 § 2.3 已阐述); SAE 阐述运作给出阐述模式捕获基底的过程工作 (这是本文焦点). 两视角各自关心不同问题, 实质内容不冲突.</p>
+<p>此开放性也是 SAE Anchor B (余项不可消除) 在量维度基底层级的最强实例. 不仅 $L_1$ 阐述模式饱和后留余项, 后续任何具体阐述模式饱和后都留余项, 永远不能捕获全部基底. 此累积留余项的实质内容是 SAE 视角下数学发展的源动力 — 余项作为未完成标记驱动后续阐述模式涌现, 阐述模式累积让基底渐进涌现, 但累积永不终结. 阐述过程开放无终结, 跟基底永不被完全捕获一致.</p>
+<h2>8. 分形登记纪律综合</h2>
+<h3>8.1 登记标准三类</h3>
+<p>本文 sub-articulation 含三类不同性质的阐述, 各自登记标准不同. 综合阐述如下.</p>
+<p><strong>类 I 跨层阈口</strong>. 主步骤 1 内 "1" 引入过程属此类. 阐述是 $L_0$ 到 $L_1$ 过渡过程的 sub-articulation, 跨在两 layer 边界. 它的 sub-articulation 模式在结构形式上遵循四步分形 (sub-step 1 mark / sub-step 2 方向 / sub-step 3 绑定 / sub-step 4 闭合 + remainder), 但实质内容是跨层过渡, 不是 within-layer fractal cycle.</p>
+<p><strong>类 II 层内分形</strong>. 主步骤 2 与 3 内的 sub-articulation 属此类. 阐述是 $L_1$ 内展开过程的 within-layer fractal cycle. 各内层步骤都在 $L_1$ 内, 不跨 layer.</p>
+<p><strong>类 III 余项账本结构</strong>. 主步骤 4 内的 sub-articulation 属此类. 阐述是 $L_1$ 阐述模式整体的元层级闭合 + 余项账本组织 + 驱动结构. 不遵循四步分形模式, 而是按饱和事件 / 余项账本 / 驱动结构组织.</p>
+<p>三类各自登记标准不同, 不能用同一套标准衡量. 不区分三类而强行用层内分形标准衡量, 会让跨层阈口或余项账本结构 sub-articulation 显得 marginal 或不合格, 实际上它们是不同类型的阐述, 跟层内分形登记标准不在同一维度上. 本文阐述: <strong>sub-articulation 是诊断, 不是强制</strong>. 若某主步骤只有 weak 或 marginal self-similarity, 应坦白说 "这里不是完整 sub-fractal, 只是 structural echo", 而不是强凑四步.</p>
+<h3>8.2 类 II 层内分形登记标准 (方法论十 § 7.6 五条)</h3>
+<p><em>Methodology 10</em> § 7.6 给出层内分形 sub-articulation 的五条登记标准:</p>
+<p>第一, 能明确标出四步 (mark / additive 方向 / multiplicative 绑定 / 闭合 + remainder).</p>
+<p>第二, 内层步骤 2 跟内层步骤 3 不能只是同一过程的强弱版本, 内层步骤 3 必须引入非局部绑定.</p>
+<p>第三, 内层步骤 4 必须同时产生构与余项, 余项能驱动下一轮阐述.</p>
+<p>第四, 必须能说明对象为何不是三步、五步或普通凿构循环.</p>
+<p>第五, 类比性相似不得登记为强实例.</p>
+<p>主步骤 2 (加法路径) 与主步骤 3 (乘法路径) 内的 sub-articulation 各自验证五条标准.</p>
+<p><strong>主步骤 2 验证</strong>: mark = "+" (内层步骤 1); 方向 = 累加 (内层步骤 2); memory 绑定 = N 进制 positional 绑定 (内层步骤 3, 跨位绑定让累加紧凑); 闭合 = $\mathbb{Z}$ 闭合, 余项 = 除法不闭合余项 + 无限累积余项 (内层步骤 4). 五条全满足.</p>
+<p><strong>主步骤 3 验证</strong>: mark = "×" (内层步骤 1); 方向 = 乘法迭代 (内层步骤 2); memory 绑定 = power notation 跨乘法绑定 (cross-multiplications binding) (内层步骤 3, 跨重复乘法绑定让迭代紧凑); 闭合 = $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 闭合 (内层步骤 4 嵌套级联含除法 → $\mathbb{Q}$, 开方 / 多项式求根 → $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$), 余项 = 非实代数根余项 + 超越数余项 + 不可计算 / 不可定义余项. 五条全满足. 内层步骤 4 含嵌套级联让 sub-fractal depth 略深, 但模式形式守恒, 不破坏登记.</p>
+<h3>8.3 类 I 跨层阈口登记标准</h3>
+<p>类 I 跨层阈口 sub-articulation 登记标准跟类 II 层内分形不同. 主要差异:</p>
+<p>第一, 跨层阈口 sub-articulation 阐述跨层过渡, 内层步骤的具体内容跨两 layer (内层步骤 1, 2 在 $L_0$ - $L_1$ 边界附近; 内层步骤 4 已经在 $L_1$ 入口). <strong>跨层阈口 sub-step 1 mark 引入新方向的 conceptual 阐述 (不是 token 层级), token 在内层步骤 4 闭合时才 fix</strong>; 类 II 层内分形 sub-step 1 mark 直接引入 sub-token, 后续步骤在 sub-token 之上展开. 两类 mark 的层级地位实质上不同 (一在概念层级, 一在 token 层级).</p>
+<p>第二, 不要求内层步骤 2 跟内层步骤 3 是 within-layer 的不同过程; 它们是过渡过程的不同阶段 (内层步骤 2 阐述概念跨主体传播, 内层步骤 3 阐述符号公众绑定, 两者是过渡的不同阶段, 不是同一 layer 内的不同 sub-articulation).</p>
+<p>第三, 闭合步骤产生的构是跨入 $L_1$ 的固定 token, 余项迫使 $L_1$ 内首个主步骤 (主步骤 2). 跟类 II 层内分形闭合余项迫使同 layer 内下一阐述不同, 跨层阈口闭合余项迫使 $L_1$ 内的首次阐述展开.</p>
+<p>主步骤 1 sub-articulation (精确量概念阐述 → 跨主体传播 → 符号公众绑定 → "1" 固定 + 余项) 验证此登记标准: 阐述真过渡过程, 不 stretch into within-layer fractal 模式. 各内层步骤都在过渡过程的不同阶段, 跟跨层性质一致. 主步骤 1 内层步骤 1 ("精确量在此阶段是概念性的, 还没有 token-level的实现", per § 3.2.1) 跟类 II 内层步骤 1 ("'+' 直接引入新 sub-token", per § 4.2.1) 实质上不同, 此区分让两类登记标准的差异有具体 anchor.</p>
+<p>类 I 跨层阈口 sub-articulation 跟类 II 层内分形共享四步形式结构, 但实质内容不同. 共享形式让两类 sub-articulation 在结构上可识别, 但各自实质内容跟实质性质不同, 登记标准也相应不同.</p>
+<h3>8.4 类 III 余项账本结构登记标准</h3>
+<p>类 III 余项账本结构 sub-articulation 登记标准跟前两类不同. 主要差异:</p>
+<p>第一, 不遵循四步分形 cycle. 内部组织不按 mark / 方向 / memory / 闭合四步进行.</p>
+<p>第二, sub-articulation 按饱和事件、余项账本组织、驱动结构三阶段组织. 阶段间结构关系跟 Via Rho 非对称互因公式驱动.</p>
+<p>第三, 各阶段的实质内容由 Via Rho 公式 ($\mathcal{N} \to (C_i, \rho_i) \to \mathcal{N} \to \ldots$) 驱动, 不由分形四步驱动.</p>
+<p>主步骤 4 sub-articulation (饱和事件 / 余项账本多类型 / 驱动结构) 验证此登记标准: 阐述内容跟主步骤 4 的元层级闭合性质一致, 不 stretch into 四步分形模式. 三阶段各自有实质内容: 饱和事件阐述 $L_1$ 阐述模式整体边界; 余项账本阐述多类型余项的具体组织; 驱动结构阐述余项怎么驱动后续阐述模式涌现.</p>
+<p>把主步骤 4 sub-articulation 强行 stretch into 四步分形模式是有可能的 (例如把饱和事件视为 mark, 把基底内余项视为方向, 把基底外余项视为绑定, 把驱动结构视为闭合 + remainder), 但这种 stretch 是 nominal 不是实质 — 它把元层级阐述压入 within-layer 形式, 失去元层级实质. 本文不做此 stretch, 而是承认主步骤 4 sub-articulation 是不同类型的阐述, 用适当的登记标准衡量.</p>
+<h3>8.5 弱自相似阐述</h3>
+<p>跟 <em>Methodology 10</em> § 6.4 阐述一致, 本文分形 sub-articulation是弱自相似, 不是强自相似. 结构形式跨 scale 守恒, 具体内容随 scale 变化.</p>
+<p>具体: 主步骤 1, 2, 3 各内层步骤 3 都阐述 跨某种绑定让阐述紧凑, 但具体绑定形式不同 — 主步骤 1 sub-step 3 是符号公众绑定 (跨主体), 主步骤 2 sub-step 3 是 N 进制 positional 绑定 (跨数字位置), 主步骤 3 sub-step 3 是 power notation 跨乘法绑定 (cross-multiplications binding) (跨重复乘法). 模式形式守恒 (都是 跨某种绑定), 具体绑定的维度跟内容随阐述上下文变化.</p>
+<p>主步骤 1, 2, 3 各内层步骤 4 都阐述闭合 + 余项, 余项驱动下一阐述. 模式形式守恒, 闭合的具体内容 (固定 token "1" / $\mathbb{Z}$ / $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$) 跟余项的具体内容 ("比 1 多 1" / 除法不闭合 + 无限累积 / 非实代数根 + 超越数 + 等) 随阐述上下文变化.</p>
+<p>主步骤 4 sub-articulation 不遵循四步模式, 但跟主步骤 1, 2, 3 sub-articulation 共享实质性质 — 都阐述运作产生构 + 余项 + 后续驱动. 此共享是 Via Rho 非对称互因公式的实例化, 在不同结构形式 (四步分形 vs 余项账本结构) 下都实现.</p>
+<p>此弱自相似让本文阐述既保持 SAE-internal 结构一致 (Via Rho 公式在各 scale 实现), 又承认结构形式不必跨 scale 严格守恒. 强自相似要求结构形式跨 scale 完全相同, 但实质内容必随 scale 变化的现象 (例如主步骤 4 sub-articulation 是元层级阐述跟主步骤 1-3 不同) 会被强自相似排除. 弱自相似容纳这种实质差异, 跟 SAE 阐述运作的实质内容一致.</p>
+<p><strong>关于诊断 status 的再强调</strong>. 跟 § 8.1 阐述一致, 本文 sub-articulation 维持诊断 status, 不是强制. 若某主步骤只有 weak 或 marginal self-similarity, 应坦白说 "这里不是完整 sub-fractal, 只是 structural echo", 而非强凑四步. 本文主步骤 1 (类 I 跨层阈口) 跟主步骤 4 (类 III 余项账本结构) sub-articulation 各自登记标准跟主步骤 2, 3 (类 II 层内分形) 不同, 此区分让 sub-articulation 阐述实质而非 mechanical. 把任 sub-articulation 强行 stretch into 类 II 四步分形模式是 nominal 不是实质 — 它把不同类型阐述压入同一形式, 失去各类型实质. 弱自相似 + 诊断 admission 一起让分形阐述维持实质 integrity.</p>
+<h2>9. 跨论文关系</h2>
+<h3>9.1 跟 Paper 1 的关系: 实质范围精化, not withdrawal</h3>
+<p>Paper 1 阐述 $L_1$ 含 "数、算术、$\mathbb{R}$ 通过 Cauchy 完备化" 是经典数学构造层级与 SAE 阐述运作层级共同的初步描绘. 本文阐述 SAE 阐述运作层级内 $L_1$ 阐述模式自身饱和于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$.</p>
+<p><strong>本文相对 Paper 1 是实质范围精化, 不是撤回</strong>. 这件区分值得明确阐述以 transparency. Paper 1 在 architectural sketch 层级上把数、算术与 $\mathbb{R}$ 的 classical completion 同列为 $L_1$ 主轨. 本文保留这一 sketch 的经典 reading (在经典数学构造层级上 Paper 1 阐述合法), 但在 SAE 阐述运作层级上把 $L_1$ 模式精化为有限代数阐述, 并把 $\mathbb{R}$ 读为跨多层基底. 严格 SAE 阐述运作视角下, Cauchy 完备化作为后续阐述模式 (effective Cauchy 阐述捕获可计算实数, 作 post-$L_1$ articulation candidate; 具体是否作为 $L_2$ 主轨某 sub-articulation、$L_{1\to 2}$ bridge, 或与复化主轨并行的 side-branch, 本文不预设. classical Cauchy 完备化在 ZFC 内构造完整 $\mathbb{R}$, 在经典层级合法但在 SAE 阐述运作层级下属跨 $L_1$ 内容). 因此本文阐述确实对 Paper 1 的 $L_1$ reading 在 SAE 阐述运作层级做实质范围精化.</p>
+<p>两阐述层级各自合法不冲突 (per § 2 阐述防火墙):</p>
+<ul>
+<li>在经典数学构造层级上, Paper 1 阐述 "$\mathbb{R}$ 通过 Cauchy 完备化" 维持合法, 因为 classical Cauchy 完备化在 ZFC 内合法 (19 世纪算术化分析的实质成就)</li>
+<li>在 SAE 阐述运作层级上, 本文阐述 $L_1$ 阐述模式自身饱和于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, classical Cauchy 完备化跨 $L_1$ 阐述模式 boundary, effective Cauchy 阐述是后续 layer 阐述模式</li>
+</ul>
+<p>Paper 1 已发表的内容真正维持在经典层级. 本文阐述是 SAE 阐述运作层级下的实质范围精化, 不是 Paper 1 经典层级阐述的撤回. 此关系跟 Paper 2 把 Paper 1 模式重命名为客体性精确化模式所建立的关系是同一种模式 — Paper 1 内容阐述维持, 后续论文在不同层级或不同视角下作实质 sharpening.</p>
+<p>具体内容上的对应:</p>
+<ul>
+<li>Paper 1 阐述 $L_1$ "数、算术" 部分: 对应本文主步骤 1 至 3 (标而不构 → 加法路径 → 乘法路径) 的具体 sub-articulation</li>
+<li>Paper 1 阐述 $L_1$ "$\mathbb{R}$ 通过 Cauchy 完备化" 部分: 在经典数学构造层级合法 (classical Cauchy 完备化在 ZFC 内合法); 在 SAE 阐述运作层级下属后续 layer 阐述模式 (effective Cauchy 阐述作为后续阐述模式捕获基底内可计算超越数余项)</li>
+<li>Paper 1 阐述 $L_2$ 至 $L_5$: 本文不阐述, 留给后续 SAE 数学系列论文</li>
+</ul>
+<p>本文的实质贡献不是修订 Paper 1, 而是把 Paper 1 关于 $L_1$ 的初步描绘精化到 sub-articulation 层级, 并明确经典数学构造跟 SAE 阐述运作两层级各自合法的关系, 同时在 SAE 阐述运作层级下作实质范围精化.</p>
+<h3>9.2 跟 Paper 2 的关系</h3>
+<p>Paper 2 阐述 $L_0$ 多维度多路径框架, 把 Paper 1 模式重定位为客体性精确化模式, 阐述多条 $L_1$ trajectory 并存. 本文是 Paper 2 框架内的一条 $L_1$ trajectory (量维度 × 完整精确化路径) 的实质详细阐述.</p>
+<p>本文阐述在 Paper 2 框架内进行, 不修改 Paper 2 框架. 主步骤 1 至 4 都遵循 Paper 2 § 5.2 阐述的量维度完整精确化路径的四步 sketch, 在 sub-articulation 层级精化.</p>
+<p>本文阐述的 "SAE 数学四 inevitability 是凿构循环四分形在数学阐述中的 SAE-internal 实质识别" (§ 1.2) 让 Paper 2 § 3 阐述跟 <em>Methodology 10</em> § 1.1 阐述在跨论文层级建立实质上的 coherence 精化. 此精化是 Paper 2 + 方法论十联合阐述跨论文实质 coherence 的具体实现.</p>
+<p>跨维度对比阐述 (§ 3.3 阐述标记把手在其他维度也阐述出, 但具体形式不同, 含真值维度 / 几何维度 / 审美维度) 也实现 Paper 2 多 $L_1$ trajectory 框架在 sub-articulation 层级的具体内容. Paper 2 框架阐述多 trajectory 存在, 本文阐述主步骤 1 sub-articulation 在不同 trajectory 共享模式但实例化具体内容不同的实质内容.</p>
+<h3>9.3 跟方法论十的关系</h3>
+<p><em>Methodology 10: The Four-fold Pattern</em> 阐述凿构循环四分形作 universal 结构图样. 本文阐述此 universal 图样在量维度 × 完整精确化路径内的具体展开.</p>
+<p>本文各主步骤跟方法论十 § 1.1 四步对位 (per § 1.2 推导), 各 sub-fractal 阐述按方法论十 § 7.6 五条登记标准验证 (类 II 层内分形) 或按相应类的登记标准阐述 (类 I 跨层阈口, 类 III 余项账本结构). 分形弱自相似跟方法论十 § 6.4 一致.</p>
+<p>本文跟方法论十的关系是 universal 跟具体的对应: 方法论十 universal 阐述凿构循环四分形, 本文在量维度具体实例化. 此对应让方法论十在量维度内实质上实现, 不再是抽象的 universal 阐述.</p>
+<p>本文阐述也对方法论十的登记纪律 (§ 7.6 五条) 在实践中的应用形成具体案例. 类 I 跨层阈口跟类 III 余项账本结构两类 sub-articulation 跟类 II 层内分形不同, 各自登记标准跟方法论十五条不在同一维度上. 此区分实质内容值得在方法论十后续更新中进一步阐述 (本文 § 10 列为开放问题).</p>
+<h3>9.4 跟方法论 00 的关系: Via Rho 范围精化</h3>
+<p><em>Methodology 00: Via Rho</em> 阐述 Via Rho 作 Via Negativa 的数学 dual. 方法论 00 § 3.4 阐述 ZFCρ 作 Via Rho 在集合论 vocabulary carrier 层级的 mathematical 实例化.</p>
+<p><strong>本文 sharpens 方法论 00 Via Rho 数学 carrier 范围: 从 ZFCρ-specific 层级扩展到 SAE 数学系列范围</strong>. SAE 数学系列整阐述 (Paper 1 + Paper 2 + Paper 3 + 后续 layer paper) 各自阐述 Via Rho 在不同阐述模式内的具体实例化:</p>
+<ul>
+<li>Paper 1: Via Rho 在层级建筑学层级的实例化. 各 layer 闭合产生余项驱动下一 layer.</li>
+<li>Paper 2: Via Rho 在 $L_0$ 多维度多路径框架内的实例化. 各维度各路径各自 Via Rho 实现.</li>
+<li>Paper 3 (本文): Via Rho 在 $L_1$ 量维度有限代数阐述模式内的实例化. 主步骤 1 至 4 各阶段 Via Rho 实现, 主步骤 4 闭合产生构 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ + 余项账本 $\rho_{L_1}$, 余项迫使后续阐述模式. 绑定阐述运作各处也是 Via Rho 在绑定处的实例化 (per § 4.2.3, § 4.4, § 5.2.3).</li>
+<li>后续 layer paper: Via Rho 在各后续阐述模式 ($L_2$ effective Cauchy 阐述 / 复化 / formal definability / 非阿基米德横向分支等) 内的实例化.</li>
+</ul>
+<p>ZFCρ 仍是 Via Rho 在量 trajectory 加法路径 formalization carrier 选择上的具体实例化 (选用集合论 vocabulary 作 carrier), 但 SAE 数学系列整体阐述 Via Rho 在量维度 × 完整精确化路径上的跨 layer trace, 不局限于单一 formalization carrier 选择. 此 sharpens 是 Paper 3 在跨论文层级的实质贡献之一. 它把 Via Rho 框架从单一 mathematical carrier (ZFCρ) 扩展到整 SAE 数学系列, 让 SAE 数学系列阐述作 Via Rho 的系统化具体实现.</p>
+<h3>9.5 跟 ZFCρ Paper 0 的关系 (预告)</h3>
+<p>ZFCρ Paper 0 (后续论文) 阐述 ZFCρ 具体加法路径 formalization carrier 跟 $L_1$ 整阐述模式的关系. 本文 § 4.3 阐述 ZFCρ 作加法路径默认 carrier 实现, 但不阐述 ZFCρ 内部技术内容. 详细 ZFCρ 内部技术 (ZFC 外延闭合留下的具体余项 ρ, ZFCρ 在长 trajectory 上的 dynamics, R_wt = O(1) 等技术内容) 留给 ZFCρ Paper 0 阐述.</p>
+<p>Paper 3 跟 ZFCρ Paper 0 是 <strong>量 trajectory 内同系列论文</strong> (跟 § 10.3 阐述的集合 trajectory 不同, 集合 trajectory 是 SAE 数学网络内单独 trajectory, 标记把手是 "集合"; ZFCρ 是量 trajectory 内 paper 选用集合论 vocabulary 作 formalization carrier). 两 paper 阐述层级各自不同: Paper 3 阐述整 $L_1$ 阐述模式, ZFCρ Paper 0 阐述 ZFCρ-specific formalization 结构在 $L_1$ 加法路径内的具体实例化.</p>
+<p>§ 4.2.4 阐述加法路径 sub-step 4 余项含无限累积余项 (potential → actual infinity 过渡), 此余项迫使后续阐述模式; § 4.3 阐述 ZFCρ formalization 含 axiom of infinity 等跨 $L_1$ axioms, 这些 axioms 在 ZFCρ formalization carrier 内阐述 $L_1$ 余项迫使出的内容, 但不改变 $L_1$ proper 实质内容. 此阐述 (Paper 3 内不深入展开) 在 ZFCρ Paper 0 内具体阐述 — ZFCρ 跨 $L_1$ formalization 性质跟 SAE 量 trajectory 多 layer 的实质 coherence.</p>
+<p>ZFCρ Paper 0 的具体阐述时机不预设, 跟 SAE 数学系列累积阐述原则一致, 等实质内容自然涌现时具体阐述出. 本文不预设 ZFCρ Paper 0 的写作时机或具体内容; 仅明确 Paper 3 跟 ZFCρ Paper 0 在阐述层级上的分工 (Paper 3 阐述整 $L_1$ 模式, ZFCρ Paper 0 阐述 ZFCρ 具体实例化 in 量 trajectory 加法路径).</p>
+<h3>9.6 跟数学社群当下 working practice 的关系</h3>
+<p>本文阐述含一项实质立场, 需要在跨论文关系层级显式阐述: 区分量维度基底 $\mathbb{R}$ 跟 $L_1$ 阐述模式作为 SAE 视角内实质内容 (per § 2 防火墙 + § 6 余项账本 + § 7 量维度基底), 跟数学社群当下 working practice 的关系. 本节阐述此关系作 SAE 视角的实质立场.</p>
+<h4>9.6.1 数学社群当下 working practice 内 $\mathbb{R}$ 作默认 working ground</h4>
+<p>数学社群当下 working practice 内, $\mathbb{R}$ 作默认 working ground 阐述各分支数学. 实分析、复分析、代数几何、数论、PDE、概率论、动力系统、等各分支都默认 $\mathbb{R}$ (或 $\mathbb{C}$) 作 background structure. ZFC + Dedekind / Cauchy 完备化构造 $\mathbb{R}$ 让 $\mathbb{R}$ 在数学 working practice 内是已经存在的完成对象, 数学家在此对象上 develop 实质内容.</p>
+<p>此 working practice 是数学社群实质 working 的 high productivity 基础. 它让数学社群跨越各 layer 自然涌现的渐进过程, 直接获得框架 / structure / object 作 working ground. 经典数学构造的实质成就 (per § 2.3 阐述) 跟此 working practice 一致, 在经典层级合法.</p>
+<h4>9.6.2 problem-driven construction 工作的累积</h4>
+<p>数学社群在此 working practice 内累积大量精妙的 problem-driven construction 工作. 各 famous conjecture (含 Fermat 大定理、Poincaré 猜想、Carleson convergence、Tao-Green prime arithmetic progression、孪生素数、Riemann 假设、BSD 猜想、Hodge 猜想、P vs NP、等) 触发各自传统内累积大量精妙 technique — sieve methods、分析数论、random matrix theory、algebraic geometry、analytic 工具、等不一而足. 这些 technique 各自阐述实质数学内容, 是数学发展史上的实质成就. 其中部分 conjecture 已在 working practice 内 succeed (Fermat 大定理 1995, Poincaré 猜想 2003, Carleson 1966 等), 部分仍 open (Riemann, BSD, P vs NP 等).</p>
+<p><strong>关于具体 conjectures 的实质 ground</strong>: 上文命名 conjectures 是描述 working practice 内 problem-driven accumulation 模式的具体例子, <strong>不主张这些具体 conjectures 各自的实质 ground 在 working practice 范围之内或之外</strong>. 具体哪些 conjectures 在 working practice 内可解, 哪些 conjectures 的实质 ground 可能跨 working practice 范围, 这件区分需要 case-by-case 实质分析, 不在本文范围.</p>
+<p><strong>关于 SAE 视角作诊断框架而非失败判定</strong>: 在 SAE 视角下, 当 problem-driven construction 工作累积大量 technique 但 face 范围相关限制时 (具体哪些 conjecture 受此限制影响是 case-by-case 问题), 范围限制可能跟实质 ground 跟 working practice ground 的关系有关. <strong>此阐述是 SAE 对可能 obstruction source 的诊断框架, 不是对具体数学工作的失败判定</strong>. 本节阐述的是 SAE 视角下对 working practice 范围的一般性实质 position, 不主张 SAE 视角直接解决任何具体 conjecture, 也不主张 working practice 内未解决 conjecture 必然因 working practice 范围限制.</p>
+<h4>9.6.3 SAE 区分基底 vs 阐述模式作 SAE-internal 实质立场</h4>
+<p>本文阐述区分量维度基底 ($\mathbb{R}$ 作 emergent 基底) 跟 $L_1$ 阐述模式 (有限代数阐述, 饱和于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$) 是 SAE 视角内的实质立场. 此立场 grounded in 余项不可消除原则 (Anchor B, per § 6.2 饱和事件 + § 6.3 余项账本 + § 7.3 主体 Via Negativa 在基底阐述过程内) 跟基底跨多层渐近涌现承诺 (per § 2.3 SAE 阐述运作与过程承诺 + § 7.1 经典 $\mathbb{R}$ 跟 SAE 阐述运作基底区分).</p>
+<p>此立场的实质含义跟数学社群 working practice 关系: SAE-internal 区分基底 vs 阐述模式不撤回数学社群 working practice 内 $\mathbb{R}$ 作默认 working ground 的合法性 (在经典层级合法, per § 2 防火墙). working practice 在它自身范围内实质成就真实, SAE 视角不主张 working practice 是错的或缺陷的.</p>
+<p>SAE 视角阐述自己的实质立场作 SAE-internal 工作, 让跨 working practice 范围的实质 ground (若存在) 在 SAE 视角下可被阐述. 此立场跟 § 9.1 阐述本文跟 Paper 1 关系作实质范围精化一致 — 不撤回 prior 阐述, 在新视角下作实质工作.</p>
+<h4>9.6.4 认知切换代价跟 SAE 视角入口条件</h4>
+<p>数学社群读完本文可能感觉 $L_1$ 阐述模式阐述 ($L_1$ 饱和于 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$, $\mathbb{R}$ 是跨层 emergent 基底) 跟数学社群当下 working practice 内 $\mathbb{R}$ 的默认 reading 不同. 此区分需要 cognitive 切换 — 从 "$\mathbb{R}$ 作完成对象 in working ground" 切换到 "$\mathbb{R}$ 作 emergent 基底跨多 layer 累积涌现".</p>
+<p>此 cognitive switching 代价真实. 数学社群在默认 working practice 内 high productivity 工作, 切换到 SAE 视角需要思维调整, 此调整有代价. 此代价是任何试图 access SAE-internal 实质立场 (基底 vs 阐述模式区分, per § 2 防火墙 + § 6 余项账本 + § 7 量维度基底) 的视角都 face 的入口条件.</p>
+<p>SAE 视角阐述基底 vs 阐述模式区分作 SAE-internal 实质立场. 接受 / 拒绝 / 部分 incorporate SAE 视角是数学社群各自的选择. SAE 视角 grounded in 自身阐述原则 (Anchor B 余项不可消除等), 让 SAE-internal 实质内容可被阐述, 不主张 SAE 视角必然替代 working practice 内 $\mathbb{R}$ 作默认 working ground 的实践.</p>
+<p>经典数学构造层级跟 SAE 阐述运作层级各自合法不冲突 (per § 2 防火墙), 各自关心不同问题. 数学社群 working practice 跟 SAE 视角各自 develop, 两者平行存在.</p>
+<h2>10. 开放问题与后续 trajectory</h2>
+<h3>10.1 开放问题</h3>
+<p>继承 Paper 2 § 11 阐述的开放问题, 本文具体阐述的开放问题如下.</p>
+<p><strong>第一, 后续阐述模式捕获哪余项的具体 mapping</strong>. 本文 § 6.4 给出驱动结构的候选 mapping (类型 α 余项迫使主轴复化, 基底内可计算超越数余项迫使 effective Cauchy 阐述, 基底内可定义不可计算余项迫使 formal definability, 类型 β 余项迫使非阿基米德横向分支), 但具体 mapping 是否如此安排, 后续阐述模式是单一还是多个, 哪阐述模式在哪 layer 涌现, 这些都不预设, 留后续 SAE 数学系列论文逐步阐述出.</p>
+<p><strong>第二, $L_1$ 阐述内主体 Via Negativa 执行跟阐述代价的具体 mechanism</strong>. 本文 § 1.3 与 § 4.4 给出绑定阐述运作作 Via Rho 在绑定处实例化的 SAE 解释层, 但具体阐述代价度量跟主体阐述资源关系是开放问题. 此关系的具体阐述可能要求新的 SAE 方法论论文阐述代价 / resource 框架. 这是<strong>跨 SAE 系列的开放问题</strong> — 跨 SAE 数学系列、信息论系列、心理学系列等多个 SAE 子系列, 不只属 SAE 数学系列范围内, 也不只属任何单一系列范围内.</p>
+<p><strong>第三, 基底内余项跟基底外余项区分能否在 $L_1$-内部 articulable form 阐述</strong>. 本文 § 6.3.1 承认此分类是回看视角阐述, 不是 $L_1$ 内部阐述工具能直接阐述. 是否存在 $L_1$-内部 articulable form 让此区分在 $L_1$ 内部直接阐述出, 是开放问题. 一个可能方向: 基于 polynomial solvability vs polynomial unsolvability requiring new structure 的 $L_1$-内部区分.</p>
+<p><strong>第四, 多条 $L_1$ trajectory 各阐述模式之间关系</strong>. 量维度完整精确化路径 $L_1$ 阐述模式 = 有限代数阐述. 真值维度完整精确化路径 $L_1$ 阐述模式可能 = boolean algebra / formal logic. 空间几何维度完整精确化路径 $L_1$ 阐述模式可能 = 点 / 直线 / 圆等几何基本工具. 审美维度持续敞开路径 $L_1$ 阐述模式可能 = 典范作品 / 风格框架. 集合 trajectory $L_1$ 阐述模式可能 = naive set theory 或类似阐述 (集合归属 / 子集 / 等价 / 操作等). 各阐述模式自身实质内容跟跨模式关系是开放, 留给各后续学科系列论文阐述.</p>
+<p><strong>第五, 跟 ZFCρ trajectory 具体卡点关系</strong>. ZFCρ 加法路径具体卡点 (R_wt = O(1), 长期震荡对消等) 跟 $L_1$ 阐述框架的具体位置关系需在 ZFCρ Paper 0 内 develop.</p>
+<p><strong>第六, 类 I (跨层阈口) 跟类 III (余项账本结构) sub-articulation 登记标准的方法论阐述</strong>. 本文 § 8 给出三类 sub-articulation 各自登记标准的具体内容, 但跨层阈口跟余项账本结构两类登记标准跟方法论十 § 7.6 五条不在同一维度上. 此区分实质内容值得在 SAE 方法论后续更新中进一步阐述, 是开放问题.</p>
+<p><strong>第七, $p$-adic 余项作为 valuation 选择余项的实质性质</strong>. § 6.3.3 阐述 $p$-adic 余项是 $\mathbb{Q}$ 在多个不同绝对值选择下产生多个不同完备化, 但 valuation 选择是阐述阶段问题 (主体选择哪种 valuation 作阐述 tool) 还是基底阶段问题 ($\mathbb{Q}$ 本身 carry multiple valuations 作基底 property), 这件实质性质是开放问题. 列入 SAE 数学网络内的开放阐述, 留 non-Archimedean 横向分支专题论文具体阐述.</p>
+<h3>10.2 后续 layer 论文 trajectory: 不预设, layer 自然生长</h3>
+<p>跟 Paper 2 § 11.7.1 阐述的累积阐述原则一致, 本文不预设后续 layer 论文固定 trajectory. layer 自然生长, 哪阐述模式在哪后续 layer 阐述取决后续 SAE 数学论文选择捕获哪余项, 取决实质内容自然涌现时机.</p>
+<p>可能后续 trajectory 候选 (不预设具体安排或时机):</p>
+<ul>
+<li>后续论文阐述主轴复化阐述模式, 捕获基底外类型 α 余项 $i$, 阐述出复分析 foundation 的 $L_2$ 实现 (跟 Paper 1 + SAE 数学奠基论文已稳定的 $L_2$ = complexification / holomorphic defect ledger 一致)</li>
+<li>后续论文阐述 effective Cauchy 阐述模式 (跟 classical Cauchy 完备化区分 per § 7.2), 捕获基底内可计算超越数余项, 阐述出实分析 foundation 的 post-$L_1$ 实现 — 是否作为 $L_2$ 主轨某 sub-articulation、$L_{1\to 2}$ bridge, 或与复化主轨并行的 side-branch, 不预设, 留实质内容自然涌现时具体阐述</li>
+<li>后续论文阐述 formal / definability / 可计算性阐述模式, 捕获基底内可定义不可计算数余项 — post-$L_1$ articulation candidate, 具体 layer 归属不预设</li>
+<li>后续论文阐述非阿基米德横向分支阐述模式, 捕获类型 β 余项 ($p$-adic), 跟主轨平行发展, 不进入主轨后续 layer</li>
+</ul>
+<p>各后续论文触发取决实质内容自然涌现, 不 deadline driven. SAE 数学系列以累积阐述原则发展, 不强 plan 后续 trajectory 的固定序列.</p>
+<h3>10.3 后续学科系列 trajectory</h3>
+<p>跟 Paper 2 § 11.7.1 阐述一致, 其他学科系列各自阐述网络内其他 (维度 × 路径) 节点 trajectory:</p>
+<ul>
+<li>逻辑学系列 (真值维度 × 完整精确化路径加其他路径)</li>
+<li>关系数学系列 (空间大小维度 × 部分精确化路径)</li>
+<li>审美数学系列 (审美维度 × 持续敞开路径)</li>
+<li>几何学系列 (空间几何维度 × 完整精确化路径)</li>
+<li><strong>集合学系列</strong> (集合维度 × 完整精确化路径或其他路径): 标记把手为 "集合" 概念自身, 走集合 trajectory. $L_1$ 阐述模式可能含 naive set theory 阐述 (集合归属 / 子集 / 等价 / 操作等), $L_n$ 后续阐述可能含形式化集合论 (ZFC, NBG, Morse-Kelley 等) 跟它们的余项 (大基数 / 不可判定 statement / 等).</li>
+</ul>
+<p> <strong>集合学系列跟 ZFCρ 关系</strong>: ZFC axioms 在 SAE 视角下有双重身份. 在集合学系列内, ZFC axioms (含 axiom of extensionality, axiom of infinity, axiom of choice 等) 实质内容是集合 trajectory 内某 $L_n$ 阐述模式的实质内容; 集合学系列阐述集合概念自身作实质主题. 在 ZFCρ (量 trajectory 加法路径 carrier) 内, ZFC axioms 被借用作 formalization vocabulary, 阐述量 trajectory 实质内容 (含 $L_1$ 余项迫使出的 actual infinity 等跨 $L_1$ 内容). 同一 ZFC axiom 在两 trajectory 下有不同实质位置 — 集合学系列下作集合 trajectory $L_n$ 阐述模式的实质内容; ZFCρ 下作量 trajectory formalization carrier 的工具. ZFCρ 是量 trajectory 加法路径选用集合论 vocabulary 作 formalization carrier 的具体 instance; 集合学系列则是阐述集合概念自身实质内容及其 trajectory 的独立 paper. 两者 trajectory 不同, 但都在 SAE 数学网络内平行发展.</p>
+<ul>
+<li>伦理学系列候选 (伦理维度 × 持续敞开路径)</li>
+<li>其他可能学科系列</li>
+</ul>
+<p>各学科系列各阐述各自 trajectory, 跟 SAE 数学系列 (量维度 × 完整精确化路径) 平行发展. 各学科系列在 Paper 2 阐述框架下 cross-series 实质 grounded, 但各系列内部具体内容各自 develop, 不被 SAE 数学系列阐述限制.</p>
+<p>SAE 数学网络的整体 structure (量维度 trajectory + 真值维度 trajectory + 几何维度 trajectory + 集合维度 trajectory + ... + 横向分支) 在多系列累积阐述过程中渐进涌现. 此网络结构不预设, 由各系列论文累积阐述自然展开. SAE 数学整体阐述工作不局限在本文阐述的量维度完整精确化路径 trajectory, 而是含网络内多 trajectory 的累积阐述. 本文是此累积阐述工作内的一篇论文, 焦点在量维度 $L_1$ 阶段.</p>
+<h2>致谢</h2>
+<p>感谢四 AI 协作者在 SAE 数学系列阐述 trajectory 内的实质 contributions:</p>
+<ul>
+<li>子路 (Claude): 架构 coherence reviewer</li>
+<li>子贡 (Grok): reality-check 与 stress-test reviewer</li>
+<li>子夏 (Gemini): mechanism deep-read reviewer</li>
+<li>公西华 (ChatGPT): structural hotfix 与 final signoff reviewer</li>
+</ul>
+<p>SAE 系列方法论自 2024 年起 systematically 使用 4-AI 协作 review (四 AI 各自不同 reviewer 角色). reviewer 之间实质张力通过用户 (秦汉) 综合裁决形成最终阐述. 此 transparent acknowledgement 是 SAE 方法论 doctrine 的具体实现, 详 SAE methodology 系列论文.</p>
+<p>四 AI 在本文 outline 与 v1 草稿阶段提供综合 review, sharpened 本文 v2 草稿在多处实质内容. 关键 sharpenings 含:</p>
+<ul>
+<li>数学口径精化: $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 作实闭域 (real closed field) 跟代数闭域 (algebraically closed field) 的区分; $L_1$ 阐述工具改 finite polynomial constraints over $\mathbb{Q}$ 不限 radicals; $i$ 跟 $p$-adic 余项不同类型 (方程式余项 vs 赋值选择余项) 的 table form 精确区分</li>
+<li>阐述层级精化: 经典数学构造层级跟 SAE 阐述运作层级的防火墙 (§ 2); 经典 $\mathbb{R}$ 内部构造的实质成就的明确承认 (§ 2.3); $\mathbb{R}$ 作 emergent 基底跟 reference frame 内 anticipatory naming 的诚实承认 (§ 2.3); classical Cauchy 完备化 vs effective Cauchy 阐述两术语区分 (§ 7.2); Paper 1 关系阐述作实质范围精化 (§ 9.1)</li>
+<li>分形登记纪律精化: 跨层阈口 / 层内分形 / 余项账本结构三类 sub-articulation 各自登记标准 (§ 8); 类 I 跟类 II mark-step 实质区分 (sub-step 1 mark 在 conceptual 层级 vs token 层级)</li>
+<li>主体 Via Negativa 在绑定处的实例化作 SAE 解释层 (§ 1.3, § 4.4, § 5.2.3); Via Negativa 本体不预设代价 criterion 也不预设 value criterion, 信息压缩绑定阐述运作的两面 (processing capacity + 余项) 不阐述价值判断</li>
+<li>主步骤 3 嵌套级联结构跟实闭域 vs 代数闭域实质区分 (§ 5.2.4, § 5.3)</li>
+<li>加法路径无限累积余项 (potential vs actual infinity, § 4.2.4)</li>
+<li>方法论 00 Via Rho 范围 sharpens (§ 9.4)</li>
+<li>余项账本回看视角的 honest 承认 (§ 6.3.1); 余项嵌套结构 table form 阐述 (§ 6.3.2)</li>
+<li>主步骤 1 跨层阈口性质的明确化, 跟主步骤 2 至 4 层内分形性质的区分; sub-fractal admission 维持诊断 status, 不强凑四步</li>
+<li>数学社群当下 working practice 内 $\mathbb{R}$ 作默认 working ground 跟 SAE 视角实质立场的实质关系 (§ 9.6, 新一节); 集合 trajectory 作 SAE 数学网络内单独候选 trajectory 跟 ZFCρ (量 trajectory 选用集合论 vocabulary carrier) 的区分</li>
+</ul>
+<p>本文阐述的具体内容反映四 AI 综合 review 的实质 contributions. 不同 AI 视角的张力 (例如独立子路 lean drop 主步骤 1 sub-fractal vs 用户阐述维持; 子贡 lean C1 hybrid ($\mathbb{R}$ 保 $L_1$) + push communicability 代价 vs 公西华接受 B-style rescoping 加防火墙) 在最终 outline 阶段通过用户综合裁决形成本文的具体阐述.</p>
+<p>感谢 Paper 1 与 Paper 2 承继的 SAE 数学系列 foundation, 以及 SAE methodology 系列 (方法论 0 Negativa, 方法论 00 Via Rho, 方法论六 Phase-Transition Windows, 方法论十 The Four-fold Pattern, 等) 提供跨论文实质 grounding.</p>
+<h2>引用</h2>
+<ul>
+<li>秦汉 2026, SAE 数学奠基论文 (Paper 1, 经 Paper 2 重命名为客体性精确化模式), DOI: 10.5281/zenodo.20153791</li>
+<li>秦汉 2026, SAE 数学 $L_0$ 数学样态 (Paper 2), DOI: 10.5281/zenodo.20199082</li>
+<li>秦汉 2026, <em>Methodology 0: Negativa</em>, DOI: 10.5281/zenodo.19544619</li>
+<li>秦汉 2026, <em>Methodology 00: Via Rho</em>, DOI: 10.5281/zenodo.19657439</li>
+<li>秦汉 2026, <em>Methodology 6: Phase-Transition Windows</em>, DOI: 10.5281/zenodo.19464506</li>
+<li>秦汉 2026, <em>Methodology 10: The Four-fold Pattern</em>, DOI: 10.5281/zenodo.20187591</li>
+<li>秦汉 2026, <em>Methodology Paper VII: Via Negativa</em>, DOI: 10.5281/zenodo.19481304</li>
+<li>秦汉 2026, <em>Cross-Layer Closure Equations</em>, DOI: 10.5281/zenodo.19361950</li>
+</ul>
+    </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-sae-math">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>SAE数学系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-math-p3.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-math-p2.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>SAE 数学 Paper 2：L₀ 数学样态——不可避免性与多路径实现</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-math-p4.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>L₂ 的复化阐述——覆叠结构、正则周期核心与不规则边界</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《SAE 数学 Paper 3：量维度 L₁ 的有限代数阐述》 (SAE Mathematics Paper 3: Finite Algebraic Articulation of the Quantitative Dimension L₁). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.20266351</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.20266351" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-math-p3.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-math-p3.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

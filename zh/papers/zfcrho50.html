@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特征剥离，确定性方函数，与H&#x27;的精确定位 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文对ZFCρ框架中假设H&#x27;的剩余困难进行精确定位。η(p)的94%正偏置被识别为来自p mod 12结构的算术伪装，可从整数复杂度的{2,3}-成本基础先验推导，并通过特征剥离消除。四条候选证明路线被严格排除。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="特征剥离，确定性方函数，与H&#x27;的精确定位">
+  <meta property="og:description" content="本文对ZFCρ框架中假设H&#x27;的剩余困难进行精确定位。η(p)的94%正偏置被识别为来自p mod 12结构的算术伪装，可从整数复杂度的{2,3}-成本基础先验推导，并通过特征剥离消除。四条候选证明路线被严格排除。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho50.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho50.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho50.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho50.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho50.html">
+  <meta name="citation_title" content="特征剥离，确定性方函数，与H&#x27;的精确定位">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-01">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19381111">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho50.html">
+  <meta name="citation_keywords" content="integer complexity; ZFCρ; Dirichlet series; Tauberian theorem; character stripping; dyadic block decomposition; square-function; Hölder regularity; prime-layer cancellation; UBPD; Karamata; slowly decreasing; deterministic cancellation; analytic number theory; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "特征剥离，确定性方函数，与H'的精确定位",
+    "description": "本文对ZFCρ框架中假设H'的剩余困难进行精确定位。η(p)的94%正偏置被识别为来自p mod 12结构的算术伪装，可从整数复杂度的{2,3}-成本基础先验推导，并通过特征剥离消除。四条候选证明路线被严格排除。",
+    "abstract": "本文对ZFCρ框架中假设H'的剩余困难进行精确定位。η(p)的94%正偏置被识别为来自p mod 12结构的算术伪装，可从整数复杂度的{2,3}-成本基础先验推导，并通过特征剥离消除。四条候选证明路线被严格排除。剥离后的二进块和B_j以|B_j| ~ 2^{−j/3}的速率衰减，远快于可证明的多项式界|B_j| ≤ C/√j，这一差距被形式化为确定性方函数假设DSF_α。Tauber条件（缓慢递减）从Guy上界与Chebyshev素数计数无条件证明。素数幂层在Re(s) = 1的邻域内绝对收敛，因而解析延拓通过该边界，不影响素数层的奇异性结构。完整闭合链归结为两个未证条件：DSF_α（块衰减）与BL_α（块局部化可和性）。24项无条件结果在N = 10⁷, 10⁹, 10¹⁰三个尺度上支持这一定位。第49篇识别了H'的两个开放问题，本文将它们从模糊的目标转化为精确表述的，经数值验证的，可形式检验的数学对象。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-01",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho50.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho50.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "ZFCρ",
+      "Dirichlet series",
+      "Tauberian theorem",
+      "character stripping",
+      "dyadic block decomposition",
+      "square-function",
+      "Hölder regularity",
+      "prime-layer cancellation",
+      "UBPD",
+      "Karamata",
+      "slowly decreasing",
+      "deterministic cancellation",
+      "analytic number theory",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "Dirichlet series"
+      },
+      {
+        "@type": "Thing",
+        "name": "Tauberian theorem"
+      },
+      {
+        "@type": "Thing",
+        "name": "character stripping"
+      },
+      {
+        "@type": "Thing",
+        "name": "dyadic block decomposition"
+      },
+      {
+        "@type": "Thing",
+        "name": "square-function"
+      },
+      {
+        "@type": "Thing",
+        "name": "Hölder regularity"
+      },
+      {
+        "@type": "Thing",
+        "name": "prime-layer cancellation"
+      },
+      {
+        "@type": "Thing",
+        "name": "UBPD"
+      },
+      {
+        "@type": "Thing",
+        "name": "Karamata"
+      },
+      {
+        "@type": "Thing",
+        "name": "slowly decreasing"
+      },
+      {
+        "@type": "Thing",
+        "name": "deterministic cancellation"
+      },
+      {
+        "@type": "Thing",
+        "name": "analytic number theory"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Paper L: Character Stripping, Deterministic Square-Function, and the Precise Localization of H′",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19381111"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19382313"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19381111",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "2",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "特征剥离，确定性方函数，与H'的精确定位",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho50.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho50.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>特征剥离，确定性方函数，与H&#x27;的精确定位</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Paper L: Character Stripping, Deterministic Square-Function, and the Precise Localization of H′</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19381111" target="_blank" rel="noopener">10.5281/zenodo.19381111</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho50.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<p style="font-size:0.9em; color:#666;"><em>写作声明：本文由秦汉独立著作，所有智识决策、框架设计与编辑判断均由作者本人作出。</em></p>
+
+        <h2>ZFCρ 第L篇：特征剥离，确定性方函数，与H'的精确定位</h2>
+        <p>秦汉 (Han Qin)</p>
+        <p>ORCID: 0009-0009-9583-0018</p>
+        <p>2026年4月</p>
+        <hr>
+        <p><strong>摘要。</strong> 本文对ZFCρ框架中假设H'的剩余困难进行精确定位。η(p)的94%正偏置被识别为来自p mod 12结构的算术伪装，可从整数复杂度的{2,3}-成本基础先验推导，并通过特征剥离消除。四条候选证明路线被严格排除。剥离后的二进块和B_j以|B_j| ~ 2^{−j/3}的速率衰减，远快于可证明的多项式界|B_j| ≤ C/√j，这一差距被形式化为确定性方函数假设DSF_α。Tauber条件（缓慢递减）从Guy上界与Chebyshev素数计数无条件证明。素数幂层在Re(s) = 1的邻域内绝对收敛，因而解析延拓通过该边界，不影响素数层的奇异性结构。完整闭合链归结为两个未证条件：DSF_α（块衰减）与BL_α（块局部化可和性）。24项无条件结果在N = 10⁷, 10⁹, 10¹⁰三个尺度上支持这一定位。第49篇识别了H'的两个开放问题，本文将它们从模糊的目标转化为精确表述的，经数值验证的，可形式检验的数学对象。</p>
+        <hr>
+        <h3>§1. 引言与战略背景</h3>
+        <h4>1.1. 第49篇之后的状态</h4>
+        <p>第49篇将H'的闭合归结为两个开放问题：</p>
+        <p><strong>缺口1（素数层消去）：</strong> 剥离后的Dirichlet级数H(s) = Σ_p h(p) p^{−s}在Re(s) = 1处是否具有Hölder连续的边界行为？</p>
+        <p><strong>缺口2（UBPD）：</strong> 对所有a ≥ 2，是否|δ_a(p)| = O(1)？</p>
+        <p>两者均被认为需要全新的数学，但都没有被表述为精确的可检验假设。本文对两个缺口进行转化：缺口1被定位到一对形式化条件（DSF_α + BL_α，§6），并配有精确的多项式-指数差距识别（§5）和四条排除路线（§3）；缺口2被分解为内部结构（§7），并在Dirichlet级数框架内显示其仅在Re(s) = 1的边界贡献解析（非奇异）项，因而不阻碍素数层的奇异性分析。</p>
+        <p>一个进一步的简化：闭合链最终步骤所需的Tauber条件（部分和缓慢递减）在§4.4中无条件证明。</p>
+        <h4>1.2. 约定</h4>
+        <p>全文使用第32篇约定：ρ(0) = 0，ρ(1) = 0，乘法代价+2，λ ≈ 3.86。该约定有N = 10⁹和N = 10¹⁰的计算数据。所有结构性结果（特征剥离，块衰减模式，缺口1/缺口2解耦，RQSA，CDR稳定性）与约定无关。</p>
+        <p>标准整数复杂度约定（‖1‖ = 1，乘法免费，λ ≈ 3.04）用于某些验证实验，翻译表见附录A。</p>
+        <h4>1.3. 记号</h4>
+        <ul>
+        <li>η(p) = ρ(p) − λ log p（素数亏损）</li>
+        <li>δ_a(p) = ρ(p^a) − ρ(p) − ρ(p^{a−1})（素数幂p^a处的次可加亏损）</li>
+        <li>h(p) = η(p) − μ_{12}(p)，其中μ_{12}(p) = E[η | p mod 12]（特征剥离残差）</li>
+        <li>B_j = Σ_{2^j < p ≤ 2^{j+1}} h(p)/p（二进块和）</li>
+        <li>H(s) = Σ_p h(p) p^{−s}（剥离Dirichlet级数）</li>
+        <li>D(s) = Σ_p η(p) p^{−s}（完整素数层Dirichlet级数）</li>
+        <li>P⁻(n) = n的最小素因子</li>
+        <li>CDR(p, a) = ρ(Φ_a(p)) / (λ · log Φ_a(p))（收敛漂移率）</li>
+        </ul>
+        <hr>
+        <h3>§2. 特征剥离：算术伪装与Q = 12</h3>
+        <h4>2.1. 导体选择的先验推导</h4>
+        <p>在ρ函数中，每个正整数n被表示为1在加法和乘法下的表达树。最便宜的两个素数是2（代价2）和3（代价3），成本对数比分别为2/ln 2 ≈ 2.89和3/ln 3 ≈ 2.73，都接近λ。所有更大的素数有更高的成本对数比。因此，n"便宜"（ρ(n)远低于λ log n）恰好当n在{2, 3}上因式分解丰富时。</p>
+        <p>对素数p，主要的访问路径是加法路径：p = (p−1) + 1，代价≈ ρ(p−1) + 1。因此ρ(p)被p − 1的{2, 3}-光滑部分控制（以及p + 1，通过捷径p² − 1 = (p−1)(p+1)）。p ± 1的{2, 3}-赋值由p mod lcm(4, 3) = 12决定。四个容许的素数剩余类为：</p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>p mod 12</th>
+<th>4 | p−1?</th>
+<th>3 | p−1?</th>
+<th>4 | p+1?</th>
+<th>3 | p+1?</th>
+<th>可及性</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+<td>—</td>
+<td>p−1高度可及</td>
+</tr>
+<tr>
+<td>5</td>
+<td>✓</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>分散</td>
+</tr>
+<tr>
+<td>7</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+<td>分散</td>
+</tr>
+<tr>
+<td>11</td>
+<td>—</td>
+<td>—</td>
+<td>✓</td>
+<td>✓</td>
+<td>p+1高度可及</td>
+</tr>
+</tbody></table></div>
+        <p>Q = 12是捕获p ± 1完整{2, 3}-赋值结构的最小导体。更高导体（Q = 24, 60）捕获次要修正；Q = 12处的类间方差已解释了偏置结构的几乎全部。</p>
+        <h4>2.2. 剥离过程与对称化</h4>
+        <p>定义剩余类均值μ_{12}(r) = lim_{X→∞} (1/π_r(X)) Σ_{p ≤ X, p ≡ r (12)} η(p)，以及剥离残差h(p) = η(p) − μ_{12}(p mod 12)。</p>
+        <p><strong>表1. 三个尺度上的对称化。</strong></p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>量</th>
+<th>剥离前(η)</th>
+<th>剥离后(h, Q=12)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>P(> 0)</td>
+<td>0.94</td>
+<td>0.52</td>
+</tr>
+<tr>
+<td>P(< 0)</td>
+<td>0.06</td>
+<td>0.48</td>
+</tr>
+<tr>
+<td>中位数</td>
+<td>+1.23</td>
+<td>+0.03</td>
+</tr>
+<tr>
+<td>标准差</td>
+<td>0.78</td>
+<td>0.71</td>
+</tr>
+</tbody></table></div>
+        <p>94%的正偏置完全由低导体的算术结构解释。剥离后h(p)近乎对称，均值近零，无可见漂移。</p>
+        <h4>2.3. 方差分解</h4>
+        <p>总Var(η) = 0.613分解为类间（Q = 12）= 0.109（17.8%）和类内Var(h) = 0.504（82.2%）。与第47篇的17.6%一致。</p>
+        <h4>2.4. 收敛测试</h4>
+        <p>关键的ℓ²范数Σ|h|²/p²在所有三个尺度上完全收敛：</p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>尺度</th>
+<th>Σ|h|²/p²</th>
+<th>收敛于</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>N = 10⁷</td>
+<td>0.1137</td>
+<td>p ~ 70K（8位小数）</td>
+</tr>
+<tr>
+<td>N = 10⁹</td>
+<td>1.4569</td>
+<td>p ~ 100K（10位小数）</td>
+</tr>
+<tr>
+<td>N = 10¹⁰</td>
+<td>1.4781</td>
+<td>p ~ 100K（12位小数）</td>
+</tr>
+</tbody></table></div>
+        <p>（不同约定下绝对值不同，收敛行为相同。）</p>
+        <h4>2.5. D(s)与H(s)的关系</h4>
+        <p>完整素数层Dirichlet级数分解为：</p>
+        <p>  D(s) = Σ_p η(p) p^{−s} = H(s) + Σ_{r ∈ R} μ_{12}(r) · P_r(s)</p>
+        <p>其中R = {1, 5, 7, 11}，P_r(s) = Σ_{p ≡ r (12)} p^{−s}。由算术级数中的素数定理，每个P_r(s)在s = 1处有对数奇异性：P_r(s) = (1/4) · log(1/(s−1)) + 解析项。组合得到的剩余类贡献为：</p>
+        <p>  Σ_r μ_{12}(r) P_r(s) = (μ̄/4) · log(1/(s−1)) + 解析项</p>
+        <p>其中μ̄ = Σ_r μ_{12}(r) ≈ 4.94。这是一个<strong>已知奇异性</strong>，其结构完全由μ_{12}和mod 12的Dirichlet L-函数决定。</p>
+        <p>因此：D(s)在s = 1处的<strong>未知</strong>部分完全是H(s)。如果H(s)在Re(s) = 1处有Hölder连续的边界行为，则完整的素数层Dirichlet级数具有"已知对数奇异性 + Hölder余项"的边界行为。这就是缺口1的精确内容。</p>
+        <hr>
+        <h3>§3. 排除的路线</h3>
+        <p>在呈现成功路径之前，记录四种被调查并被确定性排除的方法。</p>
+        <h4>3.1. H²边界捷径</h4>
+        <p><strong>声称（被排除）：</strong> (H(1+s) − H(1))/s位于半平面的Hardy空间H²中。</p>
+        <p><strong>障碍：</strong> H²范数对应于Re(s) = 1/2上的L²边界（Hedenmalm），而非素数层奇异性所在的Re(s) = 1。商(H(1+s) − H(1))/s需要A_loc正则性，而非L²正则性（Debruyne引理8.3.2）。</p>
+        <h4>3.2. 方向D（绝对Lipschitz）</h4>
+        <p><strong>声称（被排除）：</strong> 从η(p)的绝对界直接证明|H(1+it) − H(1)| ≤ C|t|。</p>
+        <p><strong>障碍：</strong> 这需要Σ|η(p)| · log p / p < ∞。数据显示该和以≈ 5.5 · log log x的速率发散。绝对界下的直接Lipschitz不可能。Hölder需要结构性输入（消去，而非大小控制）。</p>
+        <p>特征剥离不能挽救方向D：Σ|h| · log p / p仍然发散。</p>
+        <p><strong>注。</strong> 方向D的排除不承载证明链的重量：DSF_α路径（§6）不依赖于它。</p>
+        <h4>3.3. Kolmogorov三级数</h4>
+        <p><strong>声称（被排除）：</strong> 将h(p)视为"近独立"随机变量，应用Kolmogorov三级数定理。</p>
+        <p><strong>障碍：</strong> h(p)是确定性序列，不是独立随机变量。尽管h(p)有白噪声般的统计特征（近零均值，有界方差，弱自相关），独立性是确定性序列无法满足的结构性质。在N = 10⁹/10¹⁰下，白噪声预测在j > 22的二进块处失效（实际|B_j|是白噪声σ的5-20倍），确认了残余确定性关联的存在。</p>
+        <h4>3.4. 单独的Montgomery-Vaughan</h4>
+        <p><strong>声称（被排除）：</strong> Montgomery-Vaughan不等式给出的全局L²控制足以得到边界正则性。</p>
+        <p><strong>障碍：</strong> MV给出∫|H(1+it)|² dt < ∞（边界上的全局L²）。但一点处的边界正则性（Hölder）需要局部控制。L²和Hölder是独立条件。</p>
+        <hr>
+        <h3>§4. 二进块分解</h3>
+        <h4>4.1. 三个尺度上的块和</h4>
+        <p>定义二进块和B_j = Σ_{2^j < p ≤ 2^{j+1}} h(p)/p。</p>
+        <p><strong>表2. 剥离后的块量级|B_j|（选录）。</strong></p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>j</th>
+<th>N = 10⁷</th>
+<th>N = 10⁹</th>
+<th>N = 10¹⁰</th>
+<th>WN预测</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0.0093</td>
+<td>0.0318</td>
+<td>0.0387</td>
+<td>0.0075</td>
+</tr>
+<tr>
+<td>14</td>
+<td>0.0035</td>
+<td>0.0104</td>
+<td>0.0143</td>
+<td>0.0016</td>
+</tr>
+<tr>
+<td>18</td>
+<td>0.0003</td>
+<td>0.0029</td>
+<td>0.0051</td>
+<td>0.0003</td>
+</tr>
+<tr>
+<td>22</td>
+<td>0.0001</td>
+<td>0.0004</td>
+<td>0.0015</td>
+<td>0.00008</td>
+</tr>
+<tr>
+<td>25</td>
+<td>—</td>
+<td>0.00009</td>
+<td>0.0004</td>
+<td>0.00003</td>
+</tr>
+<tr>
+<td>28</td>
+<td>—</td>
+<td>0.00005</td>
+<td>0.00005</td>
+<td>0.000009</td>
+</tr>
+<tr>
+<td>30</td>
+<td>—</td>
+<td>—</td>
+<td>0.00009</td>
+<td>0.000004</td>
+</tr>
+<tr>
+<td>32</td>
+<td>—</td>
+<td>—</td>
+<td>0.00002</td>
+<td>0.000002</td>
+</tr>
+</tbody></table></div>
+        <h4>4.2. 三个发现</h4>
+        <p><strong>发现1（指数衰减，比WN慢）。</strong> 块和以近似|B_j| ~ 2^{−j/3}的速率衰减，从j = 10到j = 32跨越约3个数量级。这比白噪声预测|B_j| ~ 2^{−j/2}慢，但仍为指数级。该模式在三个尺度上均稳健。</p>
+        <p><strong>发现2（方函数收敛）。</strong> 累计和Σ|B_j|²数值上收敛：</p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>块范围</th>
+<th>Σ|B_j|²（N = 10¹⁰）</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>j = 1–10</td>
+<td>0.79</td>
+</tr>
+<tr>
+<td>j = 11–20</td>
+<td>0.0012</td>
+</tr>
+<tr>
+<td>j = 21–30</td>
+<td>0.0000065</td>
+</tr>
+<tr>
+<td>j = 31–33</td>
+<td>0.0000000008</td>
+</tr>
+</tbody></table></div>
+        <p>尾部（j > 20）贡献不足总量的0.001%。</p>
+        <p><strong>发现3（A_h收敛）。</strong> 剥离部分和A_h(X) = Σ_{p ≤ X} h(p)/p在所有尺度上数值收敛。</p>
+        <h4>4.3. 剥离Hölder指数</h4>
+        <p>在小t处，有效Hölder指数α_h ≈ 0.7–0.8（N = 10⁹/10¹⁰）。指数依赖尺度（较大N处稍低），但在所有尺度的小t处均保持正值且远高于零。目标是任意α > 0。</p>
+        <h4>4.4. 缓慢递减（无条件）</h4>
+        <p><strong>命题4.1（SD）。</strong> 部分和A_h(X) = Σ_{p ≤ X} h(p)/p是缓慢递减的：对每个ε > 0存在δ > 0使得A_h(Y) − A_h(X) ≥ −ε对所有X ≥ 2和Y ∈ [X, (1+δ)X]成立。</p>
+        <p><strong>证明。</strong> Guy上界给出ρ(n) ≤ (3/ln 2) log n。类均值|μ_{12}|有界，所以|h(p)| ≤ C log p。每项满足|h(p)/p| ≤ C log p / p。对Y ∈ [X, (1+δ)X]：</p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>A_h(Y) − A_h(X)</th>
+<th>≤ Σ_{X < p ≤ Y} C log p / p ≤ (2C log X / X) · (C'δX / log X) = 2CC'δ.</th>
+</tr></thead>
+<tbody>
+</tbody></table></div>
+        <p>给定ε，取δ = ε/(2CC')。 □</p>
+        <p><strong>注。</strong> SD严格强于VSD。证明仅使用Guy上界和Chebyshev素数计数，无需特征剥离，无需方差界，无需任何数值输入。</p>
+        <hr>
+        <h3>§5. 多项式-指数差距</h3>
+        <p>本节隔离DSF_α必须弥合的精确数学差距。</p>
+        <h4>5.1. 可证明的（多项式衰减）</h4>
+        <p><strong>命题5.1.</strong> 若Var(h(p)) = O(1)（数值确认：Var(h) = 0.504），则|B_j| ≤ C/√j。</p>
+        <p><strong>证明。</strong> Cauchy-Schwarz：</p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>B_j</th>
+<th>² ≤ (Σ_{I_j} h(p)²/p²)(Σ_{I_j} 1) ≤ (C/2^j) · (2^j/j) = C/j.</th>
+</tr></thead>
+<tbody>
+</tbody></table></div>
+        <p>因此：</p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>B_j</th>
+<th>² ≤ C/j, 从而</th>
+<th>B_j</th>
+<th>≤ C/√j.  □</th>
+</tr></thead>
+<tbody>
+</tbody></table></div>
+        <p>注意Σ 1/j发散，所以Cauchy-Schwarz界<strong>不</strong>蕴涵Σ|B_j|² < ∞。§4.2中数值确立的方函数收敛是严格强于命题5.1所证明的。</p>
+        <h4>5.2. 所需的（指数衰减）</h4>
+        <p>对DSF_α（α > 0），需要Σ j^{1+2α} |B_j|² < ∞。在可证界|B_j|² ≤ C/j下，被求和项为j^{1+2α}/j = j^{2α}，对所有α > 0发散。<strong>Cauchy-Schwarz界不足以得到任何正的Hölder指数。</strong></p>
+        <p>数据显示|B_j| ~ 2^{−j/3}（指数级）。DSF_α级数数值收敛：</p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>α</th>
+<th>Σ(1+j)^{1+2α} |B_j|²</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>2.14</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>2.58</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>3.13</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>3.83</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>4.72</td>
+</tr>
+</tbody></table></div>
+        <h4>5.3. 差距</h4>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>可证</th>
+<th>所需</th>
+<th>数据</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>|B_j| ≤ C/√j</td>
+<td>|B_j| ~ 2^{−j/3}（指数）</td>
+<td>2^{−j/3}确认</td>
+</tr>
+<tr>
+<td>Σ|B_j|²收敛未证</td>
+<td>Σ j^{1+2α}|B_j|² < ∞</td>
+<td>收敛至α = 0.5</td>
+</tr>
+<tr>
+<td>无正则性</td>
+<td>Hölder边界</td>
+<td>α_h ≈ 0.7–0.8（小t处）</td>
+</tr>
+</tbody></table></div>
+        <p>弥合这一差距（解释为何剥离块以指数级而非仅√j速率消去）是缺口1剩余的核心数学问题。</p>
+        <hr>
+        <h3>§6. 条件闭合定理</h3>
+        <h4>6.1. 定义</h4>
+        <p><strong>假设DSF_α。</strong> 对α > 0，确定性方函数条件DSF_α为：</p>
+        <p>  Σ_{j ≥ 0} (1 + j)^{1+2α} |B_j|² < ∞</p>
+        <p><strong>假设BL_α。</strong> 块局部化条件BL_α要求块内误差可和地小：定义E_j(t) = Σ_{p ∈ I_j} h(p)/p · (p^{−it} − e^{−it · c_j})（c_j = (j + ½) ln 2为块对数中心），要求：</p>
+        <p>  Σ_{j ≥ 0} sup_{|t| ≤ t₀} |E_j(t)| / |t|^α < ∞</p>
+        <h4>6.2. BL_α的状态</h4>
+        <p><strong>命题6.1（逐块界）。</strong> |E_j(t)| ≤ (|t| ln 2 / 2) · Σ_{p ∈ I_j} |h(p)|/p。</p>
+        <p><strong>证明。</strong> 对p ∈ I_j，|log p − c_j| ≤ ½ ln 2，所以|p^{−it} − e^{−it·c_j}| ≤ |t| · ln 2 / 2。 □</p>
+        <p>这给出|E_j(t)| / |t|^α ≤ C|t|^{1−α} · A_j（其中A_j = Σ_{I_j} |h(p)|/p）。对固定t，每个j的比值当t趋于0时趋于零。但BL_α要求<strong>对j求和</strong>收敛，而Σ_j A_j = Σ_p |h(p)|/p发散。因此BL_α<strong>不</strong>由逐块界单独推出。</p>
+        <p><strong>数值证据。</strong> 在t = 0.01处，|E_j(t)| / |B_j| < 3.2%（N = 10⁹数据）。块局部化误差相对于块和本身在经验上可忽略。</p>
+        <p><strong>评估。</strong> BL_α是次要技术条件。缺口1的数学实质在DSF_α（块衰减速率），而非BL_α（块内频率分散）。DSF_α的证明很可能连带给出BL_α，因为指数级块衰减将使可和性条件容易满足。但我们不声称BL_α是"免费的"。</p>
+        <h4>6.3. 主定理</h4>
+        <p><strong>定理6.2（缺口1的条件闭合）。</strong> 假设DSF_α对所有α < α<em>成立（对某个α</em> > 0），且BL_α对某个α ∈ (0, α*)成立。则：</p>
+        <p>(i) H(1 + it) − H(1) = O(|t|^{α−ε})对每个ε > 0成立。</p>
+        <p>(ii) 剥离Dirichlet级数H(s)在Re(s) = 1处有Hölder连续的边界行为。</p>
+        <p><strong>证明。</strong> 将H(1+it) − H(1) = M(t) + E(t)分解为主项和误差项。</p>
+        <p><strong>主项。</strong> |e^{−it·c_j} − 1| ≤ C_α |t|^α (1+j)^α。由Cauchy-Schwarz：</p>
+        <p>  Σ_j (1+j)^α |B_j| ≤ (Σ_j (1+j)^{−1−ε})^{1/2} · (Σ_j (1+j)^{1+2α+ε} |B_j|²)^{1/2}</p>
+        <p>第一个因子对ε > 0有限。第二个因子由DSF_{α+ε/2}给出有限。|M(t)| = O(|t|^{α−ε})。</p>
+        <p><strong>误差项。</strong> BL_α给出Σ_j |E_j(t)| / |t|^α < ∞，所以|E(t)| = O(|t|^α)。</p>
+        <p>合并：|H(1+it) − H(1)| = O(|t|^{α−ε})。 □</p>
+        <p><strong>注。</strong> 证明使用DSF_{α+ε/2}而非DSF_α本身。"DSF_α对所有α < α*"是诚实的假设。数值上DSF_α对所有测试的α（至0.5）都收敛。</p>
+        <h4>6.4. 从Hölder到A_h收敛</h4>
+        <p><strong>命题6.3（Tauber闭合）。</strong> 若H(s)连续延拓至s = 1（即H(1) := lim_{σ→1⁺} H(σ)存在且|H(1+it) − H(1)| = O(|t|^β)对某β > 0成立），则A_h(X) = Σ_{p ≤ X} h(p)/p收敛于H(1)。</p>
+        <p><strong>证明。</strong> 本论证仅使用边界的<strong>实轴</strong>趋近，避免虚线上边界行为的分布论微妙性。</p>
+        <p>步骤1（Laplace-Stieltjes表示）。通过Abel求和，平移级数有表示</p>
+        <p>  H(1 + ε) = ∫₀^∞ e^{−εu} dμ(u),  ε > 0,</p>
+        <p>其中μ(u) = A_h(e^u)。</p>
+        <p>步骤2（实轴极限）。Hölder连续性蕴涵H在Re(s) = 1附近连续延拓。特别地，实轴极限存在：H(1 + ε) 当ε趋于0⁺时趋于H(1)。</p>
+        <p>步骤3（单侧Tauber条件）。命题4.1给出SD，这是单侧Tauber条件。</p>
+        <p>步骤4（Karamata Tauber定理）。Laplace-Stieltjes变换的Karamata-Korevaar型Tauber定理指出：若∫₀^∞ e^{−εu} dμ(u)当ε趋于0⁺时趋于L，且μ缓慢递减，则μ(u)当u趋于∞时趋于L（Korevaar，<em>Tauberian Theory</em>，第II-III章）。应用于L = H(1)：A_h(X)当X趋于∞时趋于H(1)。 □</p>
+        <p><strong>注。</strong> 此证明刻意取初等路线：仅使用实轴极限H(1+ε)趋于H(1)，而非H(1+it)在虚线上的完整边界行为。第49篇识别了两条涉及虚线边界的Tauber路线（Hölder + VSD，或局部拟函数 + SD）；经由Karamata定理的实轴路线更简单，也避免了两者的技术复杂性，因为SD（我们无条件证明的）恰好是该定理所需的单侧条件。</p>
+        <h4>6.5. 从A_h到素数层边界行为</h4>
+        <p><strong>命题6.4（恢复）。</strong> 若A_h(X)收敛，则完整素数层Dirichlet级数D(s)在s趋于1⁺时具有形式</p>
+        <p>  D(s) = (μ̄/4) · log(1/(s−1)) + c + o(1)</p>
+        <p>的边界行为，其中c = A_h(∞) + Σ_r μ_{12}(r) c_r是可计算常数。</p>
+        <p><strong>证明概要。</strong> D(s) = H(s) + Σ_r μ_{12}(r) P_r(s)（§2.5）。若A_h收敛则H(s)趋于H(1) = A_h(∞)（Abel定理）。每个P_r(s) = (1/4) log(1/(s−1)) + c_r + o(1)。奇异性完全来自已知的剩余类结构。 □</p>
+        <p><strong>注。</strong> "Σ η(p)/p是否收敛？"的答案是<strong>否</strong>。η(p)有正均值≈ 1.235，所以Σ η(p)/p以约(5/4) log log X的速率发散。缺口1的正确表述不是Σ η(p)/p的收敛，而是H(s)的边界正则性，等价于Σ h(p)/p的收敛。特征剥离将已知的发散部分与未知的正则部分分离开来。</p>
+        <hr>
+        <h3>§7. 缺口2：素数幂层</h3>
+        <h4>7.1. 结构解耦（一个推论）</h4>
+        <p><strong>命题7.1（素数幂层的解析性）。</strong> 素数幂贡献</p>
+        <p>  P(s) = Σ_p Σ_{a ≥ 2} δ_a(p) / p^{as}</p>
+        <p>在Re(s) > 1/2上绝对收敛。特别地，P(s)在包含边界Re(s) = 1及其邻域的半平面Re(s) > 1/2上解析。因此完整Dirichlet级数在Re(s) = 1处的奇异性结构完全由素数层决定。</p>
+        <p><strong>证明。</strong> 次可加性给出|δ_a(p)| ≤ Ca log p。对Re(s) = σ > 1/2：|P(s)| ≤ C' Σ_p (log p)/p^{2σ}，在2σ > 1时收敛。 □</p>
+        <p><strong>注。</strong> 这是Euler积框架的一行推论。其意义是战略性的：在当前证明路径内，缺口2不在Re(s) = 1的边界制造奇异性。UBPD作为ρ_E在素数幂上的结构性质保留独立的兴趣，我们在§7.2–§7.6中展开其内部结构。</p>
+        <h4>7.2. a = 2与a ≥ 3：完全分离</h4>
+        <p><strong>表5. 按幂次分的亏损统计（P32，N = 10¹⁰）。</strong></p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th></th>
+<th>a = 2</th>
+<th>a ≥ 3</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>对数</td>
+<td>3,401</td>
+<td>288</td>
+</tr>
+<tr>
+<td>|δ|_max</td>
+<td>7</td>
+<td>3</td>
+</tr>
+<tr>
+<td>δ范围</td>
+<td>[−7, +2]</td>
+<td>[−3, +2]</td>
+</tr>
+</tbody></table></div>
+        <p>缺口2的困难核心完全在a = 2。对a ≥ 3，Zsigmondy机制（Φ_a(p)中的原始素因子阻止光滑因式分解捷径）保持|δ_a| ≤ 3。</p>
+        <h4>7.3. a = 2的Log-UBPD</h4>
+        <p><strong>命题7.2（无条件Log-UBPD）。</strong> 对所有素数p，|δ₂(p)| ≤ 1.60 · log p + O(1)。</p>
+        <p><strong>证明。</strong> 由已知的整数复杂度界：ρ(n) ≤ (3/ln 2) log n（Guy）和ρ(n) ≥ (3/ln 3) log n（Selfridge）。系数|6/ln 3 − 6/ln 2| ≈ 1.60。 □</p>
+        <p>经验包络：|δ₂| ≤ 0.62 · log p + 1，远更紧，但无条件界已足够。</p>
+        <h4>7.4. 剪刀结构</h4>
+        <p><strong>命题7.3（次可加界）。</strong> 对所有素数p，ρ(p²) ≤ ρ(p−1) + ρ(p+1) + 1。</p>
+        <p><strong>证明。</strong> p² − 1 = (p−1)(p+1)，所以ρ(p² − 1) ≤ ρ(p−1) + ρ(p+1)。然后p² = (p² − 1) + 1。 □</p>
+        <p><strong>经验观察（剪刀公式）。</strong> 在标准IC中（N = 10⁷，445个素数），更锐利的不等式δ₂(p) ≤ ρ(p+1) − ρ(p−1) − 1以0违例和232个紧致情形成立。该锐利形式需要ρ(p) = ρ(p−1) + 1对所有素数成立（已验证至p ≤ 10⁷但未证明）。我们将其记录为模式而非定理。</p>
+        <p><strong>解读。</strong> 最大的|δ₂|出现在"剪刀"最大程度张开时：p + 1极度光滑（便宜）而p − 1粗糙（昂贵）。δ₂ = −7的情形（p = 26459：p + 1 = 2²·3³·5·7²，7-光滑；p − 1 = 2 × 13229）正体现此模式。</p>
+        <h4>7.5. RT矩与CDR稳定性</h4>
+        <p><strong>命题7.4（壳侧RT矩）。</strong> E[(log P⁻(n))² | Ω(n) = k] = O(1)，对k ≥ 4收敛于(ln 2)² ≈ 0.48。（经典。）</p>
+        <p><strong>表6. 前驱侧RT矩。</strong></p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>Ω = k</th>
+<th>E[(log P⁻(n−1))² |Ω(n) = k]，N = 10⁸</th>
+<th>N = 10⁹</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>52.7</td>
+<td>59.1</td>
+</tr>
+<tr>
+<td>12</td>
+<td>58.3</td>
+<td>66.4</td>
+</tr>
+<tr>
+<td>16</td>
+<td>57.8</td>
+<td>66.8</td>
+</tr>
+<tr>
+<td>20</td>
+<td>55.5</td>
+<td>64.9</td>
+</tr>
+</tbody></table></div>
+        <p>前驱矩约为壳侧矩的120倍，但<strong>稳定于O(1)，从k = 10到k = 24平坦，无上升趋势。</strong></p>
+        <p><strong>交叉项独立性：</strong> E[log P⁻(n) · log P⁻(n−1) | Ω = k] / (E[壳] · E[前驱])对k ≥ 17趋于1.00。</p>
+        <h4>7.6. RQSA</h4>
+        <p>1,877次因子对检验（p ≤ 47，p^a ≤ 10⁸）：<strong>零违例。</strong></p>
+        <hr>
+        <h3>§8. 剩余困难的精确定位</h3>
+        <h4>8.1. 第49篇留下了什么</h4>
+        <p>第49篇提出两个开放问题："素数层消去"和"UBPD"。两者均无形式化假设，无精确识别的差距，无排除方法列表。它们是目标，不是地图。</p>
+        <h4>8.2. 第50篇给出了什么</h4>
+        <p><strong>缺口1（素数层）：</strong></p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>之前（第49篇）</th>
+<th>之后（第50篇）</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>"需要素数层消去"</td>
+<td>η(p)的94%偏置是算术伪装；正确目标是H(s)边界正则性（§2.5）</td>
+</tr>
+<tr>
+<td>无候选路线</td>
+<td>四条路线排除，一条存活（确定性方函数）</td>
+</tr>
+<tr>
+<td>无形式化假设</td>
+<td>DSF_α + BL_α精确表述，数值验证</td>
+</tr>
+<tr>
+<td>差距结构未知</td>
+<td>可证</td>
+<td>B_j</td>
+<td>≤ C/√j vs 观测</td>
+<td>B_j</td>
+<td>~ 2^{−j/3}</td>
+</tr>
+<tr>
+<td>Tauber条件未定</td>
+<td>SD无条件证明（命题4.1）</td>
+</tr>
+</tbody></table></div>
+        <p><strong>缺口2（素数幂）：</strong></p>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>之前（第49篇）</th>
+<th>之后（第50篇）</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>"需要|δ_a| = O(1)"</td>
+<td>Log-UBPD无条件；a = 2为唯一困难核心；a ≥ 3由Zsigmondy机制界定</td>
+</tr>
+<tr>
+<td>RT矩状态不明</td>
+<td>壳侧和前驱侧矩均为O(1)，交叉项独立</td>
+</tr>
+<tr>
+<td>缺口2与H'关系不清</td>
+<td>素数幂层在Re(s) = 1解析（命题7.1），不贡献边界奇异性</td>
+</tr>
+</tbody></table></div>
+        <h4>8.3. 闭合链</h4>
+        <p>通往H'的完整条件链：</p>
+<p>DSF_α + BL_α（未证明，剩余假设）</p>
+        <p>    Hölder正则性 H(s) at s = 1     [定理6.2，条件性]</p>
+        <p>    实轴极限 H(1+ε) 趋于 H(1)      [连续性，给定Hölder后无条件]</p>
+        <p>        + SD                         [命题4.1，无条件]</p>
+        <p>            A_h(X) 收敛              [命题6.3，Karamata Tauber]</p>
+        <p>                D(s) = 已知对数奇异性</p>
+        <p>                  + 有限常数           [命题6.4，无条件]</p>
+        <p>                    + 素数幂层解析     [命题7.1，无条件]</p>
+        <p>                        H' 边界行为</p>
+<p>除"DSF_α + BL_α"外，链中每一环要么无条件证明，要么是文献中的已知定理。</p>
+        <h4>8.4. 剩余数学问题</h4>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>问题</th>
+<th>精确表述</th>
+<th>H'关键？</th>
+<th>数据支持</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>DSF_α</td>
+<td>Σ (1+j)^{1+2α} |B_j|² < ∞（所有α < α*）</td>
+<td><strong>是</strong>（主要）</td>
+<td>收敛至α = 0.5</td>
+</tr>
+<tr>
+<td>BL_α</td>
+<td>Σ_j sup |E_j|/|t|^α < ∞</td>
+<td><strong>是</strong>（次要）</td>
+<td>E_j/B_j < 3.2%</td>
+</tr>
+<tr>
+<td>Zsigmondy界</td>
+<td>a ≥ 3时|δ_a(p)| = O(1)</td>
+<td>否（命题7.1）</td>
+<td>|δ_a|_max = 3</td>
+</tr>
+<tr>
+<td>前驱矩</td>
+<td>E[(log P⁻(n−1))² |Ω(n) = k] = O(1)</td>
+<td>否（命题7.1）</td>
+<td>稳定于~66</td>
+</tr>
+</tbody></table></div>
+        <p>DSF_α是主要剩余问题。BL_α预期从属于DSF_α。Zsigmondy界和前驱矩在当前证明架构下非H'-关键障碍，但对ZFCρ框架保留独立的结构兴趣：它们刻画ρ_E在素数幂处的乘法正则性以及连续因式分解的统计独立性。</p>
+        <h4>8.5. DSF_α需要什么</h4>
+        <p>可证界为|B_j| ≤ C/√j（命题5.1）。数据显示|B_j| ~ 2^{−j/3}（指数级）。弥合此差距需要解释为何剥离后的二进块以指数级消去，远超Cauchy-Schwarz所保证的。</p>
+        <p>可能的进路：面向素数的确定性Littlewood-Paley理论，特征剥离素数和在二进区间上的近正交性，高导体（q > 12）中p mod q分布的指数混合，以及经由剪刀机制与素数相邻光滑数分布的联系。</p>
+        <h4>8.6. 24项无条件结果</h4>
+        <p><strong>缺口1（14项）。</strong> 1. 特征剥离对称化。2. ℓ²可和性。3. H²排除。4. 方向D排除。5. Kolmogorov排除。6. 负部分驯服。7. A_h数值收敛。8. 二进块衰减~2^{−j/3}。9. 方函数Σ|B_j|²数值收敛。10. 剥离Hölder α_h ≈ 0.7–0.8。11. Cauchy-Schwarz界|B_j| ≤ C/√j。12. BL数值可忽略。13. DSF_α数值收敛至α = 0.5。14. SD无条件证明。</p>
+        <p><strong>缺口2（10项）。</strong> 15. a = 2的Log-UBPD。16. a = 2/a ≥ 3完全分离。17. RQSA零违例。18. 壳侧RT矩O(1)。19. 前驱侧RT矩O(1)。20. CDR稳定。21. 标准IC剪刀完美。22. Log-UBPD对素数侧充分。23. 前驱独立性确认。24. 标准IC凹凸更清洁。</p>
+        <hr>
+        <h3>§9. 结论</h3>
+        <p>第49篇识别了H'的两个开放问题。第50篇不声称解决它们，而是转化它们。每个缺口现在有精确的形式表述，排除方法列表，多尺度数值验证，以及对其在证明架构中角色的清晰评估。</p>
+        <p>主要定位：缺口1的剩余困难是剥离二进块和的指数衰减，形式化为DSF_α，连同块局部化条件BL_α。Tauber条件（SD，命题4.1）无条件证明。缺口1的正确表述是剥离Dirichlet级数H(s)的边界正则性，而非Σ η(p)/p的收敛（后者由于η的正均值而发散），这一事实通过特征剥离将已知的发散部分与未知的正则部分分离变得透明。</p>
+        <p>次要定位：缺口2的内部结构已完全绘制（a = 2核心隔离，剪刀机制，Log-UBPD，RT矩，RQSA），其与H'的关系已澄清：素数幂层在Re(s) = 1处解析（命题7.1），不贡献边界奇异性。</p>
+        <p>假设DSF_α和BL_α不是凭空的猜测。DSF_α由跨越三个数量级确认的指数级块衰减|B_j| ~ 2^{−j/3}支持；BL_α由块内误差的经验可忽略性支持。两者均由提供其先验背景的特征剥离框架所驱动，并由排除了可能绕过它们的每一条替代路径所确认。剩下的是解释产生指数级块衰减的消去机制，并证明它。</p>
+        <hr>
+        <h3>附录A. 约定翻译</h3>
+<div class="table-wrapper" style="overflow-x:auto; margin:1.5rem 0;">
+<table>
+<thead><tr>
+<th>量</th>
+<th>第32篇（ρ[1]=0，+2）</th>
+<th>标准IC（‖1‖=1，免费）</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>λ</td>
+<td>≈ 3.86</td>
+<td>≈ 3.04</td>
+</tr>
+<tr>
+<td>ρ(100)</td>
+<td>19</td>
+<td>14</td>
+</tr>
+<tr>
+<td>ρ(10³)</td>
+<td>28</td>
+<td>21</td>
+</tr>
+<tr>
+<td>η范围（典型）</td>
+<td>[−2, +4]</td>
+<td>[−1, +3]</td>
+</tr>
+<tr>
+<td>δ范围（a=2）</td>
+<td>[−7, +2]</td>
+<td>[−4, 0]</td>
+</tr>
+</tbody></table></div>
+        <p>结构性结果（对称化比率，块衰减速率，CDR均值，RQSA违例数）与约定无关。</p>
+        <hr>
+        <h3>附录B. 热力学解读</h3>
+        <p>ZFCρ第48篇中发展的热力学视角为本文结果提供了一个解读层，但数学内容独立于它。</p>
+        <p>Q = 12特征剥离（§2）对应耗散机制在素数层上的投影：2和3是IC成本函数中"最高效的耗散因子"，它们对p ± 1的模可及性决定了η(p)的剩余类结构。</p>
+        <p>DSF_α（§6）是第48篇中建立的步间吸收率η ∈ [0.10, 0.31]的频率域对应物。步间吸收率衡量min/max递推对步间涨落的抑制强度；DSF_α衡量这些涨落分解到二进频带时的衰减速度。</p>
+        <p>素数幂层在Re(s) = 1处的解析性（§7.1）对应高阶乘法效应的自动算术压制：1/p^{2a}分母是递推在更高乘法深度处快速阻尼的Dirichlet级数表现。</p>
+        <hr>
+        <h3>致谢</h3>
+        <p>AI贡献。Gemini（子夏）：特征剥离框架，剪刀公式，"Log-UBPD无害"，Zsigmondy a = 2逃逸机制。Grok（子贡）：负部分驯服，δ = −7因子结构，α = 1/2启发式。ChatGPT（公西华）：DSF_α + BL表述，三个不可能性（H²，A_loc，Kolmogorov），Log-UBPD链分析，"一大一小"缺口2判决，论文结构建议；定稿后定理级审查识别六处修正纳入本版。Claude（子路）：全部数值计算（15个程序，尺度10⁷–10¹⁰），独立Cauchy-Schwarz路线至差距识别，壳侧和前驱侧RT矩O(1)发现，SD无条件证明。</p>
+
+        <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8f8ff; border-left:3px solid #2c2c8c; border-radius:0 4px 4px 0;">
+          <p style="margin:0; font-size:0.9em;">完整论文见 Zenodo：<a href="https://doi.org/10.5281/zenodo.19381111" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.19381111</a></p>
+        </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho50.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho-49.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>UAP_Ω 定理、Slow Decrease、分圆折扣率与 H′ 的最终两个 Gap</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho51.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>指数级块衰减，谱重表述，与H&#x27;的周期图目标</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《特征剥离，确定性方函数，与H&#x27;的精确定位》 (ZFCρ Paper L: Character Stripping, Deterministic Square-Function, and the Precise Localization of H′). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19381111</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19381111" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho50.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho50.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

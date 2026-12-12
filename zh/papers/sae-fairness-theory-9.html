@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公平与算法 — 公平论系列 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="一家银行用一套评分系统审贷款。一位申请人被拒了，柜员说不出原因，只说“系统没有通过”。事后有人查这套系统，发现它对北部来的申请人错拒得更多；卖系统的公司回答，同样的分数在各类人里对应着同样的还款率，它是准的。两句话都是真的。相关研究证明，某些精确定义的标准，除非预测得完全准，或者各类人里本来会还款的比例就一样，不能兼得。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="公平与算法 — 公平论系列">
+  <meta property="og:description" content="一家银行用一套评分系统审贷款。一位申请人被拒了，柜员说不出原因，只说“系统没有通过”。事后有人查这套系统，发现它对北部来的申请人错拒得更多；卖系统的公司回答，同样的分数在各类人里对应着同样的还款率，它是准的。两句话都是真的。相关研究证明，某些精确定义的标准，除非预测得完全准，或者各类人里本来会还款的比例就一样，不能兼得。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-fairness-theory-9.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-fairness-theory-9.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-fairness-theory-9.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-fairness-theory-9.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-fairness-theory-9.html">
+  <meta name="citation_title" content="公平与算法">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-11-24">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.24486205">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/24486206/files/SAE_TheoryOfFairness_P9_FairnessAndAlgorithms.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-fairness-theory-9.html">
+  <meta name="citation_keywords" content="Self-as-an-End; SAE; Theory of Fairness; fairness; institutions; algorithms; scoring; automated decisions; calibration; wrongful rejection; Kleinberg; Chouldechova; group statistics; clues, not measures; postal code; bank">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "公平与算法",
+    "description": "一家银行用一套评分系统审贷款。一位申请人被拒了，柜员说不出原因，只说“系统没有通过”。事后有人查这套系统，发现它对北部来的申请人错拒得更多；卖系统的公司回答，同样的分数在各类人里对应着同样的还款率，它是准的。两句话都是真的。相关研究证明，某些精确定义的标准，除非预测得完全准，或者各类人里本来会还款的比例就一样，不能兼得。",
+    "abstract": "一家银行用一套评分系统审贷款。一位申请人被拒了，柜员说不出原因，只说“系统没有通过”。事后有人查这套系统，发现它对北部来的申请人错拒得更多；卖系统的公司回答，同样的分数在各类人里对应着同样的还款率，它是准的。两句话都是真的。相关研究证明，某些精确定义的标准，除非预测得完全准，或者各类人里本来会还款的比例就一样，不能兼得。这一篇把前几篇的读法放进评分与自动的决定里，试这个僵局。它立两条命题，都是读法。评分作门，照门的判据读；已经落进规范判据的事，不因为用了统计就降成规则层的事。统计上的标准是线索，不是尺。中间两节说明：按出身算出来的群体统计，不是照这个人自己来试；门写进了程序，判断交给了机器，承担没有跟着交出去，采用它的一方要就它的采用作答。这一篇不说哪一个统计标准对，不说算法该不该用。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-11-24",
+    "dateModified": "2026-11-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-fairness-theory-9.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-fairness-theory-9.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "公平论系列",
+      "url": "https://self-as-an-end.net/zh/#sec-fairness-theory",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Self-as-an-End",
+      "SAE",
+      "Theory of Fairness",
+      "fairness",
+      "institutions",
+      "algorithms",
+      "scoring",
+      "automated decisions",
+      "calibration",
+      "wrongful rejection",
+      "Kleinberg",
+      "Chouldechova",
+      "group statistics",
+      "clues, not measures",
+      "postal code",
+      "bank"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "公平论系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Theory of Fairness"
+      },
+      {
+        "@type": "Thing",
+        "name": "fairness"
+      },
+      {
+        "@type": "Thing",
+        "name": "institutions"
+      },
+      {
+        "@type": "Thing",
+        "name": "algorithms"
+      },
+      {
+        "@type": "Thing",
+        "name": "scoring"
+      },
+      {
+        "@type": "Thing",
+        "name": "automated decisions"
+      },
+      {
+        "@type": "Thing",
+        "name": "calibration"
+      },
+      {
+        "@type": "Thing",
+        "name": "wrongful rejection"
+      },
+      {
+        "@type": "Thing",
+        "name": "Kleinberg"
+      },
+      {
+        "@type": "Thing",
+        "name": "Chouldechova"
+      },
+      {
+        "@type": "Thing",
+        "name": "group statistics"
+      },
+      {
+        "@type": "Thing",
+        "name": "clues, not measures"
+      },
+      {
+        "@type": "Thing",
+        "name": "postal code"
+      },
+      {
+        "@type": "Thing",
+        "name": "bank"
+      }
+    ],
+    "alternativeHeadline": "Fairness and Algorithms",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.24486205"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.24486206"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.24486205",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/24486206/files/SAE_TheoryOfFairness_P9_FairnessAndAlgorithms.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "5. 制度侧",
+        "item": "https://self-as-an-end.net/zh/#tier-5"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "公平与算法",
+        "item": "https://self-as-an-end.net/zh/papers/sae-fairness-theory-9.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-fairness-theory-9.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">5. 制度侧 &nbsp;·&nbsp; 公平论系列</div>
+      <h1>公平与算法</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Fairness and Algorithms</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.24486205" target="_blank" rel="noopener">10.5281/zenodo.24486205</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-fairness-theory-9.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>一家银行用一套评分系统审贷款。一位申请人被拒了，柜员说不出原因，只说“系统没有通过”。事后有人查这套系统，发现它对北部来的申请人错拒得更多；卖系统的公司回答，同样的分数在各类人里对应着同样的还款率，它是准的。两句话都是真的。相关研究证明，某些精确定义的标准，除非预测得完全准，或者各类人里本来会还款的比例就一样，不能兼得。这一篇把前几篇的读法放进评分与自动的决定里，试这个僵局。它立两条命题，都是读法。评分作门，照门的判据读；已经落进规范判据的事，不因为用了统计就降成规则层的事。统计上的标准是线索，不是尺。中间两节说明：按出身算出来的群体统计，不是照这个人自己来试；门写进了程序，判断交给了机器，承担没有跟着交出去，采用它的一方要就它的采用作答。这一篇不说哪一个统计标准对，不说算法该不该用。</p>
+    </div>
+    <div class="paper-body"><p class="paper-statement"><em>写作声明：本文与 Claude（Anthropic）共同起草，所有思想决策、框架设计和最终编辑判断由作者做出。</em></p>
+<h2>引言</h2>
+<p>苹果城储蓄银行从第 34 年起，用一套买来的评分系统审个人贷款。申请人填一张表，系统给一个零到一千的分数，六百以上放贷。系统用到的项目有四十多个，其中有还款记录，收入，学历，还有居住地的邮政编码。这是这个系列设的例子。</p>
+<p>下坳的一位女士申请一笔买货车的贷款。她在苹果城跑了八年运输，没有欠过一笔钱。系统给了五百七十分。她问柜员为什么。柜员看了看屏幕，说：系统没有通过。再问，柜员说：我们也看不到里面是怎样算的。</p>
+<p>第二年，州里的一个消费者组织拿到了这家银行用这套系统以前放出去的几年贷款，谁还了、谁没还，记录都在。他们把这些人放进系统里重打一遍分，算出来：后来证明会按时还款的人里，北部六县的申请人按这套系统会被拒的比例，是苹果城申请人的两倍多；不会还款的人里，苹果城的申请人会被放过去的更多。他们说，这套系统歧视北部人。</p>
+<p>卖系统的公司发了一份答复。他们说：在北部申请人与苹果城申请人里，拿到同样分数的人，后来的还款率是一样的。六百分在哪里都是六百分的意思。这套系统对谁都一样准，没有偏向。</p>
+<p>两边都拿出了数字，数字都经得起核。</p>
+<p>这不是设例才有的巧合。几年前，美国的记者查过一种给刑事被告打再犯风险分的工具，说它对黑人被告错标成高风险的更多；工具的开发者用另一种统计作答。随后有研究者证明了一条定理：他们把争论里要紧的三种公平条件写成了精确的形式，证明除了极受限制的特殊情形，没有任何办法能同时满足这三条。<sup class="fn-ref" id="zh-fnref-1"><a href="#zh-fn-1">1</a></sup></p>
+<p>于是有了这个领域的僵局：几种听上去都该有的标准，不能兼得。选哪一个？</p>
+<h2>第一节　评分作门</h2>
+<p>一套评分系统，分数过线的放贷，不过线的拒绝。它做的事，与第二篇里乐团的招考、第八篇里的学历线是同一件：对来的人开门或者关门。</p>
+<p>所以评分作门，照门的判据读。</p>
+<p>这句话平平无奇，它挡的是一种很流行的想法：算法的问题是技术问题。照那种想法，一套系统公不公平，是数据科学家的事，要懂统计才有资格说话；哲学在这里插不上嘴，规范更谈不上，顶多由监管的人订几条技术指标。</p>
+<p>这种想法有一半站得住。系统里面怎样算，哪一种指标怎样测，确实是技术，也确实该由懂的人去定。可是有些事在进到技术以前就已经定了。一扇门如果把出身算进去决定收不收人，第二篇说过，不算公平。这句话不因为那扇门是一段程序就失效，也不因为“把出身算进去”的方式是一个回归系数而不是一行章程就换了性质。已经落进规范判据的事，不因为用了统计，就降成规则层的事。</p>
+<p>替算法说话的人还有一条实在的理由：机器比人强。柜员有偏见，会累，看人下菜；系统对四十个项目一视同仁，同样的输入永远给同样的分。这是真的，是它的好处。可是“一致”说的是它每一次做的事相同，没有说它做的那件事是什么。一扇照出身开的门，执行得再一致，还是那扇门。</p>
+<p>具体怎样照门读，分两种。把出身直接算进去的，照第二篇“按出身不收人”一条读。用后天指标的，学历，职业，照第八篇“代理的门”读：代的是什么，为什么不能直接试，被误关在外的人有没有另一条路。下坳那位女士八年没有欠过一笔钱；这个系统里，有没有一条路让这件事盖过别的项目？</p>
+<p><strong>GP50　评分作门，照门的判据读；已经落进规范判据的，不因用了统计而降成规则层的事。</strong> 把出身算进去作门的，照总句（GP7）与第二篇第三节；用后天指标的，照 GP49。</p>
+<h2>第二节　群体统计</h2>
+<p>邮政编码不是出身。可是在泉坳这样的地方，人多半一辈子住在生下来的村子里；住在哪个邮编，几乎就是在说她生在哪里。系统没有一行写着“北部人减分”；它从过去的记录里学到，这个邮编的申请人违约的多一些，于是给这个邮编的每一个人减了一点。</p>
+<p>这是第二篇里保险定价的那个问题，换了一副更难认的样子。读法一样：按出身算出来的群体统计，不是照这个人自己来试。</p>
+<p>对这句话，懂行的人有一个很深的反驳，值得原样写出来。他们说：所有的预测都是群体统计。柜员看一个人“像是靠得住”，也是拿他见过的人在比。你那位女士“八年没有欠过钱”，系统看重这一条，同样是因为过去八年不欠钱的人后来违约的少。根本没有什么“照这个人自己来试”；有的只是粗一点的归类与细一点的归类。你反对的不是统计，是你不喜欢的那几个变量。</p>
+<p>这个反驳说中了一件事：没有哪一种判断不借助过去的经验。这一篇不主张有一种不含概括的、纯粹的“看这个人”。</p>
+<p>分别在另一处：概括的是什么。“她八年没有欠过钱”，概括的材料是她自己做过的事。“她住在这个邮编”，概括的材料是别人做过的事；那些人与她的联系，只是住在同一个地方；在泉坳这样的地方，那多半也就是生在同一个地方。前一种，是拿她过去的行为推她将来的行为，被试的仍然是她。后一种，是拿她的出身去查别人的账。这条线不是处处都清楚，学历在它上面，职业也在；所以第八篇对后天的指标只要求“说得出”，没有下判词。可是它的两端是清楚的：一端是她自己的记录，一端是她的出生地。</p>
+<p>反驳里还剩一句：它准。前置篇第四节答过：准，说明这样代替省事。</p>
+<h2>第三节　写进程序</h2>
+<p>柜员说：系统没有通过。我们也看不到里面是怎样算的。</p>
+<p>这句话里有两件事，都是门写进程序以后才有的。</p>
+<p>第一件，是没有人再判一次。从前信贷员看了材料，觉得不对劲，可以多问一句，可以向上请示。现在分数出来，过线不过线，事情就完了。上游的学科论说过这种安排：「在自动执行，又没有相应重新判断环节的安排里，程序每运行一次就执行一次那一行应当」。一条有毛病的规则，交给人去执行，中间总有人在某一次停下来；写进程序，它一天执行一万次，一次也不停。嵌着复核、申诉与人工判断的安排，要另外核；这家银行没有。</p>
+<p>第二件，是没有人答得上来。银行说是系统定的；系统是买来的；卖系统的公司说模型是从数据里学的。问了一圈，“为什么是五百七十分”落不到任何一个人身上。</p>
+<p>这里上游有两句话，这一篇原样承过来。一句是：「判断交给机器，承担不随之交出。」（学科论第七篇第五节）判断可以让机器做；这笔贷款是这家银行拒的。另一句是：一条标准被采作门的时候，「采用它的构就它的采用作答」（学科论第六篇第四节）。银行可以不懂模型里面的数学，它不能不懂自己为什么采用这套模型、拿它来挡谁。“我们也看不到”不是一个回答；它是一个需要被回答的问题：看不到，为什么敢用它来关门。</p>
+<p>这一节没有反对用机器。它说的是用了以后，那位女士问“为什么”的时候，得有一个人，不是一段程序，站在那里答。</p>
+<h2>第四节　统计标准之争</h2>
+<p>回到引言里那两组数字。</p>
+<p>消费者组织量的是错的落法：本来会还款的人里，各类人被错拒的比例是不是一样；反过来，本来不会还款的人里，各类人被错放的比例是不是一样。它问的是：错的代价，是不是均匀地落在各类人身上。</p>
+<p>卖系统的公司量的是：同一个分数，在各类人里是不是对应同样的还款率。它问的是：这个分数的意思，是不是对谁都一样。</p>
+<p>这是不同的问题，听上去都该答“是”。可它们和研究的人证过的那条定理，不是同一组条件。与这场争论相关的那条定理，把要求都放在分数上：每一档分数，在各类人里都符合实际会还款的比例；本来会还款的人，各类人得到的平均分相同；本来不会还款的人，各类人得到的平均分也相同。各类人里本来会还款的比例不一样，分数又不能准到一个不错，这三条就不能同时满足。消费者组织量的，是划了线以后的错拒与错放；另一项研究证过相近的一条：各类人里本来会还款的比例不一样时，如果线上被放过去的人里，会还款的比例对各类人一样，而且这个比例既不是零也不是百分之百，错拒与错放的比例就不能都一样。两条的形状相同：在各自所列的条件下，几样各自听上去都该答“是”的要求，不能同时为“是”。</p>
+<p>许多人从这里得出一个灰心的结论：连数学都证明了，公平是自相矛盾的。也有人得出一个省事的结论：反正不能兼得，挑一个顺手的就算尽了责。</p>
+<p>这一篇的读法不同，它来自第二篇立过的一条：比例是线索，不是尺。那一条原来说的是乐团里的男女比例；用到这里，是本系列自己往前走的一步。</p>
+<p>那几种统计标准，每一种都是一个按类算出来的比例。每一种不齐，都提示人去核一样东西。错拒的比例不齐，提示去核：这个系统的错，是不是系在出身上。分数的意思不齐，提示去核：这个分数是不是对有的人准、对有的人不准。它们各自检验的是什么，用的人要分别说得出。</p>
+<p>可是没有哪一个比例，齐了就等于公平，不齐就等于不公平。把其中一个立成尺，就是第二篇说的把比例当尺。这两条定理说明的，只是这几样统计要求之间有约束：在各自所列的条件下，这些要求不能全部同时满足。几把“尺”互相打架，不说明公平自相矛盾。这个系列接着往下说一句，这一句是它自己的判断，不是定理推出来的：它们本来就不是尺，是线索。</p>
+<p>那么尺是什么？还是第一节那一把：这扇门，是不是照这个人自己来试。统计查不出这一点的全部，它能做的是指出该去哪里看。在苹果城，线索指向的地方并不神秘：那个邮编。再往上游，是各类人过去的违约率为什么不一样；那多半要回到北部的收入与工作，回到更早的学校。那些地方的事，不是一套评分系统改得了的，也不该由它背。</p>
+<p>至于几种标准之间怎样取舍，哪一种场合更要防哪一种错，是定规则的人要掂量、要负责的事。放贷与量刑，错拒与错放的分量显然不同。规范层在这里不替他们选。</p>
+<p><strong>GP51　统计上的标准是线索，不是尺。</strong> 某些统计标准在特定条件下不能兼得；各自检验的是什么，分别说明。比例作线索，不由哪一个比例下判。</p>
+<h2>这一篇停在哪里</h2>
+<p>它没有做的：没有说哪一个统计标准是对的；没有说算法该不该用；没有判那家银行，也没有判那个真实的风险评分工具。</p>
+<p>僵局试下来的结果是：它被放错了层。“几种公平标准不能兼得”，当这几种标准被当作公平本身的时候，是一个无解的矛盾；当它们被当作线索的时候，是几样各有用处、彼此不能替代的检查。不能兼得这件事仍然是真的，取舍仍然要有人作；但它成了规则层里一个要说明、要负责的选择，不再是规范层里一个悖论。</p>
+<p>登记两件没有解决的事。其一，“她自己做过的事”与“别人做过的事”之间那条线，两端清楚，中间不清楚；越来越多的系统用的正是中间的东西。其二，第三节要求有一个人站出来答；一套模型如果连造它的人也说不出某一个分数的来由，“答”是什么意思，这一篇没有写。</p>
+<h2>两条合列</h2>
+<p><strong>GP50</strong>　评分作门，照门的判据读；已经落进规范判据的，不因用了统计而降成规则层的事。（第一节）</p>
+<p><strong>GP51</strong>　统计上的标准是线索，不是尺。（第四节）</p>
+<h2>注</h2>
+<ol class="footnotes">
+<li id="zh-fn-1">Kleinberg, J., Mullainathan, S., &amp; Raghavan, M. (2017). Inherent Trade-Offs in the Fair Determination of Risk Scores. <em>ITCS 2017</em>. 三个条件（第 1.1 节）：组内校准，即每一组里分到某一档分数的人中，属于正类的比例等于那一档的分数；负类平衡，即两组负类成员得到的平均分相等；正类平衡，即两组正类成员得到的平均分相等。论文导言说，后两条可以看作“两组的假阴性率与假阳性率相等”的推广，并说记者那篇分析针对的是后两条，答辩一方说明的是第一条。三条同时成立只有两种情形：完全准确的预测；两组的基础比率相等（arXiv 版 1609.05807 第 1.2 节，定理 1.1；ITCS 正式发表版这一结果编号为定理 1）。正文转述的是分数上的这三条；银行故事里公司量的“同一个分数对应同样的还款率”是校准，与门槛上的“预测值相等”不是同一项条件，消费者组织量的门槛上的错拒、错放，对应的是下面一篇。划定门槛以后的版本，见 Chouldechova（2017）：各组的基础比率不同、共同的预测值严格介于 0 与 1 之间时，在同一门槛上预测值相等的工具，假阳性率与假阴性率不能都相等。两篇都核到条件与定理的陈述；证明未核。 <a class="fn-back" href="#zh-fnref-1" aria-label="返回正文">↩︎</a></li>
+</ol>
+<h2>参考文献</h2>
+<p>以下 SAE 文献一律为概念 DOI，始终指向最新版本。</p>
+<p>一 · 本系统</p>
+<ul>
+<li>秦汉. (2026). 公平不是什么（SAE 公平论 前置篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24486169</li>
+<li>秦汉. (2026). 门（SAE 公平论 第二篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24486175</li>
+<li>秦汉. (2026). 公平与选拔（SAE 公平论 第八篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24486203</li>
+<li>秦汉. (2026). 撤回（SAE 学科论 第六篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24177783</li>
+<li>秦汉. (2026). 写进程序（SAE 学科论 第七篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24177788</li>
+<li>秦汉. (2026). 判断（SAE 政府论 第一篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23412130</li>
+</ul>
+<p>二 · 文献</p>
+<ul>
+<li>Kleinberg, J., Mullainathan, S., &amp; Raghavan, M. (2017). Inherent Trade-Offs in the Fair Determination of Risk Scores. <em>8th Innovations in Theoretical Computer Science Conference</em>. doi:10.4230/LIPIcs.ITCS.2017.43</li>
+<li>Chouldechova, A. (2017). Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments. <em>Big Data</em>, 5(2), 153–163. doi:10.1089/big.2016.0047</li>
+</ul>
+<h2>接口</h2>
+<p>承第二篇：按出身不收人；按出身定价；线索不作尺。承第八篇：代理的门要说得出。</p>
+<p>交给第十篇：规则层的取舍，判断层的负责。</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-fairness-theory">5. 制度侧</a><span aria-hidden="true">›</span>
+    <span>公平论系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-fairness-theory-9.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-fairness-theory-8.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>公平与选拔</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-fairness-theory-10.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>公平的平衡</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《公平与算法》 (Fairness and Algorithms). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.24486205</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.24486205" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-fairness-theory-9.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-fairness-theory-9.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 时代的公司 — 公司论系列 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="这一篇问执行交给 AI 以后，判断落在哪里，谁为判断负责。2018 年，一辆自动驾驶测试车在亚利桑那州坦佩撞死了一位行人；车上的安全员有接管的权，美国国家运输安全委员会认定事故的可能原因是她没有看路；促成因素里，有公司对安全员的监督无效，缺少应对自动化松懈的机制。主线是：AI 做执行，人负责判断；判断有两半，作判断，并为判断负责。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="AI 时代的公司 — 公司论系列">
+  <meta property="og:description" content="这一篇问执行交给 AI 以后，判断落在哪里，谁为判断负责。2018 年，一辆自动驾驶测试车在亚利桑那州坦佩撞死了一位行人；车上的安全员有接管的权，美国国家运输安全委员会认定事故的可能原因是她没有看路；促成因素里，有公司对安全员的监督无效，缺少应对自动化松懈的机制。主线是：AI 做执行，人负责判断；判断有两半，作判断，并为判断负责。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-company-ai-age.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-company-ai-age.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-company-ai-age.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-company-ai-age.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-company-ai-age.html">
+  <meta name="citation_title" content="AI 时代的公司">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-11-10">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.24117816">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/24117817/files/SAE_TheoryOfTheCompany_SpecialistPaper_TheCompanyInTheAgeOfAI.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-company-ai-age.html">
+  <meta name="citation_keywords" content="Self-as-an-End; SAE; Theory of the Company; artificial intelligence; automation; human judgment; human oversight; meaningful human control; automation complacency; accountability; attribution; moral crumple zone; ironies of automation; Tempe crash; NTSB; Moffatt v. Air Canada; chatbot liability; AI Act Article 14; Platform Work Directive; GDPR Article 22; performance metrics; redeployment; monitoring; delegation; AI agents; Kingdom of Ends; construct; position; rule layer">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "AI 时代的公司",
+    "description": "这一篇问执行交给 AI 以后，判断落在哪里，谁为判断负责。2018 年，一辆自动驾驶测试车在亚利桑那州坦佩撞死了一位行人；车上的安全员有接管的权，美国国家运输安全委员会认定事故的可能原因是她没有看路；促成因素里，有公司对安全员的监督无效，缺少应对自动化松懈的机制。主线是：AI 做执行，人负责判断；判断有两半，作判断，并为判断负责。",
+    "abstract": "这一篇问执行交给 AI 以后，判断落在哪里，谁为判断负责。2018 年，一辆自动驾驶测试车在亚利桑那州坦佩撞死了一位行人；车上的安全员有接管的权，美国国家运输安全委员会认定事故的可能原因是她没有看路；促成因素里，有公司对安全员的监督无效，缺少应对自动化松懈的机制。主线是：AI 做执行，人负责判断；判断有两半，作判断，并为判断负责。\"应当\"说给公司：给人作判断的条件，把判断的位置做实；不说成每个人都应当去做判断。交给一个位置的判断，那个位置要满足三项条件：能判断，能改变结果，行使判断权不因此吃亏；仅凭签字，不足以认定这些条件已经给出（ZN1）。在公司部署的情形里，归责的地址是部署它的构，公司不能把算法或 AI 说成另一个地址；设定、部署、考核与监督流程的位置各就其安排担责，不凭签字把账归到无权控制、也无条件判断的人身上（ZN2）。考核不把判断压成签字；转向判断时，工作的安排是共同的事，他往哪里长是他自己的事，代价落在事上；监控照工作所需；AI 替用户办事，委托的范围与撤回在用户手里。这一篇承认\"公司版乌托邦\"之问：方向不主张实现，底线现在就能核。全篇立两条，各节末写出，篇末合列。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-11-10",
+    "dateModified": "2026-11-10",
+    "url": "https://self-as-an-end.net/zh/papers/sae-company-ai-age.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-company-ai-age.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "公司论系列",
+      "url": "https://self-as-an-end.net/zh/#sec-company-theory",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Self-as-an-End",
+      "SAE",
+      "Theory of the Company",
+      "artificial intelligence",
+      "automation",
+      "human judgment",
+      "human oversight",
+      "meaningful human control",
+      "automation complacency",
+      "accountability",
+      "attribution",
+      "moral crumple zone",
+      "ironies of automation",
+      "Tempe crash",
+      "NTSB",
+      "Moffatt v. Air Canada",
+      "chatbot liability",
+      "AI Act Article 14",
+      "Platform Work Directive",
+      "GDPR Article 22",
+      "performance metrics",
+      "redeployment",
+      "monitoring",
+      "delegation",
+      "AI agents",
+      "Kingdom of Ends",
+      "construct",
+      "position",
+      "rule layer"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "公司论系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Theory of the Company"
+      },
+      {
+        "@type": "Thing",
+        "name": "artificial intelligence"
+      },
+      {
+        "@type": "Thing",
+        "name": "automation"
+      },
+      {
+        "@type": "Thing",
+        "name": "human judgment"
+      },
+      {
+        "@type": "Thing",
+        "name": "human oversight"
+      },
+      {
+        "@type": "Thing",
+        "name": "meaningful human control"
+      },
+      {
+        "@type": "Thing",
+        "name": "automation complacency"
+      },
+      {
+        "@type": "Thing",
+        "name": "accountability"
+      },
+      {
+        "@type": "Thing",
+        "name": "attribution"
+      },
+      {
+        "@type": "Thing",
+        "name": "moral crumple zone"
+      },
+      {
+        "@type": "Thing",
+        "name": "ironies of automation"
+      },
+      {
+        "@type": "Thing",
+        "name": "Tempe crash"
+      },
+      {
+        "@type": "Thing",
+        "name": "NTSB"
+      },
+      {
+        "@type": "Thing",
+        "name": "Moffatt v. Air Canada"
+      },
+      {
+        "@type": "Thing",
+        "name": "chatbot liability"
+      },
+      {
+        "@type": "Thing",
+        "name": "AI Act Article 14"
+      }
+    ],
+    "alternativeHeadline": "The Company in the Age of AI",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.24117816"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.24117817"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.24117816",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/24117817/files/SAE_TheoryOfTheCompany_SpecialistPaper_TheCompanyInTheAgeOfAI.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "5. 制度侧",
+        "item": "https://self-as-an-end.net/zh/#tier-5"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI 时代的公司",
+        "item": "https://self-as-an-end.net/zh/papers/sae-company-ai-age.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-company-ai-age.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">5. 制度侧 &nbsp;·&nbsp; 公司论系列</div>
+      <h1>AI 时代的公司</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">The Company in the Age of AI</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.24117816" target="_blank" rel="noopener">10.5281/zenodo.24117816</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-company-ai-age.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>这一篇问执行交给 AI 以后，判断落在哪里，谁为判断负责。2018 年，一辆自动驾驶测试车在亚利桑那州坦佩撞死了一位行人；车上的安全员有接管的权，美国国家运输安全委员会认定事故的可能原因是她没有看路；促成因素里，有公司对安全员的监督无效，缺少应对自动化松懈的机制。主线是：AI 做执行，人负责判断；判断有两半，作判断，并为判断负责。"应当"说给公司：给人作判断的条件，把判断的位置做实；不说成每个人都应当去做判断。交给一个位置的判断，那个位置要满足三项条件：能判断，能改变结果，行使判断权不因此吃亏；仅凭签字，不足以认定这些条件已经给出（ZN1）。在公司部署的情形里，归责的地址是部署它的构，公司不能把算法或 AI 说成另一个地址；设定、部署、考核与监督流程的位置各就其安排担责，不凭签字把账归到无权控制、也无条件判断的人身上（ZN2）。考核不把判断压成签字；转向判断时，工作的安排是共同的事，他往哪里长是他自己的事，代价落在事上；监控照工作所需；AI 替用户办事，委托的范围与撤回在用户手里。这一篇承认"公司版乌托邦"之问：方向不主张实现，底线现在就能核。全篇立两条，各节末写出，篇末合列。</p>
+      
+    </div>
+    <div class="paper-body"><h2>引言</h2>
+<p>2018 年 3 月 18 日夜里，Uber 的一辆自动驾驶测试车在亚利桑那州坦佩撞上了一位横穿马路的行人，她伤重身亡。车上坐着一名安全员。系统在开，她的事是看着，必要时接管：刹车、转向或加速，或者按下红色的脱离旋钮。</p>
+<p>美国国家运输安全委员会（NTSB）2019 年 11 月 19 日通过的报告（HAR-19/03）认定，事故的可能原因是安全员一路上"visually distracted"（视线被分散），没有看着路面与系统的运行；她若保持注意，"would likely have had sufficient time to detect and react"（很可能有足够的时间发现并作出反应）。报告同时列了促成因素：Uber 先进技术事业部（ATG）的安全风险评估程序不足，对安全员的监督无效，缺乏应对"automation complacency"（自动化松懈）的机制，三项都归于它"inadequate safety culture"（安全文化不足）；此外，行人在人行横道之外横穿，亚利桑那州交通厅对自动驾驶测试的监管"insufficient oversight"（不足）。</p>
+<p>事故以后，另有两条追责的路。2019 年 3 月 4 日，亚瓦派县检察官致函马里科帕县检察官，认定"there is no basis for criminal liability for the Uber corporation"（Uber 公司不存在承担刑事责任的根据），并建议交坦佩警方补取证据。2023 年 7 月 28 日，据马里科帕县检察官办公室的通报，安全员就危害罪认罪，判三年监外缓刑。</p>
+<p>这里判的，只是报告认定的那几项做法；不给整家公司定性。两条追责的路只照实写，这一篇不由此推论谁担了不属于自己的责任。</p>
+<p>由此问：执行交给系统以后，判断落在哪里？谁为判断负责？</p>
+<p>第一节立主线与它的限度；第二节说判断的位置要实；第三节说归责；第四节说考核；第五节说转向判断；第六节说监控；第七节说产品一侧的委托；第八节写近邻。</p>
+<p>读法照公司论前置篇：构用应当，位置用职责，人用自己的法。</p>
+<h2>第一节　AI 做执行，人负责判断</h2>
+<p>没有 AI 的时候，总要有人做重复的执行：录入，比对，排程。有了 AI，这些会越来越多交给系统，人会越来越主要负责判断。看着系统本身，常常是交出执行以后留给人的事，引言一案正是如此。判断有两半：作判断，并为判断负责。</p>
+<p>照三层的读法，这一句的"应当"说给谁，要先分清。</p>
+<p>说给公司：给人作判断的条件，把判断的位置做实。后文的考核、转岗、培训与产品一侧，都回这一句核。</p>
+<p>不说给人。有人愿意继续做手上的事，不想去做判断，那是他自己的事（公司论 GS6）。这一篇不写"每个人都应当去做判断"。</p>
+<p>二次启蒙论前置篇有一句：「AI 在这里是工具，它替代不了判断，我也不让它替代」。那一句的主词是写的人自己。推到构上：公司部署 AI，不让它替代判断的位置，也不让判断的位置只剩一个名字（推及，自担）。</p>
+<p><strong>"公司版乌托邦"之问。</strong> 读者可以问：一家每一处都把判断的位置做实的公司，是不是一个乌托邦？这一篇正面承认这一问，答法分三层。</p>
+<p>第一层，方向不主张实现。方方面面、时时刻刻都在目的王国方向上的公司，是方向，不主张它会真的存在。制度论定过：「目的王国是方向，不是应当，也不是要验收的状态」（制度论 Z39）。公司论前置篇也说，两种方向「是方向，不是标签」。</p>
+<p>第二层，底线不是乌托邦。判断的位置要实，归责不交给 AI，转向的代价落在事上：这几条现在就能核。引言一案，与这一篇各处所用的真实案例，都是今天的事。</p>
+<p>第三层，前提是预计，规范不押在预计上。"执行会越来越多交给 AI"是一个预计。这一篇的规范写成条件句：执行交给 AI 到哪一步，判断的位置就要实到哪一步。这里的"实"，指相称的信息、能力、时间、权限与受问的安排，不是在每一个自动输出后面加一道人工签字。</p>
+<p><strong>不靠"会赢"。</strong> "把判断做实的公司更赚钱"不是这一篇的论证；即使它是真的，结果也不当规则。</p>
+<p><strong>范围。</strong> 这一篇不处理 AI 的主体资格，只讨论公司部署、使用这些系统的情形。《制度如何可能》说过，「构持职责是管辖层面的归责定位，不等于构取得了主体资格」（F6 §1.3，制度论第一篇所引）；这一篇连 AI 是不是一个构也不问，只问部署它的构与构里的位置。</p>
+<p><strong>与《平台与零工》。</strong> 两篇是同一条决定链的两端。2023 年阿姆斯特丹上诉法院审的那一案里（ECLI:NL:GHAMS:2023:793），被停用账户的司机是被决定的人，那一篇写他；被放在复核位置上的员工，这一篇写他。两篇共同追问：谁能改变结果，谁说明理由，谁接受追问。</p>
+<h2>第二节　判断的位置要实</h2>
+<p>交给一个位置的判断，要有哪些条件，才算实？</p>
+<p><strong>三项条件。</strong></p>
+<p>第一项，能判断。判断所需的信息能取得，也能理解；这个位置上的人有相应的能力、训练、时间与支援；长时间看着一个多半正确的系统，人可能会松，引言那份报告用的词是自动化松懈；公司要有应对的安排。</p>
+<p>第二项，能改变结果。在职责范围内能改判、暂停，或者启动有效的升级处理。不要求每个位置都能停掉整个系统；能让手上这一件停止自动流转、进入有权处理的复核，也可以是相称的安排。</p>
+<p>第三项，行使判断权不因此吃亏。在职责范围内，行使获授的改判、要求核查或暂停处理之权，不因行使本身而承受不利后果；不论这后果来自某个人的报复，还是来自考核的结构。一次改判有没有根据，按当时可以取得的信息、权限与实际条件核，不按事后的结果核。欺瞒、滥用权限或别的失职，依独立的根据另核。</p>
+<p><strong>与三问的分工。</strong> 政治经济学给追问的通道定过三问：「谁能启动，有什么实际效力，被问的一方怎样不能独自取消它」（政治经济学第三篇 E16）。三问核的是问的通道；这三项核的是判断的位置。</p>
+<p>后两项，分别与 E16 的"实际效力"、制度论 Z34 的"发动不被报复"同形：Z34 要求追问的通道「独立于被追问的一方，内部主体实际可以发动，发动不被报复」。这里把追问的安排推到判断的岗位上（推及，自担）。第一项是这一篇针对判断岗位另行展开的条件，不能直接由三问读出。三问的第一问"谁能启动"，对判的人不单列：判的人本来就在位置上；"启动升级"归入第二项。</p>
+<p>两样不互相代证。一个岗位能改判，不代表它已经有独立受问的通道；一个申诉的通道有效，也不证明最初处理的人有时间、有本事判断。</p>
+<p>制度论第二篇还有两条更近。一条是 Z12：「构的配置不得使执行者既拒绝不了一项要求，又没有一条路把它转进可审查的程序」。把"一项要求"读作系统交给他、要他签过的这一件处理，它可以作第二项的底；第二项要的比它多：Z12 按封死的阈值核，第二项还要改判、暂停或升级在职责范围内实际可行；整条用在这里是推及。另一条是 Z10：「越线不需要有人存心」。第三项说的"来自考核的结构"，借它的读法：Z10 原说越线由结构定、不由动机定，这里推到判断的位置吃不吃亏上（推及，自担）。第三项为什么要护到结构，《制度如何可能》有现成的理由：「若用了这条通道本身就成了被处分的理由，保障在第一次被使用时就自己取消了」（F6 §3.2 命题 IV，制度论第六篇所引）。第三项护的是行使获授之权，不是拒绝一项要求，两者不混。</p>
+<p><strong>上限。</strong> 三项核的是公司给出的条件，不能单凭条件齐备，或一次接受、否决系统的输出，就认证某一次操作已经作了实质的审查：接受系统的建议，可能是判断；否决它，也可能只是机械的反应。那一次有没有实质的审查，看了什么资料，听了谁，能不能改，留下了什么理由，要照记录与做法另查；阿姆斯特丹一案的法院正是这样查的。至于执行者自己的法，仍照制度论 Z6：「外部安排可以证明角色内容，不能单凭角色履行认证执行者自己的法」。外部不凭履职的事实替他认领自己的法。</p>
+<p><strong>履职所必需的，不是额外的帮助。</strong> 支持一个人日后发展的培训，照方向谈（第五节）。公司已经要求一个位置承担判断时，这一判断所必需的信息、训练、时间与支援，就不能降成可给可不给的帮助。</p>
+<p><strong>规则层的例子。</strong> 下面几处条文只作旁证，不与三项一一对应。</p>
+<p>欧盟《人工智能法》第 14 条第 4 款，要高风险系统让负责监督的人，视情形相称地能够：(a) 理解系统的能力与局限，监看它的运行、发现异常；(b) 对"自动化偏差"保持警觉；(c) 正确解读系统的输出；(d) 在具体情形下决定不用、无视、推翻或撤回输出；(e) 以"stop"按钮一类的程序干预或中断系统。第 26 条第 2 款要部署者把监督交给"natural persons who have the necessary competence, training and authority, as well as the necessary support"（有必要的能力、训练与权限，并有必要支援的自然人）。两条都只及于高风险系统，措施与风险、自主程度和使用情境相称；2026 年的修订条例（(EU) 2026/1744）把它们的适用日期推迟，附件三所列的高风险系统自 2027 年 12 月 2 日起适用。</p>
+<p>欧盟《平台工作指令》（成员国须在 2026 年 12 月 2 日前转化）第 10 条第 2 款：负责监督自动决定的人，须有包括"overriding automated decisions"（推翻自动决定）在内所需的能力、训练与权限，并"enjoy protection from dismissal or its equivalent, disciplinary measures and other adverse treatment"（受保护，不因此被解雇或受同等处置、纪律处分与其他不利对待）。这是第三项最近的条文旁证；第三项完整的要求，不论不利后果来自谁、来自什么结构，仍由这一篇对 Z34 的推及承担。</p>
+<p>欧盟《通用数据保护条例》第 22 条：人有权不受"solely on automated processing"（完全基于自动处理）、产生法律效果或类似重大影响的决定约束；另列了例外，并依例外的种类规定相应的保障：对合同所必需与明示同意两类，至少保障取得"human intervention"（人的介入）、表达意见、对决定提出异议；依法授权的一类，由所依据的法律规定适当的保障。阿姆斯特丹一案的法院，引了欧洲数据保护委员会指引里的三项来读这一条：监督要有实义，不能只是象征性的举动；要由有权、也有本事改变决定的人来作；要把全部相关的资料纳入分析。</p>
+<p><strong>例子与落点。</strong></p>
+<p>坦佩一案，核第一项。接管的权在：刹车、转向、旋钮都在她手边。可报告列出的促成因素里，有两项正落在"能判断"上：对安全员的监督无效，缺乏应对自动化松懈的机制。按钮可用，与一个人实际做得到，中间还隔着一层安排；这一层是公司须核的。这不改报告对她分心的认定；第三节再说两样怎样同时成立。</p>
+<p>阿姆斯特丹一案。对其中三位司机，法院认定 Uber 没能证明停用前有实际的人的介入：员工留下的几条笔记，"tonen geenszins aan dat die handeling veel meer is geweest dan een louter symbolische handeling"（丝毫不能证明那一举动远不止是一个象征性的举动）。对另一位，停用前曾有面谈这一事实未受争议，法院据此认为实际的人的介入已获足够证明。这一篇从中取一面：是否有实际的介入，要核那一次处理的过程，不能只数流程里出现了几个人；让被决定的人说话，正是判断所需信息的一部分。</p>
+<p>本系列设的例子里，有两件用在这里；所记第 26 至 28 年的事，是这一篇新设的。</p>
+<p>一件是苹果城的日晷评级。第 27 年春，日晷启用一套模型：读发行人的财报、合同与公开数据，写出评级初稿与理由；分析师复核以后交评审委员会，由评审委员会决定发不发布。启用以后，公用事业组每位分析师负责的发行人，由约四十家增至约一百二十家。日晷对员工说："省下的时间用在判断上。"它又把"与模型初稿一致的比例"列进了分析师的季度考核；改动初稿、附上理由的，同样计作"不一致"。第 27 年，有两位分析师因为改动较多，季度考核降了一档；其中经复核确认有根据的改动，也没有从这一项扣分里剔除。</p>
+<p>这一件核第三项。有权改判，改动经复核确认有根据，照样吃亏。不必先认定某个人是否存心报复；第三项照结构读，不照动机读（见上文 Z10 一段）：单看这套考核的运作，经复核确认有根据的改动，也会计入对行使判断权者的扣分。负载增到三倍，是否另外削弱了第一项，另按实际的时间与工作条件核，这一件没有记下够用的事实。</p>
+<p>另一件是青窑镇外老窑工的窑坊。第 26 年，窑坊装了一套控温系统，按坯料与釉料自动排烧成曲线，夜里不必有人守窑。老窑工定了两条规矩：每一窑点火前，当班的人看过曲线，可以改，也可以叫停这一窑；不论改没改过曲线，烧坏的材料与返工的损失，先记窑坊的经营账，不从当班者的工资里扣，差错另查。当班的人须已满师，并跟老窑工看过一季的火；曲线旁附着系统所用的坯料与釉料记录。</p>
+<p>第 27 年冬，系统排的曲线让一窑青瓷全部开裂。当班的是一位满师一年的年轻窑工，那天看过曲线，没有改。损失照规矩先记在窑坊的账上。老窑工和他一起查，发现当年新进的一批高岭土，系统没有学过；曲线旁的记录里，列的仍是上一批的产地。</p>
+<p>这一件核第一项。可改、可停的安排在，损失先记经营账，差错另查；这些安排仍不保证判断所需的信息已经给全。那批新料没有进入曲线旁的记录。有权改、有权停，与信息足以支持判断，还要分开核。</p>
+<p>两件合起来看：一个位置可以有权改却缺实际的条件，也可以有权改却因实际行使而吃亏。仅凭名义上的权限，不足以认定判断的位置已经做实。公司论第二篇说员工的声音时，有同形的一句：「席位与名分不等于实效」（公司论 GS7）。</p>
+<p><strong>判断层。</strong> 哪些判断交给哪一个位置；那个位置的三项条件由谁来核，多久核一次。</p>
+<p>ZN1　判断的位置要实。交给一个位置的判断，那个位置能判断：所需的信息能取得、能理解，有相应的能力、训练、时间与支援，有应对自动化松懈的安排；能改变结果：在职责范围内能改判、暂停，或启动有效的升级；行使判断权不因此吃亏：在职责范围内行使获授的改判、核查或暂停之权，不因行使本身而受不利后果，不论它来自个人还是考核的结构，"有根据"按当时的条件核。仅凭签字，不足以认定公司已经给了实质的判断条件，也不足以把系统的决定归到签字者身上（与公司论 GS7 同形；推及政治经济学 E16，制度论 Z10、Z12、Z34，公司论 GS13；自担）。</p>
+<h2>第三节　归责不交给 AI</h2>
+<p>执行交给 AI 以后，账记在哪里？</p>
+<p><strong>归责在构与位置上。</strong> 政治经济学定过：「构是归责的地址；构的账、位置的职责与个人有独立根据的责任分别核，构的名义不遮蔽后者，构的失责也不自动转记给某个人」（政治经济学第一篇 E2）。制度论第一篇引过权力论的一句：「装置不施权; 个体调用装置施权。」在这一篇讨论的部署里，AI 处在被调用的装置的位置上：它输出什么，还原到设定、部署、调用它的位置（推及，自担）；账记在部署它的构上（政治经济学 E2）。公司不能说"那是 AI 说的"。</p>
+<p><strong>不凭签字归账。</strong> 不能仅凭挂名或签字，把一个位置无权控制、也没有实际条件判断的决定，归到这个位置、这个人身上。制度论 Z6 的后半与此同向：「构的名义不遮蔽有独立根据的个人责任，构的失责也不自动转记到某个人身上」。</p>
+<p><strong>各位置分别担。</strong> 设定、部署、考核与监督流程的位置，各就其安排承担说明、纠错与相应的职责后果。构的账仍归构。个人是否另负责任，仍须有独立的根据：公司论第六篇在难关的判断里写过，「个人另负责任须有独立根据，不因判错自动转记」（公司论 GS13）；这里推到执行交给 AI 以后的决定链上（推及，自担）。</p>
+<p><strong>两样可以同时成立。</strong> 流程有缺陷，与操作的人有独立的过失，可以同时为真。GS13 这一句用来核公司凭什么把账记到签字的人身上，不是先让签字的人承担损失的根据。</p>
+<p><strong>判断层：追问追到设流程的位置。</strong> 出了错，追问不停在最后签字的那个人，要进一步追到设流程的位置：谁定了这套系统怎样用，谁定了复核的时间与考核，谁审过、放行过。各位置担它实有的那一份；作判断的位置，也担它实有的那一份。</p>
+<p><strong>规则层的例子。</strong> 《平台工作指令》第 10 条第 5 款，限制、暂停或终止账户的决定"shall be taken by a human being"（须由人作出）；同条第 2 款护着负责监督与评估的人。两款并读：要由人来作决定，也要护住负责监督与评估的人。</p>
+<p><strong>例子。</strong></p>
+<p>加拿大不列颠哥伦比亚省民事解决仲裁庭，2024 年 2 月 14 日，Moffatt 诉加拿大航空（2024 BCCRT 149）。一位乘客要为家里的丧事出行，在加航官网上问聊天机器人丧亲优惠票怎样买；机器人答，已经出行的，也可以在出票 90 天内提交申请（第 15 段）。机器人回答里链接的那个官网页面，写的却是丧亲政策不适用于出行完成以后的申请（第 17 段）。加航主张，它不能为它的代理人、雇员或代表所提供的信息负责，聊天机器人也在内。仲裁庭说，"In effect"（实际上），加航是在说聊天机器人是"a separate legal entity that is responsible for its own actions"（一个为自己的行为负责的独立法律实体），称之为"a remarkable submission"（一个令人吃惊的主张）；"It should be obvious to Air Canada that it is responsible for all the information on its website"（加航应当明白，它要为它网站上的全部信息负责），加航没有尽合理的注意确保机器人说的准确（第 27 段起）。仲裁庭判加航赔偿，连同利息与费用共 812.02 加元。这里只取这一项做法：公司不能把它的 AI 替它说的话，说成不是它说的。</p>
+<p>坦佩一案，回到引言。NTSB 把 Uber ATG 的促成因素归于它的安全文化；检方认定公司不存在刑事责任的根据；安全员个人认了罪。NTSB 的调查与刑事追诉是不同的通道：NTSB 的调查依规章不为确定任何人的权利、责任或过错而作（49 CFR §831.4）；刑事追诉对公司、对她分别作了决定。各有各的根据与范围。刑事追诉只是其中一条；"公司没有被追究刑事责任"，不扩成公司在安全文化、监督与制度安排上都没有可问之处。反过来，报告列出的公司一侧的因素，也不抹去报告对安全员分心的认定。这一篇不替哪一条通道重判，只说一件：两样可以同时成立，各自照各自的根据核。</p>
+<p>日晷，回到第二节。第 27 年秋，模型把一个小镇的水务债下调两级，所列理由是"用水户数下降"。这只债归公用事业组。那一年小镇换了计量办法，户数并没有少。复核的分析师看过理由一栏，签了字；评审委员会照例审过，通过。小镇的融资成本随之上升，第 28 年春评级才改回。日晷的内部检讨写："复核人未尽审慎义务。"这位分析师被调离评级岗位。检讨没有提考核办法，也没有提评审委员会。</p>
+<p>这一件不判那位分析师有没有过失：那要照他当时能取得的信息、他的负载与他的权限另核。要问的是检讨落在了谁的位置上，又没有落到哪里：定考核的位置，与审过、通过这次下调的评审委员会，都在这条决定链上。</p>
+<p>ZN2　归责不交给 AI。在公司部署的情形里，归责的地址是部署它的构；公司不能把算法或 AI 说成另一个地址。执行交给 AI，设定、部署、考核与监督流程的位置，各就其安排说明、纠错、担相应的职责后果；构的名义、AI 的名义，都不遮蔽谁定的、谁负责。不能仅凭挂名或签字，把一个位置无权控制、也没有实际条件判断的决定归到这个位置；个人另负的责任，仍须有独立根据（承政治经济学 E2、制度论 Z6；推及公司论 GS13；自担）。</p>
+<h2>第四节　激励不把判断压成签字</h2>
+<p>公司论第六篇写过：「激励的结构不压过底线：定指标的位置，对指标压到了哪里负责」（公司论 GS12）。AI 带来了一类新的指标：处理量，速度，与系统的一致率。</p>
+<p><strong>名称判不出作用。</strong> 制度论定过：「考核指标、排名、等级这些形态是信号，不是判准」（制度论 Z13）；政治经济学第五篇把它推到投资者定的回报目标上（E27）。这里照同一读法：处理量、速度、一致率，可以作核查的信号；它们本身不说明判断在不在（推及，自担：Z13 的判准是限与侵之界，这里借它说，指标判不出判断在不在）。制度论第二篇举过同一类例子：同一张排名表，「也可以把每一次上报都变成给自己班组扣分」。</p>
+<p><strong>要核它们怎样进入考核。</strong> 三件：是否挤掉了复核的时间；是否让有根据的偏离吃亏；是否让暂停发布、另查资料在实际中做不到。</p>
+<p>考核若只奖处理量、速度或与系统的一致，不给复核留下时间，也不承认有根据的改判，指标就会把判断压成签字。实际决定这套考核的位置，对指标压到了哪里负责（推及公司论 GS12，自担）。</p>
+<p><strong>分工。</strong> 第二节的第三项，核这个位置上的人有没有因判断而吃亏；这一节核考核的结构。日晷一件两处都落：两位分析师因改动较多而降档，经复核确认有根据的改动仍计入扣分，是前者；"改动也计作不一致"的那一条，是后者。</p>
+<p><strong>判断层。</strong> 考核办法由谁定，多久复查。一致率很高的时候，是先读作"模型好"，还是先问"有没有人在判断"？两种读法都要有事实支撑。第 27 年，日晷评审委员会通过的评级里，与初稿一致的占九成六；公用事业组每人负责的发行人，增到约三倍。两个数各有各的范围，都不能单独证明没有人在判断，也不能证明有。</p>
+<p>同一家日晷，还有另一面。第 28 年春，负责小市镇债券的另一组分析师提出：模型读不懂小镇计量办法的变化，建议对小市镇债券保留人工初评。日晷照办，这一组人均负责的发行人维持在约五十家。它第 18 年起免费公开小市镇债券评级方法的做法，也照旧。一项意见被采纳，不证明问的通道已经完整；但它说明，同一家公司里，判断的人提出的理由可以改变安排。</p>
+<h2>第五节　转向判断：工作的安排与人自己的方向</h2>
+<p>执行交给 AI，原来做执行的人，手上的事变了。公司在这里欠他什么，不欠他什么。</p>
+<p><strong>工作的安排是共同的事。</strong> 保不保留某一个执行的岗位，是工作的安排。政治经济学专论写：「他与别人共同的事，比如工作的安排，权限的范围由制度划、可以被问，越没越线照行使核」（专论 E41）。公司论第二篇写：「公司可以调整人做的事，不拿人本身去抵换」（公司论 GS5）。事可以变；代价照第二篇落在事上，不落在人上。</p>
+<p><strong>他往哪里长，是他自己的事。</strong> 培训、转岗的支持，可以有具体的内容：一门技能，一项任务，一段有期限的安排。公司论第二篇已把这一条落到员工身上：「给条件是方向；给的时候不替人定方向」（公司论 GS6）。制度论的一句更直接：「条件一旦附带"接受这个发展方向"的要求，就成了外面的人代写」（制度论 Z27）。</p>
+<p><strong>接不接受变了的事、要不要因此离开，也是他自己的事。</strong> 专论把离开、拒绝、往哪里去，列为一个人自己的事，不由别人决定，也不由构决定（专论 E41）。</p>
+<p><strong>与难关只在三件上同形。</strong> 公司论第二篇写难关：「难关的代价落在事上，不落在人上：基础层不兑换，离得开、有的选不拿走，理由说得出、可被问」（公司论 GS5）。转向判断与难关，在这三件上同形。</p>
+<p><strong>与难关不同的一处。</strong> 公司已经因自动化得了节省或好处时，不能只借"转向判断"，把代价说成大家应当共同分担的难关；它仍须说明为什么这样调整，代价怎样落在事上。若确有资源上的难关，难关是否真实、谁担多少、担多久，仍照公司论 GS13 另核（自担）。</p>
+<p><strong>方向。</strong> 给条件，让他转向判断：培训，时间，试错的余地，这些是方向。履职所必需的那一份条件，第二节说过，不是方向，是底线。</p>
+<p><strong>判断层。</strong> 哪些岗位变，怎样变，谁定；变了以后的工资与等级怎样定；想走的人，带着该得的离开。</p>
+<p><strong>例子：窑坊。</strong> 窑坊装了控温系统以后，原来轮流守夜看火的两个学徒，改去试新釉。事变了，人没有被拿走。第 27 年，一位从青窑瓷业过来的老匠人说，他不想试新釉，只想拉坯；窑坊让他照旧拉坯，工资照原来的等级。这是窑坊在共同之事上的一个做法，不是规范层的要求：规范层不要求每一家公司都保留每一个执行的岗位。这里要分开两件：老匠人只想拉坯，是他自己的事；窑坊让不让他照旧拉坯，是共同的事。两件落在两处。</p>
+<p>同一座窑坊的学徒合同里，仍写着"满师后两年内，不得在青窑镇开窑"。限制人离开以后往哪里去的，照政治经济学第二篇 E12a 读；这一篇不重判，只记下同一座窑坊的两面。</p>
+<p><strong>推及。</strong> 这一节不另立命题，只把已立的几条推到新的情境上：执行交给 AI，人的事变了；工作的安排是共同的事，权限由制度划、可以被问，代价落在事上，不落在人上；他往哪里长、接不接受变了的事、要不要因此离开，由他自己定；支持可以有具体内容，不替他定方向（推及公司论 GS5、GS6，专论 E40、E41，制度论 Z27；自担）。</p>
+<h2>第六节　监控照工作所需</h2>
+<p>AI 让监控变得便宜：看画面，读文字，记每一次击键，都可以交给系统，而且不累。公司论第二篇的一句在这里要核得更细：「监控只及于工作，不及于人」（公司论 GS6）。</p>
+<p><strong>规范层。</strong> 监控照工作所需、范围与实际用途核；不借工作之名，扩张到离线以后的行踪、私人的通信这些人的生活。工作所需，按这项工作实际要看什么来定，不按技术上能看到什么来定。</p>
+<p><strong>规则层的例子。</strong> 欧盟《人工智能法》第 5 条第 1 款 (f) 项：禁止在工作场所与教育机构用 AI 系统推断自然人的情绪，出于医疗或安全理由的除外。《平台工作指令》第 7 条第 1 款的几项禁止，《平台与零工》一篇已引。</p>
+<p><strong>例子：窑坊。</strong> 窑坊在窑房装了摄像头看火色。第 27 年，一个学徒提出，摄像头也拍到了休息的角落；窑坊把角度调开了。装摄像头是为了看火，这是工作；休息的角落不是。</p>
+<h2>第七节　产品一侧：委托的边界</h2>
+<p>公司对内，把判断留给员工；对外，AI 替用户办事的时候，有同一条线。</p>
+<p><strong>规范层。</strong> AI 可以按用户的授权代办、代选；委托的范围、条件与撤回，仍在用户手里，公司不借委托替用户定他没有交出去的事。决定少操心、把具体的选择交出去，本身也可能是用户自己的判断。公司论第三篇写过：「推荐可以，选不选还是他自己的事；界面不设计成骗他，或绕过他的判断」（公司论 GS8）。</p>
+<p><strong>只核四件。</strong></p>
+<p>授权的界面：交出去的是什么，看得清。</p>
+<p>信息的责任：公司说明系统怎样理解、执行他的授权，并为它向用户提供的信息承担相应的责任。按用户授权向第三方代办的事项，各方照授权、实际的行为与各自的职责另核。</p>
+<p>委托的边界：没有交出去的，不替他定。</p>
+<p>撤回的安排：停止今后代办的授权，能不能实际发动，公司有没有给撤回人为添堵，是先问的一处，与第三篇的「退订是否不比订阅难」同形（推及公司论 GS8，自担）。已经办成的事项、正在办理的事项，怎样停下或纠正，照授权的范围、共同的安排与相关各方的权利另核。公司设的成本与条件，不封住撤回或转入审查的通道（承公司论 GS8）。</p>
+<p><strong>不重写。</strong> 不操纵、不欺瞒、不锁死，照公司论第三篇（GS8、GS9）。一般的 AI 代理理论，这一篇不展开。</p>
+<p><strong>例子。</strong> Moffatt 一案与第三节共用，这里只取"公司向用户提供信息"这一面：乘客信了公司的 AI 替公司说的话；公司不能说，那话不是它说的。</p>
+<h2>第八节　近邻</h2>
+<p>这一节只写接触面，不展开对话，也不承重。</p>
+<p><strong>Bainbridge，《自动化的反讽》（1983）。</strong> 这篇文章说，自动化"may expand rather than eliminate problems with the human operator"（可能扩大而不是消除人类操作者的问题）；引言里说，控制系统越先进，"the more crucial may be the contribution of the human operator"（人类操作者的贡献可能越关键）。它与第二节的第一项相接：执行越交给系统，判断所需的条件越要公司去做。不同的地方在落点：那篇文章问的是人机系统怎样设计，这一篇问的是公司的安排与位置的条件。</p>
+<p><strong>Elish，《道德缓冲区》（2019）。</strong> 这篇文章的摘要说，在高度自动化的系统里，责任"may be misattributed to a human actor who had limited control"（可能被错误地归到一个控制有限的人身上）。这是一种要警惕的结构，与第三节相接。它不代替对每一案实际的控制、职责与个人独立责任的核查；这一篇也不拿它先给坦佩一案下结论。此处仅据摘要。</p>
+<p>这一篇的落点，是公司的安排与位置的条件，不是人因工程的设计。</p>
+<h2>这一篇停在哪里</h2>
+<p>这一篇立了两条：判断的位置要实（ZN1）；归责不交给 AI（ZN2）。第五节把公司论第二篇与专论的几条推到转向判断上，不另立命题。</p>
+<p>它没有证明的：AI 的主体资格；AI 的安全、对齐这些技术问题；就业的总量与再分配；模型公司之间的竞争，算力与数据的关口；哪些系统在法律上算高风险。</p>
+<p>交给别处的：竞争与关口，交日后的市场论；就业的支持，政治经济学第六篇已有；被决定的那一端，交《平台与零工》。归责怎样落，《平台与零工》交到这里；判断的条件，与那一篇算法管理可问的一条相接。</p>
+<p>留下的余项：三项条件核的是条件，不能单凭条件认证某一次操作里作了实质的判断；那一次核过什么、经过哪些步骤，另查（第二节）。"有根据"按当时的条件核，当时可以取得什么，要逐件查（第二节）。一致率、处理量怎样进入考核才不压过判断，规范层只给了三件，没有给切线（第四节）。哪些执行的岗位保留，规范层不要求，交共同之事上的权限与可问（第五节）。</p>
+<h2>本篇命题（合列）</h2>
+<p>ZN1　判断的位置要实。交给一个位置的判断，那个位置能判断：所需的信息能取得、能理解，有相应的能力、训练、时间与支援，有应对自动化松懈的安排；能改变结果：在职责范围内能改判、暂停，或启动有效的升级；行使判断权不因此吃亏：在职责范围内行使获授的改判、核查或暂停之权，不因行使本身而受不利后果，不论它来自个人还是考核的结构，"有根据"按当时的条件核。仅凭签字，不足以认定公司已经给了实质的判断条件，也不足以把系统的决定归到签字者身上（与公司论 GS7 同形；推及政治经济学 E16，制度论 Z10、Z12、Z34，公司论 GS13；自担）。</p>
+<p>ZN2　归责不交给 AI。在公司部署的情形里，归责的地址是部署它的构；公司不能把算法或 AI 说成另一个地址。执行交给 AI，设定、部署、考核与监督流程的位置，各就其安排说明、纠错、担相应的职责后果；构的名义、AI 的名义，都不遮蔽谁定的、谁负责。不能仅凭挂名或签字，把一个位置无权控制、也没有实际条件判断的决定归到这个位置；个人另负的责任，仍须有独立根据（承政治经济学 E2、制度论 Z6；推及公司论 GS13；自担）。</p>
+<h2>参考文献</h2>
+<p>以下 SAE 文献一律为概念 DOI，始终指向最新版本。</p>
+<p><strong>一 · 本系统</strong></p>
+<p>秦汉. (2026). 制度如何可能：从主体间余项到共构框架（SAE 基础论文 Paper 6） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.19328662</p>
+<p>秦汉. (2026). 应当说给谁（SAE 制度论 第一篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23269635</p>
+<p>秦汉. (2026). 不越线（SAE 制度论 第二篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23270384</p>
+<p>秦汉. (2026). 条件（SAE 制度论 第四篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23270922</p>
+<p>秦汉. (2026). 可被追问（SAE 制度论 第六篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23271324</p>
+<p>秦汉. (2026). 积累（SAE 政治经济学 第一篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23874138</p>
+<p>秦汉. (2026). 关口（SAE 政治经济学 第二篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23874140</p>
+<p>秦汉. (2026). 制衡（SAE 政治经济学 第三篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23874142</p>
+<p>秦汉. (2026). 增长（SAE 政治经济学 第五篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23874150</p>
+<p>秦汉. (2026). 支持（SAE 政治经济学 第六篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23874154</p>
+<p>秦汉. (2026). 离得开，有的选（SAE 政治经济学 专论） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24021385</p>
+<p>秦汉. (2026). 公司不是什么（SAE 公司论 前置篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24045716</p>
+<p>秦汉. (2026). 共事（SAE 公司论 第二篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24045723</p>
+<p>秦汉. (2026). 服务（SAE 公司论 第三篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24045731</p>
+<p>秦汉. (2026). 守向（SAE 公司论 第六篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24045739</p>
+<p>秦汉. (2026). 二次启蒙不是什么（SAE 二次启蒙论 前置篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24030393</p>
+<p>秦汉. (2026). 平台与零工（SAE 公司论 专论） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24117808</p>
+<p><strong>二 · 官方调查、检方文件与裁决（原文，A 档）</strong></p>
+<p>National Transportation Safety Board. (2019). <em>Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, Tempe, Arizona, March 18, 2018</em> (NTSB/HAR-19/03). https://ntsb.gov/investigations/accidentreports/reports/har1903.pdf</p>
+<p>Yavapai County Attorney. (2019, March 4). [致马里科帕县检察官的函]. https://s3.documentcloud.org/documents/5759641/UberCrashYavapaiRuling03052019.pdf</p>
+<p>Maricopa County Attorney's Office. (2023, July 28). Driver of Uber vehicle involved in death of woman in Tempe pleads guilty. https://maricopacountyattorney.org/m/newsflash/Home/Detail/1012</p>
+<p>Moffatt v. Air Canada, 2024 BCCRT 149 (February 14, 2024), paras. 15, 17, 27–32, 44. https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do</p>
+<p>Gerechtshof Amsterdam, 4 april 2023, ECLI:NL:GHAMS:2023:793, §§3.23–3.25. https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:GHAMS:2023:793</p>
+<p><strong>三 · 法条（原文，A 档）</strong></p>
+<p>Regulation (EU) 2024/1689 (Artificial Intelligence Act), Arts. 5(1)(f), 14(4), 26(2). https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689</p>
+<p>Regulation (EU) 2026/1744 of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 (Digital Omnibus on AI). https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744</p>
+<p>Directive (EU) 2024/2831 of 23 October 2024 on improving working conditions in platform work, Arts. 7(1), 10(2), 10(5), 29(1). https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402831</p>
+<p>Regulation (EU) 2016/679 (General Data Protection Regulation), Art. 22. https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679</p>
+<p>49 CFR §831.4 (Nature of investigation). https://www.govinfo.gov/content/pkg/CFR-2022-title49-vol7/pdf/CFR-2022-title49-vol7-part831.pdf</p>
+<p><strong>四 · 近邻文献</strong></p>
+<p>Bainbridge, L. (1983). Ironies of automation. <em>Automatica</em>, 19(6), 775–779.</p>
+<p>Elish, M. C. (2019). Moral crumple zones: Cautionary tales in human-robot interaction. <em>Engaging Science, Technology, and Society</em>, 5, 40–60. https://doi.org/10.17351/ests2019.260（据摘要）</p>
+<p><strong>五 · 设例</strong></p>
+<p>苹果城的日晷评级、青窑镇外老窑工的窑坊，沿用政治经济学系列所设的例子；本篇所记第 26 至 28 年的事，是新补的设例。不是真实的地方与公司。</p>
+<h2>接口</h2>
+<p><strong>主承：</strong> 制度论第一篇 Z6，第二篇 Z10、Z12、Z13，第四篇 Z27，第六篇 Z34、Z39；政治经济学第一篇 E2，第三篇 E16，第五篇 E27；专论 E40、E41；公司论 GS5 至 GS8、GS12、GS13。</p>
+<p><strong>另用：</strong> F6 §1.3（构持职责不等于取得主体资格）、§3.2 命题 IV（制度论第六篇所引）；二次启蒙论前置篇（旁照）；政治经济学第二篇 E12a（窑坊学徒合同，只记不判）。</p>
+<p><strong>事例：</strong> 坦佩事故的 NTSB 报告（2019，A）、亚瓦派县检察官函（2019，A）与马里科帕县检察官办公室通报（2023，A）；Moffatt 诉加拿大航空（2024，A）；阿姆斯特丹上诉法院 793 号判决（2023，A）；欧盟《人工智能法》第 5(1)(f)、14(4)、26(2) 条与 2026/1744 号修订条例，《平台工作指令》第 7(1)、10(2)、10(5)、29(1) 条，GDPR 第 22 条，49 CFR §831.4（均 A）；日晷的模型、窑坊的窑温（设例）。</p>
+<p><strong>交下游：</strong> 竞争与关口，交市场论；被决定的一端，交《平台与零工》。</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-company-theory">5. 制度侧</a><span aria-hidden="true">›</span>
+    <span>公司论系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-company-ai-age.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-company-platforms-gig.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>平台与零工</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《AI 时代的公司》 (The Company in the Age of AI). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.24117816</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.24117816" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-company-ai-age.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-company-ai-age.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

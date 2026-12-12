@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>反相关引擎：ρ_E 的方差结构与整数复杂度的局部光滑性 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      tags: 'none'
+    },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+  };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .thesis-box p + p { margin-top: 0.5rem; }
+    .math-formula { font-family: 'Courier New', Courier, monospace; font-size: 0.92rem; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; line-height: 1.7; }
+    .appendix-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: #2c2c8c; text-transform: uppercase; margin-top: 2.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ol li { margin-bottom: 0.3rem; }
+    .struct-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+    .struct-table th, .struct-table td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
+    .struct-table th { background: #f0f0f0; font-weight: 600; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .key-line { background: #f8f8ff; border-left: 3px solid #888; padding: 0.7rem 1rem; margin: 1.2rem 0; font-style: italic; border-radius: 0 4px 4px 0; }
+    .abstract-box { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 5px; padding: 1.1rem 1.3rem; margin-bottom: 1.8rem; }
+    .abstract-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
+    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
+    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文报告 M8 探索阶段关于整数复杂度函数 $\rho_E$ 方差结构的决定性结果。缺陷量 $d_\rho(n) = \rho_E(n) - c^* \ln n$（$c^*$ 为工作归一化常数）在壳上的方差 $\mathrm{Var}(d_\rho \mid \Omega = k…">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="反相关引擎：ρ_E 的方差结构与整数复杂度的局部光滑性">
+  <meta property="og:description" content="本文报告 M8 探索阶段关于整数复杂度函数 $\rho_E$ 方差结构的决定性结果。缺陷量 $d_\rho(n) = \rho_E(n) - c^* \ln n$（$c^*$ 为工作归一化常数）在壳上的方差 $\mathrm{Var}(d_\rho \mid \Omega = k…">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho18.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho18.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho18.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho18.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho18.html">
+  <meta name="citation_title" content="反相关引擎：ρ_E 的方差结构与整数复杂度的局部光滑性">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-14">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19024385">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/19024386/files/ZFCrho_Paper18_EN.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho18.html">
+  <meta name="citation_keywords" content="integer complexity; ρ-arithmetic; ZFCρ; anti-correlation; variance decomposition; local smoothness; deficiency; DP recursion; Turán-Kubilius; Erdős-Kac; local Lipschitz; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "反相关引擎：ρ_E 的方差结构与整数复杂度的局部光滑性",
+    "description": "本文报告 M8 探索阶段关于整数复杂度函数 $\\rho_E$ 方差结构的决定性结果。缺陷量 $d_\\rho(n) = \\rho_E(n) - c^* \\ln n$（$c^*$ 为工作归一化常数）在壳上的方差 $\\mathrm{Var}(d_\\rho \\mid \\Omega = k…",
+    "abstract": "本文报告 M8 探索阶段关于整数复杂度函数 $\\rho_E$ 方差结构的决定性结果。缺陷量 $d_\\rho(n) = \\rho_E(n) - c^* \\ln n$（$c^*$ 为工作归一化常数）在壳上的方差 $\\mathrm{Var}(d_\\rho \\mid \\Omega = k, n \\leq N)$ 与 $a(k) + b(k) \\cdot \\ln\\ln N$ 增长一致，其中 $b(k) > 0$ 且在测试范围内随 $k$ 显著增大——并非此前猜测的 $O(1)$。尽管如此，一阶差分方差 $\\mathrm{Var}(\\rho_E(n-1) - \\rho_E(n) \\mid \\Omega = k)$ 在所有测试 $k$（$2$ 至 $18$）和 $N$（$10^4$ 至 $10^7$）上均处于 $[0.3, 1.35]$，关于 $N$ 无增长趋势，支持 $\\sigma(G) = O(1)$。机制是分解 $\\rho_E = f + r$ 中加法部分 $f$ 与组合余项 $r$ 之间的强制反相关：$\\mathrm{Var}(\\Delta f) \\approx 10$，$\\mathrm{Var}(\\Delta r) \\approx 7$，但 $\\mathrm{Cov}(\\Delta f, \\Delta r) \\approx -7.5$ 将 $\\mathrm{Var}(A)$ 压缩至 $\\approx 1$。三条证明路线被排除：对 $\\Delta f$ 的 Turán-Kubilius（方差 $\\approx 10$，非 $O(1)$），$f$ 和 $r$ 的分开处理（各自发散），以及 $d_\\rho$ 的壳集中（随 $N$ 增长）。$\\sigma(G) = O(1)$ 的最有杠杆剩余目标是局部 Lipschitz 性质：连续缺陷量之差为 $O(1)$，尽管壳级漂移为 $O(\\sqrt{k \\cdot \\ln\\ln N})$，类比于平稳增量过程。结合其余接力输入——B-bound（数值），scale term 单调性（数值），固定 $k$ 的 I-a（开放），Lemma II（数值良性）——将完成 $D(N) \\to 1$ 的引擎。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-14",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho18.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho18.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "ρ-arithmetic",
+      "ZFCρ",
+      "anti-correlation",
+      "variance decomposition",
+      "local smoothness",
+      "deficiency",
+      "DP recursion",
+      "Turán-Kubilius",
+      "Erdős-Kac",
+      "local Lipschitz",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "ρ-arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "anti-correlation"
+      },
+      {
+        "@type": "Thing",
+        "name": "variance decomposition"
+      },
+      {
+        "@type": "Thing",
+        "name": "local smoothness"
+      },
+      {
+        "@type": "Thing",
+        "name": "deficiency"
+      },
+      {
+        "@type": "Thing",
+        "name": "DP recursion"
+      },
+      {
+        "@type": "Thing",
+        "name": "Turán-Kubilius"
+      },
+      {
+        "@type": "Thing",
+        "name": "Erdős-Kac"
+      },
+      {
+        "@type": "Thing",
+        "name": "local Lipschitz"
+      }
+    ],
+    "alternativeHeadline": "The Anti-Correlation Engine: Variance Structure of ρ_E and the Local Smoothness of Integer Complexity",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19024385"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19024386"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19024385",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/19024386/files/ZFCrho_Paper18_EN.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "反相关引擎：ρ_E 的方差结构与整数复杂度的局部光滑性",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho18.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho18.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>反相关引擎：ρ_E 的方差结构与整数复杂度的局部光滑性</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">The Anti-Correlation Engine: Variance Structure of ρ_E and the Local Smoothness of Integer Complexity</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19024385" target="_blank" rel="noopener">10.5281/zenodo.19024385</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho18.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p>本文报告 M8 探索阶段关于整数复杂度函数 $\rho_E$ 方差结构的决定性结果。缺陷量 $d_\rho(n) = \rho_E(n) - c^* \ln n$（$c^*$ 为工作归一化常数）在壳上的方差 $\mathrm{Var}(d_\rho \mid \Omega = k, n \leq N)$ 与 $a(k) + b(k) \cdot \ln\ln N$ 增长一致，其中 $b(k) &gt; 0$ 且在测试范围内随 $k$ 显著增大——并非此前猜测的 $O(1)$。尽管如此，一阶差分方差 $\mathrm{Var}(\rho_E(n-1) - \rho_E(n) \mid \Omega = k)$ 在所有测试 $k$（$2$ 至 $18$）和 $N$（$10^4$ 至 $10^7$）上均处于 $[0.3, 1.35]$，关于 $N$ 无增长趋势，支持 $\sigma(G) = O(1)$。机制是分解 $\rho_E = f + r$ 中加法部分 $f$ 与组合余项 $r$ 之间的强制反相关：$\mathrm{Var}(\Delta f) \approx 10$，$\mathrm{Var}(\Delta r) \approx 7$，但 $\mathrm{Cov}(\Delta f, \Delta r) \approx -7.5$ 将 $\mathrm{Var}(A)$ 压缩至 $\approx 1$。三条证明路线被排除：对 $\Delta f$ 的 Turán-Kubilius（方差 $\approx 10$，非 $O(1)$），$f$ 和 $r$ 的分开处理（各自发散），以及 $d_\rho$ 的壳集中（随 $N$ 增长）。$\sigma(G) = O(1)$ 的最有杠杆剩余目标是局部 Lipschitz 性质：连续缺陷量之差为 $O(1)$，尽管壳级漂移为 $O(\sqrt{k \cdot \ln\ln N})$，类比于平稳增量过程。结合其余接力输入——B-bound（数值），scale term 单调性（数值），固定 $k$ 的 I-a（开放），Lemma II（数值良性）——将完成 $D(N) \to 1$ 的引擎。</p>
+    <p><strong>关键词：</strong>整数复杂度，ρ-算术，反相关，方差分解，局部光滑性，缺陷量，DP 递推，布朗类比</p>
+  </div>
+
+  <div class="paper-body">
+
+  <h2>§1. 引言</h2>
+
+  <h3>§1.1. 背景</h3>
+  <p>论文 17（DOI: 10.5281/zenodo.19016958）将 $D(N) \to 1$ 的证明归约为四个主要接力输入加 Lemma II。最有杠杆的输入是 $\sigma(G \mid \Omega = k) = O(1)$。本文报告 M8 探索结果，解析 $\rho_E$ 在 $\Omega$-壳上的方差结构，识别三条死路，并确定最有杠杆的剩余目标。</p>
+
+  <h3>§1.2. 记号</h3>
+  <p>同论文 17 §1.2。额外：$c^* = 1/\ln 2 \approx 1.4427$（工作归一化常数；非已证渐近常数），$d_\rho(n) = \rho_E(n) - c^* \ln n$，$f(n) = \sum_{q^a \| n} \rho_E(q^a)$（加法部分），$r(n) = \rho_E(n) - f(n)$（组合余项），$\Delta f(n) = f(n-1) - f(n)$，$\Delta r(n) = r(n-1) - r(n)$。</p>
+
+  <h3>§1.3. 主要结果</h3>
+
+  <div class="thesis-box">
+    <p><strong>数值发现 1</strong>（壳缺陷量漂移）。$\mathrm{Var}(d_\rho \mid \Omega = k, n \leq N)$ 拟合 $a(k) + b(k) \cdot \ln\ln N$，$b(k) &gt; 0$：</p>
+    <table class="struct-table" style="margin-top:0.5rem">
+      <thead><tr><th>$k$</th><th>$b$</th></tr></thead>
+      <tbody>
+        <tr><td>4</td><td>1.26</td></tr>
+        <tr><td>6</td><td>2.58</td></tr>
+        <tr><td>8</td><td>4.41</td></tr>
+        <tr><td>10</td><td>7.53</td></tr>
+      </tbody>
+    </table>
+    <p>$b(k)$ 在测试范围内随 $k$ 显著增大，快于线性。精确渐近形式为开放问题。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>数值发现 2</strong>（局部光滑性）。$\mathrm{Var}(A \mid \Omega = k)$ 在 $[0.3, 1.35]$（$k \geq 5$ 时 $[0.8, 1.35]$），跨 $k = 2$ 至 $18$ 和 $N = 10^4$ 至 $10^7$，关于 $N$ 无增长。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>数值发现 3</strong>（反相关引擎）。$A = \Delta f + \Delta r$ 的分解：</p>
+    <table class="struct-table" style="margin-top:0.5rem">
+      <thead><tr><th>$k$</th><th>$\mathrm{Var}(\Delta f)$</th><th>$\mathrm{Var}(\Delta r)$</th><th>$\mathrm{Cov}(\Delta f, \Delta r)$</th><th>$\mathrm{Var}(A)$</th></tr></thead>
+      <tbody>
+        <tr><td>4</td><td>6.96</td><td>5.68</td><td>−5.96</td><td>0.72</td></tr>
+        <tr><td>8</td><td>9.90</td><td>6.96</td><td>−7.89</td><td>1.09</td></tr>
+        <tr><td>12</td><td>9.96</td><td>6.30</td><td>−7.48</td><td>1.30</td></tr>
+      </tbody>
+    </table>
+    <p>$\Delta f$ 和 $\Delta r$ 均非 $O(1)$；强制反相关将 $\mathrm{Var}(A)$ 压缩至 $O(1)$。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>数值发现 4</strong>（$G_{\mathrm{spf}}$ 的方差解剖）。$\mathrm{Var}(A)$：0.31 → 1.33，有界。$\mathrm{Var}(B)$：1.02 → 0.25，收敛于 $1/4$。$\mathrm{Cov}(A,B)$：小负值，$k \geq 6$ 时 $\approx -0.10$。</p>
+  </div>
+
+  <div class="thesis-box">
+    <p><strong>数值发现 5</strong>（Gaussian 特征）。$\mathrm{Var}(G) \leq 1.45$。峰度 $\in [2.62, 2.92]$（Gaussian 值：3）。偏度趋零。跨五窗口稳定。</p>
+  </div>
+
+  <div class="note-box">
+    <p><strong>排除路线：</strong>(E1) 对 $\Delta f$ 的 TK：$\mathrm{Var}(\Delta f) \approx 10$，非 $O(1)$，无现成平移壳 TK 定理。(E2) $f/r$ 分开：各自发散，$O(1)$ 方差完全来自交叉对消。(E3) 壳集中：$\mathrm{Var}(d_\rho)$ 随 $N$ 增长。</p>
+    <p><strong>正确证明目标：</strong>局部 Lipschitz 性质 $\mathrm{Var}(\rho_E(n-1) - \rho_E(n) \mid \Omega = k) = O(1)$。</p>
+  </div>
+
+  <h2>§2. 壳缺陷量漂移</h2>
+
+  <h3>§2.1. 缺陷量及其自然标度</h3>
+  <p>$d_\rho(n) = \rho_E(n) - c^* \ln n$，$c^* = 1/\ln 2$ 为工作归一化常数（论文 11 确立 $\rho_E(n) = \Theta(\ln n)$ 但未证精确渐近常数）。在 $\Omega = k$ 壳上，问题是 $\mathrm{Var}(d_\rho)$ 是 $O(1)$、$O(k)$ 还是 $O(\ln\ln N)$。</p>
+
+  <h3>§2.2. 数据</h3>
+  <p><strong>$k$-方向</strong>（$N = 10^7$）：$\mathrm{Var}(d_\rho)$ 从 11.6（$k=2$）单调递减至 6.6（$k=18$），17 个 $k$ 值零例外。</p>
+  <p><strong>$N$-方向</strong>（$k$ 固定）：7 点扫描 $N = 10^4$ 到 $10^7$，所有 $k$ 均正增长。拟合 $a(k) + b(k) \cdot \ln\ln N$，$b(k)$ 从 $k=4$ 的 1.26 增至 $k=10$ 的 7.53。</p>
+
+  <h3>§2.3. 表观矛盾的解析</h3>
+  <p>$k$-方向递减因高 $k$ 壳更受约束（更多素因子 → 更紧的因子分解控制 → $d_\rho$ 偏离空间更小）。$N$-方向递增因更大 $N$ 引入更大素因子，其缺陷量行为范围更宽。$b(k)$ 快于线性增长，中心壳层 $k \sim \ln\ln N$ 上 $\mathrm{Var}(d_\rho)$ 预期至少 $\Theta((\ln\ln N)^2)$，精确标度开放。</p>
+
+  <h3>§2.4. 壳集中为何失败</h3>
+  <p>$\mathrm{Var}(f(n) \mid \Omega = k) \approx 16$——已经很大。$r = \rho_E - f$ 与 $f$ 反相关（DP min 强制），将 $\mathrm{Var}(\rho_E)$ 压低，但压缩不足至 $O(1)$；仅从 $\sim 16$ 降至 $\sim 10$。</p>
+
+  <h2>§3. 反相关引擎</h2>
+
+  <h3>§3.1. 结构起源</h3>
+  <p>$r = \rho_E - f$ 为定义，故 $\mathrm{Cov}(f, r) = \mathrm{Cov}(f, \rho_E) - \mathrm{Var}(f)$。若 $\rho_E$ 不受约束则 $\mathrm{Cov}(f, r) = 0$。负协方差源于 DP min 截断：$f(n)$ 大时 $\rho_E(n)$ 无法跟随上升，$r$ 变负；$f(n)$ 小时 $r$ 变正。</p>
+
+  <h3>§3.2. 差分的同一机制</h3>
+  <p>$A = \Delta f + \Delta r$，$\Delta r = A - \Delta f$。$\mathrm{Cov}(\Delta f, \Delta r) = \mathrm{Cov}(\Delta f, A) - \mathrm{Var}(\Delta f) \approx -\mathrm{Var}(\Delta f)$，解释了近乎完美的对消。</p>
+  <div class="note-box"><strong>注。</strong>以上是对数值数据的事后代数调和，非 $\mathrm{Var}(A) = O(1)$ 的演绎证明。恒等式 $\Delta r = A - \Delta f$ 使反相关成为 $\mathrm{Var}(A)$ 小的恒等推论。</div>
+
+  <h3>§3.3. 随机游走类比</h3>
+  <p>$d_\rho$ 在壳上似乎总方差以 $b(k) \cdot \ln\ln N$ 增长，增量方差保持 $O(1)$，增量近似 Gaussian（峰度 $\approx 3$）。类似于平稳增量过程。类比为启发式；证明 $\sigma(G) = O(1)$ 需形式化平稳增量性质。</p>
+
+  <h2>§4. 排除的证明路线</h2>
+
+  <h3>§4.1. 路线 E1：对 $\Delta f$ 的 Turán-Kubilius</h3>
+  <p>$\mathrm{Var}(\Delta f) \approx 10$ 且随 $N$ 增长。Kátai-Subbarao 条件 TK 给出 $\mathrm{Var}(f(n) \mid \Omega = k) = O_k(1)$，但 $f(n-1)$ 不受约束，$\mathrm{Var}(f(n-1)) = O(\ln\ln N)$（标准 TK）。$n$ 和 $n-1$ 近似独立（Elliott 型结果支持）使 $\mathrm{Var}(\Delta f) \approx O(\ln\ln N)$。据作者所知无现成平移壳 TK 定理适用；参见 Mangerel [6]。</p>
+
+  <h3>§4.2. 路线 E2：$f$ 和 $r$ 分开</h3>
+  <p>两者均 $\gg 1$。$A$ 的 $O(1)$ 方差完全来自交叉对消，非各自有界。</p>
+
+  <h3>§4.3. 路线 E3：壳集中</h3>
+  <p>7 点 $N$-扫描确认 $\mathrm{Var}(d_\rho)$ 增长，$b(k)$ 随 $k$ 增大。</p>
+
+  <h2>§5. 最有杠杆的证明目标：局部 Lipschitz 性质</h2>
+
+  <h3>§5.1. 陈述</h3>
+
+  <div class="thesis-box">
+    <p><strong>数值目标（局部 Lipschitz）。</strong>对每个固定 $k$，存在 $C_k &gt; 0$ 使得</p>
+    <p>$$\mathrm{Var}(\rho_E(n-1) - \rho_E(n) \mid \Omega(n) = k, n \leq N) \leq C_k$$</p>
+    <p>关于 $N$ 一致。</p>
+    <p>数值证据：$\mathrm{Var}(A) \in [0.3, 1.35]$，7 点 $N$-扫描无增长。理论证明开放。</p>
+  </div>
+
+  <h3>§5.2. 为何此为最有杠杆路线</h3>
+  <p>$\mathrm{Var}(A) \leq \mathrm{Var}(G)$（命题 J + Lipschitz）。$\mathrm{Var}(G_{\mathrm{spf}}) = \mathrm{Var}(A) + \mathrm{Var}(B) + 2\mathrm{Cov}(A,B) = O_k(1)$（在局部 Lipschitz + B-bound 下）。$\mathrm{Var}(G)$ 和 $\mathrm{Var}(G_{\mathrm{spf}})$ 在测试范围内接近（$k \geq 5$ 差异 $\pm 0.1$），无方差爆炸证据。故 $\mathrm{Var}(G) = O_k(1)$。</p>
+
+  <h3>§5.3. 与 DP 递推的联系</h3>
+  <p>$\rho_E(n) = \min(\rho_E(n-1) + 1, M_n)$，$A(n) = j(n) - 1$（命题 J）。DP 保证 $A \geq -1$。$A$ 的上尾由 $M_n$ 对 $S_n$ 的下冲控制。两者近乎对消至 $O(1)$ 即局部 Lipschitz。</p>
+
+  <h3>§5.4. 可能的证明方向</h3>
+  <ul>
+    <li><strong>方向 1：DP 诱导平滑。</strong>min 递推产生反馈环：$S_{n+1} = \min(S_n, M_n) + 1$。大跳跃后后继重置为 $M_n + 1$，减少记忆。</li>
+    <li><strong>方向 2：定量光滑性。</strong>$|\rho_E(n) - c^* \ln n|$ 在测试范围内亚线性。归约为约束 $|A(n)|$，具有循环性。</li>
+    <li><strong>方向 3：条件二阶矩法。</strong>利用插入恒等式直接证 $E[A^2 \mid \Omega = k] = O(1)$。</li>
+  </ul>
+
+  <h2>§6. 完整方差解剖</h2>
+
+  <h3>§6.1. 跨所有 $k$ 的 $\mathrm{Var}(A)$ 和 $\mathrm{Var}(B)$</h3>
+  <table class="struct-table">
+    <thead><tr><th>$k$</th><th>$\mathrm{Var}(A)$</th><th>$\mathrm{Var}(B)$</th><th>$\mathrm{Cov}(A,B)$</th><th>$\mathrm{Var}(G_{\mathrm{spf}})$</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>0.31</td><td>1.02</td><td>+0.22</td><td>1.77</td></tr>
+      <tr><td>3</td><td>0.56</td><td>0.51</td><td>+0.08</td><td>1.24</td></tr>
+      <tr><td>4</td><td>0.72</td><td>0.33</td><td>−0.02</td><td>1.02</td></tr>
+      <tr><td>5</td><td>0.83</td><td>0.29</td><td>−0.07</td><td>0.99</td></tr>
+      <tr><td>6</td><td>0.92</td><td>0.27</td><td>−0.09</td><td>1.02</td></tr>
+      <tr><td>8</td><td>1.09</td><td>0.26</td><td>−0.10</td><td>1.15</td></tr>
+      <tr><td>10</td><td>1.21</td><td>0.25</td><td>−0.10</td><td>1.26</td></tr>
+      <tr><td>12</td><td>1.30</td><td>0.25</td><td>−0.11</td><td>1.33</td></tr>
+      <tr><td>15</td><td>1.31</td><td>0.25</td><td>−0.14</td><td>1.27</td></tr>
+      <tr><td>18</td><td>1.33</td><td>0.25</td><td>−0.06</td><td>1.47</td></tr>
+    </tbody>
+  </table>
+  <p>$\mathrm{Var}(B) \to 1/4$：与高 $k$ 时 $B$ 值集中于 $\{0, -1\}$ 的 Bernoulli 型分布一致；结构常数可能可证。$\mathrm{Var}(A)$ 饱和于 $\approx 1.3$。$\mathrm{Cov}(A, B)$ 小负值，弱耦合。</p>
+
+  <h3>§6.2. $G$ vs $G_{\mathrm{spf}}$</h3>
+  <table class="struct-table">
+    <thead><tr><th>$k$</th><th>$\mathrm{Var}(G)$</th><th>$P(G = G_{\mathrm{spf}})$</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>0.35</td><td>54%</td></tr>
+      <tr><td>5</td><td>0.92</td><td>36%</td></tr>
+      <tr><td>8</td><td>1.23</td><td>17%</td></tr>
+      <tr><td>12</td><td>1.40</td><td>12%</td></tr>
+      <tr><td>18</td><td>1.30</td><td>13%</td></tr>
+    </tbody>
+  </table>
+  <p>低 $k$ 时 $\mathrm{Var}(G) &lt; \mathrm{Var}(G_{\mathrm{spf}})$（额外分裂降低方差）。高 $k$ 时两者接近，$\mathrm{Var}(G)$ 略超至多 $0.1$。</p>
+
+  <h2>§7. 修正后的证明全景图</h2>
+
+  <h3>§7.1. M8 确立的发现</h3>
+  <p>（数值，测试范围 $N \leq 10^7$，$k \leq 18$）：壳缺陷量漂移，局部光滑性（$\mathrm{Var}(A) \in [0.3, 1.35]$ 稳定），反相关引擎（$\mathrm{Cov}(\Delta f, \Delta r) \approx -\mathrm{Var}(\Delta f)$），Gaussian 特征，方差解剖（$\mathrm{Var}(B) \to 1/4$，$\mathrm{Var}(A)$ 饱和于 1.3）。排除路线 E1/E2/E3。</p>
+
+  <h3>§7.2. 更新的开放输入</h3>
+  <table class="struct-table">
+    <thead><tr><th>输入</th><th>状态</th><th>M8 影响</th></tr></thead>
+    <tbody>
+      <tr><td>$\sigma(G) = O(1)$</td><td><strong>最有杠杆目标：局部 Lipschitz</strong>（理论证明开放）</td><td>壳集中排除，目标锐化</td></tr>
+      <tr><td>Scale term 单调性</td><td>数值（18 点 + 7 点 $N$-扫描）</td><td>不变</td></tr>
+      <tr><td>B-bound</td><td>数值假设</td><td>$\mathrm{Var}(B) \to 1/4$ 可能可证</td></tr>
+      <tr><td>固定 $k$ 的 I-a</td><td>开放</td><td>不变</td></tr>
+      <tr><td>Lemma II</td><td>数值良性</td><td>$K_p &gt; 0$（$k \geq 6$）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>§7.3. 证明依赖图</h3>
+  <p>$$\text{局部 Lipschitz (N)} \longrightarrow \mathrm{Var}(A) = O(1) \xrightarrow{\text{+ B-bound (N)}} \mathrm{Var}(G_{\mathrm{spf}}) = O_k(1)$$</p>
+  <p>$$\mathrm{Var}(G_{\mathrm{spf}}) + \text{命题 C (T)} + \text{Scale 单调性 (N)} \longrightarrow \text{I-b}$$</p>
+  <p>$$\text{I-b} + \text{I-a} \longrightarrow \text{Lemma I}$$</p>
+  <p>$$\text{Lemma I} + \text{Lemma II (N)} + \text{B-bound (N)} \longrightarrow \text{Thm 5}$$</p>
+  <p>$$\text{Thm 5} + \text{SPF-正性收敛 (N)} + \text{Sathe-Selberg (T)} \longrightarrow D(N) \to 1$$</p>
+
+  <div class="appendix-label">附录 A</div>
+  <h2>方法论注：四 AI 并行探索与热力学接口</h2>
+  <p><em>本文所有数学声明、引用和计算均经独立检查，由作者负责。AI 系统用于文献检索、探索性计算和起草支持。</em></p>
+
+  <h3>A.1. 四 AI 对 M8 的贡献</h3>
+  <p><strong>ChatGPT</strong> 进行了决定性文献搜索（Kátai-Subbarao 条件 TK [4]，Goudout 平移 Erdős-Kac [5]，Mangerel 间隙理论 [6]），预测 $\mathrm{Var}(\Delta f) = O(\ln\ln N)$ 被确认，设计了 $k$-vs-$N$ 标度测试（§2.2），解决了 $\mathrm{Var}(d_\rho)$ 的 $O(1)$ vs $O(\ln\ln N)$ 问题。</p>
+  <p><strong>Gemini</strong> 计算了 $f + r$ 方差分解（§3），揭示反相关引擎——M8 最重要的单一计算。</p>
+  <p><strong>Grok</strong> 计算了 $\mathrm{Var}(G)$ vs $\mathrm{Var}(G_{\mathrm{spf}})$（§6），峰度数据，17 点 $k$-扫描和 7 点 $N$-扫描，以及 $\mathrm{Var}(A)$ $N$-稳定性扫描。</p>
+  <p><strong>Claude</strong> 提出初始 $\mathrm{Var}(d_\rho) = O(1)$ 猜想（被推翻），识别恒等式分解的恒等性质（排除纯 DP 路线），提出局部 Lipschitz 目标（§5.1）。</p>
+
+  <h3>A.2. 热力学接口的角色</h3>
+  <ul>
+    <li><strong>(i) 优先级设定。</strong>热力学分析将 $\sigma(G) = O(1)$ 识别为最有杠杆目标（"一石三鸟"），决定了 M8 的攻击选择。</li>
+    <li><strong>(ii) 涨落-耗散框架。</strong>将反相关引擎解读为离散涨落-耗散关系，DP min 操作起动力学约束的作用，提供了概念框架。</li>
+    <li><strong>(iii) 方向修正。</strong>"系统约束限制每步而非全局位置"的热力学直觉建议了从壳集中到局部 Lipschitz 的转向，随后被 $N$-标度数据确认。</li>
+  </ul>
+  <p>这些跨领域贡献说明物理直觉如何引导数学猜想的提出（但非其证明）。</p>
+
+  <h2>参考文献</h2>
+  <ol class="references">
+    <li>H. Qin，"Monotonicity, roughness stability, and the narrowing of the relay architecture"（论文 17），Zenodo，DOI: <a href="https://doi.org/10.5281/zenodo.19016958" target="_blank" rel="noopener">10.5281/zenodo.19016958</a>。</li>
+    <li>H. Qin，"The insertion identity, variance splitting, and the relay engine of Conjecture H'"（论文 16），Zenodo，DOI: <a href="https://doi.org/10.5281/zenodo.19013602" target="_blank" rel="noopener">10.5281/zenodo.19013602</a>。</li>
+    <li>H. Qin，"Zero-inflated lattice normal model"（论文 13），Zenodo，DOI: <a href="https://doi.org/10.5281/zenodo.18991986" target="_blank" rel="noopener">10.5281/zenodo.18991986</a>。</li>
+    <li>I. Kátai and M. V. Subbarao，"Some remarks on a paper of Ramachandra," Lithuanian Math. J. 48 (2008), 170–183。</li>
+    <li>É. Goudout，"Lois de répartition des diviseurs," doctoral thesis, 2018–2021。</li>
+    <li>O. Mangerel，"Additive functions in short intervals, gaps and a conjecture of Erdős," <em>Int. Math. Res. Not.</em> (2022)。</li>
+    <li>O. Mangerel，"On the bivariate Erdős-Kac theorem," <em>Proc. London Math. Soc.</em>, 2021。</li>
+    <li>G. Tenenbaum，<em>Introduction to Analytic and Probabilistic Number Theory</em>，3rd ed., AMS, 2015。</li>
+  </ol>
+</div><!-- .paper-body -->
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho18.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho17.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>单调性、粗糙度稳定性与接力架构的收窄</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho19.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>三点律、自纠正与方差缺口的收窄</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《反相关引擎：ρ_E 的方差结构与整数复杂度的局部光滑性》 (The Anti-Correlation Engine: Variance Structure of ρ_E and the Local Smoothness of Integer Complexity). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19024385</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19024385" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho18.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho18.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

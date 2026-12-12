@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冻结账本模型中的面积级平台与自足窗 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本篇为 SAE 黑洞系列首篇预注册、可复现之计算检验论文。本篇构造一 $W\times W$ 柱面 stabilizer toy model，于同一测量协议下对照两臂：一为 frozen ledger 臂，其 bond 之开闭循一局域规则，内部记录之径向深度得以保留；一为 fully open scrambler 臂…">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="冻结账本模型中的面积级平台与自足窗">
+  <meta property="og:description" content="本篇为 SAE 黑洞系列首篇预注册、可复现之计算检验论文。本篇构造一 $W\times W$ 柱面 stabilizer toy model，于同一测量协议下对照两臂：一为 frozen ledger 臂，其 bond 之开闭循一局域规则，内部记录之径向深度得以保留；一为 fully open scrambler 臂…">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-blackhole-1.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-blackhole-1.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-blackhole-1.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-blackhole-1.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-blackhole-1.html">
+  <meta name="citation_title" content="冻结账本模型中的面积级平台与自足窗">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-06-26">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.20913514">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/20913515/files/Area-Level%20Plateau%20and%20Self-Sufficient%20Window%20in%20a%20Frozen-Ledger%20Model.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-blackhole-1.html">
+  <meta name="citation_keywords" content="SAE; black-hole information-flow topology; stabilizer toy model; area-level scaling; self-sufficient window; frozen ceiling; Page curve; preregistration; type-B structural divergence; quantum information; entanglement entropy; Self-as-an-End">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "冻结账本模型中的面积级平台与自足窗",
+    "description": "本篇为 SAE 黑洞系列首篇预注册、可复现之计算检验论文。本篇构造一 $W\\times W$ 柱面 stabilizer toy model，于同一测量协议下对照两臂：一为 frozen ledger 臂，其 bond 之开闭循一局域规则，内部记录之径向深度得以保留；一为 fully open scrambler 臂…",
+    "abstract": "本篇为 SAE 黑洞系列首篇预注册、可复现之计算检验论文。本篇构造一 $W\\times W$ 柱面 stabilizer toy model，于同一测量协议下对照两臂：一为 frozen ledger 臂，其 bond 之开闭循一局域规则，内部记录之径向深度得以保留；一为 fully open scrambler 臂，全局幺正搅拌而径向深度标签之可辨识性被擦除。本篇所得，是一 type-B 之可计算结构分歧：frozen 臂之平台熵与注册自足窗呈 $S_{\\rm plat},\\widehat\\omega=O(W)$ 之面积级，scrambler 臂呈 $S_{\\rm half},\\widehat\\omega=O(W^2)$ 之体积级基准；辅以 frozen 臂之径向深度阶梯与 scrambler 臂之深度标签擦除。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-06-26",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-blackhole-1.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-blackhole-1.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "黑洞系列",
+      "url": "https://self-as-an-end.net/zh/#sec-blackhole",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "SAE",
+      "black-hole information-flow topology",
+      "stabilizer toy model",
+      "area-level scaling",
+      "self-sufficient window",
+      "frozen ceiling",
+      "Page curve",
+      "preregistration",
+      "type-B structural divergence",
+      "quantum information",
+      "entanglement entropy",
+      "Self-as-an-End"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "黑洞系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "black-hole information-flow topology"
+      },
+      {
+        "@type": "Thing",
+        "name": "stabilizer toy model"
+      },
+      {
+        "@type": "Thing",
+        "name": "area-level scaling"
+      },
+      {
+        "@type": "Thing",
+        "name": "self-sufficient window"
+      },
+      {
+        "@type": "Thing",
+        "name": "frozen ceiling"
+      },
+      {
+        "@type": "Thing",
+        "name": "Page curve"
+      },
+      {
+        "@type": "Thing",
+        "name": "preregistration"
+      },
+      {
+        "@type": "Thing",
+        "name": "type-B structural divergence"
+      },
+      {
+        "@type": "Thing",
+        "name": "quantum information"
+      },
+      {
+        "@type": "Thing",
+        "name": "entanglement entropy"
+      }
+    ],
+    "alternativeHeadline": "Area-Level Plateau and Self-Sufficient Window in a Frozen-Ledger Model",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.20913514"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.20913515"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.20913514",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/20913515/files/Area-Level%20Plateau%20and%20Self-Sufficient%20Window%20in%20a%20Frozen-Ledger%20Model.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "7. 物理哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-7"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "冻结账本模型中的面积级平台与自足窗",
+        "item": "https://self-as-an-end.net/zh/papers/sae-blackhole-1.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-blackhole-1.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">7. 物理哲学 &nbsp;·&nbsp; 黑洞系列</div>
+      <h1>冻结账本模型中的面积级平台与自足窗</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Area-Level Plateau and Self-Sufficient Window in a Frozen-Ledger Model</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.20913514" target="_blank" rel="noopener">10.5281/zenodo.20913514</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-blackhole-1.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>本篇为 SAE 黑洞系列首篇预注册、可复现之计算检验论文。本篇构造一 $W\times W$ 柱面 stabilizer toy model，于同一测量协议下对照两臂：一为 frozen ledger 臂，其 bond 之开闭循一局域规则，内部记录之径向深度得以保留；一为 fully open scrambler 臂，全局幺正搅拌而径向深度标签之可辨识性被擦除。本篇所得，是一 type-B 之可计算结构分歧：frozen 臂之平台熵与注册自足窗呈 $S_{\rm plat},\widehat\omega=O(W)$ 之面积级，scrambler 臂呈 $S_{\rm half},\widehat\omega=O(W^2)$ 之体积级基准；辅以 frozen 臂之径向深度阶梯与 scrambler 臂之深度标签擦除。</p>
+<p>主结果循脊锋而陈。脊为面积级平台，其归一化坍缩之相对偏差，以三档尺寸 $S_{\rm plat}/W$ 中位数之变异系数计，为 $0.0151$。锋为自足窗之 frozen 对 scrambler 对照：先立 scrambler 之体积基准，其半程熵具严格维数上界 $M_0/2-1$，近饱和与 Page-type typicality 及随机搅拌之 decoupling 尺度相容（此为本 control 之数值基准，非 Page 定理对本局域电路之逐样本推论）；继亮 frozen 臂之注册自足窗，其三档尺寸之中位数比值 $\widehat\omega/S_{\rm plat}$ 为 $1.229$、$1.146$、$1.311$，落于先导结构带 $[0.9,1.5]$ 之中。本篇之理论支柱为一冻结天花板引理，其第一式为 stabilizer 框架内之严格定理，其面积级标度则为带条件之结构结论，由三档尺寸 $W\in\{24,32,40\}$ 之数据检验立成，非 $W\to\infty$ 之渐近律证明。</p>
+<p>本篇守三句界桩：不解信息佯谬，不主张取代既有路径、不裁决黑洞信息问题之是非，不给直接经验预言。本篇之于 Info-4 所列三拓扑闭合机制候选，是提供一个可计算邻接例，相容而非推进，不在三者之间作选择。六项预注册主判据全部通过，一项 supporting diagnostic 未通过，并按预注册保留为负结果。本篇从一组不同之本体来源出发，呈一条思路供同行思考。</p>
+      <p class="paper-keywords"><strong>关键词:</strong> SAE；黑洞信息流拓扑；stabilizer toy model；面积级标度；自足窗；冻结天花板；预注册；type-B 结构分歧。</p>
+    </div>
+    <div class="paper-body"><h2>§1 问题、背景与辖区</h2>
+<h3>§1.1 黑洞信息问题之背景</h3>
+<p>黑洞信息问题源于一处张力。Hawking 于 1975 年指出 [1]，黑洞并非全黑，其视界因量子效应而辐射，谱近乎热。若辐射纯然为热，则当黑洞蒸发殆尽，初始落入之物质所携之信息似随之湮灭；而量子力学之幺正性要求信息守恒，二者相抵，是为黑洞信息佯谬。</p>
+<p>Page 于 1993 年从幺正性一侧给出一个判据 [2,3]。设黑洞与其辐射构成一纯态，则辐射子系统之纠缠熵应循一特定轨迹：蒸发之初，辐射熵随发射而升；过一中点（今称 Page time），若幺正性成立，则纠缠熵转而下降，终归于零。此先升后降之曲线，今称 Page 曲线。热谱所预言者为单调上升而不回落；故 Page 曲线之回落段，是幺正性在黑洞蒸发中留下之印记。</p>
+<p>近年，半经典引力一侧有显著进展。island 公式与 replica wormhole 之计算 [4,5,6,7]，于量子极值面之框架内，在弯曲时空之半经典引力中复现了 Page 曲线之回落段。此一路径以几何为主导，于引力路径积分中纳入额外之鞍点贡献，使辐射熵在 Page time 之后随量子极值面之更替而下降。这是一条富有成果之路径，在黑洞信息问题上确立了其地位（综述见 [8]）。</p>
+<p>本篇所循者，非此几何主导之路径，而是另一组本体来源。SAE 量子力学系列与信息论系列已就黑洞之内部结构提出一套本体读法，其要点容后于系列说明与 §2 申说。本篇之问，是能否从这套不同之本体来源出发，构造一可计算之 toy model，于其中令一保留内部记录之冻结账本与一全开之搅拌器呈现一可判读之结构分歧。本篇不裁决几何路径之是非，亦不与之争胜；本篇呈一条不同之思路，供同行思考。</p>
+<h3>§1.2 问题之来处与本篇之问</h3>
+<p>本篇之具体问题，接续 SAE 量子力学系列 P9《前闭合场分布》[12] §7 所留之口。P9 把纠缠熵之面积律立到真空一般区域为止，其本体读法为：面积律源于跨边界 gluing 之局域性，连同真空基线之低激发拓扑，而仅凭局域 gluing 只给上界，高激发或热态可呈体积律。P9 于此明言，黑洞那特殊之边界（$S=A/4$、Page 曲线、island），留给未来量子信息系列接触黑洞信息论文；本篇即此接续之第一步。Info-4《黑洞信息通过因果谱》[13] 则把 Page 曲线之拓扑闭合机制列为 open，phase transition、percolation、SOC 三候选并存而非推导。</p>
+<p>本篇所问者由此而生：能否构造一可计算之 toy，令一保留记忆之冻结账本与一标签尽擦之 scrambler，呈现一可判读之面积级对体积级结构分歧，作为 P9 §7 留口之第一个可计算接续？此问题非求解黑洞信息佯谬，亦非裁决 Info-4 之三候选，而是问：P9 所立之面积律本体读法，是否能在一可计算之 stabilizer 实例中，显化为 frozen 对 scrambler 之结构分判。</p>
+<h3>§1.3 本篇之贡献</h3>
+<p>本篇之贡献有三。其一，构造一预注册之可计算 toy，其主判据与失败条件先落盘后跑，其结论可由第三方持同一代码与同一 manifest 复现。其二，于此 toy 中得一 type-B 之结构分歧：frozen 之 $O(W)$ 对 scrambler 之 $O(W^2)$，连同径向深度阶梯之保留与擦除；并立一冻结天花板引理为其理论支柱，其严格部分为框架内之定理，其面积级标度为带条件之结构结论。其三，为 Info-4 所提之拓扑闭合问题提供一可计算邻接例，相容而非推进。本篇所实得者，是六项预注册主判据之通过，连同一项 supporting diagnostic 之诚实负结果；非黑洞本体之经验证明。</p>
+<h3>§1.4 辖区与界桩</h3>
+<p>须于引言即前置本篇之辖区，划定其不做之事。本篇守三句界桩。其一，本篇不解信息佯谬；所得之结构分歧，是 toy 内之可计算事实，非佯谬之解。其二，本篇不主张取代既有路径，亦不裁决黑洞信息问题之是非；本篇与几何主导之 island 路径，是同一现象之不同本体读法，孰是孰非有待远超本 toy 之检验，本篇只呈一思路而不与既有路径争胜。其三，本篇不给 LISA、CE、ET 之直接经验预言；本 toy 是 stabilizer 之结构诊断，不接真实之曲率、能量与 Hawking spectrum。此三句界桩于本节、§2、§6 三处重申，为全篇之硬边界。凡本篇所未计算者，皆不在本篇之主张内。</p>
+<hr>
+<h2>系列说明</h2>
+<p>本节为系列级之说明，陈本篇在 SAE 黑洞系列中之位置与其继承之上游。</p>
+<h3>黑洞系列之方法</h3>
+<p>SAE 黑洞系列以可计算 toy model 为方法，把 SAE 量子力学系列与信息论系列已提出之黑洞本体结构中可操作化之部分，置入预注册、可复现之计算检验。本篇是黑洞系列首篇此类论文。须把方法之分寸说明白：本篇所检验者，是一个 stabilizer toy model 内部之结构分歧，而非黑洞本体之经验证明；本篇实得者，是该 toy 内一项可判读之 type-B 结构分歧，连同其预注册主判据之通过与一项 supporting diagnostic 之诚实负结果。</p>
+<p>本系列之方法纪律有四。其一，预注册之主判据与失败条件先落盘后跑，不事后改判。其二，引擎、模拟器、判读器、驱动与预注册本体各以哈希锁定，凡报告之结论皆可由第三方持同一代码与同一 manifest 复现。其三，双实现之 replay concordance 连同独立实现之自有逻辑重判，给出多于单一判读器之交叉证。其四，凡 toy 内之量，陈述止于执行语义层，不外推黑洞物理。</p>
+<h3>继承之上游</h3>
+<p>本篇之继承，以三处为主，其余为旁。</p>
+<p>直接上游为 QM P9《前闭合场分布》（DOI 10.5281/zenodo.20621492）。所继承者三事。其一，面积律作为重诠，是本篇平台与自足窗之本体源头。P9 已立：纠缠熵之面积律源于跨边界 gluing 之局域性，连同真空基线之低激发拓扑，且明言仅凭局域 gluing 只给上界，高激发或热态可呈体积律。本篇 toy 正是此读法之一个可计算实例。其二，P9 §7 之明示接口。P9 把面积律立到真空一般区域为止，将黑洞那特殊边界明确留给未来量子信息系列接触黑洞信息论文；本篇即此接续之第一步。其三，本篇 toy 之本体语汇，ρ-OR capacity、cells 与 gluing、closure-addressable、余项不可湮灭，皆出自 P9 之 $\{\mathfrak A_i,\rho_i,G_{ij}\}$ 三元组；余项胞 $\varepsilon\equiv1$ 对应 P9 之 remainder cannot be annihilated。</p>
+<p>黑洞本体侧为 Info-4《黑洞信息通过因果谱》（DOI 10.5281/zenodo.19880111），即 P9 §7 所引之黑洞信息论文。本篇于此继承黑洞内部之 3DD active 加 4DD inactive 之读法、Hawking 辐射作为 categorical lift、Page 曲线之三拓扑闭合机制候选，连同 firewall 作为 categorical boundary。其中三机制候选，是本篇 §4.6 限域接口之对接对象。</p>
+<p>地基为 SAE Foundation（DOI 10.5281/zenodo.19361950），本篇于此继承物理量阶梯 $L_0$ 至 $L_5$、ρ-OR 与 ρ-AND、$L_3\to L_4$ 闭合方程，连同离散先验。</p>
+<p>其余上游为旁。方法与语言之旁支有 Info-3（DOI 10.5281/zenodo.19797456，causal slot 与 substrate-aggregation spectrum）、Info-5（DOI 10.5281/zenodo.19968503）、Info-6（DOI 10.5281/zenodo.20066644，引力波动力学）；引力本体之旁证有 Relativity P5（DOI 10.5281/zenodo.20105112，视界 cell tensor 之相变）与 Relativity P6（DOI 10.5281/zenodo.20131992，Kerr 螺旋闭合，本篇 Schwarzschild toy 之未来推广方向）。E=Ic³ 出自质量系列收束篇《信息的本质：E/c³》（DOI 10.5281/zenodo.19510868）。本系列之黑洞本体尚有一组关乎质量阈与蒸发命运之图景，因其未进入本 toy 之算法，列为系列后续之问题，不入本篇主文（见 §7.2）。</p>
+<h3>认识论纪律</h3>
+<p>本篇继承全系列之承诺分级与 firewall 之认识论。凡陈述，按其承诺之强弱分档标注。firewall 之认识论谓：SAE 不推导某外部结论，该外部结论亦不证明 SAE，两框架只在共享之结构上达成对应。本篇是一篇可计算 toy 之结构诊断，不主张对既有物理之经验优越性，不替物理学家给出量化经验预言。凡所主张、所立、所误者，责任在作者；评审之贡献止于致谢所记。</p>
+<hr>
+<h2>§2 操作模型与 SAE 映射</h2>
+<p>本节先把模型作为一个自足之可计算对象定义清楚，使外部读者不必接受任何 SAE 本体即可复现；再给 SAE 之本体映射；最后于二者之间立一道 firewall。本节末附一表，分列预先放入模型者与由 production 挣得者，以清输入与输出之界。</p>
+<h3>§2.A 操作模型层</h3>
+<p>模型之操作定义如下，其中不含任何本体词典。底盘为一 $W\times W$ 柱面格点，其上布 stabilizer qubits，演化为相位无关之 Clifford（模型结构见图 1）。每一动力学步先在开放 bond 上施 Clifford gates，继而选取当前最外层之可发射 cell，将其索引纳入辐射序列 $R$，并令该列之未发射边界内移一格。须把此发射之执行语义说明白：该发射操作不施加额外量子门，亦不建立独立之辐射寄存器；它把所选 cell 之 qubit 由未发射子系统重分类入辐射子系统，已发射 qubit 此后不再参与动力学门，熵计算则把辐射序列中之 qubits 视作辐射子系统。</p>
+<p>bond 之开闭循 local 或 open 两种规则。emergent local 臂以 §3.1 之局域开边律决定每条 bond 之开闭，参数固定 $a_0=2,\,w=0.4$，内部记录之径向深度得以保留。control 臂则令全部非余项 bond 开放，是一 fully open random-Clifford scrambler；其演化为全局幺正，并不擦除信息，所擦除者为径向深度标签之可辨识性。系统内植三个 diary 与 Ref 之 Bell pairs，分深、中、浅三层，用以追踪内部记录何时经辐射读出。另有一余项胞 $\varepsilon\equiv1$，永不发射，亦不被任何门触碰。全部观测量（$S_{\rm plat}$、$S_{\rm half}$、$t_{\rm exit}$、$\widehat\omega$、$\Delta$ 等）之形式定义见 §3。</p>
+<p>须把 control 之身份说明白：control 是一 fully open random-Clifford scrambler control，并非标准黑洞模型之同义词。其在本文中之地位，是一已知之 Page-type 体积基准，详见 §3.6 与 §4.2。</p>
+<h3>§2.B SAE 映射层</h3>
+<p>操作模型立定之后，方给 SAE 本体映射，列于表 1。其要者：inactive bonds 对应 readout suspension，即 4DD inactive；active skin 对应 closure-addressable layer；余项胞对应 Via Rho 之 toy encoding，即余项不可湮灭（P9），并系于 $L_4$ 闭合层之记忆先验；辐射读出之单一序对应一抽象之 boundary readout channel。黑洞内部之 3DD active 加 4DD inactive（Info-4），落为 frozen 内部连同 active skin。</p>
+<p><strong>表 1　操作对象与 SAE 本体字典</strong></p>
+<table>
+<thead><tr>
+<th>操作对象</th>
+<th>执行语义（toy 内）</th>
+<th>SAE 映射</th>
+<th>承诺等级</th>
+</tr></thead><tbody>
+<tr><td>inactive bond</td><td>该 bond 不施 Clifford 门，埋深致 $p_{\rm open}\to0$</td><td>readout suspension（4DD inactive）</td><td>结构对应</td></tr>
+<tr><td>active skin</td><td>最外层可发射 cell 之一维皮层</td><td>closure-addressable layer</td><td>结构对应</td></tr>
+<tr><td>frozen 内部</td><td>从未参加 post-prep gate 之 qubits（$F_t$）</td><td>黑洞内部 3DD active 加 4DD inactive（Info-4）</td><td>结构对应</td></tr>
+<tr><td>余项胞 $\varepsilon\equiv1$</td><td>永不发射、不被门触碰之单胞</td><td>Via Rho（余项不可湮灭，P9），系于 $L_4$ 记忆先验</td><td>结构对应</td></tr>
+<tr><td>辐射读出序 $R$</td><td>发射 cell 之索引序，子系统归属重分类</td><td>抽象 boundary readout channel</td><td>结构对应</td></tr>
+<tr><td>diary–Ref Bell 对</td><td>三层内部记录与参考 qubit 之纠缠</td><td>内部记录之径向深度标记</td><td>结构对应</td></tr>
+</tbody></table>
+<p>表中承诺等级一律标为结构对应，以明其分际：此皆 stabilizer 模型内之结构关系与 SAE 本体之对应，非对黑洞本体之经验 claim。</p>
+<p>须重申一句纪律：以上映射皆为 structure 之对应，非对黑洞本体之 claim。toy 之所呈，是 stabilizer 模型内之结构关系；其与黑洞本体之相通，止于映射，不逾此而为本体之证明。</p>
+<h3>§2.C firewall</h3>
+<p>此为本节之要害，须立一道明确之 firewall。toy 中之辐射读出重分类，不是引力波模型，亦不是微观 Hawking 模式之动力学模型。所谓单一信道落为 boundary readout reclassification，最多是一信息流拓扑同态，不能写成物理信道之实现。本系列关乎质量阈与蒸发命运之黑洞图景，皆未进入 toy 之算法；本篇主文不展开，至多于 §7.2 列为后续问题。</p>
+<h3>§2.D 界桩</h3>
+<p>本篇守三句界桩，不可越，并于此前置重申。其一，本篇不解信息佯谬。其二，本篇不主张取代既有路径，亦不裁决黑洞信息问题之是非。其三，本篇不给 LISA、CE、ET 之直接经验预言。三句界桩于 §1、本节、§6 三处重申，为全篇之硬边界。</p>
+<h3>§2.E 输入与挣得之界</h3>
+<p>为杜一处标准之质疑，即冻结由规则放入、面积平台与延迟释放是否只是假设当数字，此处正面分列模型之输入与 production 之输出。</p>
+<table>
+<thead><tr>
+<th>预先放入模型</th>
+<th>由 production 挣得</th>
+</tr></thead><tbody>
+<tr><td>local sigmoid 冻结规则</td><td>$S_{\rm plat}/W$ 之跨尺寸坍缩（三档 median CV $=0.0151$）</td></tr>
+<tr><td>浅层 prep</td><td>frozen 与 control 之面积级对体积级量级分化</td></tr>
+<tr><td>三 diary 之径向位置</td><td>每档 $15/15$ 之深度阶梯，及 control 之深度标签擦除</td></tr>
+<tr><td>一胞一步之发射序</td><td>连续自足窗之存在，及 $\widehat\omega/S_{\rm plat}$ 跨 $W$ 稳定</td></tr>
+<tr><td>余项胞禁发禁门</td><td>$K0$ 之 $110/110$ 语义守恒</td></tr>
+</tbody></table>
+<p>此表不削弱结果，而把规则输入与结构输出分得最清楚。放入者为规则与布置，挣得者为跨尺度之标度行为与可判读之分化，后者非由前者直接读出，须经 production 之计算方显。</p>
+<hr>
+<hr>
+<h2>§3 数学量、解析约束与预注册</h2>
+<p>本节将模型所用之四个量从冻结实现提炼为数学定义，给出两条冻结天花板引理，立定 control 之体积基准，并陈预注册与数据纳入之规则。本节之纪律有二。其一，凡冻结引擎所报告者皆为协议下之注册量，理想之全域量可另行定义，但二者必须分书。其二，冻结天花板所约束者，是辐射熵之面积级尺度，它本身并不推出自足窗在发射次序上之连续局域性；后者另有论证，并由数据检验。</p>
+<h3>§3.1 局域开边律</h3>
+<p>设柱面第 $\theta$ 列在第 $t$ 步后尚未发射之最高径向坐标为 $H_t(\theta)\equiv\mathtt{col\_top}[\theta]$。对一条 bond $b$，记其代码所用之径向锚点为 $r_a(b)=\lfloor\bar r_b\rfloor+1$。径向 bond 只跨一列，角向 bond 跨相邻两列。对其所跨任一列 $\theta$，定义该 bond 之上之局域 overburden</p>
+<p>$$d_t(b,\theta)=\bigl[H_t(\theta)-r_a(b)+1\bigr]_+,\qquad [x]_+\equiv\max(0,x),$$</p>
+<p>于是引擎中之局域埋深读数为</p>
+<p>$$o_{\rm loc}(b,t)=\frac{1}{|C_b|}\sum_{\theta\in C_b}d_t(b,\theta),$$</p>
+<p>其中径向 bond 之 $C_b$ 只有一列，角向 bond 之 $C_b$ 有两列。再设</p>
+<p>$$\chi_b(t)=\mathbf 1[b\notin E_{\rm rem}]\prod_{v\in\partial b}\mathbf 1\!\left[r(v)\le H_t(\theta(v))\right],$$</p>
+<p>即 bond 不与余项胞相接，且其两个端点均尚未发射。须辨明一处语义：$\chi_b$ 末项所验者，是端点是否仍在场（尚未发射、仍属当前格点），而非端点是否已解冻；开与冻由下文之 Bernoulli 阈值独立决定。对固定之 quenched 随机数 $u_b\sim\mathrm{Uniform}[0,1)$，实际开边变量为</p>
+<p>$$X_b(t)=\chi_b(t)\,\mathbf 1\!\left[u_b<\sigma\!\left(\frac{a_0-o_{\rm loc}(b,t)}{w}\right)\right],$$</p>
+<p>而对 quenched disorder 取条件概率，则有</p>
+<p>$$p_{\rm open}(b,t)=\chi_b(t)\,\sigma\!\left(\frac{a_0-o_{\rm loc}(b,t)}{w}\right),\qquad\sigma(x)=\frac{1}{1+e^{-x}}.$$</p>
+<p>此式正对应冻结引擎之 <code>oA/oB/o</code>、固定 $u_b$ 与末端三重 mask。在端点仍在场时，</p>
+<p>$$\frac{\partial p_{\rm open}}{\partial o_{\rm loc}}=-\frac{\chi_b(t)}{w}\,\sigma(1-\sigma)\le 0.$$</p>
+<p>故埋深越大，开边概率越低；随着发射使 $H_t(\theta)$ 下降，$o_{\rm loc}$ 非增，固定 bond 之开边概率非减。换言之，quenched bond 在端点尚存期间只会由冻向开松动，不会因同一 overburden 机制重新关死；端点一旦发射则 $\chi_b=0$，该 bond 自动力学图中退出。此单调性为框架内严格者。production 主臂固定 $a_0=2,\,w=0.4$。</p>
+<h3>§3.2 稳定子子区熵</h3>
+<p>全局纯 stabilizer 态由 $n$ 个独立稳定子生成元表示 [9,10]，其二进制 tableau 为 $G\in\mathbb F_2^{n\times 2n}$，列序为 $(X_0,\ldots,X_{n-1}\mid Z_0,\ldots,Z_{n-1})$。对 qubit 子集 $A$，记 $G|_A$ 为只保留 $A$ 所对应之全部 $X$ 列与 $Z$ 列所得之矩阵。模型所用之子区熵为</p>
+<p>$$\boxed{\,S(A)=\operatorname{rank}_{\mathbb F_2}(G|_A)-|A|\,}$$</p>
+<p>以 bit 为单位，引擎以 bit-packed $\mathbb F_2$ 高斯消元计算该秩。对纯 stabilizer 态，此即 von Neumann 纠缠熵，故满足 $0\le S(A)\le\min\{|A|,n-|A|\}\le|A|$，以及对不交子区之次可加性 $S(A\cup B)\le S(A)+S(B)$。本文一切 mutual information 皆据此定义：$I(A:B)=S(A)+S(B)-S(A\cup B)$。此公式与其性质为框架内严格者，证见附录 A.1。</p>
+<h3>§3.3 退出时刻</h3>
+<p>记实际发射次序为 $(e_0,e_1,\ldots,e_{n_E-1})$，$n_E=M_0-1$，并定义连续辐射前缀 $R_{[0,b)}=\{e_0,\ldots,e_{b-1}\}$。第 $k$ 个 diary 之参考 qubit 记为 $\mathrm{Ref}_k$。参考 qubit 从不参加后续门，且始终有 $S(\mathrm{Ref}_k)=1$，其前缀互信息为</p>
+<p>$$I_k^{\rm pre}(b)=I(\mathrm{Ref}_k:R_{[0,b)})=S(R_{[0,b)})+1-S(R_{[0,b)}\cup\{\mathrm{Ref}_k\}).$$</p>
+<p>退出时刻定义为</p>
+<p>$$\boxed{\,t_{\mathrm{exit},k}=\min\{b\in\{1,\ldots,n_E\}:I_k^{\rm pre}(b)=2\}.\,}$$</p>
+<p>代码以条件 $I\ge2$ 二分搜索；单 qubit reference 之 mutual information 上限恰为 $2$ bit，而 stabilizer 熵为整数，故 $I\ge2$ 与 $I=2$ 完全等价。</p>
+<p>此阈值具严格意义。令 $C$ 为 $R_{[0,b)}$ 之全局补系统，则全局纯态满足 $I(\mathrm{Ref}_k:R_{[0,b)})+I(\mathrm{Ref}_k:C)=2S(\mathrm{Ref}_k)=2$，故 $I(\mathrm{Ref}_k:R_{[0,b)})=2$ 当且仅当 $I(\mathrm{Ref}_k:C)=0$，即参考 qubit 已与其余系统完全解耦，其全部纯化均由该辐射前缀承载。在 stabilizer 语言中，这等价于经辐射子系统内部之 Clifford 变换后，可于前缀内析出一个逻辑 qubit，与 $\mathrm{Ref}_k$ 构成 Bell 对。因此 $I=2$ 是 diary 之 Bell 纯化已完整进入辐射之充要阈，而非任意经验门槛。此判据严格，证见附录 A.2。</p>
+<h3>§3.4 自足窗与注册估计量</h3>
+<p>对任意连续辐射窗口 $R_{[a,b)}=\{e_a,\ldots,e_{b-1}\}$，定义 $I_k(a,b)=I(\mathrm{Ref}_k:R_{[a,b)})$。理想之全域自足窗长度可定义为</p>
+<p>$$\omega_k^\star=\min_{0\le a&lt;b\le n_E}\left\{b-a:I_k(a,b)=2\right\},$$</p>
+<p>其义为：若只交给解码者一段连续辐射记录，使第 $k$ 个 diary 得以完全纯化，所需之最短窗口长度。</p>
+<p>然而 production 引擎实际报告者，并非无约束之 $\omega_k^\star$，而是一个冻结协议下之注册估计量。当前实现只对深 diary（$k=0$）计算 $\widehat\omega_0$。先以 $t_e=t_{\mathrm{exit},0}$ 为中心，固定搜索带 $a\in\mathcal D=[\max(0,t_e-10W),\,\min(n_E-2,t_e+2W)]\cap\mathbb Z$。对每个起点 $a$，定义 $b_{\min}(a)=\min\{b\ge\max(a+2,t_e):I_0(a,b)=2\}$。引擎先在步长为 $4$ 之 coarse grid 上求 $b_{\min}(a)-a$，再于最优 coarse 起点之 $\pm4$ 邻域逐点精修，并在同长窗口中选择较小之 $a$。</p>
+<p>正文须分书两量：$\omega_0^\star$ 为理想全域量，$\widehat\omega_0$ 为冻结协议实测量。对固定 $a$，$I_0(a,b)$ 随 $b$ 非减，故二分所得 $b_{\min}(a)$ 精确。又因 $a_1&lt;a_2$ 时 $R_{[a_2,b)}\subset R_{[a_1,b)}$，数据处理不等式给出 $b_{\min}(a_1)\le b_{\min}(a_2)$。设 $\omega_{\mathcal D}^\star$ 为同一搜索带内、采 $b-a\ge2$ 约束之真正整数最小值，则步长 $4$ 保证</p>
+<p>$$\boxed{\,\omega_{\mathcal D}^\star\le\widehat\omega_0\le\omega_{\mathcal D}^\star+3\,}$$</p>
+<p>只要该 run 未被标作 protocol-invalid。证见附录 A.3。是故当前协议对注册搜索带给出至多 $3$ 个 emission step 之加性误差，而不自动证明 $\widehat\omega_0=\omega_0^\star$ 之全域严格等价。正文中所有自足窗数字皆书作注册自足窗 $\widehat\omega$，而非未经限定之全域最小窗。此加性界严格；$\widehat\omega=\omega^\star$ 之全域等价悬于门外。</p>
+<h3>§3.5 冻结天花板</h3>
+<p>第 $t$ 步后，把 lattice 与 reference qubits 分作四个不交子系统：$R_t$ 为已发射 qubits，$A_t$ 为尚未发射且已参加过 post-prep gate 之 qubits，$F_t$ 为尚未发射且从未参加 post-prep gate 之 qubits，$Q=\{\mathrm{Ref}_1,\ldots,\mathrm{Ref}_{N_{\rm ref}}\}$。发射只是把 qubit 改隶为 $R_t$，已发射 qubit 不再参加门，全局 tableau 始终保持纯态。</p>
+<p><strong>引理一（严格冻结天花板）。</strong> 对每个动力学时刻 $t$，</p>
+<p>$$\boxed{\,S(R_t)\le|A_t|+S(F_t)+N_{\rm ref}.\,}$$</p>
+<p>此外，令 $\rho^{(0)}$ 表示浅制备完成、正式蒸发动力学开始时之态，则</p>
+<p>$$\boxed{\,\rho_{F_t}(t)=\rho^{(0)}_{F_t},\qquad S_t(F_t)=S_0(F_t).\,}$$</p>
+<p>第二式表明，冻结账并未继续演化；随着视界内移，改变者是哪些 qubit 仍属于 $F_t$，而非保留在 $F_t$ 内部之账目被 post-prep gates 改写。引理一两式皆不依赖随机性，亦不依赖 Page 假设，为框架内之严格条件数学，证见附录 A.4 与 A.5。其结论强于熵不变：不止熵不变，整个 reduced density operator 皆不变。</p>
+<p><strong>引理二（有限深度切割界）。</strong> 设制备态之前只有若干固定 Bell pairs，其余 qubits 为 product state；令 $B(F)$ 为这些 seed Bell pairs 中恰有一端落在 $F$ 内之数量，$\partial_E F$ 为 preparation circuit 所用 lattice graph 中跨越 $F$ 与其补集之 bond 集。则</p>
+<p>$$\boxed{\,S_0(F)\le B(F)+2d_{\rm prep}\,|\partial_E F|.\,}$$</p>
+<p>在当前模型中 $B(F)\le N_{\rm ref}+1$，其中额外之 $1$ 来自余项胞及其 Bell 伙伴。证见附录 A.6。</p>
+<p>若在所考察之平台区间内，存在与 $W$ 无关之常数 $\alpha,\beta$，使 $|A_t|\le\alpha W$ 且 $|\partial_E F_t|\le\beta W$，则 $S(F_t)\le 2d_{\rm prep}\beta W+N_{\rm ref}+1$，以及</p>
+<p>$$\boxed{\,S(R_t)\le\bigl[\alpha+2d_{\rm prep}\beta\bigr]W+2N_{\rm ref}+1.\,}$$</p>
+<p>此即面积级冻结天花板。其中 $\beta$ 为冻结边界之 cut-density。若模型参数 $a_0,w$ 与 local gluing graph 已固定，可将其吸收入常数，简写为 $\kappa(d_{\rm prep})$；然若比较不同 $a_0,w$，则 $\kappa$ 一般不能说成只依赖 $d_{\rm prep}$。这亦解释了为何不同 $a_0$ 之系数会漂移：天花板所约束者是数量级，不予精确之无参数系数。</p>
+<p>须把界限说明白。$|A_t|,|\partial_E F_t|=O(W)$ 在 emergent local 臂平台区间之成立，是模型内之结构性条件，与 K1 之输出相容，而非从 local rule 直接证成之无条件定理；故由此而得之 $S_{\rm plat}=O(W)$ 为带条件之结构结论。在所检验之 $W\in\{24,32,40\}$ 三档尺寸中，production 得三档 $S_{\rm plat}/W$ 中位数之变异系数为 $0.0151$，与上述面积级条件相容；此非对任意 $W\to\infty$ 渐近律之证明。</p>
+<p>最后须把一条逻辑分际写明。冻结天花板直接约束者，是辐射熵与可用容量；它本身并不证明该信息在 emission order 中必定集中于 $O(W)$ 个连续位置。自足窗 $\widehat\omega=O(W)$ 之连续局域性，是另一回事，主由 §4.3 之 G1 数据于带内立成；皮肤容量铺满之机制，是其结构性动机而非独立之严格证明。天花板给出窗口律之面积级尺度，G1 给出窗口之连续局域性连同数据。脊给尺度，锋给局域性，二者分工于此。</p>
+<h3>§3.6 全开 control 之体积基准</h3>
+<p>control 臂令全部非余项 bond 开放，post-prep 之局域 Clifford 电路持续作用于全部尚未发射 qubits，故无保持低深度冻结账之约束。此时 $A_t$ 在中段为体积级，而冻结天花板只给 $S(R_t)=O(M_0)=O(W^2)$ 之宽界。</p>
+<p>由于余项胞始终不发射，总发射数为 $n_E=M_0-1$。对偶数 $M_0=W^2$，半程 radiation prefix 之 qubit 数严格为 $h=\lfloor n_E/2\rfloor=M_0/2-1$。故 $S(R_{[0,h)})\le h$ 是精确之维数上界。此 $-1$ 严格来自一只 qubit 永不发射之计数，与余项胞之静态记账相容；余项胞之 Bell 伙伴用以维持 $\varepsilon=1$ 之纠缠账本语义，不单独推出此 $-1$。</p>
+<p>须把 control 与 Page 之关系之分寸守住。Page 之原始结果处理 Haar-random pure state 之平均子系统熵；本文之 control 演化，是一随时间与开放网络变化之局域 Clifford 电路，不能未经论证即等同于均匀 Clifford 抽样。故本文之陈述为：control 之半程熵具严格维数上界 $M_0/2-1$（此为计数）；其近饱和及 $\operatorname{median}\,\widehat\omega_{\rm ctrl}/(M_0/2)=1.000$，与 Page-type typicality 及随机搅拌之 decoupling 尺度相容（此为本 control 之数值基准，非 Page 定理对本局域电路之逐样本推论）。终轮 control 三档之半程熵中位数为 $287$、$511$、$799$，恰对应 $M_0/2-1$。是故 control 在本文中之身份，乃一已知之 Page-type 体积基准；本 toy 之新增内容不在 control 本身，而在同一测量协议下 frozen 臂呈现面积级平台与面积级自足窗。</p>
+<h3>§3.7 预注册、数据纳入与 protocol-invalid 规则</h3>
+<p>本篇之判据与失败条件先于 production 落盘，冻结于预注册本体，以哈希锁定，跑后不改判。主判据为六：K0 之语义守恒、K1 之面积级平台坍缩、K2 之深度阶梯、K4 之 control 体积基准、G1 之自足窗带、G2 之皮肤容量单调。supporting diagnostics 为二：K3 之前沿锐化、K5 之双边带；二者不阻断主判据。各判据之身份、预注册阈值与终轮结果，汇于表 2。</p>
+<p>production 之主格为 $W\in\{24,32,40\}$ 乘 $\{$emergent($a_0{=}2$), control$\}$ 乘 $15$ seeds，凡 $90$ 行；容量臂为 $W24$ 乘 emergent 乘 $a_0\in\{1,3\}$ 乘 $10$ seeds，凡 $20$ 行；合 $110$ 行。数据纳入之规则如下。$\mathtt{left\_boundary}$ 与 $\mathtt{right\_search\_boundary}$ 两类 boundary-invalid 之 run，排除于窗口统计之外，并按比例计入 invalid 比例；其比例若达阈值（cell size $15$ 者为 $8$，$10$ 者为 $6$）则触发失败条件。$\mathtt{no\_window}$ 与 $\mathtt{other\_protocol\_error}$ 则不同：二者非普通 invalid，而为 substantive failure，不进入 invalid 比例统计，直接触发 Death-5。右端点抵 $n_E$ 但起点在带内者，晚窗为物理之窗，不判 invalid。终轮仅有两条 $\mathtt{left\_boundary}$（$W24$ 之一 seed、$W40$ 之一 seed），各低于其 cell 之阈值，不触失败条件，于窗口统计中排除；无 $\mathtt{no\_window}$。</p>
+<p>可复验性之架构如下。引擎、模拟器、判读器、驱动与预注册本体各以 SHA-256 锁定，连同 spec、bond 枚举与冻结环境之哈希。判读器为零信任之设计：任何人持同一 judge 代码与同一 manifest，即可复现同一判读结果。终轮经双实现之 replay concordance，连同独立实现以自有逻辑从原始 manifest 重判，复现同一结果。完整之逐轮加固史置于补充材料，不入主文。</p>
+<hr>
+<h2>§4 结果</h2>
+<p>本节之结果循脊锋而陈。脊为面积级平台，是全篇最硬之归一化坍缩；其下先立 control 之体积基准，使对照之靶先定；继而亮自足窗之 frozen 对 control 对照，是为锋；再补深度阶梯之保留与擦除，连同皮肤容量之单调。脊与锋共一量而两度显影：同一中段熵 $S_{\rm mid}$，脊处量其高，锋处量其宽。</p>
+<h3>§4.1 脊：面积级平台 K1</h3>
+<p>frozen 臂之演化于中段浮现一极平稳之平台，其高即 $S_{\rm plat}$（逐步熵曲线见图 2，平台坍缩见图 3）。在所检验之 $W\in\{24,32,40\}$ 三档尺寸中，$S_{\rm plat}/W$ 呈稳定坍缩。以三档 $S_{\rm plat}/W$ 中位数（$4.34$、$4.48$、$4.34$）之变异系数计，为 $0.0151$，远低于预注册之 $0.2$ 阈值，与面积级 $O(W)$ 标度相容。须把口气守住：此为三档尺寸内之坍缩与相容，非对任意 $W\to\infty$ 之渐近律证明；其理论支柱为 §3.5 之冻结天花板，所约束者为辐射熵之面积级尺度。此面积级标度为带条件之结构结论，所带之条件即 emergent local 臂平台区间之 $|A_t|,|\partial_E F_t|=O(W)$。</p>
+<p>与之对照者，为 control 臂之半程熵。control 三档之 cell median 为 $287$、$511$、$799$，恰落于 $M_0/2-1$。此 $-1$ 之偏移，与单一禁发余项胞 $\varepsilon\equiv1$ 之静态记账相容；须守分寸，是相容，而非由余项胞确定导致。其严格之来处见 §3.6：总发射数 $n_E=M_0-1$，半程前缀之 qubit 数严格为 $\lfloor n_E/2\rfloor=M_0/2-1$，此为精确之维数计数。frozen 之面积级与 control 之体积级，不借任何高维全息对偶之假设，径于此 $1+1$ 维离散 stabilizer 网络上分判。</p>
+<h3>§4.2 control 的体积基准 K4</h3>
+<p>亮自足窗之对照前，须先立 control 之体积基准，使锋有靶。control 之自足窗满足 $\operatorname{median}\,\widehat\omega_{\rm ctrl}/(M_0/2)=1.000$，三档皆然。须把此窗之身份说明白。control 之半程熵具严格维数上界 $M_0/2-1$，此为计数；其近饱和与 $\widehat\omega_{\rm ctrl}/(M_0/2)$ 之趋一，与 Page-type typicality 及随机搅拌之 decoupling 尺度相容，是本 control 之数值基准，而非 Page 定理对本有限深度局域电路之逐样本推论。本 toy 之新增内容不在 control 本身，而在同一测量协议下 frozen 臂之所呈。先立此体积基准，§4.3 之 frozen 对照方有所对。</p>
+<h3>§4.3 锋：统一自足窗对照 G1</h3>
+<p>此为模型之锋刃，亦本篇辨识力最强之 frozen 对 control 对照。须先承一句脊锋之梁：§4.1 那条平台，不只是面积账本之高度，它就是本节自足窗之标尺。同一个 $S_{\rm mid}$，脊处量其高，锋处量其宽；frozen 臂之自足窗按此面积级平台缩放，而 control 臂之窗按 $M_0/2$ 缩放。</p>
+<p>为使深 diary 纯化所需收集之注册自足窗 $\widehat\omega$，在 frozen 臂下实现清晰之标度坍缩（见图 4）。三档尺寸下之中位数比值 $\widehat\omega/S_{\rm plat}$ 为 $1.229$、$1.146$、$1.311$，皆落于先导之结构带 $[0.9,1.5]$ 之中，跨 $W$ 极差仅 $0.165$，低于预注册之 $0.2$。frozen 自足窗按面积缩放，约为 $1.2\cdot S_{\rm plat}$；此系数为框架级之涨落量，而非精确常数，其涨落统计见 §5.2。而 control 之窗按 $M_0/2$ 缩放，即 §4.2 之 Page-type 体积基准。是故面积窗对体积窗，于同一协议下分判。</p>
+<p>此处须把一条分际写明，亦本节最要害之克制。$\widehat\omega=O(W)$ 之面积级标度，非由 §3.5 之冻结天花板径直推得。天花板所约束者，是辐射熵之面积级尺度与可用容量；它本身并不证明该信息在 emission order 中必定集中于 $O(W)$ 个连续位置。自足窗之连续局域性，主由本格数据于带内立成；皮肤容量铺满之机制论证，为其结构性动机而非独立之严格证明。天花板给窗口律之面积级尺度，G1 给窗口之连续局域性连同数据；脊给尺度，锋给局域性，二者分工于此。故本节 G1 之面积级结论，为带条件之结构结论，由数据检验立成，非由引理无条件推出。</p>
+<p>尚有一事须于此点明。本节 G1 之带，专评于 production 之 $a_0=2$ 格。$a_0\in\{1,3\}$ 之两格，仅供下文 G2 之单调性，不受 G1 带之约束。其故在系数 $c=\widehat\omega/S_{\rm plat}$ 随 $a_0$ 而漂。在容量臂中，$a_0=1$ 之 ratio 中位数约为 $1.257$，个别 seed 可升至约 $1.607$；这显示系数对 $a_0$ 有依赖，故不得将 $a_0=2$ 之带外推为三臂共同之规律。此正合 §3.5 之结论：天花板约束数量级，不予精确之无参数系数；$a_0$ 不同则界面常数不同，系数随之漂移。</p>
+<h3>§4.4 K2 深度阶梯与 control 深度标签擦除</h3>
+<p>frozen 臂保留径向深度之标签。深、中、浅三 diary 之退出时刻序，在 frozen 臂下呈严格阶梯，三档各 $15$ 种子皆深者后出、浅者先出，凡 $15/15$（见图 5 左）。而 control 臂之同一序之 range 仅 $0.000$ 至 $0.001$，深浅之别其可辨识性被擦除。须守分寸：control 为全局幺正演化，并不擦除信息，所擦除者为深度标签之可辨识性。frozen 之保留与 control 之擦除，于此分判：冻结账本留住了内部记录之径向深度，而 scrambler 把其标签抹平。此结果之执行语义严格，所陈止于 toy 内之退出时刻序，不外推黑洞物理。</p>
+<h3>§4.5 G2 皮肤容量单调</h3>
+<p>皮肤容量 $a_0$ 增，则自足窗之中位数随之严格递增。三格 $a_0\in\{1,2,3\}$ 之 median $\widehat\omega$ 为 $98.5$、$130$、$151$，严格单调。本节止于此一陈述，即中位数随 $a_0$ 严格递增；不扩写为逐 seed 之单调，不扩写为分布之分离，不扩写为近乎不重叠。此单调为带条件之结构结论，由三格 median 立成。</p>
+<h3>§4.6 与 Info-4 的限域接口</h3>
+<p>本 toy 所得 frozen 之 $O(W)$ 对 control 之 $O(W^2)$ 标度分歧，与 Info-4 所列三拓扑闭合机制候选在结构层面相容，为其提供一个可计算邻接例。须把此对接之分寸守到最克制。所谓邻接例，谓本 toy 显示局域冻结网络与全开 scrambler 可以产生清楚之面积级对体积级信息流分化；它不在 phase transition、percolation、SOC 三种候选机制之间作选择，亦不构成其中任何一项之证据。相容一词可保留，旁证一词不取。</p>
+<p>本节明示未做者如下。本次 production 未检验 phase transition 之临界指数，未检验 gradient percolation 之 $4/7$，未检验 SOC，未检验 replica 或 island saddle，未生成真实 Page curve 之动力学。本 toy 之于 Info-4，是相容而非推进，不取代 replica wormhole 之计算，不解信息佯谬。本篇从一组不同之本体来源出发，呈一条可计算之思路供同行思考；两框架只在面积级对体积级之标度结构上相容，不逾此而互为证明。</p>
+<hr>
+<h2>§5 负结果、有限尺寸与模型依赖</h2>
+<p>本节集中陈述本篇之负结果与真正之科学局限，不以正结果之光遮其负者。预注册之失败条件既先落盘，所得之负结果即如实报，不事后改判。</p>
+<h3>§5.1 K3 前沿锐化之部分支持</h3>
+<p>K3 所测者，是深 diary 退出时刻之 seed 间离散，连同其释放窗之 rise-width，二者是否随尺寸而锐化。须先辨明 K3 所测之对象，以免与 K2 相混：K3 测者为深 diary 单层之 exit-spread 与 rise-width 之有限尺寸趋势，非深中浅三 diary 之序数锐化；后者为 K2 所测，且 K2 三档各 $15/15$ 皆过。</p>
+<p>K3 之结果为部分支持。深 diary 退出时刻之 seed 间离散，随尺寸而锐化，其标准差为 $0.0525$、$0.0289$、$0.0219$，单调递减。然其释放窗之 rise-width，未呈严格单调之有限尺寸序列，其值为 $0.0730$、$0.0381$、$0.0563$，于 $W40$ 出现逆序回升。故前沿锐化只获部分支持：离散变窄之趋势成立，而 rise-width 之单调不成立（见图 5 右）。K3 为 supporting diagnostic，非主判据之必要条件；其未通过如实报，不翻主判据之结论。此一负结果留待后续以更大尺寸或更细之前沿刻画检视。</p>
+<h3>§5.2 系数 c 之随机涨落</h3>
+<p>自足窗对平台之比值 $c=\widehat\omega/S_{\rm plat}$，是一涨落之结构量，非精确常数。须把此涨落透明陈述。G1 之判据看 cell 之中位数，非看单一 seed。三档之 $c$ 分布如下：$W24$ 之范围为 $[0.992,1.524]$，四分位距为 $[1.153,1.400]$；$W32$ 之范围为 $[0.965,1.457]$，四分位距为 $[1.072,1.284]$；$W40$ 之范围为 $[1.055,1.605]$，四分位距为 $[1.248,1.427]$。可见单 seed 之离散显著，而三档之中位数 $1.229$、$1.146$、$1.311$ 皆稳落带内。以单一 seed 为例，s330 之 $c$ 在 $W40$ 为 $1.605$，在 $W24$ 为 $0.992$，同一 seed 跨尺寸而两头摆；此非判据之反例，而正是 $c$ 为涨落量之显证。故 $c$ 标为框架级之涨落量，而非精确常数。此与 §3.5 之结论一致：冻结天花板约束数量级，不予精确之无参数系数。</p>
+<h3>§5.3 集中之科学局限</h3>
+<p>本篇之科学局限集中如下，凡五。其一，所检验之尺寸只三档 $W\in\{24,32,40\}$，不足以定渐近指数；本篇所主张者止于三档内之坍缩与相容，非 $W\to\infty$ 之渐近律。其二，K3 之 rise-width 非单调，前沿锐化只获部分支持。其三，系数 $c$ 有明显之随机涨落，非精确常数。其四，模型依赖：本 toy 之结论系于柱面之拓扑、Clifford 之演化、浅 prep 之制备、每步一胞之发射等具体选择；易其一，结论未必照旧。其五，本 toy 未接入真实之曲率、能量与 Hawking spectrum，其与黑洞物理之相通止于信息流拓扑之映射，不及动力学之实现。protocol-invalid 之报告已置 §3.7 之数据纳入规则，为判读协议之报告，非科学之局限，故不列于本节。</p>
+<hr>
+<h2>§6 讨论与科学地位</h2>
+<h3>§6.1 type-B 可计算结构分歧</h3>
+<p>本篇所得，是一 type-B 之可计算结构分歧。其内容如下：在同一测量协议下，frozen ledger 臂呈 $S_{\rm plat},\widehat\omega=O(W)$ 之面积级，control scrambler 臂呈 $S_{\rm half},\widehat\omega=O(W^2)$ 之体积级基准；辅以 frozen 之深度阶梯与 control 之深度标签擦除。所谓 type-B，谓此乃结构之相容性，可于物理处失效；本 toy 之所立，是 stabilizer 框架内之结构分歧，非黑洞本体之经验证明。其严格之部分（维数计数、冻结天花板第一式、$I=2$ 之 Bell 判据等）为框架内之定理，其面积级标度之结论为带条件之结构结论，其向真实黑洞之外推悬于门外。</p>
+<h3>§6.2 三句界桩之重申与排除项</h3>
+<p>三句界桩于此第三度重申，为本篇之硬边界。其一，本篇不解信息佯谬。其二，本篇不主张取代既有路径，亦不裁决黑洞信息问题之是非。其三，本篇不给 LISA、CE、ET 之直接经验预言。除此三句，尚有数事须明示排除：本篇不给真实霍金辐射之可操作解码，不生成真实之 Page curve 动力学。凡本篇所未计算者，皆不在本篇之主张内。</p>
+<h3>§6.3 firewall 之认识论与本篇姿态</h3>
+<p>本篇守 firewall 之认识论。SAE 之 toy 不推导 Page 曲线，Page 曲线亦不证明 SAE；两者只在面积级对体积级之标度结构上相容。此相容是一可计算之邻接例，非三机制候选间之裁决，亦非佯谬之推进。本篇之于既有黑洞理论，是接续 QM P9 §7 所留之口，给出第一个预注册、可复验之 frozen 对 scrambler 计算实例。本篇承认 island 与 replica wormhole 路径在黑洞信息问题上之地位，而从一组不同之本体来源出发，呈一条不同之思路。P9 给边界 gluing 之本体读法，本篇给第一个预注册、可复验之 frozen 对 scrambler 计算实例；本篇不与既有路径争胜，惟邀同行思考此一不同之进路。</p>
+<hr>
+<h2>§7 余项与展望</h2>
+<h3>§7.1 余项</h3>
+<p>本篇留两项余项，待后续检视。其一，K3 之前沿锐化，其 rise-width 之有限尺寸非单调，留待更大尺寸或更细刻画检视。其二，G1 之 $\widehat\omega/S_{\rm plat}$ 涨落统计，其 seed 间分散之结构尚待更系统之统计刻画。</p>
+<h3>§7.2 黑洞系列之后续方向</h3>
+<p>本篇为黑洞系列之开篇，后续方向于此略留其口。其一，向 Kerr 之推广，继承 Relativity P6 之螺旋闭合，把本篇之 Schwarzschild toy 推及转动黑洞。其二，ringdown 内部印记之可计算 toy，继承 Info-6 之引力波动力学。其三，更大 $W$ 之标度外推，以检视三档内之相容是否延及更大尺寸。本系列尚有一组关乎黑洞质量阈与蒸发命运之本体图景，因其未进入本篇 toy 之算法，列为系列后续之问题，不入本篇主文之主张。</p>
+<h3>§7.3 remainder 在 toy 中之操作化</h3>
+<p>本篇之余项胞 $\varepsilon\equiv1$，是 construct-and-remainder 之概念在 toy 中之一个操作化。其在 stabilizer 演化中始终不发射、不被门触碰，以维持 $\varepsilon=1$ 之纠缠账本语义。须辨明一处因果：control 半程熵之 $-1$ 偏移，来自一只 qubit 永不发射之维数计数（$n_E=M_0-1$ 故 $\lfloor n_E/2\rfloor=M_0/2-1$），而非由余项胞之 Bell 配对单独推出；Bell 配对维持余项之纠缠语义，维数计数给出 $-1$，二者不可混。此操作化把余项不可湮灭之本体（P9）落为一可计算之具体对象。此操作化之方法论意义，俟其在本系列之后续工作中充分检验，方议其一般表述；本篇止于陈此操作化之事实。</p>
+<hr>
+<h2>§8 结论</h2>
+<p>本篇构造一 $W\times W$ 柱面 stabilizer toy model，于同一测量协议下，得 frozen ledger 臂之 $O(W)$ 面积级平台与自足窗，对 control scrambler 臂之 $O(W^2)$ 体积级基准之 type-B 结构分歧，辅以 frozen 之深度阶梯与 control 之深度标签擦除。六项预注册主判据全部通过，一项 supporting diagnostic（K3 前沿锐化）未通过，并按预注册保留为负结果。本篇立一冻结天花板引理为面积级尺度之理论支柱，其第一式严格，其面积级标度为带条件之结构结论，由三档尺寸之数据检验立成。本篇接续 QM P9 §7 之留口，从一组不同于几何主导路径之本体来源出发，为 Info-4 所列拓扑闭合机制候选提供一可计算邻接例，相容而非推进。本篇不解信息佯谬，不主张取代既有路径，不给直接经验预言；惟呈一条可计算之思路，供同行思考。后续将向 Kerr、ringdown 与更大尺度推广。</p>
+<hr>
+<h2>附录 A 冻结天花板及相关量之证明</h2>
+<h3>A.1 稳定子熵公式</h3>
+<p>设纯 stabilizer 态之稳定子空间为 $\mathcal S\subset\mathbb F_2^{2n}$，$\dim\mathcal S=n$。令 $\pi_A:\mathcal S\to\mathbb F_2^{2|A|}$ 为向 $A$ 之 $X/Z$ 列投影，则 $\operatorname{rank}\pi_A=\operatorname{rank}_{\mathbb F_2}(G|_A)$。$\ker\pi_A$ 正是完全支撑于 $A^c$ 之稳定子子群，故 $\dim\mathcal S_{A^c}=n-\operatorname{rank}(G|_A)$。稳定子态对子区 $A^c$ 之熵为 $S(A^c)=|A^c|-\dim\mathcal S_{A^c}$，代入得 $S(A^c)=(n-|A|)-[n-\operatorname{rank}(G|_A)]=\operatorname{rank}(G|_A)-|A|$。全局态纯，故 $S(A)=S(A^c)$，即得所用公式。其非负性、上界与次可加性随 von Neumann 熵之一般性质而来。$\blacksquare$</p>
+<h3>A.2 $I=2$ 的 Bell 转移判据</h3>
+<p>令 $A=\mathrm{Ref}_k$，$B=R_{[0,b)}$，$C=(AB)^c$。全局态纯时 $I(A:B)+I(A:C)=2S(A)$。本模型中 $S(A)=1$，故 $I(A:B)=2\iff I(A:C)=0$。而 quantum mutual information 为零当且仅当 $\rho_{AC}=\rho_A\otimes\rho_C$，所以 $A$ 与补系统完全解耦，所有纯化均位于 $B$。又因 $A$ 为 maximally mixed qubit，存在 $B$ 内一个二维逻辑子系统 $B_1$，使 $|\Psi\rangle_{ABC}\simeq|\Phi^+\rangle_{AB_1}\otimes|\chi\rangle_{B_2C}$。对 stabilizer 态，该分解可由 $B$ 内部之 Clifford 变换实现。因此 $I=2$ 正是完全回收而非部分相关之阈值。$\blacksquare$</p>
+<h3>A.3 自足窗搜索的数学性质</h3>
+<p>对固定 $a$，定义 $b_{\min}(a)=\min\{b\ge\max(a+2,t_e):I_0(a,b)=2\}$。由 $R_{[a,b)}\subset R_{[a,b+1)}$，数据处理不等式给出 $I_0(a,b)$ 对 $b$ 非减，故二分搜索精确。若 $a_1&lt;a_2$，则 $R_{[a_2,b)}\subset R_{[a_1,b)}$，所以任何使 $a_2$ 成功之右端点 $b$，亦使 $a_1$ 成功，因而 $b_{\min}(a_1)\le b_{\min}(a_2)$。这证明反向 coarse sweep 中把上一点之 $b_{\min}$ 当作下一点之上界不会遗漏解。令 $f(a)=b_{\min}(a)-a$，并设 $a^\star$ 为搜索带 $\mathcal D$ 内之整数全局最小点。取不大于 $a^\star$ 之最近 coarse grid 点 $c$，则 $0\le a^\star-c\le3$。由 $b_{\min}(c)\le b_{\min}(a^\star)$，$f(c)=b_{\min}(c)-c\le b_{\min}(a^\star)-c=f(a^\star)+(a^\star-c)\le f(a^\star)+3$。算法所选最佳 coarse 点不劣于 $c$，精修又只会进一步降低 $f$，故 $\omega_{\mathcal D}^\star\le\widehat\omega_0\le\omega_{\mathcal D}^\star+3$。此证明者为注册搜索带内之加性近似，非无约束 $\omega^\star$ 之全域等价。$\blacksquare$</p>
+<h3>A.4 严格冻结天花板</h3>
+<p>全局系统在第 $t$ 步分解为 $R_t\sqcup A_t\sqcup F_t\sqcup Q$。所有演化门均为 Clifford unitary，发射仅改变 qubit 之账本归属，故全局态保持纯，于是 $S(R_t)=S(A_tF_tQ)$。两次应用次可加性：$S(A_tF_tQ)\le S(A_t)+S(F_tQ)\le S(A_t)+S(F_t)+S(Q)$。因 $A_t$ 含 $|A_t|$ 个 qubit，$S(A_t)\le|A_t|$；又因 $Q$ 含 $N_{\rm ref}$ 个 qubit，$S(Q)\le N_{\rm ref}$。故 $S(R_t)\le|A_t|+S(F_t)+N_{\rm ref}$。这条不等式不依赖随机性，亦不依赖 Page 假设，是框架内之严格条件数学。$\blacksquare$</p>
+<h3>A.5 冻结不变性</h3>
+<p>固定时刻 $t$，按定义，$F_t$ 中任何 qubit 自浅制备完成之后均未参与任何 gate，亦未发射。因此全部 post-prep unitary 可写为 $U_t=I_{F_t}\otimes V_{F_t^c}$。若浅制备后之态为 $\rho^{(0)}$，则 $\rho(t)=U_t\rho^{(0)}U_t^\dagger$。对 $F_t^c$ 求偏迹：$\rho_{F_t}(t)=\operatorname{Tr}_{F_t^c}[(I_{F_t}\otimes V)\rho^{(0)}(I_{F_t}\otimes V^\dagger)]=\rho_{F_t}^{(0)}$。所以不仅熵不变，整个 reduced density operator 都不变。$\blacksquare$</p>
+<h3>A.6 有限制备深度的 cut bound</h3>
+<p>浅制备之前，系统是 product qubits 与有限个 Bell pairs 之张量积。故任意 lattice 子区 $F$ 之初始熵等于跨越该切割之 seed Bell pair 数量：$S_{\rm seed}(F)=B(F)$。考虑一只跨越 $F\mid F^c$ 之二 qubit gate。令其在 $F$ 一侧作用于 qubit $x$，并记 $F=F'\cup\{x\}$。该 gate 不改变 $\rho_{F'}$。在 gate 前后，Araki–Lieb 不等式 [11] 均给出 $|S(F)-S(F')|\le1$。故单只跨界二 qubit gate 对 $S(F)$ 之改变量至多为 $2$ bit。完全位于 $F$ 内或 $F^c$ 内之 gate 不改变 cut entropy。每个 preparation round 对每条非余项 bond 至多施一次 gate，所以跨界 gate 总数不超过 $d_{\rm prep}\,|\partial_E F|$。于是 $S_0(F)\le B(F)+2d_{\rm prep}|\partial_E F|$。对当前 seed state，$B(F)\le N_{\rm ref}+1$。$\blacksquare$</p>
+<h3>A.7 thaw 时偏迹增熵为何不破面积阶</h3>
+<p>随动力学进行，尚未触及之冻结集单调收缩：$F_{t+1}\subseteq F_t$。记被 thaw 或发射出去之部分为 $D_t=F_t\setminus F_{t+1}$，则 $\rho^{(0)}_{F_{t+1}}=\operatorname{Tr}_{D_t}\rho^{(0)}_{F_t}$。偏迹确可能使熵增加，故一般不能声称 $S(F_{t+1})\le S(F_t)$。此处亦不需要该单调性。有限深度 cut bound 对新区域 $F_{t+1}$ 独立成立：$S(F_{t+1})\le B(F_{t+1})+2d_{\rm prep}|\partial_E F_{t+1}|$。若所有平台时刻之新边界均满足 $|\partial_E F_t|\le\beta W$，则无论某次 partial trace 是否增熵，$S(F_t)\le N_{\rm ref}+1+2d_{\rm prep}\beta W=O(W)$。所以 thaw 不破面积阶之理由，不是偏迹不会增熵，而是每一个 thaw 后之新 frozen region 都重新受同一有限深度 min-cut bound 约束。这正是局域 gluing 只给 min-cut 上界之 stabilizer 可计算实例。其严格部分是 cut bound；emergent local 臂之界面复杂度在所考察 regime 内保持 $\beta=O(1)$，则是模型之结构条件，由 local rule 与数值坍缩共同支持，而非无条件之 Hilbert-space 定理。$\blacksquare$</p>
+<h3>A.8 control 侧的体积基准</h3>
+<p>control 中全部非余项 bond 开放，post-prep 电路深度随蒸发时间增长，故有限 $d_{\rm prep}$ 对冻结内部之约束不再控制全局纠缠。半程 prefix 之 Hilbert-space 维数给出严格上限 $S_{\rm half}\le h=M_0/2-1$。Page-type typicality 说明 typical scrambler 应在 $O(1)$ 修正内饱和该上限。须重申：本文之 control 为随时间变化之局域 Clifford 电路，非均匀 Clifford 抽样；故近饱和为 Page-type typicality 之相容现象与本 control 之数值基准，非 Page 定理对本电路之逐样本推论。本次 control 数据之 cell median 正好为 $287$、$511$、$799=M_0/2-1$，是验证基准运作正常，不是本文新发现。$\blacksquare$</p>
+<hr>
+<h2>表 2 预注册判据与终轮判读</h2>
+<table>
+<thead><tr>
+<th>判据</th>
+<th>身份</th>
+<th>预注册阈值</th>
+<th>终轮结果</th>
+<th>判</th>
+</tr></thead><tbody>
+<tr><td>K0</td><td>主判据</td><td>余项语义守恒（全部 runs）</td><td>$110/110$ clean</td><td>PASS</td></tr>
+<tr><td>K1</td><td>主判据</td><td>三档 $S_{\rm plat}/W$ median 之 CV $<0.2$ 且 control half $\ge0.9\,M_0/2$</td><td>CV $=0.0151$</td><td>PASS</td></tr>
+<tr><td>K2</td><td>主判据</td><td>各档深度阶梯单调 $\ge95\%$</td><td>各档 $15/15$</td><td>PASS</td></tr>
+<tr><td>K3</td><td>supporting</td><td>exit-spread 与 rise-width 皆随 $W$ 不增</td><td>rise-width 非单调</td><td>FAIL</td></tr>
+<tr><td>K4</td><td>主判据</td><td>$\widehat\omega_{\rm ctrl}/(M_0/2)$ median $\in[0.95,1.15]$</td><td>$1.000$（三档）</td><td>PASS</td></tr>
+<tr><td>K5</td><td>supporting</td><td>双边带</td><td>全档入带</td><td>PASS</td></tr>
+<tr><td>G1</td><td>主判据</td><td>$\widehat\omega/S_{\rm plat}$ median $\in[0.9,1.5]$ 且跨 $W$ 极差 $\le0.2$</td><td>极差 $0.165$</td><td>PASS</td></tr>
+<tr><td>G2</td><td>主判据</td><td>三 median 随 $a_0$ 严增</td><td>$98.5<130<151$</td><td>PASS</td></tr>
+</tbody></table>
+<p>注：G1 之 band $[0.9,1.5]$ 与 RANGE_MAX $0.2$ 为预注册之 hardcoded fallback，仅适用于 $a_0=2$ 臂。protocol-invalid 之 run 排除于判读之外，规则见 §3.7。</p>
+<hr>
+<h2>承诺分级</h2>
+<p>本篇之陈述按承诺之强弱分四档标注。</p>
+<p><strong>T1-math（stabilizer 框架内严格之数学）</strong>：$p_{\rm open}$ 之定义与单调性；$S(A)=\operatorname{rank}_{\mathbb F_2}(G|_A)-|A|$ 及其性质；$I=2$ 之完全 Bell 纯化判据；$t_{\rm exit}$ 与 $b_{\min}$ 二分之正确性；注册搜索带内 $\widehat\omega$ 之加性 $+3$ 界；冻结天花板第一式 $S(R)\le|A|+S(F)+N_{\rm ref}$；冻结不变性 $\rho_{F_t}(t)=\rho^{(0)}_{F_t}$；有限深度 cut bound $S_0(F)\le B(F)+2d_{\rm prep}|\partial_E F|$；control 半前缀之维数计数 $M_0/2-1$。</p>
+<p><strong>T1-data（终轮执行之事实）</strong>：K0 之 $110/110$ 语义守恒；K1 之三档 median CV $=0.0151$；K2 之三档各 $15/15$ 深度阶梯；K4 之三档 median $1.000$；G1 之三档 median $1.229/1.146/1.311$、极差 $0.165$；G2 之 $98.5<130<151$；K3 之 sd 单调而 rise-width 非单调。此为终轮数据之事实，非数学定理。</p>
+<p><strong>T2-structure（模型结构重读或带条件之结构结论）</strong>：emergent local 臂平台区间之 $|A_t|,|\partial_E F_t|=O(W)$；因而 $S_{\rm plat}=O(W)$ 之面积级标度；自足窗由同一面积级皮肤容量控制；frozen 面积级与 control 体积级之分化；$c=\widehat\omega/S_{\rm plat}$ 为涨落之结构量而非精确常数。</p>
+<p><strong>T3-extrapolation（仍悬门外）</strong>：$W\to\infty$ 之普适渐近面积律及其精确指数；不依赖 $a_0,w$ 之 universal $\kappa$；$\widehat\omega=\omega^\star$ 之全域严格等价；精确之 $c_{\rm th}$；从本 stabilizer toy 推及真实黑洞、Hawking spectrum、island 或 GW waveform 之动力学字典。</p>
+<hr>
+<h2>数据与代码可用性</h2>
+<p>production 之 manifest（$110$ 行）与判读 verdict 之 SHA-256，连同引擎、模拟器、判读器、驱动、预注册本体、spec 与 bond 枚举之 SHA-256，及冻结环境之标识，随论文存档。判读器为零信任设计：任何人持同一 judge 代码与同一 manifest，即可复现同一判读结果。终轮经双实现 replay concordance 与独立实现自有逻辑之重判复现。完整之逐轮加固史置于补充材料。</p>
+<p>五链与相关哈希之 SHA-256 如下。</p>
+<p>manifest：<code>7bcf0b41f13b6966b1f38d0fec2f98822ef53ec4c738eb75ab98158e033b62e7</code> verdict：<code>2588b8226ac82714c54b86849934719a884566dffdd202b972aa0ce4ec0bd57e</code> engine：<code>0936d1d8819a3beae109a812c9de61a63a0d4ac28296843f04f8caa18382ba1a</code> sim：<code>3ffa70c973021299996891e0720c84a92a83767777a40410004a1898a02eaf9e</code> judge：<code>c31634dbaf9f15a8e962e0df92dd0362f39499121c11c2c3631d8841ebae5557</code> driver：<code>7b2de1b73e6f268c4aa49bd5b6989061537bcc2127d6d596e4bf18441dd8c02f</code> prereg：<code>1fd7e12c4f79e66256cd0708aaa4aa74ee400744cd111cce5c8661adc4235b97</code> spec：<code>d71c3a33c3a126b15680162acc5dc0f65b483017ce5fd48683532228312dc0d4</code></p>
+<p>冻结环境为 Python 3.12.3 / NumPy 2.4.4 / x86_64（scipy-openblas 0.3.31.188.0）。</p>
+<hr>
+<h2>图注（图 1–5 为单独文件，随论文上传）</h2>
+<p><strong>图 1（fig1_schematic）</strong>　模型结构示意：$W\times W$ 柱面，frozen 内部 $F_t$（从未参加 post-prep gate，保留径向深度标签）、active skin $A_t$（closure-addressable layer）、已发射辐射序 $R$（子系统归属重分类）、深中浅三 diary 与余项胞 $\varepsilon\equiv1$；右侧箭头示发射方向，左右边缘为柱面周期边界。各 diary 之角向位置、active skin 之厚度及余项胞在周期圆周上之位置，仅为示意，不按 production 坐标绘制。</p>
+<p><strong>图 2（fig2_entropy_curves）</strong>　逐步辐射熵 $S(R_{[0,t)})$ 对发射分数 $t/n_E$，真数据（seed 320），$W=24$ 与 $W=32$ 两档。control 臂（红）呈对称 Page 曲线，半程峰抵体积线 $M_0/2-1$（虚线）后回落；frozen 臂（蓝）升至中段后转面积级平台（$W24\approx101$、$W32\approx142$），平台高度随 $W$ 增而升，示 $O(W)$ 标度。两臂末段（$t/n_E\to1$）皆回落至由余项胞与三个 Ref qubits 所固定之 $4$-bit 终点；本模型最终发射 $M_0-1$ 个 lattice qubits，余项胞与三 Ref qubits 留于补系统，其 reduced state 自初始 Bell 配对后不受 lattice 侧演化改变，故 $S(R_{[0,n_E)})=4$ bit 而非严格零。相对于面积级或体积级主尺度，此 $4$-bit 终点在图中近似贴于零线。此为有限系统辐射前缀趋近全部可发射 lattice qubits 时之边界效应；frozen 之关键在中段平台，而非末段回落。</p>
+<p><strong>图 3（fig3_collapse）</strong>　左：frozen 之 $S_{\rm plat}/W$ 三档（菱形为 median，散点为 per-seed），三档 median 之变异系数 $0.0151$，示面积级坍缩。右：control 之 $S_{\rm half}/(M_0/2)$ 三档贴近 $1$（即 $M_0/2-1$ 体积线）。</p>
+<p><strong>图 4（fig4_selfwindow）</strong>　frozen 注册自足窗比值 $\widehat\omega/S_{\rm plat}$ 三档（蓝菱形为 median：$1.229$、$1.146$、$1.311$，散点为 per-seed），皆落于预注册带 $[0.9,1.5]$（浅蓝）；个别 single seed 穿上缘，示 $c$ 为涨落量、判据看 cell median 非单 seed。control 之 $\widehat\omega_{\rm ctrl}/(M_0/2)$（红方块）三档为 $1.000$。</p>
+<p><strong>图 5（fig5_ladder_k3）</strong>　左：frozen 之深中浅三 diary 归一化退出时刻 $\tau_{\rm exit}$ 三档，深者最晚、浅者最早，各档 $15/15$ 阶梯。右：K3（supporting）双轴，深 diary exit-spread 之 sd（蓝，$0.0525/0.0289/0.0219$ 单调递减）与归一化 rise-width（红，$0.0730/0.0381/0.0563$，$W40$ 逆序回升）；前沿锐化只获部分支持。</p>
+<p>表 1（操作对象与 SAE 本体字典）见 §2.B，表 2（全部预注册判据、阈值、终轮值与判读）见正文，二表已含于本文。</p>
+<hr>
+<h2>参考文献</h2>
+<p>[1] S. W. Hawking, Particle creation by black holes, Commun. Math. Phys. <strong>43</strong>, 199 (1975).</p>
+<p>[2] D. N. Page, Average entropy of a subsystem, Phys. Rev. Lett. <strong>71</strong>, 1291 (1993), arXiv:gr-qc/9305007.</p>
+<p>[3] D. N. Page, Information in black hole radiation, Phys. Rev. Lett. <strong>71</strong>, 3743 (1993), arXiv:hep-th/9306083.</p>
+<p>[4] G. Penington, Entanglement wedge reconstruction and the information paradox, J. High Energy Phys. <strong>09</strong> (2020) 002, arXiv:1905.08255.</p>
+<p>[5] A. Almheiri, N. Engelhardt, D. Marolf, and H. Maxfield, The entropy of bulk quantum fields and the entanglement wedge of an evaporating black hole, J. High Energy Phys. <strong>12</strong> (2019) 063, arXiv:1905.08762.</p>
+<p>[6] A. Almheiri, R. Mahajan, J. Maldacena, and Y. Zhao, The Page curve of Hawking radiation from semiclassical geometry, J. High Energy Phys. <strong>03</strong> (2020) 149, arXiv:1908.10996.</p>
+<p>[7] A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, and A. Tajdini, Replica wormholes and the entropy of Hawking radiation, J. High Energy Phys. <strong>05</strong> (2020) 013, arXiv:1911.12333.</p>
+<p>[8] A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, and A. Tajdini, The entropy of Hawking radiation, Rev. Mod. Phys. <strong>93</strong>, 035002 (2021), arXiv:2006.06872.</p>
+<p>[9] D. Gottesman, The Heisenberg representation of quantum computers, arXiv:quant-ph/9807006 (1998).</p>
+<p>[10] S. Aaronson and D. Gottesman, Improved simulation of stabilizer circuits, Phys. Rev. A <strong>70</strong>, 052328 (2004), arXiv:quant-ph/0406196.</p>
+<p>[11] H. Araki and E. H. Lieb, Entropy inequalities, Commun. Math. Phys. <strong>18</strong>, 160 (1970).</p>
+<p>[12] Han Qin, 前闭合场分布 (Pre-Closure Field Distribution), SAE 量子力学系列 P9, Zenodo, DOI: 10.5281/zenodo.20621492.</p>
+<p>[13] Han Qin, 黑洞信息通过因果谱 (Black-Hole Information through the Causal Spectrum), SAE 信息论系列 Info-4, Zenodo, DOI: 10.5281/zenodo.19880111.</p>
+<p>[14] Han Qin, SAE Foundation, Zenodo, DOI: 10.5281/zenodo.19361950.</p>
+<p>[15] Han Qin, 信息的本质：E/c³ (The Nature of Information: E/c³), SAE 质量系列收束篇, Zenodo, DOI: 10.5281/zenodo.19510868.</p>
+<p>[16] Han Qin, SAE 信息论系列 Info-3, Zenodo, DOI: 10.5281/zenodo.19797456; Info-5, DOI: 10.5281/zenodo.19968503; Info-6, DOI: 10.5281/zenodo.20066644.</p>
+<p>[17] Han Qin, SAE 相对论系列 P5, Zenodo, DOI: 10.5281/zenodo.20105112; P6, DOI: 10.5281/zenodo.20131992.</p>
+<hr>
+<h2>致谢</h2>
+<p>本篇之研究于成文各阶段采多 AI 协作之评审方法，经多轮发散评审、对抗复核与独立重判；所用模型包括 ChatGPT、Claude、Gemini 与 Grok。所有内容之主张、立论与可能之错误，责任皆在作者。</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-blackhole">7. 物理哲学</a><span aria-hidden="true">›</span>
+    <span>黑洞系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-blackhole-1.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-next" href="sae-blackhole-2.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>离散黑洞内区的更新不相容：三域分离、轨道二岔，与径向势提升之桥缺口</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《冻结账本模型中的面积级平台与自足窗》 (Area-Level Plateau and Self-Sufficient Window in a Frozen-Ledger Model). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.20913514</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.20913514" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-blackhole-1.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-blackhole-1.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

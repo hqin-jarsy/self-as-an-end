@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>余项增量二阶正交性与SAE公理的交汇——从确定性配对到零模Pinning — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="在Paper 62的双河同步框架基础上，对dyadic block（j = 14-32，N = 10¹⁰）进行了三组实验。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="余项增量二阶正交性与SAE公理的交汇——从确定性配对到零模Pinning">
+  <meta property="og:description" content="在Paper 62的双河同步框架基础上，对dyadic block（j = 14-32，N = 10¹⁰）进行了三组实验。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho63.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho63.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho63.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho63.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho63.html">
+  <meta name="citation_title" content="余项增量二阶正交性与SAE公理的交汇——从确定性配对到零模Pinning">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-20">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19659860">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho63.html">
+  <meta name="citation_keywords" content="integer complexity; transport pairing; innovation orthogonality; increment second-order orthogonality; zero-mode pinning; branch-gap distribution; ACF curvature suppression; SAE axioms; H&#x27; conjecture; ZFCρ; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "余项增量二阶正交性与SAE公理的交汇——从确定性配对到零模Pinning",
+    "description": "在Paper 62的双河同步框架基础上，对dyadic block（j = 14-32，N = 10¹⁰）进行了三组实验。",
+    "abstract": "在Paper 62的双河同步框架基础上，对dyadic block（j = 14-32，N = 10¹⁰）进行了三组实验。（i）Branch-gap分布：按p-1的加法/乘法最优性间距分层，发现83.2%素数在branch boundary附近（|gap|≤2，贡献恒正），16.6%在远乘法区域（gap>2，贡献恒负），B_j是两者之间的精细对消残差，该三类比例在所有j上稳定。（ii）确定性Transport配对：每个add-path素数的最近mult-path素数在1.06个位置之内（max 4-6），窗口配对对消率39%（W=1）、62%（W=3）、80%（W=10）、87%（W=30）是j无关的结构常数（变化 ACF_x），Ψ_resid ≈ 3.3×Ψ_x——配对是低通滤波器，放大了低频ρ景观漂移。Transport配对作为59.1的直接证明路线被否决。（iii）一阶差分二阶正交性：d_i = x_{i+1} - x_i的ACF在lag ≥ 2处 余项增量二阶正交性 （Innovation Orthogonality）。结合transport的低通负结果，59.1被进一步定位为two-river differential level的 零模pinning / coboundary控制 问题。该发现为SAE公理\"余项必须发展\"\"余项守恒\"提供了候选数学对应，与Paper 53/54的screening合并形成x_p过程的两层特征（increment二阶正交 + level screened）。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-20",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho63.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho63.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "transport pairing",
+      "innovation orthogonality",
+      "increment second-order orthogonality",
+      "zero-mode pinning",
+      "branch-gap distribution",
+      "ACF curvature suppression",
+      "SAE axioms",
+      "H' conjecture",
+      "ZFCρ",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "transport pairing"
+      },
+      {
+        "@type": "Thing",
+        "name": "innovation orthogonality"
+      },
+      {
+        "@type": "Thing",
+        "name": "increment second-order orthogonality"
+      },
+      {
+        "@type": "Thing",
+        "name": "zero-mode pinning"
+      },
+      {
+        "@type": "Thing",
+        "name": "branch-gap distribution"
+      },
+      {
+        "@type": "Thing",
+        "name": "ACF curvature suppression"
+      },
+      {
+        "@type": "Thing",
+        "name": "SAE axioms"
+      },
+      {
+        "@type": "Thing",
+        "name": "H' conjecture"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Paper LXIII: Increment Second-Order Orthogonality and the SAE Axiom Intersection — From Deterministic Pairing to Zero-Mode Pinning",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19659860"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19659861"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19659860",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "余项增量二阶正交性与SAE公理的交汇——从确定性配对到零模Pinning",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho63.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho63.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>余项增量二阶正交性与SAE公理的交汇——从确定性配对到零模Pinning</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Paper LXIII: Increment Second-Order Orthogonality and the SAE Axiom Intersection — From Deterministic Pairing to Zero-Mode Pinning</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19659860" target="_blank" rel="noopener">10.5281/zenodo.19659860</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho63.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>在Paper 62的双河同步框架基础上，对dyadic block（j = 14-32，N = 10¹⁰）进行了三组实验。（i）Branch-gap分布：按p-1的加法/乘法最优性间距分层，发现83.2%素数在branch boundary附近（|gap|≤2，贡献恒正），16.6%在远乘法区域（gap>2，贡献恒负），B_j是两者之间的精细对消残差，该三类比例在所有j上稳定。（ii）确定性Transport配对：每个add-path素数的最近mult-path素数在1.06个位置之内（max 4-6），窗口配对对消率39%（W=1）、62%（W=3）、80%（W=10）、87%（W=30）是j无关的结构常数（变化<1%）。但配对残差的ACF在所有lag上高于原始序列（ACF_resid > ACF_x），Ψ_resid ≈ 3.3×Ψ_x——配对是低通滤波器，放大了低频ρ景观漂移。Transport配对作为59.1的直接证明路线被否决。（iii）一阶差分二阶正交性：d_i = x_{i+1} - x_i的ACF在lag ≥ 2处 < 10^{-3}。由差分协方差恒等式γ_d(l) = 2γ_x(l) - γ_x(l-1) - γ_x(l+1)解释为level ACF的离散曲率抑制——高频增量层二阶近正交，但不等同于iid白噪声。此发现命名为<strong>余项增量二阶正交性</strong>（Innovation Orthogonality）。结合transport的低通负结果，59.1被进一步定位为two-river differential level的<strong>零模pinning / coboundary控制</strong>问题。该发现为SAE公理"余项必须发展""余项守恒"提供了候选数学对应，与Paper 53/54的screening合并形成x_p过程的两层特征（increment二阶正交 + level screened）。</p>
+      
+    </div>
+    <div class="paper-body"><h2>§1. 引言</h2>
+<h3>1.1. Paper 62之后的状态</h3>
+<p>Paper 62将59.1精确重述为双河同步问题：</p>
+<p>R_wt(j) = Δ_j²/(j³·D_j)，59.1 ⟺ |Δ_j| = O(j^{3/2}·√D_j)</p>
+<p>其中Δ_j = C₁(j) - C₂(j) = j·B_j，C₁ = j·B_add，C₂ = j·|B_mult|。</p>
+<p>本文的任务：探索59.1的内部机制，测试ChatGPT提出的确定性transport配对路线，寻找新的结构性质。</p>
+<h3>1.2. 本文的贡献</h3>
+<p>(i) <strong>Branch-gap分布（§2）。</strong> B_j的贡献按p-1的IC最优性间距分层：近边界恒正，远乘法恒负，三类比例83.2%/16.6%/0.2%为j无关常数。</p>
+<p>(ii) <strong>局部前缀和匹配（§3）。</strong> 对消不是block终点的积分效应——从前5%素数开始就成立。</p>
+<p>(iii) <strong>Transport配对与普适常数（§4）。</strong> 配对距离1.06，对消率39%/62%/80%/87%是IC递推的结构常数。但配对残差的ACF放大长程相关，Transport作为59.1的直接证明路线被否决。</p>
+<p>(iv) <strong>余项增量二阶正交性（§5）。</strong> 一阶差分d_i在lag ≥ 2处ACF < 10^{-3}（二阶近正交）。Abel求和路线被定量否决。Innovation Orthogonality作为IC递推的结构性新发现被提出。</p>
+<p>(v) <strong>余项增量正交性与SAE公理的交汇（§6）。</strong> Innovation Orthogonality对应SAE"余项必须发展"的数学编码。与Paper 53/54的screening合并，给出x_p的完整两层特征（innovation白 + memory screened），59.1被精确定位为"带screening的integrated white noise的部分和控制"。</p>
+<p>(vi) <strong>路线否决与攻击路线图更新（§7-§8）。</strong> 六条路线被否决。59.1从"谱比控制"→"双河同步"→"零模pinning"→"integrated innovation + screening的Gordin decomposition"。</p>
+<hr>
+<h2>§2. Branch-Gap分布</h2>
+<h3>2.1. 定义</h3>
+<p>对每个素数p ∈ I_j，其前驱p-1的IC最优性间距定义为：</p>
+<p>gap(p-1) = ρ_add(p-1) - ρ_mult(p-1)</p>
+<p>其中ρ_add(p-1) = ρ(p-2) + 1（加法路径成本），ρ_mult(p-1) = min_{a·b=p-1}[ρ(a)+ρ(b)+2]（乘法路径成本）。</p>
+<p>gap < 0：加法路径更优。gap > 0：乘法路径更优。gap = 0：tie。</p>
+<h3>2.2. 三类结构</h3>
+<p><strong>表1. B_j按gap分层的贡献（j = 28示例）。</strong></p>
+<table>
+<thead><tr>
+<th>gap</th>
+<th>素数数</th>
+<th>B_gap贡献</th>
+<th>mean h(p)/p</th>
+</tr></thead><tbody>
+<tr><td>-1</td><td>766,122</td><td>+7.72e-6</td><td>+1.0e-11</td></tr>
+<tr><td>0</td><td>2,518,140</td><td>+3.59e-3</td><td>+1.4e-9</td></tr>
+<tr><td>+1</td><td>4,405,304</td><td>+1.72e-3</td><td>+3.9e-10</td></tr>
+<tr><td>+2</td><td>3,433,666</td><td>-1.29e-3</td><td>-3.8e-10</td></tr>
+<tr><td>+3</td><td>1,644,834</td><td>-2.09e-3</td><td>-1.3e-9</td></tr>
+<tr><td>+4</td><td>493,110</td><td>-1.17e-3</td><td>-2.4e-9</td></tr>
+<tr><td>+5</td><td>97,411</td><td>-3.57e-4</td><td>-3.7e-9</td></tr>
+</tbody></table>
+<p><strong>三类汇总（所有j上稳定）：</strong></p>
+<table>
+<thead><tr>
+<th>类别</th>
+<th>素数比例</th>
+<th>B贡献符号</th>
+</tr></thead><tbody>
+<tr><td>Near boundary（|gap|≤2）</td><td>83.2%</td><td>恒正</td></tr>
+<tr><td>Far multiplicative（gap>2）</td><td>16.6%</td><td>恒负</td></tr>
+<tr><td>Far additive（gap<-2）</td><td>0.2%</td><td>微负</td></tr>
+</tbody></table>
+<h3>2.3. 对消的结构</h3>
+<p>B_j = B_near + B_far_mult + B_far_add</p>
+<table>
+<thead><tr>
+<th>j</th>
+<th>B_near</th>
+<th>B_far_mult</th>
+<th>B_far_add</th>
+<th>B_j</th>
+</tr></thead><tbody>
+<tr><td>27</td><td>+3.86e-3</td><td>-3.84e-3</td><td>-6.6e-5</td><td>-4.88e-5</td></tr>
+<tr><td>28</td><td>+3.81e-3</td><td>-3.69e-3</td><td>-6.3e-5</td><td>+5.42e-5</td></tr>
+<tr><td>29</td><td>+3.71e-3</td><td>-3.57e-3</td><td>-6.2e-5</td><td>+8.20e-5</td></tr>
+</tbody></table>
+<p><strong>B_j是near-boundary正贡献和far-multiplicative负贡献之间的精细残差。</strong> 对消度在j ≥ 27上达到99%以上。</p>
+<h3>2.4. 物理解释</h3>
+<p>gap = 0的tie素数（加法和乘法路径同样优）恒正贡献。这些是IC递推的"等位面"上的点——min操作在此犹豫。gap ≥ 3的深乘法素数（乘法路径大幅更优）恒负贡献——ρ(p-1)被乘法分解深度优化，h强烈偏负。</p>
+<hr>
+<h2>§3. 局部前缀和匹配</h2>
+<h3>3.1. 实验设计</h3>
+<p>将block I_j内的素数按序列位置分成20等份。在每个位置u ∈ {5%, 10%, ..., 100%}处计算累积B_add(u)和|B_mult(u)|。</p>
+<h3>3.2. 结果</h3>
+<p><strong>表2. j = 28的逐5%前缀和（穿零区域，z_j = +1.39）。</strong></p>
+<table>
+<thead><tr>
+<th>位置u</th>
+<th>cum_add</th>
+<th>|cum_mult|</th>
+<th>|diff|/cum_add</th>
+</tr></thead><tbody>
+<tr><td>5%</td><td>2.34e-4</td><td>2.34e-4</td><td>0.06%</td></tr>
+<tr><td>10%</td><td>4.58e-4</td><td>4.57e-4</td><td>0.28%</td></tr>
+<tr><td>25%</td><td>1.06e-3</td><td>1.06e-3</td><td>0.35%</td></tr>
+<tr><td>50%</td><td>1.94e-3</td><td>1.92e-3</td><td>1.0%</td></tr>
+<tr><td>75%</td><td>2.67e-3</td><td>2.65e-3</td><td>0.8%</td></tr>
+<tr><td>100%</td><td>3.31e-3</td><td>3.26e-3</td><td>1.6%</td></tr>
+</tbody></table>
+<h3>3.3. 核心发现</h3>
+<p><strong>对消从block的前5%就开始，精度超过99.9%。</strong> 不是积分到终点才出现的全局效应——是从第一批素数开始就存在的局部平衡。</p>
+<p>j = 27（B_j最小的block，穿零区域）：全程差比 < 3.3%。</p>
+<p>j = 29（z_j = +2.98，偏离穿零）：差比稍大但仍 < 几%。</p>
+<h3>3.4. 对common-mode Q_j的支持</h3>
+<p>局部前缀和匹配是Paper 62 §7.1中C₁ = L + Q_j + ε⁺、C₂ = L + Q_j + ε⁻框架的<strong>直接实验证据</strong>。如果Q_j在两河中不同，那在某些fractional位置u处add/mult应该出现系统性偏离——但数据显示所有位置都匹配。这意味着两河共享同一个block内漂移Q_j，差模ε⁺ - ε⁻在每个子区间上都是小量。</p>
+<h3>3.5. Branch-Orthogonality原则的实验基础</h3>
+<p>局部前缀和匹配在逻辑上比Transport配对和Innovation Orthogonality都更直接相关于59.1的双河同步formulation。它实际上说的是：</p>
+<p><strong>add/mult branch选择与block内位置无关。</strong></p>
+<p>如果branch indicator χ(p)（+1 for add, -1 for mult）与block内的fractional位置u独立，那么在任何sub-block [0,u]内，add-path和mult-path的h(p)/p质量必须按全局比例α/(1-α)分配——这正是数据显示的。</p>
+<p>这是Paper 62 §8.2(a)中提出的Branch-Orthogonality Principle的实验确认。形式化地：</p>
+<p><strong>Branch-Orthogonality（经验命题）：</strong> 对block I_j中的素数p，其branch type χ(p)（add vs mult）与其在block中的fractional位置u = rank(p)/m_j在统计上渐近独立。</p>
+<p>此命题是Paper 64（候选Track A：Branch-Orthogonality形式化）的主要实验基础。若能证明branch-orthogonality，则C₁和C₂共享同一个Q_j自然成立——两河在任何sub-interval上的质量比等于全局比α/(1-α)，因此共模漂移只由ρ景观的全局走势决定，不受add/mult标签的调制。</p>
+<hr>
+<h2>§4. 确定性Transport配对</h2>
+<h3>4.1. 配对方法</h3>
+<p>对每个add-path素数p，在素数序列中的最近W个mult-path素数中选使|h(p)/p + h(q)/q|最小的q。</p>
+<p><strong>注：</strong> 本实验中同一个mult素数可以被多个add素数重复选中（nearest-neighbor local pairing with replacement）。这是高频对消的诊断工具，不是59.1的直接证明方案——因为n_mult ≈ 3·n_add，约2/3的mult素数在W=30配对中未被触及，其贡献不计入配对残差。配对残差的ACF和Ψ仅针对已配对部分。</p>
+<h3>4.2. 配对距离</h3>
+<p>所有j = 20-31上一致：</p>
+<ul>
+<li>平均配对距离 = 1.06个素数位置</li>
+<li>最大配对距离 = 4-6个素数位置</li>
+</ul>
+<p>来源：α = 25.6%意味着每约4个连续素数中平均1个add、3个mult。实验上add/mult标签高度局部交织；平均配对距离1.06，最大距离4-6。这与全局比例α = 25.6%相容。</p>
+<h3>4.3. 对消率普适常数</h3>
+<p><strong>表3. 窗口对消率（RMS残差相对于原始振幅的缩减百分比）。</strong></p>
+<table>
+<thead><tr>
+<th>窗口W</th>
+<th>j=20</th>
+<th>j=22</th>
+<th>j=24</th>
+<th>j=26</th>
+<th>j=28</th>
+<th>j=29</th>
+<th>j=30</th>
+<th>j=31</th>
+</tr></thead><tbody>
+<tr><td>W=1</td><td>39.8</td><td>39.4</td><td>38.7</td><td>39.3</td><td>39.1</td><td>38.8</td><td>38.8</td><td>39.2</td></tr>
+<tr><td>W=3</td><td>62.7</td><td>63.2</td><td>62.4</td><td>62.2</td><td>62.5</td><td>62.3</td><td>62.3</td><td>62.6</td></tr>
+<tr><td>W=10</td><td>80.2</td><td>80.2</td><td>79.8</td><td>79.7</td><td>79.8</td><td>79.7</td><td>79.7</td><td>79.9</td></tr>
+<tr><td>W=30</td><td>87.3</td><td>87.0</td><td>86.9</td><td>86.9</td><td>86.9</td><td>86.8</td><td>86.8</td><td>86.9</td></tr>
+</tbody></table>
+<p><strong>变化 < 1个百分点（12个j值上）。</strong> 这些是IC递推的结构常数——由h(p)/p在相邻素数间的局部相关结构和α = 0.256的路径比例共同决定。</p>
+<h3>4.4. 方差缩减</h3>
+<p>Var(配对残差) / Var(原始x) ≈ 0.10（10倍缩减，所有j稳定）。</p>
+<h3>4.5. 配对残差的ACF放大效应（Transport路线否决）</h3>
+<p><strong>表4. ACF对比（j = 28）。</strong></p>
+<table>
+<thead><tr>
+<th>lag</th>
+<th>ACF_x</th>
+<th>ACF_resid</th>
+<th>ACF_diff</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>0.159</td><td>0.249</td><td>-0.478</td></tr>
+<tr><td>10</td><td>0.078</td><td>0.151</td><td>0.000</td></tr>
+<tr><td>100</td><td>0.040</td><td>0.099</td><td>0.000</td></tr>
+<tr><td>500</td><td>0.022</td><td>0.081</td><td>0.000</td></tr>
+<tr><td>1000</td><td>0.015</td><td>0.078</td><td>0.000</td></tr>
+<tr><td>2000</td><td>0.010</td><td>0.070</td><td>0.000</td></tr>
+</tbody></table>
+<p><strong>ACF_resid > ACF_x在所有lag上。</strong> 配对是低通滤波器——去除了高频add/mult交错波动，暴露了低频ρ景观漂移。</p>
+<p><strong>表5. Ψ（相关放大因子）对比。</strong></p>
+<table>
+<thead><tr>
+<th>j</th>
+<th>W</th>
+<th>Ψ_x</th>
+<th>Ψ_resid</th>
+<th>Ψ_diff</th>
+<th>Ψ_resid/Ψ_x</th>
+</tr></thead><tbody>
+<tr><td>22</td><td>2000</td><td>18.4</td><td>102.5</td><td>0.00</td><td>5.6</td></tr>
+<tr><td>26</td><td>2000</td><td>41.2</td><td>157.3</td><td>0.00</td><td>3.8</td></tr>
+<tr><td>28</td><td>2000</td><td>50.5</td><td>169.4</td><td>0.00</td><td>3.4</td></tr>
+<tr><td>29</td><td>2000</td><td>54.0</td><td>171.4</td><td>0.00</td><td>3.2</td></tr>
+</tbody></table>
+<p>Ψ_resid ≈ 3-5× Ψ_x。净效应：0.10（方差缩减）× 3.3（Ψ放大）≈ 0.33。仅3倍改善，不趋于零。</p>
+<p><strong>结论：</strong> Transport配对作为59.1的直接证明路线不可行。配对消除了高频局部差异，但放大了低频共模漂移——而59.1恰恰要求控制的是低频/零频分量。</p>
+<hr>
+<h2>§5. 余项增量二阶正交性（Increment Second-Order Orthogonality）</h2>
+<h3>5.1. 发现</h3>
+<p>一阶差分d_i = x_{i+1} - x_i的统计性质（全部j = 20-29数据一致）：</p>
+<ul>
+<li>ACF_diff(1) ≈ -0.478 ≈ -1/2（lag-1负相关）</li>
+<li>ACF_diff(lag ≥ 2) < 10^{-3}（在实测精度内为零）</li>
+<li>Ψ_diff ≈ 0.01（差分partial sum受telescoping效应控制，见§5.3）</li>
+<li>Var(diff)/Var(x) ≈ 1.68 = 2(1 - ACF_x(1))（精确匹配）</li>
+</ul>
+<h3>5.2. 差分协方差恒等式与曲率抑制</h3>
+<p>对任意平稳序列x_i，差分d_i = x_{i+1} - x_i的autocovariance满足恒等式：</p>
+<p>γ_d(l) = 2γ_x(l) - γ_x(l-1) - γ_x(l+1)</p>
+<p>即γ_d是γ_x的离散二阶差分。</p>
+<p><strong>lag-1：</strong> ACF_diff(1) = [2·ACF_x(1) - 1 - ACF_x(2)] / [2(1-ACF_x(1))]。代入ACF_x(1) = 0.159, ACF_x(2) = 0.122（j=28数据）：ACF_diff(1) = -0.804/1.682 = -0.478 ✓。这是差分算子的artifact。</p>
+<p><strong>lag ≥ 2：</strong> 若γ_x(l)是平滑幂律（γ_x(l) ~ C·l^{-α}），则γ_d(l) ~ -C·α(α+1)·l^{-α-2}。因此lag ≥ 2处ACF_diff极小<strong>部分来自γ_x的平滑性</strong>——离散二阶差分自然杀死平滑函数。这不等同于d_i是iid白噪声。</p>
+<p><strong>真正的新信息：</strong> γ_x在实测lag范围内的离散曲率极小（二阶差分 < 10^{-3}·σ²_d）。这说明h(p)/p的ACF在lag空间上是高度光滑的——没有小尺度结构、没有周期性调制、没有隐藏振荡。高频增量层是curvature-suppressed的。</p>
+<h3>5.3. 诊断意义与Ψ_diff的解释</h3>
+<p><strong>Ψ_diff ≈ 0.01的来源：</strong> 差分partial sum有telescoping恒等式Σ_{i=a}^{b} d_i = x_{b+1} - x_a。因此Ψ_diff的小值主要反映这个telescoping/high-pass效应——差分partial sum天然被边界项控制。这不是"差分项彼此独立"的独立证据。</p>
+<p><strong>诊断结论：</strong> 增量层是high-pass/curvature-suppressed对象。结合Transport配对的low-pass负结果（§4.5），<strong>59.1的障碍集中在level的零频模式</strong>——既不是高频差分问题，也不是中频配对问题。</p>
+<h3>5.4. Innovation Orthogonality引理</h3>
+<p>以上发现命名为<strong>余项增量二阶正交性</strong>（Innovation Orthogonality）。"Innovation"在此是二阶正交意义——差分的lag ≥ 2 autocovariance极小——而非iid白噪声意义。核心内容：ACF_diff(lag ≥ 2) < 10^{-3}由差分协方差恒等式γ_d(l) = 2γ_x(l) - γ_x(l-1) - γ_x(l+1)和γ_x的平滑性共同解释。真正的IC结构信息是ACF_x本身的幂律衰减、screening截断和高度光滑性。形式陈述见§6.4引理6.1。</p>
+<h3>5.5. Abel求和路线的定量否决</h3>
+<p>Abel恒等式：B_j = m·x_m - Σ_{i=1}^{m-1} i·d_i，其中m ≈ 2^j/j。</p>
+<p>在naive independent-increment模型下，Var(d_i) ≈ σ²_d，各项独立，则：</p>
+<p>Var(Σ i·d_i) ≈ σ²_d · Σi² ≈ σ²_d · m³/3</p>
+<p>其中σ_d = √(Var(diff)) = √(1.68·Var(x)) ≈ 1.30·σ_x，σ_x = √(D_j/m) ≈ σ_ρ/2^j ≈ 0.62/2^j（由D_j ≈ σ²_ρ/(j·2^j)和m ≈ 2^j/j推出），故σ_d ≈ 0.81/2^j。</p>
+<p>std(Σ i·d_i) ≈ σ_d · m^{3/2}/√3 ≈ (0.81/2^j) · (2^j/j)^{3/2}/√3 ≈ 0.47 · 2^{j/2}/j^{3/2}</p>
+<p>59.1目标（经验对角线规律下）：|B_j| = O(√(j·D_j)) = O(σ_ρ · 2^{-j/2}) = O(2^{-j/2})</p>
+<p><strong>比值 std_Abel / target ≈ 2^j / j^{3/2}。</strong> 指数级过大。</p>
+<p><strong>结论：</strong> Naive Abel + independent-increment模型不可行——差分二阶正交性不足以导出59.1所需的超random-walk对消。但coboundary/pinning型Abel路线（若能证明x_i = Φ_{i+1} - Φ_i + r_i使Σr_i足够小）仍然存活——telescoping仍可能是正确工具，关键在于找到合适的势函数Φ。</p>
+<hr>
+<h2>§6. 余项增量正交性与SAE公理的交汇</h2>
+<h3>6.1. ZFCρ遇见SAE</h3>
+<p>ZFCρ系列从Paper 1开始，公理是"形式化产生余项（ρ）"。62篇论文建立了ρ函数的增长律、特征剥离、谱分析、阻尼振荡、双河同步。Paper 63的增量二阶正交性发现为ZFCρ与SAE基础公理之间提供了一个候选数学对应：</p>
+<p><strong>SAE公理"余项守恒"→ 候选对应：</strong> Memory层——x_p携带长程记忆（幂律ACF + screening约束），level不自由逃逸。</p>
+<p><strong>SAE公理"余项必须发展"→ 候选对应：</strong> Increment层——d_p在二阶统计上近正交（ACF曲率极小），增量层无累积结构。</p>
+<p>这些对应是解释性框架，不是数学证明。59.1如果成立，可以被解释为"level-memory的pinning足够强"——但pinning强度仍是待证内容。</p>
+<h3>6.2. x_i过程的两层特征</h3>
+<p>增量二阶正交性 + screening/mean-reversion共同给出x_p过程的两层描述：</p>
+<p><strong>Increment层（高频/差分）：</strong></p>
+<ul>
+<li>d_p = x_{next} - x_p的二阶相关快速衰减（ACF曲率抑制）</li>
+<li>Var(d_p) = 2·Var(x)·(1 - ACF(1)) ≈ 1.68·Var(x)</li>
+<li>Ψ_diff ≈ 0.01（telescoping效应控制）</li>
+</ul>
+<p><strong>Level层（低频/level）：</strong></p>
+<ul>
+<li>x_p有幂律ACF衰减：ACF(l) ~ l^{-α}，从§5数据测得α ≈ 0.3（ACF(10)/ACF(1) ≈ 0.49, ACF(100)/ACF(10) ≈ 0.51），与Paper 54的递归祖先继承分析一致</li>
+<li>Screening在n_cross处截断长程相关</li>
+<li>Ψ_x(W) ≈ O(j)（Paper 62 EXP D数据）</li>
+</ul>
+<p><strong>注：</strong> x_p不是自由random walk或fBM——这些经典模型要求stationary-increment结构，与x_p的screened幂律ACF不符合。更准确的类比是：x_p像是martingale + slow-drift，差分是near-orthogonal的martingale increment，drift来自screening的mean-reversion。</p>
+<h3>6.3. 59.1在两层特征下的含义</h3>
+<p>在此过程特征下，59.1要求的是：</p>
+<p><strong>screened level process的部分和B_j = Σx_i不超过√(j·D_j)。</strong></p>
+<p>对独立level变量的普通CLT并不是这里的模型；真正被§5.5否决的是free integrated-increment / naive Abel模型。在该模型下，Σi·d_i的标准差相对59.1目标大约为2^j/j^{3/2}（指数级过大）。因此59.1需要的不是普通差分白化，而是<strong>zero-frequency suppression / coboundary pinning</strong>——使level的spectral density at zero频足够小。</p>
+<h3>6.4. 从SAE对应到数学引理</h3>
+<p><strong>引理6.1（余项增量二阶正交性）。</strong> 对stripped IC residue序列x_p = h(p)/p：</p>
+<p>(a) 差分d_p = x_{next prime} - x_p的autocovariance满足恒等式γ_d(l) = 2γ_x(l) - γ_x(l-1) - γ_x(l+1)。若γ_x在screened power-law regime下满足足够的光滑性，则γ_d(l) = O(l^{-α-2})在screening前成立，screening后更快衰减。实测：对j = 20至29，|γ_d(l)/σ²_d| < 10^{-3}对所有l ≥ 2。</p>
+<p>(b) lag-1相关ACF_diff(1) = [2·ACF_x(1) - 1 - ACF_x(2)] / [2(1-ACF_x(1))]是差分算子作用于光滑ACF_x的自动推论。</p>
+<p>(c) Var(d_p) = 2·Var(x_p)·(1 - ACF_x(1))。实测Var(diff)/Var(x) ≈ 1.68，与ACF_x(1) ≈ 0.16精确匹配。</p>
+<p><strong>注。</strong> 此引理是关于二阶统计量。(a)中的小ACF部分来自γ_x的光滑性（一般性质），部分来自IC递推的具体ACF形状（结构性质）。将其提升为联合分布的iid渐近性是更强的声明，留待后续工作。命名"Innovation Orthogonality"保留以承继概念连续性，理解为二阶正交意义。</p>
+<h3>6.5. 与Paper 53/54 screening的统一</h3>
+<p>Paper 53的screening（n_cross处相关截断）和Paper 54的ancestor inheritance（76%继承）是x_p的level层的描述——它们刻画level的相关结构。</p>
+<p>Innovation Orthogonality是increment层的描述——它刻画差分的二阶近正交性。</p>
+<p>两者合在一起给出x_p的两层特征：</p>
+<table>
+<thead><tr>
+<th>层</th>
+<th>对象</th>
+<th>性质</th>
+<th>ZFCρ来源</th>
+<th>SAE候选对应</th>
+</tr></thead><tbody>
+<tr><td>Increment / high-pass</td><td>d_p = Δx_p</td><td>二阶相关快速衰减 / ACF曲率小</td><td>Paper 63</td><td>不得不发展</td></tr>
+<tr><td>Level / low-pass</td><td>x_p</td><td>幂律ACF + screening</td><td>Paper 53/54</td><td>不得不有方向（level编码记忆）</td></tr>
+</tbody></table>
+<p><strong>59.1 = Zero-mode pinning：</strong> 在increment二阶正交 + level screened的联合特征下，59.1要求level的零频模式被pin到O(j^{3/2}·√D_j)精度。这是SAE"不得不被凿"（第三律）的候选数学对应。</p>
+<h3>6.6. 与经典随机过程理论的连接</h3>
+<p>x_p的过程特征（差分near-white + level有长程幂律ACF）不符合fBM/fOU的标准框架——这些要求stationary-increment结构，而x_p的差分是白的（fBM的increment应有特定的ACF结构）。更准确的对应是：x_p像martingale + slow-drift，其中d_p是near-white的martingale increment，drift来自screening的mean-reversion。</p>
+<p><strong>最有操作性的经典框架：Gordin martingale-coboundary decomposition。</strong> Paper 52已经提出这个方向。x_p = martingale part + coboundary part。Innovation Orthogonality说明martingale increment近白，而coboundary部分提供mean-reversion（screening）。</p>
+<p><strong>最有操作性的路线：</strong> Gordin decomposition + screening rate。如果screening给出的mean-reversion足够快（exponential mixing on O(j) scale），则martingale CLT给出Var(B_j) = Var(Σx_p) ≈ D_j · Ψ（因为D_j = m·σ²_x，而Ψ是相关放大因子）。在L²/typical-size意义下，Ψ = O(j)给出与59.1相同的方差尺度；要推出确定性的59.1，还需要pathwise/maximal或deterministic upgrade。Paper 62实测Ψ_x(W=2000) ≈ 50（j=28），量级与O(j)一致。</p>
+<p><strong>剩余gap：</strong> 证明Ψ = O(j)。这归结为证明screening rate在block尺度上给出O(j)倍的相关放大——不多不少。Innovation Orthogonality本身不能给这个bound（Abel路线已被否决），但它把问题精确化为：IC递推的screening mechanism在Gordin decomposition下给出什么样的mixing rate？</p>
+<hr>
+<h2>§7. 路线否决汇总</h2>
+<h3>7.1. 六条死路线</h3>
+<table>
+<thead><tr>
+<th>#</th>
+<th>路线</th>
+<th>死因</th>
+<th>实验来源</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>线性递推（Route A）</td><td>谱半径1.20 > 1</td><td>P62 EXP C/D/E</td></tr>
+<tr><td>2</td><td>Screening-CLT（Route C）</td><td>Ψ增长，n_cross高有效幂指数（全局拟合约j^{10}）</td><td>P62 EXP C/D/E</td></tr>
+<tr><td>3</td><td>负协方差</td><td>Cov(B_add,B_mult) > 0</td><td>P62 EXP J/K/L</td></tr>
+<tr><td>4</td><td>Mertens速率</td><td>O(1/j)太弱</td><td>P62 EXP F/G/H</td></tr>
+<tr><td>5</td><td>Transport配对</td><td>配对ACF放大3.3×</td><td>P63 EXP I</td></tr>
+<tr><td>6</td><td>Naive Abel + independent-increment</td><td>std/target = 2^j/j^{3/2}</td><td>定量分析</td></tr>
+</tbody></table>
+<h3>7.2. 每条路线杀死了什么假说</h3>
+<ul>
+<li>Route 1：z_j不是线性收缩映射的输出</li>
+<li>Route 2：screening不提供足够的去相关来支撑CLT</li>
+<li>Route 3：add/mult两河局部正相关，方差不缩减</li>
+<li>Route 4：两河各自的Mertens收敛精度不够</li>
+<li>Route 5：配对去高频但暴露低频——低通效应</li>
+<li>Route 6：差分二阶正交 ≠ 部分和小（naive integrated-increment放大）</li>
+</ul>
+<h3>7.3. 每条路线发现了什么新结构</h3>
+<ul>
+<li>Route 1 → z_j有界但机制是非线性的</li>
+<li>Route 2 → n_cross(j)增长比预期快（有效幂指数2-3）</li>
+<li>Route 3 → Cov > 0确认两河共享同一ρ景观</li>
+<li>Route 4 → C₁和C₂收敛到同一极限L ≈ 0.092</li>
+<li>Route 5 → 普适配对常数39%/62%/80%/87%，局部前缀和匹配</li>
+<li>Route 6 → Innovation Orthogonality（d_i二阶近正交）</li>
+</ul>
+<hr>
+<h2>§8. 59.1的攻击路线图更新</h2>
+<h3>8.1. 59.1的精确数学内容（进化）</h3>
+<p><strong>Paper 59：</strong> R_wt = O(1)（不透明的谱比有界性）</p>
+<p><strong>Paper 62：</strong> |Δ_j| = O(j^{3/2}·√D_j)（双河同步精度）</p>
+<p><strong>Paper 63：</strong> differential level的<strong>零模pinning</strong>问题——配对消除高频，差分消除所有相关，唯独零频/level-mode不受控制。59.1要求的恰好是level-mode的pinning。</p>
+<h3>8.2. 存活方向</h3>
+<p><strong>(a) Common-mode Q_j共享证明（Branch-Orthogonality原则）。</strong> 证明add/mult路径选择与block尺度ρ振荡之间正交——类似P61的几何-算术正交性（dlp权重 ⊥ h(p)相关结构），这里是branch indicator ⊥ block-scale drift。局部前缀和匹配（§3）是这个orthogonality的强实验支持。<strong>难度：中等。实验基础最强。Paper 64首选方向。</strong></p>
+<p><strong>(b) W-59.1（弱版，足以关闭H'）。</strong> log R_wt = o(j)。排除differential level的指数增长。可能比(a)更短。<strong>难度：较低。比(a)弱但可能够H'。</strong></p>
+<p><strong>(c) Dispersion method（Vaughan identity/Linnik dispersion）。</strong> 经典解析数论工具的natural精度是√x ≈ 2^{j/2}——恰好是59.1需要的精度。如果h(p)能拆成dispersion-compatible form（major arc + minor arc），可以engage经典machinery。这是所有候选路线中<strong>精度天然匹配59.1的唯一经典工具</strong>。<strong>难度：高。需要大量经典解析数论machinery。Paper 65/66候选。</strong></p>
+<p><strong>(d) Coboundary/pinning。</strong> 寻找势函数Φ使differential residual e_i = Φ_{i+1} - Φ_i + r_i，则Σe_i telescopes到边界项+小残差。差分二阶正交性支持这种decomposition存在。<strong>难度：与(a)相当，技术路径不同。</strong></p>
+<p><strong>P64方向建议：</strong> Track A = (a) Branch-Orthogonality形式化。这是余项守恒公理在block尺度的精确数学表达，实验基础（§3局部前缀和匹配）已经很强。若(a)成功，59.1变成Gordin decomposition下的mixing rate估计问题。</p>
+<h3>8.3. 与经典解析数论的连接</h3>
+<p>59.1的双河同步形式|Δ_j| = O(j^{3/2}·√D_j)将H'的最后一步放入经典prime-sum cancellation类问题的target空间。所需精度2^{-j/2}对应√x级别——已超过Mertens（log log x级），进入Chebyshev-Riemann精度层。攻击工具包括dispersion method、large sieve、Vaughan identity等。</p>
+<hr>
+<h2>§9. 闭合链更新</h2>
+<pre><code>局部 GAO（P62 命题 2.1）+ Tail-k Control（待证）
+  → k 一致性 → 59.2 退出独立猜想
+59.1 + Guy/Chebyshev → DSF_α ∀α &gt; 0   （Paper 59 §7.1）
+59.2 → BL_α ∀α &lt; 1                     （Paper 59 §7.2）
+SD（无条件，Paper 50）
+  → Hölder → A_h 收敛 → D(s) 边界 → H'</code></pre>
+<p><strong>59.1的精确内容（三层进化）：</strong></p>
+<table>
+<thead><tr>
+<th>层级</th>
+<th>表述</th>
+<th>来源</th>
+</tr></thead><tbody>
+<tr><td>谱比层</td><td>R_wt = O(1)</td><td>Paper 59</td></tr>
+<tr><td>双河层</td><td>|Δ_j| = O(j^{3/2}·√D_j)</td><td>Paper 62</td></tr>
+<tr><td>零模层</td><td>differential level pinning + coboundary</td><td>Paper 63</td></tr>
+</tbody></table>
+<hr>
+<h2>§10. 结论</h2>
+<p>Paper 63以Transport配对为切入点，发现了两个方向相反但同样重要的结果，并由此到达了ZFCρ系列与SAE公理框架的候选交汇点。</p>
+<p><strong>负结果：</strong> Transport配对和naive Abel + independent-increment路线均被否决。至此六条候选路线全部被实验或定量分析否决。每条死路线都留下了一个新的结构事实。</p>
+<p><strong>正结果：</strong> 一阶差分d_i的二阶相关在lag ≥ 2处极小（余项增量二阶正交性 / Innovation Orthogonality）。由差分协方差恒等式γ_d(l) = 2γ_x(l) - γ_x(l-1) - γ_x(l+1)解释为level ACF的离散曲率抑制。这说明高频增量层二阶近正交——但不等同于iid白噪声。</p>
+<p><strong>SAE候选对应：</strong> 增量二阶正交性为SAE公理"余项必须发展"提供了候选数学对应。与Paper 53/54的screening（"余项守恒"的候选对应）合并，形成x_p过程的两层特征：increment层（二阶正交/curvature-suppressed）+ level层（幂律ACF + screening）。59.1在此特征下变成一个精确的数学问题：screened level process的zero-mode是否被pin在O(j^{3/2}·√D_j)范围内？</p>
+<p><strong>经典对应：</strong> 最接近的经典框架是Gordin martingale-coboundary decomposition。IC递推的screening mechanism给出什么样的mixing rate——这是59.1的最终技术内核。</p>
+<p>从SAE视角：余项可以发展（d_i ≠ 0），增量层二阶正交（差分ACF曲率小）；余项的level携带长程记忆但被screening约束。59.1可以被解释为level-memory的pinning足够强——但pinning强度仍是待证内容。Paper 63不改变闭合链的逻辑假设；它进一步定位59.1的内部结构。</p>
+<p><strong>Paper 64的候选主攻方向：</strong> Branch-Orthogonality Principle的形式化——证明IC递推中add/mult branch选择与block-scale ρ oscillation的渐近独立性。§3的局部前缀和匹配已经提供了强实验基础。</p>
+<hr>
+<h2>参考文献</h2>
+<p>[50] 第L篇。特征剥离, DSF_α, BL_α, SD, 闭合链。DOI: 10.5281/zenodo.19381111。 [52] 第LII篇。Martingale-coboundary与Gordin分解路线。 [53] 第LIII篇。Screening与相关截断。DOI: 10.5281/zenodo.19415440。 [54] 第LIV篇。递归祖先继承与幂律ACF。DOI: 10.5281/zenodo.19426094。 [55] 第LV篇。阻尼振荡与76%继承。DOI: 10.5281/zenodo.19447349。 [59] 第LIX篇。谱比有界性与H'的双猜想闭合。DOI: 10.5281/zenodo.19480518。 [61] 第LXI篇。谱导数界的条件归约。DOI: 10.5281/zenodo.19605749。 [62] 第LXII篇。双河同步。DOI: 10.5281/zenodo.19656365。</p>
+<hr>
+<h2>AI贡献</h2>
+<p>Claude（子路）：全部数值实验设计与实现（paper63_fgh.c branch-gap与前缀和实验、paper63_transport.c确定性配对实验、paper63_acf.c配对残差ACF实验），配对距离1.06的识别，普适常数39%/62%/80%/87%的发现，配对ACF放大效应的发现，Abel路线的定量否决（std/target = 2^j/j^{3/2}），Innovation Orthogonality的命名，working notes v1-v2。ChatGPT（公西华）：确定性transport配对方向的原始提出（Paper 62 §7.4），零模pinning/coboundary作为59.1正确框架的识别，Abel求和的频域否决论证（差分杀θ=0但B_j就是θ=0），local two-river balance框架，Haar/multiresolution视角，coboundary decomposition e_i = Φ_{i+1} - Φ_i + r_i的提出，六个后续实验建议。Grok（子贡）：First-Difference + Abel Summation路线的提出（后被定量否决），Two-River common-mode Q_j共享证明的框架建议。Gemini（子夏）：Abel边界项m·x_m = O(1/j)的定量分析，局部测度定理方向的建议，对消率从ACF导出的初步分析。独立评审Claude：Abel路线的leading-order定量否决（std/target = 2^j/j^{3/2}），dispersion method作为精度天然匹配59.1的经典工具的识别，Innovation Orthogonality引理的形式化建议（lemma而非axiom），Track A（innovation formalization）vs Track B（dispersion method）的Paper 64方向建议。</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho63.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho62.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>双河同步与谱比有界性的精确重述——从 P+R 分解到 Conjecture 59.1</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho64.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>余项测度的二维解剖——Branch-Orthogonality、自由边界轮廓与Surrogate分层</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《余项增量二阶正交性与SAE公理的交汇——从确定性配对到零模Pinning》 (ZFCρ Paper LXIII: Increment Second-Order Orthogonality and the SAE Axiom Intersection — From Deterministic Pairing to Zero-Mode Pinning). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19659860</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19659860" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho63.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho63.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

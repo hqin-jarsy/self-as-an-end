@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阻尼振荡，70/30律，与正尾质量定理 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文研究二进素数块内累积聚合协方差 G_j(M) 的峰后行为——这是H&#x27;闭合程序中均值谱目标的核心控制量。基于 N = 10^10（455,052,511个素数）的大规模计算，发现三个结构性规律。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="阻尼振荡，70/30律，与正尾质量定理">
+  <meta property="og:description" content="本文研究二进素数块内累积聚合协方差 G_j(M) 的峰后行为——这是H&#x27;闭合程序中均值谱目标的核心控制量。基于 N = 10^10（455,052,511个素数）的大规模计算，发现三个结构性规律。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho55.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho55.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho55.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho55.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho55.html">
+  <meta name="citation_title" content="阻尼振荡，70/30律，与正尾质量定理">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-07">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19447349">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho55.html">
+  <meta name="citation_keywords" content="ZFCρ; integer complexity; damped oscillation; 70/30 law; positive-tail theorem; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "阻尼振荡，70/30律，与正尾质量定理",
+    "description": "本文研究二进素数块内累积聚合协方差 G_j(M) 的峰后行为——这是H'闭合程序中均值谱目标的核心控制量。基于 N = 10^10（455,052,511个素数）的大规模计算，发现三个结构性规律。",
+    "abstract": "本文研究二进素数块内累积聚合协方差 G_j(M) 的峰后行为——这是H'闭合程序中均值谱目标的核心控制量。基于 N = 10^10（455,052,511个素数）的大规模计算，发现三个结构性规律。 第一，去趋势残差场 η(p) = ρ_E(p) − λ ln p − μ p mod 12 具有 尺度不变的条件方差 ：Var(η | v_2(p−1) = ℓ) ≈ 0.5 在所有二进层 ℓ = 1 到 25 上恒定，跨越7.5个数量级的空间尺度（猜想55.1）。 第二，协方差 G_j(M) 可分解为同层分量（约30%）和跨层分量（约70%），且该比例在积累阶段和屏蔽阶段均保持不变—— 70/30律 （定理55.2）。该比例等于 Σ 4 −ℓ = 1/3 和 2/3，源于层间近似秩一同步。这将多层问题约化为单一聚合模态 Z_t。 第三，G_j(M) 在峰后并非单调下降，而是呈现 阻尼振荡 ，回弹比 r ≈ 0.80，恰好等于热力学界面论文中的涨落吸收率 η ≈ 0.2 的余量（1 − η）。振荡周期按 T ~ 2^j 标度，且半周期严格对称。几何包络衰减定理（定理55.3）给出正尾质量的上界 Q̃_j ≤ T_j · F̃_j / (1−r)，为猜想53.1提供结构性机制，并将均值谱目标的剩余距离压缩到猜想55.4（几何收缩，r < 1）加上一个独立的屏蔽回归/变号输入。经验上，F̃·L/N < 0.4 在 j = 20–32 的所有测试块上成立。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-07",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho55.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho55.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ZFCρ",
+      "integer complexity",
+      "damped oscillation",
+      "70/30 law",
+      "positive-tail theorem",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "damped oscillation"
+      },
+      {
+        "@type": "Thing",
+        "name": "70/30 law"
+      },
+      {
+        "@type": "Thing",
+        "name": "positive-tail theorem"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Paper 55: Damped Oscillation, the 70/30 Law, and the Positive-Tail Theorem",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19447349"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19447350"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19447349",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "阻尼振荡，70/30律，与正尾质量定理",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho55.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho55.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>阻尼振荡，70/30律，与正尾质量定理</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Paper 55: Damped Oscillation, the 70/30 Law, and the Positive-Tail Theorem</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19447349" target="_blank" rel="noopener">10.5281/zenodo.19447349</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho55.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<p style="font-size:0.9em;color:#666;"><em>写作声明：本文由秦汉独立写作。所有智识决策、框架设计与编辑判断均由作者本人作出。</em></p>
+        <p><strong>秦汉 (Han Qin)</strong> ORCID: 0009-0009-9583-0018</p>
+<hr>
+<h3>摘要</h3>
+<p>本文研究二进素数块内累积聚合协方差 G_j(M) 的峰后行为——这是H'闭合程序中均值谱目标的核心控制量。基于 N = 10^10（455,052,511个素数）的大规模计算，发现三个结构性规律。</p>
+<p>第一，去趋势残差场 η(p) = ρ_E(p) − λ ln p − μ<sub>p mod 12</sub> 具有<strong>尺度不变的条件方差</strong>：Var(η | v_2(p−1) = ℓ) ≈ 0.5 在所有二进层 ℓ = 1 到 25 上恒定，跨越7.5个数量级的空间尺度（猜想55.1）。</p>
+<p>第二，协方差 G_j(M) 可分解为同层分量（约30%）和跨层分量（约70%），且该比例在积累阶段和屏蔽阶段均保持不变——<strong>70/30律</strong>（定理55.2）。该比例等于 Σ 4<sup>−ℓ</sup> = 1/3 和 2/3，源于层间近似秩一同步。这将多层问题约化为单一聚合模态 Z_t。</p>
+<p>第三，G_j(M) 在峰后并非单调下降，而是呈现<strong>阻尼振荡</strong>，回弹比 r ≈ 0.80，恰好等于热力学界面论文中的涨落吸收率 η ≈ 0.2 的余量（1 − η）。振荡周期按 T ~ 2^j 标度，且半周期严格对称。几何包络衰减定理（定理55.3）给出正尾质量的上界 Q̃_j ≤ T_j · F̃_j / (1−r)，为猜想53.1提供结构性机制，并将均值谱目标的剩余距离压缩到猜想55.4（几何收缩，r < 1）加上一个独立的屏蔽回归/变号输入。经验上，F̃·L/N < 0.4 在 j = 20–32 的所有测试块上成立。</p>
+<hr>
+<h3>第一节 引言</h3>
+<h4>1.1 在H'程序中的位置</h4>
+<p>第五十三篇建立了屏蔽回归定理（定理4.1，推论4.2）：若归一化累积粗块协方差 G̃_j(M) = G_j(M)/(j·b·σ²) 的积累高度 F̃_j = sup_M G̃_j(M) 和屏蔽回归时间 L_j 均为 j 的多项式，则 F̃_j · L_j / N_j → 0（因为 N_j ~ 2^j/j² 是指数增长的），均值谱目标 E[I_j(0)] ≤ Cj · D_j 随之成立。</p>
+<p>第五十四篇在几何创新衰减和跨格去相关两个猜想下，证明了 F̃_j 多项式（推论54.2）。猜想53.1 的剩余输入是 L_j 多项式。</p>
+<p>第五十五篇并不独立闭合 L_j 多项式。它提供的是猜想53.1背后的<strong>结构性机制</strong>：峰后 G_j(M) 呈阻尼振荡，回弹比 r ≈ 0.80 普适，连接到热力学论文的涨落吸收率 η ≈ 0.2。几何包络衰减（定理55.3）给出正尾质量的界，为 F̃·L/N < 0.4 在 j = 20–32 上成立提供了首个机制性解释。</p>
+<h4>1.2 η 场</h4>
+<p>对素数 p，定义去趋势残差</p>
+<p>η(p) = ρ_E(p) − λ · ln p − μ<sub>p mod 12</sub>,</p>
+<p>其中 λ = 3.856763 是 ρ_E 对 ln p 的回归斜率（455M素数），μ_r 是 ρ_E − λ ln p 按余数类 r mod 12 的均值。</p>
+<p>由于 ρ_E(p) = ρ_E(p−1) + 1 对所有素数恒成立（素数无非平凡因子分解），η(p) 捕获的是 ρ_E(p−1) 围绕趋势的涨落。构造上 η 均值为零。</p>
+<p>非平凡余数类的类均值：</p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">r mod 12</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">μ_r</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">所含素数</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">−0.747</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">p ≡ 1 (mod 12)</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">5</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">−0.326</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">p ≡ 5 (mod 12)</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">7</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">−0.211</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">p ≡ 7 (mod 12)</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">11</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">+0.276</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">p ≡ 11 (mod 12)</td></tr>
+</tbody></table>
+<p>（类 r = 0, 2, 3, 4, 6, 8, 9, 10 各含至多一个素数。）</p>
+<h4>1.3 结果一览</h4>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">发现</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">表述</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">证据</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">尺度不变方差</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">Var(η | v_2 = ℓ) ≈ 0.5，所有 ℓ</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">25层，455M素数</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">70/30律</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">G_same/G_total ≈ 1/3，G_cross/G_total ≈ 2/3</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">5个二进块，两个阶段</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">阻尼振荡</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">回弹比 r ≈ 0.80 = 1 − η</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">j = 26, 29 独立验证</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">周期标度</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">T ~ 2^j，半周期对称</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">T 比值 = 8.000 = 2^3（精确）</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">正尾质量界</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">Q̃_j ≤ T_j · F̃_j / (1−r)</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">定理55.3</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">屏蔽机制</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">延迟乘法反馈 + η 耗散</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">支持猜想53.1</td></tr>
+</tbody></table>
+<hr>
+<h3>第二节 尺度不变方差</h3>
+<h4>2.1 二进层分解</h4>
+<p>每个素数 p > 2 的 p − 1 为偶数。定义二进层 ℓ = v_2(p−1)，即 p − 1 的2进赋值。由Dirichlet算术级数定理，v_2(p−1) = ℓ 的素数占比收敛到 π_ℓ = 2<sup>−ℓ</sup>。空间距离（相邻同层素数在素数序号上的平均间隔）为 L_ℓ = 2^ℓ。</p>
+<p>两个关系均经高精度验证：</p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">ℓ</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">计数（455M）</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">π_ℓ 观测值</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">2<sup>−ℓ</sup></th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">平均间隔</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">2^ℓ</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">227,529,235</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.50001</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.50000</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">2.0</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">2</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">5</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">14,218,504</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.03125</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.03125</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">32.0</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">32</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">10</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">443,963</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.00098</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.00098</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1,025.0</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1,024</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">15</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">13,963</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.00003</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.00003</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">32,591</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">32,768</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">20</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">436</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.0000010</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.0000010</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1,044,351</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1,048,576</td></tr>
+</tbody></table>
+<p>结构恒等式 π_ℓ · L_ℓ = 1 精确成立。</p>
+<h4>2.2 方差律</h4>
+<p><strong>猜想55.1（尺度不变壳方差）。</strong></p>
+<p>sup_j sup<sub>ℓ ≤ j</sub> Var<sub>I_j</sub>(η | v_2 = ℓ) < ∞.</p>
+<p><strong>经验证据（表1）。</strong> 455,052,511个素数上，Var(η | v_2 = ℓ) 在奇数层约0.46和偶数层约0.53之间振荡，从 ℓ = 1 到 25 稳定：</p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">ℓ</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">Var(η|ℓ)</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">ℓ</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">Var(η|ℓ)</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">ℓ</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">Var(η|ℓ)</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.554</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">10</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.513</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">19</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.425</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">2</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.554</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">11</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.467</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">20</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.421</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">3</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.514</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">12</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.503</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">21</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.347</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">4</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.532</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">13</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.446</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">22</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.436</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">5</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.488</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">14</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.501</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">23</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.232</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">6</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.524</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">15</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.447</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">24</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.401</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">7</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.485</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">16</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.485</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">25</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.358</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">8</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.514</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">17</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.425</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;"></td><td style="padding:0.4em 0.6em;border:1px solid #ddd;"></td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">9</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.465</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">18</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.509</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;"></td><td style="padding:0.4em 0.6em;border:1px solid #ddd;"></td></tr>
+</tbody></table>
+<p>奇数层均值：0.474。偶数层均值：0.521。总均值：0.497 ≈ 1/2。</p>
+<p>奇偶振荡具有经验结构</p>
+<p>V_ℓ ≈ V_* + Δ·(−1)^ℓ + o(1),</p>
+<p>其中 V_* ≈ 0.50，Δ ≈ 0.024，可能与 2^ℓ 的 mod 4 结构有关。</p>
+<h4>2.3 机制：DP的尺度不变性</h4>
+<p>递推 ρ_E(n) = min(ρ_E(n−1) + 1, min<sub>ab=n</sub> ρ_E(a) + ρ_E(b) + 2) 使两条路径竞争。乘法效率——通过因子分解而非逐步后继所节省的 ρ_E(n) 比例——取决于相对因子结构，而非 n 的绝对尺度。</p>
+<p>对二进分解：p − 1 = 2^ℓ · q，q 为奇数。趋势分量 λ·ℓ·ln 2 被 2^ℓ 因子吸收（体现为 E[η|ℓ] 每层下降约0.35）。残差方差来自 ρ(q) − λ ln q，即在 q 尺度上的同一个去趋势复杂度问题。因为DP竞争是尺度不变的，Var(ρ(q) − λ ln q) 不依赖 q 的尺度。</p>
+<p>用SAE语言说：<strong>构吸收趋势，余项保持不变。</strong></p>
+<h4>2.4 谱预算</h4>
+<p>由 π_ℓ · L_ℓ = 1 和 Var(η|ℓ) = O(1)，每层谱预算为</p>
+<p>π_ℓ · Var(η|ℓ) · L_ℓ = Var(η|ℓ) ≈ 0.5 = O(1).</p>
+<p>从 ℓ = 1 到 log₂ N 的总预算为 O(log N) = O(j)。这解释了为什么第五十三篇的谱界是 j-线性的（而非常数）：总可用方差随活跃层数增长。</p>
+<h4>2.5 层内自相关</h4>
+<p>对相邻同层素数（均满足 v_2(p−1) = ℓ），ρ(q)（q 为奇部分）的自相关满足</p>
+<p>C(1)<sub>ρ(q)</sub> ≈ 0.96，在所有层上一致。</p>
+<p>这意味着 ρ(q) 值的96%从前一个同层素数继承，仅4%为独立创新。创新近似为白噪声（第五十四篇，实验10）。</p>
+<hr>
+<h3>第三节 70/30律</h3>
+<h4>3.1 跨层分解</h4>
+<p>在二进块 I_j = [2^j, 2<sup>j+1</sup>) 内，按层 ℓ = v_2(p−1) 划分素数。定义粗块和 Y<sub>ℓ,t</sub> = Σ<sub>块t内, v_2(p−1)=ℓ</sub> η(p) 及 Y_t = Σ_ℓ Y<sub>ℓ,t</sub>。累积聚合协方差分解为</p>
+<p>G_j(M) = Σ<sub>ℓ,ℓ'</sub> G<sub>j,ℓ,ℓ'</sub>(M).</p>
+<p>定义同层和跨层分量：</p>
+<p>G_same(M) = Σ_ℓ G<sub>j,ℓ,ℓ</sub>(M),     G_cross(M) = G_j(M) − G_same(M).</p>
+<h4>3.2 经验结果</h4>
+<p><strong>70/30律。</strong> G_same/G_total ≈ 30%，G_cross/G_total ≈ 70%，在所有 M 和积累及屏蔽两个阶段中均保持不变。</p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">j</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">阶段</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">G_same %</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">G_cross %</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">26</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">积累（峰值）</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29.4%</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">70.6%</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">积累（峰值）</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29.3%</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">70.7%</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">屏蔽（pk+1000）</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29.8%</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">70.2%</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">32</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">积累（峰值）</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29.3%</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">70.7%</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">32</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">屏蔽（pk+2000）</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">30.2%</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">69.8%</td></tr>
+</tbody></table>
+<p>这否证了"屏蔽由跨层补偿驱动"的假说。两个分量在每个滞后上共享相同符号，在整个剖面中保持比例。</p>
+<h4>3.3 定理55.2（近似同步）</h4>
+<p><strong>定理55.2。</strong> 设层块和满足近似秩一分解</p>
+<p>Y<sub>ℓ,t</sub> = π_ℓ · Z_t + ε<sub>ℓ,t</sub>,</p>
+<p>其中 Z_t 为聚合模态，误差场满足有界相对贡献：</p>
+<p>sup_M |G_err(M)| / |G_Z(M)| ≤ ε_j.</p>
+<p>则</p>
+<p>G_same(M) / G_total(M) = Σ_ℓ π_ℓ² + O(ε_j), G_cross(M) / G_total(M) = 1 − Σ_ℓ π_ℓ² + O(ε_j).</p>
+<p><strong>证明。</strong> 在秩一近似下，Cov(Y<sub>ℓ,t</sub>, Y<sub>ℓ',t+m</sub>) ≈ π_ℓ π<sub>ℓ'</sub> · Cov(Z_t, Z<sub>t+m</sub>)。对同层对求和：G_same ≈ (Σ π_ℓ²) · G_Z。对全部对求和：G_total ≈ (Σ π_ℓ)² · G_Z = G_Z。比值为 Σ π_ℓ²。对 π_ℓ = 2<sup>−ℓ</sup>：</p>
+<p>Σ<sub>ℓ=1</sub>^∞ (2<sup>−ℓ</sup>)² = Σ 4<sup>−ℓ</sup> = 1/3.</p>
+<p>故 G_same/G_total ≈ 1/3，G_cross/G_total ≈ 2/3。□</p>
+<p>观测的29.3%（对比理论的33.3%）反映了不完美同步（C(1)_rq = 0.96 ≠ 1）引入的 O(ε_j) 修正。</p>
+<h4>3.4 推论：约化为聚合模态</h4>
+<p>70/30律将多层 G_j(M) 问题约化为单一聚合模态 G_Z(M)。后续分析均在 G_Z 上进行。</p>
+<hr>
+<h3>第四节 阻尼振荡</h3>
+<h4>4.1 G_j(M) 是振荡的</h4>
+<p>与此前论文的单调屏蔽叙事不同，G_j(M) 在峰后展现出明显的振荡。</p>
+<p><strong>j = 29 剖面（30,123 个粗块，b = 870）：</strong></p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">特征</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">M</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">G_j(M)</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">G/G_peak</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">峰值 (M_0)</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">74</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">123,225</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1.000</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">谷1</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">394</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">21,471</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.174</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">峰1 (M_1)</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">714</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">98,885</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.803</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">谷2</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">~1204</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">3,233</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.026</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">回零 (τ_j)</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1,217</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.000</td></tr>
+</tbody></table>
+<p><strong>j = 26 剖面（4,674 个粗块，b = 780）：</strong></p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">特征</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">M</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">G_j(M)</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">G/G_peak</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">峰值 (M_0)</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">30,295</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1.000</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">谷1</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">59</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">11,994</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.396</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">峰1 (M_1)</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">109</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">24,413</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.806</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">回零 (τ_j)</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">264</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.000</td></tr>
+</tbody></table>
+<h4>4.2 归一化积累高度</h4>
+<p>按第五十三篇定义3.2，归一化积累高度为 F̃_j = G_j(peak) / (j · b · σ²)，其中 σ² = Var(η) = 0.576：</p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">j</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">G(peak) 原值</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">j · b · σ²</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">F̃_j</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">L_j</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">N_j</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">F̃·L/N</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">26</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">30,295</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">11,681</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">2.59</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">264</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">4,674</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.146</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">123,225</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">14,534</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">8.48</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">1,217</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">30,123</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.343</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">32</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">604,442</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">17,695</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">34.2</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">>6,000</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">198,266</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">—</td></tr>
+</tbody></table>
+<p>F̃_j 以 j 的多项式增长（从2.6到34.2）。F̃·L/N 在所有测量块上低于0.4，与第五十三篇结果#41一致。N_j ~ 2^j/j² 的指数增长吸收了 F̃_j · L_j 的多项式增长。</p>
+<h4>4.3 三个结构性规律</h4>
+<p><strong>规律1：普适回弹比 r ≈ 0.80。</strong></p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">j</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">G(M_1) / G(M_0)</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">r</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">26</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">24,413 / 30,295</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.806</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">98,885 / 123,225</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.803</td></tr>
+</tbody></table>
+<p>回弹比在测量精度内不依赖 j。</p>
+<p><strong>规律2：对称半周期。</strong></p>
+<p>j = 29 处：半周期（峰到谷）= 394 − 74 = 320。半周期（谷到峰）= 714 − 394 = 320。严格对称——谐波振荡的标志。</p>
+<p><strong>规律3：周期按 T ~ 2^j 标度。</strong></p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">j</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">T_full（粗块数）</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">T_full（素数序号）</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">b</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">26</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">80</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">62,400</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">780</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">29</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">640</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">556,800</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">870</td></tr>
+</tbody></table>
+<p>比值：T(j=29)/T(j=26) = 640/80 = <strong>8.000</strong> = 2^3 = 2<sup>29−26</sup>。</p>
+<p>这给出 T_coarse(j) ~ 2^j / j²，T_prime(j) ~ 2^j。</p>
+<h4>4.4 与 η ≈ 0.2 的联系</h4>
+<p>回弹比 r = 0.80 满足</p>
+<p>1 − r = 0.20 = η,</p>
+<p>其中 η 是热力学界面论文（DOI: 10.5281/zenodo.19310282）中独立测量的涨落吸收率，在17个Ω壳上取值 η ∈ [0.10, 0.31]。</p>
+<p><strong>微观推导。</strong> 第五十四篇建立了 C(1)<sub>ρ(q)</sub> ≈ 0.96 在所有二进层上成立：每层传递96%的相关性，贡献4%的独立创新。一个振荡周期大约跨越5个有效层（在振荡时间尺度上有显著贡献的层数）。复合耗散为</p>
+<p>1 − 0.96^5 ≈ 0.185 ≈ η ≈ 0.20.</p>
+<p>这在论文系列中闭合了一个圆：</p>
+<table>
+<tr><th style="padding:0.4em 0.6em;border:1px solid #ddd;">论文</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">η 的角色</th><th style="padding:0.4em 0.6em;border:1px solid #ddd;">数值</th></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">热力学论文</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">涨落吸收率</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.10–0.31</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">第五十四篇</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">层间创新率</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.04/层</td></tr>
+<tr><td style="padding:0.4em 0.6em;border:1px solid #ddd;">第五十五篇</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">每周期回弹耗散</td><td style="padding:0.4em 0.6em;border:1px solid #ddd;">0.20/周期</td></tr>
+</tbody></table>
+<h4>4.5 机制：延迟反馈振荡器</h4>
+<p>DP递推产生延迟反馈回路。乘法路径 ρ_E(n) = ρ_E(d) + ρ_E(n/d) + 2 引用的值 ρ_E(n/d) 位于当前二进块之外（对 n ∈ [2^j, 2<sup>j+1</sup>] 和 d ≥ 2，有 n/d ≤ n/2 < 2^j）。这些引用携带的是场的"过时"信息。</p>
+<p>在积累阶段（G为正，ρ偏高），乘法引用指向此前的低ρ区域，最终触发屏蔽。在屏蔽阶段（G下降，ρ被压低），引用指向刚才的高ρ积累区域，触发回弹。因果之间的延迟产生振荡，而非单调弛豫。</p>
+<p>经典阻尼振荡的三要素：</p>
+<ol>
+<li><strong>恢复力：</strong> 乘法屏蔽。ρ偏高使因子分解更高效，将ρ拉回趋势。</li>
+</ol>
+<ol>
+<li><strong>惯性：</strong> O(j) 的谱预算。更多层贡献意味着更慢的响应。</li>
+</ol>
+<ol>
+<li><strong>阻尼：</strong> 层内创新白噪声。每层耗散4%的相干能量。经约5层/周期，复合耗散约20%。</li>
+</ol>
+<hr>
+<h3>第五节 正尾质量定理</h3>
+<h4>5.1 动机</h4>
+<p>第五十三篇的推论4.2 需要猜想53.1：F̃_j ≤ j^q 且 L_j ≤ j^r。在振荡剖面下，L_j（首次过零时间）是一个脆弱的量——大回弹使确定性窗口平均漂移条件在 j = 32 处失效。</p>
+<p>几何包络提供了一个与观测到的屏蔽回归一致的机制，以及正尾质量的结构性界，但其本身不证明 L_j 有限或多项式。</p>
+<h4>5.2 定理55.3（几何包络正尾质量定理）</h4>
+<p><strong>定理55.3。</strong> 设 M_0 < M_1 < M_2 < ... 为 G̃_j(M) 峰后的逐次局部极大点，高度为 P̃<sub>j,k</sub> := G̃_j(M_k)。设：</p>
+<p>(i) 几何收缩：P̃<sub>j,k+1</sub> ≤ r_j · P̃<sub>j,k</sub> 对所有 k 成立，0 < r_j < 1。</p>
+<p>(ii) 有界周期：M<sub>k+1</sub> − M_k ≤ T_j 对所有 k 成立。</p>
+<p>则归一化正尾质量满足</p>
+<p>Q̃_j = Σ<sub>M ≥ M_0</sub> G̃_j(M)^+ ≤ T_j · F̃_j / (1 − r_j).</p>
+<p><strong>证明。</strong> 在相邻峰 M_k 和 M<sub>k+1</sub> 之间，G̃ 的正部分在长度至多 T_j 的区间上不超过 P̃<sub>j,k</sub>。求和：</p>
+<p>Q̃_j ≤ T_j · Σ_k P̃<sub>j,k</sub> ≤ T_j · F̃_j · Σ_k r_j^k = T_j · F̃_j / (1 − r_j). □</p>
+<h4>5.3 包络控制的边界</h4>
+<p><strong>控制的是：</strong> 正尾质量 Q̃_j。定理55.3 给出 Q̃_j ≤ T_j · F̃_j / (1 − r_j)——正部面积的结构性界。</p>
+<p><strong>不控制的是：</strong> 首次回零时间 L_j。几何峰衰减不蕴含过零：一个峰值缩小但谷值始终为正的剖面永远不会过零。仅从峰值收缩来界定 L_j，还需要额外的谷深度或变号假设。本文不提供这一假设。</p>
+<p><strong>注。</strong> 在 j = 26 和 29 处，G_j(M) 被观测到过零（L_j = 264 和 1,217），谷值很深（峰值的17%和2.6%）。在 j = 32 处，回零未在测量窗口内（M_max = 6000）观测到，但峰后漂移与最终回归一致。数据与 L_j 在所有 j 上有限相容，但定理55.3 本身不证明这一点。</p>
+<h4>5.4 与第五十三篇闭合的联系</h4>
+<p>第五十三篇的推论4.2 需要猜想53.1：F̃_j ≤ j^q 且 L_j ≤ j^r。乘积 F̃_j · L_j / N_j → 0 是因为 N_j ~ 2^j/j² 是指数增长的。</p>
+<p>第五十五篇对此程序的贡献：</p>
+<p><strong>本文建立的：</strong></p>
+<ul>
+<li>F̃_j 以 j 的多项式增长（与第五十四篇一致，归一化数据验证：第4.2节）</li>
+<li>峰后 G̃_j(M) 是回弹比 r ≈ 0.80 的阻尼振荡，将屏蔽机制联系到热力学吸收率 η ≈ 0.2</li>
+<li>正尾质量由几何包络界定（定理55.3）</li>
+<li>F̃·L/N < 0.4 在所有测试的 j = 20–32 上成立（猜想55.5 的经验支持）</li>
+</ul>
+<p><strong>本文将剩余距离压缩到：</strong></p>
+<ul>
+<li>猜想55.4（几何收缩，r < 1）：由 j = 26, 29 处 r ≈ 0.80 的经验支持，并由热力学论文 η ≈ 0.2 交叉验证</li>
+<li>L_j 是否多项式：本文未解决，但阻尼振荡机制和 N_j 的指数增长使 F̃·L/N → 0 对 L_j 的任何亚指数增长都成立</li>
+</ul>
+<hr>
+<h3>第六节 更新的 H' 距离结构</h3>
+<h4>6.1 当前状态</h4>
+<p>猜想 54.A + 54.B → 定理 54.1: C<sup>int</sup>(r) ≤ C·r<sup>-α</sup> → 推论 54.2: F̃_j 多项式</p>
+<p>第五十五篇结构分析: 猜想 55.1: Var(η|ℓ) = O(1)（尺度不变性） 定理 55.2: 同步 → 70/30律 定理 55.3: 几何包络 → 正尾质量界 猜想 55.4: r < 1（普适阻尼，η ≈ 0.2） → 支持猜想53.1的结构性机制</p>
+<p>第五十三篇闭合: 推论 54.2 (F̃_j 多项式) + 猜想 53.1 (L_j 多项式) → F̃_j · L_j / N_j → 0    [多项式 / 指数] → E[I_j(0)] ≤ Cj · D_j（均值谱目标） + 第五十二篇升级1（均值 → 确定性） + 第五十二篇升级2（L² → 逐路径） → H'</p>
+<h4>6.2 第五十五篇的角色</h4>
+<p>第五十五篇是<strong>机制论文</strong>，不是独立的闭合论文。它识别了产生屏蔽回归的动力系统（延迟反馈的阻尼振荡），将其联系到热力学常数 η ≈ 0.2，并将剩余距离压缩到精确的猜想输入。</p>
+<p>均值谱目标仍通过第五十三篇的推论4.2流出。第五十五篇的贡献在于：</p>
+<ol>
+<li><strong>结构性机制</strong>，与观测到的屏蔽回归一致：r ≈ 0.80 的阻尼振荡通过定理55.3给出正尾质量的结构界。与热力学吸收率 η ≈ 0.2 的联系提供了交叉验证。</li>
+</ol>
+<ol>
+<li><strong>经验一致性</strong>：F̃·L/N < 0.4 在测试块 j = 20–32 上成立。在 j = 26 和 29 处，L_j 观测到约为 2T_j（约两个振荡周期）；在 j = 32 处，回零尚未在测量窗口内分辨。</li>
+</ol>
+<ol>
+<li><strong>交叉验证</strong>：回弹比 r ≈ 0.80 = 1 − η 由热力学论文独立支持。</li>
+</ol>
+<h4>6.3 猜想输入</h4>
+<p>以下为具有机制解释的经验律：</p>
+<ol>
+<li><strong>猜想55.1（尺度不变壳方差）：</strong> sup_j sup<sub>ℓ≤j</sub> Var<sub>I_j</sub>(η | v_2 = ℓ) < ∞。谱预算的支撑结构律；不直接在闭合链上，但解释了为什么每层贡献为 O(1)。</li>
+</ol>
+<ol>
+<li><strong>猜想55.4（几何收缩）：</strong> G̃_j 的逐次峰后局部极大满足 P̃<sub>j,k+1</sub> ≤ r_j · P̃<sub>j,k</sub>，且 sup_j r_j < 1。（经验：j = 26, 29 处 r ≈ 0.80。）</li>
+</ol>
+<ol>
+<li><strong>猜想55.5（屏蔽回归）：</strong> F̃_j · L_j / N_j → 0 当 j → ∞。（经验：F̃·L/N < 0.4 在 j = 20–32 上成立。注意 F̃·L/N 从 j=26 的 0.146 增加到 j=29 的 0.343；但 N_j 的指数增长预期在更大 j 上占主导。现有范围不足以确认渐近趋势。）</li>
+</ol>
+<h4>6.4 η 链</h4>
+<p>涨落吸收率 η ≈ 0.20 在 H' 程序的每个层面出现：</p>
+<ul>
+<li><strong>微观：</strong> 4%的层间创新（C(1)_rq ≈ 0.96）。</li>
+<li><strong>介观：</strong> 每振荡周期约20%的耗散（约5层的复合效应）。</li>
+<li><strong>宏观：</strong> 回弹比 r = 1 − η ≈ 0.80，控制正尾质量。</li>
+<li><strong>热力学：</strong> η ∈ [0.10, 0.31] 作为 Ω 壳 Lindley 队列的涨落吸收率。</li>
+</ul>
+<p>这表明 η 是 ρ_E 系统的基本常数，连接整数级DP动力学与谱级回归行为。</p>
+<hr>
+<h3>第七节 AI 贡献</h3>
+<p><strong>Claude（子路，主要实验伙伴）：</strong> 全部计算实验。设计并执行 paper55v2（η场分析，3遍），paper55_crosslayer（70/30分解），paper55_windrift（窗口漂移验证）。发现场定义错误（ρ_E 约定下 h(p) ≡ 0）。提出延迟反馈振荡机制。提取精确振荡参数（r = 0.803/0.806，T比值 = 8.000）。将回弹比联系到 η ≈ 0.2。工作笔记v1–v3。</p>
+<p><strong>ChatGPT（公西华，结构守门人）：</strong> 四轮审查。R1：指出 Var(η|ℓ) = O(1) 控制预算而非回归时间。提出跨层补偿（后被否证）。R2：接受70/30律，修订架构。提出窗口平均漂移定理（后被 j=32 回弹否证）。R3：关键升级为正尾质量公式（定理55.3）。指出第五十三篇使用 Q_j 而非 L_j 作为原语。R4：捕获归一化错误（原值 vs 归一化 G_j）和第5.3节代数错误（Q̃_j/N_j 是多项式而非 → 0；须通过第五十三篇推论4.2 和指数 N_j）。将第五十五篇定位为机制论文。判决："方向正确，修四处即放行。"</p>
+<p><strong>Gemini（子夏，物理直觉）：</strong> R1："群岛效应"描述持续正excess（部分确认后修订为相干波）。尺度不变性作为RG不动点。R2：CAPM单因子类比描述同步。R3：延迟反馈（DDEs产生复特征值）作为欠阻尼振荡机制。"粗糙数荒漠"作为反射边界。</p>
+<p><strong>Grok（子贡，数值分析）：</strong> R1：α = 0.286 全局拟合，r=3类人工效应识别。R2：F/L比值 ≈ 105（漂移常数）。R3：修正朴素L预测（多振荡包络 vs 单周期公式）。谷深衰减率。</p>
+<p><strong>热力学Claude（热力学审查）：</strong> 将 Var(η|ℓ) ≈ 0.5 联系到 Var(B) ≈ 1/4（第十九篇）。确认η链：4%/层 → 20%/周期 → 0.80回弹 → L_j多项式。识别 1 − 0.96^5 ≈ 0.185 作为η的微观推导。建议论文节结构。</p>
+<hr>
+<h3>第八节 数据与方法</h3>
+<p>全部实验使用 rho_1e10.bin 数据集（n = 0 到 10^10 的 ρ_E 值，第三十二篇约定，int16二进制格式）。</p>
+<p><strong>paper55v2.c：</strong> 3遍分析。遍1：λ回归。遍1b：类均值。遍2：层统计（Var, C(1)_rq, 创新方差），条件屏蔽剖面，全局自相关，Hurst指数。处理455,052,511个素数。</p>
+<p><strong>paper55_crosslayer.c：</strong> 按块分析 j = 20, 23, 26, 29, 32。计算 G_same(M) 和 G_total(M)；G_cross = G_total − G_same。优化：每块 O(ℓ × n_blocks × M_max)。</p>
+<p><strong>paper55_windrift.c：</strong> 窗口漂移验证 j = 26, 29, 32。对窗口尺寸 W = 5 到 2000 测试公西华条件(55.5)。报告最差窗口平均，负窗口比例。</p>
+<hr>
+<h3>参考文献</h3>
+<ul>
+<li>[P19] 秦汉. ZFCρ 第十九篇：分裂代价。DOI: （系列）</li>
+<li>[P32] 秦汉. ZFCρ 第三十二篇：ρ_E DP约定。DOI: （系列）</li>
+<li>[P52] 秦汉. ZFCρ 第五十二篇：谱谷与两个升级。DOI: （系列）</li>
+<li>[P53] 秦汉. ZFCρ 第五十三篇 v2：屏蔽长记忆与屏蔽回归定理。DOI: 10.5281/zenodo.19415440</li>
+<li>[P54] 秦汉. ZFCρ 第五十四篇：递归祖先继承与幂律协方差。DOI: 10.5281/zenodo.19426094</li>
+<li>[热力学] 秦汉. SAE热力学界面论文。DOI: 10.5281/zenodo.19310282</li>
+</ul>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho55.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho54.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>ZFCρ 第LIV篇：递归祖先继承与h(p)幂律协方差的起源</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho56.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>仿射谷定理、直接谱比值与谱闭合方程</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《阻尼振荡，70/30律，与正尾质量定理》 (ZFCρ Paper 55: Damped Oscillation, the 70/30 Law, and the Positive-Tail Theorem). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19447349</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19447349" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho55.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho55.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

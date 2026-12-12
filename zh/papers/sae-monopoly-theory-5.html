@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技术与垄断 — 垄断论系列 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="这一篇读技术一处：操作系统、云、芯片、标准与接口。技术是一层一层搭起来的；控制一层的位置，可以借这一层，去关下一层的门。控制一层的位置，不以这一层的控制取得对下一层的关门之权；推到下一层的，照下一层另核，不随上一层的正当一并认可。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="技术与垄断 — 垄断论系列">
+  <meta property="og:description" content="这一篇读技术一处：操作系统、云、芯片、标准与接口。技术是一层一层搭起来的；控制一层的位置，可以借这一层，去关下一层的门。控制一层的位置，不以这一层的控制取得对下一层的关门之权；推到下一层的，照下一层另核，不随上一层的正当一并认可。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-monopoly-theory-5.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-monopoly-theory-5.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-monopoly-theory-5.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-monopoly-theory-5.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-monopoly-theory-5.html">
+  <meta name="citation_title" content="技术与垄断">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-11-19">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.24377558">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/24377559/files/SAE_TheoryOfMonopoly_P5_TechnologyAndMonopoly.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-monopoly-theory-5.html">
+  <meta name="citation_keywords" content="Self-as-an-End; SAE; Theory of Monopoly; technology; operating systems; cloud computing; chips; computing power; standards; interfaces; layers; the power to shut the door; vertical integration; separability; taking over; United States v. Microsoft; AT&amp;T breakup; Nvidia and Arm; Google advertising technology; structural remedies">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "技术与垄断",
+    "description": "这一篇读技术一处：操作系统、云、芯片、标准与接口。技术是一层一层搭起来的；控制一层的位置，可以借这一层，去关下一层的门。控制一层的位置，不以这一层的控制取得对下一层的关门之权；推到下一层的，照下一层另核，不随上一层的正当一并认可。",
+    "abstract": "这一篇读技术一处：操作系统、云、芯片、标准与接口。技术是一层一层搭起来的；控制一层的位置，可以借这一层，去关下一层的门。控制一层的位置，不以这一层的控制取得对下一层的关门之权；推到下一层的，照下一层另核，不随上一层的正当一并认可。标准与接口作门时，写标准的一方与采用的一方各就其所写、所采作答；写的与采的是同一家时，两笔账都在它身上（LD10）。垂直整合可以是生产与服务的能力，制衡不以拆散能力为目的；整合使替代、分离或接续困难时，结构性影响已在，照实际依赖核。可拆与可接续的准备是事前制衡的一项：接口分开、分别记账、预先安排接续，可作规则层的例子，具体形态照作用、代价与替代核（LD11）。设例用三件：一家云公司的算力排期，\"战略伙伴优先\"，后来两家合用团队、合账，问分开要多久，答\"至少两年，且风险很大\"；一家模型公司的代理接口，作门；远景里，农用机器只认一家指定的种子与肥料规格，机器、种子、粮一层推到下一层。现实里，美国诉微软一案的上诉法院维持了微软借打压浏览器维持操作系统垄断的责任认定，没有认定它垄断了浏览器一层，救济令撤销发回；AT&T 在 1984 年按和解分拆；英伟达拟收购 Arm，写标准的一方要被门里的一家买去，英国竞争与市场管理局第一阶段认定有现实的可能显著减损竞争，交易终止；谷歌广告技术的同一个结构，美国法院拒绝出售业务，欧盟委员会提出出售部分业务的初步看法，两者不是同一阶段的终局结果。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-11-19",
+    "dateModified": "2026-11-19",
+    "url": "https://self-as-an-end.net/zh/papers/sae-monopoly-theory-5.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-monopoly-theory-5.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "垄断论系列",
+      "url": "https://self-as-an-end.net/zh/#sec-monopoly-theory",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Self-as-an-End",
+      "SAE",
+      "Theory of Monopoly",
+      "technology",
+      "operating systems",
+      "cloud computing",
+      "chips",
+      "computing power",
+      "standards",
+      "interfaces",
+      "layers",
+      "the power to shut the door",
+      "vertical integration",
+      "separability",
+      "taking over",
+      "United States v. Microsoft",
+      "AT&T breakup",
+      "Nvidia and Arm",
+      "Google advertising technology",
+      "structural remedies"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "垄断论系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Theory of Monopoly"
+      },
+      {
+        "@type": "Thing",
+        "name": "technology"
+      },
+      {
+        "@type": "Thing",
+        "name": "operating systems"
+      },
+      {
+        "@type": "Thing",
+        "name": "cloud computing"
+      },
+      {
+        "@type": "Thing",
+        "name": "chips"
+      },
+      {
+        "@type": "Thing",
+        "name": "computing power"
+      },
+      {
+        "@type": "Thing",
+        "name": "standards"
+      },
+      {
+        "@type": "Thing",
+        "name": "interfaces"
+      },
+      {
+        "@type": "Thing",
+        "name": "layers"
+      },
+      {
+        "@type": "Thing",
+        "name": "the power to shut the door"
+      },
+      {
+        "@type": "Thing",
+        "name": "vertical integration"
+      },
+      {
+        "@type": "Thing",
+        "name": "separability"
+      },
+      {
+        "@type": "Thing",
+        "name": "taking over"
+      },
+      {
+        "@type": "Thing",
+        "name": "United States v. Microsoft"
+      },
+      {
+        "@type": "Thing",
+        "name": "AT&T breakup"
+      },
+      {
+        "@type": "Thing",
+        "name": "Nvidia and Arm"
+      }
+    ],
+    "alternativeHeadline": "Technology and Monopoly",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.24377558"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.24377559"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.24377558",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/24377559/files/SAE_TheoryOfMonopoly_P5_TechnologyAndMonopoly.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "5. 制度侧",
+        "item": "https://self-as-an-end.net/zh/#tier-5"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "技术与垄断",
+        "item": "https://self-as-an-end.net/zh/papers/sae-monopoly-theory-5.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-monopoly-theory-5.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">5. 制度侧 &nbsp;·&nbsp; 垄断论系列</div>
+      <h1>技术与垄断</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Technology and Monopoly</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.24377558" target="_blank" rel="noopener">10.5281/zenodo.24377558</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-monopoly-theory-5.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>这一篇读技术一处：操作系统、云、芯片、标准与接口。技术是一层一层搭起来的；控制一层的位置，可以借这一层，去关下一层的门。控制一层的位置，不以这一层的控制取得对下一层的关门之权；推到下一层的，照下一层另核，不随上一层的正当一并认可。标准与接口作门时，写标准的一方与采用的一方各就其所写、所采作答；写的与采的是同一家时，两笔账都在它身上（LD10）。垂直整合可以是生产与服务的能力，制衡不以拆散能力为目的；整合使替代、分离或接续困难时，结构性影响已在，照实际依赖核。可拆与可接续的准备是事前制衡的一项：接口分开、分别记账、预先安排接续，可作规则层的例子，具体形态照作用、代价与替代核（LD11）。设例用三件：一家云公司的算力排期，"战略伙伴优先"，后来两家合用团队、合账，问分开要多久，答"至少两年，且风险很大"；一家模型公司的代理接口，作门；远景里，农用机器只认一家指定的种子与肥料规格，机器、种子、粮一层推到下一层。现实里，美国诉微软一案的上诉法院维持了微软借打压浏览器维持操作系统垄断的责任认定，没有认定它垄断了浏览器一层，救济令撤销发回；AT&amp;T 在 1984 年按和解分拆；英伟达拟收购 Arm，写标准的一方要被门里的一家买去，英国竞争与市场管理局第一阶段认定有现实的可能显著减损竞争，交易终止；谷歌广告技术的同一个结构，美国法院拒绝出售业务，欧盟委员会提出出售部分业务的初步看法，两者不是同一阶段的终局结果。</p>
+    </div>
+    <div class="paper-body"><p class="paper-statement"><em>写作声明：本文与 Claude（Anthropic）共同起草，所有思想决策、框架设计和最终编辑判断由作者做出。</em></p>
+<h2>引言</h2>
+<p>第 33 年起，高端算力吃紧。王国州内能租到的高端算力，约七成在石仓（州模型事务处第 34 年的报告）。</p>
+<p>石仓的排期由它的调度组定，规则不公开。第 33 年至第 35 年，灯塔的训练任务排在其他客户之前；石仓的年报把这一条写作"战略伙伴优先"。橡园开放模型组第 34 年申请一批训练算力，等了约六个月。另一家模型公司第 34 年申请了两次：一次排了四个月，一次被告知"本季度无余量"。</p>
+<p>第 35 年，石仓与灯塔合用一支工程团队，管两边的训练平台；两家合并了部分账目，"算力与模型一体结算"。到第 36 年，灯塔的训练系统只在石仓的平台上能运行；石仓的调度系统，也用灯塔的模型排期。</p>
+<p>第 36 年，州模型事务处问：若要求石仓把算力的排期与灯塔分开，要多久？石仓答："至少两年，且风险很大。"</p>
+<p>另一面：合用团队以后，灯塔的训练成本降了约三成；石仓在州内新建了两座数据中心。</p>
+<p>这一篇问：控制算力的位置，推不推成对模型一层的关门之权？"战略伙伴优先"答了什么，没有答什么？整合深到哪一步，就分不开了？可拆的准备，该在第 33 年做，还是第 36 年？</p>
+<h2>第一节　一层推到下一层</h2>
+<p>技术是一层一层搭起来的。操作系统上面是应用，应用的分发经应用商店，应用里的买卖经支付。云上面跑模型；芯片上面是算力；算力上面是训练。每一层都靠下面那一层。</p>
+<p>控制一层的位置，站在下一层的入口。它可以借这一层，去决定下一层谁进得来、谁排在前面、谁付多少。政治经济学说：「位置不能终局：没有一个位置可以独占关门之权」，这一句推到经济位置（政治经济学第三篇 E18，引政府论 G36）。市场论把封路列为须重点核的一类：收购尚未长大的替代者，自营排前，封住准入（市场论第四篇 SC8）。一层推到下一层，常常就是这几样的一种：在下一层，自家的排前，别家的封住。</p>
+<p>本篇推一步（自担）：控制一层的位置，不以这一层的控制，取得对下一层的关门之权。推到下一层的，照下一层另核；它在上一层的位置是正当的，不随之把下一层的作用一并认作正当。</p>
+<p>算力的事里，上一层是算力，下一层是模型。石仓有七成的高端算力，这一位置可以是正当得来的：它建了数据中心，算力紧时还在建。可它的排期落在模型一层：谁的训练先跑，谁等六个月。灯塔排在前面，开放模型组与另一家排在后面。"战略伙伴优先"这一句，答的是为什么灯塔在前：它是伙伴。它没有答被问的那件：在模型一层，别家的路因此窄了多少；排期的规则谁定，别家能到哪里去问。</p>
+<p>也要照实记：算力紧缺是真的。等六个月、"本季度无余量"，不全由优先排期造成；紧缺本身就会让人等。本篇不说石仓有意卡住别家；不读心。读出的是一个结构：一家同时握着上一层的七成，又在下一层有一个伙伴，排期的规则不公开。</p>
+<p>通衢问路是同一个形状的另一处。通衢控制市集一层；它的条款写着，能在市集里替买家下单的助手只有问路一个。买家自己的助手，到了通衢，下不了单。第四篇读过这一条作为市集的规则；这一篇读它作为一层推到下一层：市集一层的控制，推成了代理一层的门。在代理一层，谁的助手能替人买东西，本来是另一个市场；通衢借市集一层，在那一层只留了自己的一个。</p>
+<p>现实里，有一个已结的案子，可以看一个位置借上一层去压下一层对手的样子。美国诉微软一案，地区法院认定微软以一系列针对浏览器与中间件的做法，维持了它在个人电脑操作系统上的垄断，并下令把公司一分为二。2001 年，哥伦比亚特区巡回上诉法院全院庭审：维持了维持操作系统垄断的责任认定；撤销了企图垄断浏览器市场一项；捆绑一项发回重审；救济令全部撤销，理由是责任认定有变、地区法院没有就救济开证据听证，以及主审法官的言行。上诉法院为日后的救济指出，结构救济要求违法行为与垄断力之间有"significant causal connection"（显著的因果联系）。此后的救济是行为性的。本系列只用上诉法院已作的认定：法院没有认定微软垄断了浏览器一层；它认定的是借打压下一层的对手，维持上一层的垄断。</p>
+<p>还有一件已经结束的拟议交易，可以读它的结构。Arm 把它的处理器架构授权给多家芯片公司，其中包括英伟达的对手。2020 年 9 月，英伟达宣布收购 Arm：写标准的一方，要被门里的一家买去。英国这一侧，竞争与市场管理局 2021 年 1 月开案；4 月 19 日，大臣以国家安全为由发出公共利益介入通知，此后由大臣作决定，管理局向大臣报告。管理局 2021 年 7 月 20 日交给大臣的第一阶段报告，就竞争一条认定，这一交易有现实的可能显著减损竞争，所涉的市场有数据中心处理器、智能网卡、数据中心图形处理器、高性能物联网芯片、汽车辅助驾驶与信息娱乐芯片、游戏机芯片；它担心的，是英伟达在交易以后限制对手取得 Arm 的处理器设计授权，并削弱相关产品之间的互通。2021 年 11 月 16 日，英国以竞争与国家安全两条理由把交易移交第二阶段；国家安全一条不在本系列，不读作垄断。美国联邦贸易委员会 2021 年 12 月起诉阻止，欧盟委员会开了深入调查，两处提的都只是竞争。2022 年 2 月交易终止；英国的第二阶段调查已经开始，2 月 8 日因交易放弃而取消，没有作出结论；美国的诉讼撤回。</p>
+<p>英国的认定是第一阶段的认定，标准是"现实的可能"，不是终局的判定。交易没有做成，没有行为可判；本系列读的是这一结构的可能，不判英伟达的行为，也不给它定性。它显出的，正是本节说的那一种：上一层的位置若归了下一层的一家，就有了借上一层关下一层的门的可能。</p>
+<h2>第二节　标准与接口作门</h2>
+<p>接口是两层之间的门。写接口的一方，定谁进得来、怎样进、进来以后排在哪里。</p>
+<p>第二篇读过灯塔的代理接口：别的服务按这套接口接入，灯塔助手才能替用户调用它；接入要经灯塔审核，标准写在灯塔可以单方修改的《接入守则》里；别家的助手也能用这套接口，但每日次数有上限，排在灯塔助手之后；第 34 年，守则加了一句，接入的服务若同时接别家的接口，须"保证体验一致"；同一年，柳渡镇那家订房服务停了另一家的接口。第二篇读的是问的路：守则谁立、谁改、谁裁申诉。这一篇读接口本身作门：两边的账。</p>
+<p>学科论读一条标准被采作门时说：「采用它的构就它的采用作答；写它的构说明自己写入的参数，适用范围，保证与未保证；两边分别说明，分别落账。」被问到时，采用一方的账可以落在：为什么采用，怎样转换，给它什么后果，有无何种复核安排，能不能退出（学科论第六篇 S34）。原说的是一条学科标准被保险、监管、法院、平台或录取采作门；这里推到技术的标准与接口（推及，自担）。</p>
+<p><strong>写的一方。</strong> 灯塔写了接口与守则。它要说明写入了什么：谁能接入，按什么标准审，别家助手的上限与排序是怎样定的，"体验一致"指什么，改版本提前多久通知。保证了什么，没有保证什么。</p>
+<p><strong>采的一方。</strong> 苹果城市政把缴费系统接在这套接口上，诊所把排号接上去，订房服务接上去。采用以后，它们各就自己的采用作答。苹果城为什么把市民缴费的一条路接在一家的接口上，有没有留一条不经这套接口的缴费路，能不能退出：这些是苹果城的账。旧版本停用是灯塔的改规（第二篇第一节），灯塔就它制定、修改和停用接口的安排另作答。改造花去的一成五信息预算、三周不能在助手里缴费，在两家之间怎样分担，原句明说不在此裁定，本篇也不裁。两笔分别核。</p>
+<p><strong>写门的一方，自己也在门里经营。</strong> 灯塔写了接口，它自己的助手又是这套接口最先、最优先的用者；别家的助手排在后面，次数有上限。灯塔的助手是接口的使用者，不是把这套接口采作门的构；这一形状照市场论的读法更合：自营排前，封住准入（市场论第四篇 SC8）。原句说的是两个构，两边分别说明、分别落账；写的与采的是同一家，原句没有说。本篇添一步（自担）：写的与采的若是同一家，两笔账都在它身上。</p>
+<p>通衢也是一样的形状，层不同：通衢写市集的规则，又把灯塔助手采作问路，成了市集里唯一能代下单的那一个。灯塔写接口，通衢采灯塔，两家各就所写、所采作答。</p>
+<p>接口作门，不单独说明越线。一套接口让诊所少排队，让订房的订单翻了一倍，这是门的另一面：门是让人进来的。九十日的通知期够不够，在规则层；"体验一致"一句的用意，本篇不读心。本篇读的是：门立在两层之间，写门的与采门的，各有一份账。</p>
+<p>LD10　一层的控制，不推成下一层的关门之权。控制一层（操作系统、云、芯片、标准）的位置，不以这一层的控制，取得对下一层的关门之权；推到下一层的，照下一层另核，不随上一层的正当一并认可（推及 E18，自担；承市场论 SC8"自营排前、封住准入"）。标准与接口作门时，写标准的一方与采用的一方各就其所写、所采作答（推及学科论 S34：原说两个构，写的与采的是同一家时，两笔账都在它身上）。</p>
+<h2>第三节　整合与倒不起</h2>
+<p>回到石仓与灯塔。第 35 年合用团队、合账；第 36 年，灯塔的训练系统只在石仓的平台上能运行，石仓的调度也用灯塔的模型。两家长在了一起。</p>
+<p>整合可以是能力。合用团队以后，灯塔的训练成本降了约三成；一体结算省了来回的账。政治经济学说：「制衡落在怎样使用上，不以压低能力为目的」；同一处既是生产也是卡住时，制衡须说明它处理的是哪一项作用，怎样尽量保全生产、服务与给条件的能力；若也影响这些能力，照实说明代价、可替代的办法与选择的理由（政治经济学第三篇 E17）。整合本身不是越线。</p>
+<p>整合也是倒不起的来路。长在一起以后，要把它们分开，就难了。事务处问要多久，石仓答"至少两年，且风险很大"。这一句可以是实情。"至少两年"与"风险很大"同出石仓的一句答复，都是被问一方的说法，要另核；它不证明分不开，也不证明分开要两年。</p>
+<p>所以，整合使替代、分离或接续困难时，结构性影响已在，照实际依赖核。不必等它越线，也不必等它倒下：别家的训练要等，灯塔的训练系统只在石仓的平台上能运行，石仓的调度也用灯塔的模型：这些是现在可以核的读数；石仓说分开要至少两年，是要另核的说法。</p>
+<p><strong>可拆的准备在事前。</strong> 第二篇读过两个法院关于救济的意见：这两件里，法院把长在一起的深度记作分开的风险，权衡了整合、迁移、接续与产品退化；代价多大、有哪些不确定，要照具体的结构与分离的方案核。事前保留可接续的条件，可以为后来的分离与接手提供准备：接口分开，账分别记，接续的安排预先定好。这几样各自承担不同的作用，代价不能直接相抵；保留了哪些条件、预先付出多少、后来减少哪些代价，要对同一安排分别核。本篇推一步（自担）：可拆与可接续的准备，是事前制衡的一项。它的方向是不拆散能力；具体的安排能否无损保全能力，照下文 E17 核。它保留的是将来能分开、能接手的可能。</p>
+<p>这一推的根，在政治经济学两处。一处是生命基底处的供给：退出的效力不独自给出退出的程序，怎样撤出，经不封他人接续之路、由管理者安排接续的程序另核（政治经济学第二篇 E11a）。一处是绕不过去的位置所立的规：怎样做到，在规则层与判断层；在规则层，拆分是最后的手段，较轻的办法不够时才用（政治经济学专论 E41a）。可拆的准备不拆，只为将来拆得开、接得上留出条件；它可以使一些较轻的办法成为可能，这些办法够不够，与具体的拆分方案相比作用与代价各是什么，照 E17 另核。</p>
+<p>具体怎样准备，是规则层的事，本篇只举例：接口分开，上下两层的系统按公开的接口相连，换一家也接得上；分别记账，算力的账与模型的账分开，一体结算之外还看得见各自的价；预先安排接续，一家倒了或要分开时，谁接、怎样接，事先定下，还演练过。每一样都有代价：接口分开可能慢一点，分账可能多一些管理的成本。这些照作用、代价与替代核，照实说明，不先承诺两面在每一处都可以无损地剥离（同上，E17）。</p>
+<p>第 33 年做，还是第 36 年做？第 33 年，石仓与灯塔还没合用团队、合账；灯塔的训练系统那时能不能在别处跑，事例里没有记，只记了它自第 27 年起须用石仓的云。排期规则公开、伙伴与别家分开记账，与把两家的技术系统分开，是不同的事：前两样不会自己保证系统迁得动。早设哪一样、要付多少、日后省下多少，要对同一安排分别核。这一问第六篇接着读：早期的制衡，不等越线。</p>
+<p>现实里，有一个已结的历史案，可以看一次大规模的结构分离。美国诉 AT&amp;T 一案，1982 年以修正最终判决和解，哥伦比亚特区联邦地区法院批准；1984 年 1 月 1 日分拆生效：本地电话的运营公司与长途电话、设备分开。本系列只用"结构分离在一个整合极深的位置上做成过"这一件已定的事；它的代价与后果，后来有许多研究，本系列不在这里评。它说明事后的分离不是做不到；它也说明那是一件花了多年的大事。</p>
+<p><strong>远景里，一层推到粮。</strong> 这里用一个远景的设想，写在第 40 年至第 50 年。这是设想，不是对真实农业的预测。</p>
+<p>第 40 年起，高岭邦的机器人制造商百工，它的农用机器由灯塔的模型驱动；同一年，百工与灯塔合办了田畴，运营农田。田畴向农户租地，或替农户代耕，收成按约定分。到第 50 年，王国州约七成、高岭邦约五成的耕地由田畴运营。</p>
+<p>机器只认田畴指定的种子与肥料规格；田畴说："规格保证机器的精度。"别家的种子要用，须经田畴认证，认证费按品种收。</p>
+<p>原来种地的人，多把地租给了田畴。第 50 年州农业厅的调查：五十岁以下、自己种过一季地的人，不到第 40 年的一成。第 47 年秋收时那一次停摆，第二篇已经读过：两个县的收割机停了九日，州里找不到能接手的人与机器。</p>
+<p>另一面：第 40 年至第 50 年，州内粮价降了约三成；田里的伤亡事故几乎没有了；高岭邦撂荒的地约四成又种上了；青窑镇的窑也由百工的机器守火，再没有人守夜。</p>
+<p>一层推到下一层，在这里走了三步：模型驱动机器，机器只认一家的规格，规格决定种子，种子决定粮。粮从哪一层起绕不过它？在机器一层，农户若不用百工的机器，还有没有别的机器下得了田；在种子一层，别家的种子要过田畴的认证；在粮一层，七成的耕地经田畴一处。</p>
+<p>"规格保证机器的精度"，这一句可以是真的：精度护的是收成。它也可以是一扇门：认证费按品种收，别家的种子进不进得来，由田畴定。护的是精度还是门，要另核；本篇只记田畴的说法，两样都不预认。照本篇的读法，机器一层的控制，不推成种子一层的关门之权；推到种子一层的，照种子一层另核。</p>
+<p>这一件还多一层：它在基础层。粮是生命基底。基础层的供给，制度不只制衡，还要保障；「保障的对象是供给，不是那个构」（政治经济学第三篇 E14a）。田畴运营七成的耕地，不是唯一的供给者；E14a 说，不限唯一的供给者，即使有多家，是否足以保障基础层，仍须另核。五十岁以下种过一季地的人，不到第 40 年的一成；第 47 年那九日，州里找不到能接手的人与机器：这些读数落在接续上，粮的供给有没有一条不经田畴的路。这一问第七篇接着读：让它倒得起。</p>
+<h2>第四节　同一结构，两地救济</h2>
+<p>现实里，有一个整合的位置，同时在两个法域被处理，取向不同。可以看事后的结构问题在判断层是什么样子。</p>
+<p>那个位置是谷歌在网页展示广告的技术链条上的整合：它既有发布方用的广告服务器，又有撮合买卖的广告交易平台，还在买方一侧。</p>
+<p><strong>美国。</strong> 美国弗吉尼亚东区联邦地区法院 2025 年 4 月作出责任判决，认定谷歌在发布方广告服务器与广告交易平台两个市场垄断，核心是两者的捆绑。2026 年 9 月 2 日的救济备忘意见，拒绝出售广告交易平台，说结构救济"neither realistic nor needed"（既不现实，也不必要）；改下行为救济：禁止捆绑条款，与开源的竞价框架互通，向别家发布方广告服务器提供实时出价，数据可以导出，设监督员与技术委员会。理由与判词所记，第二篇已经写过。拟议的最终判决 2026 年 10 月 2 日由双方合交，争议条款并列待裁；截至 Alphabet 2026 年 10 月 29 日提交的季度报告，最终判决尚未作出，公司说判决作出以后计划上诉（状态见第二篇）。</p>
+<p><strong>欧盟。</strong> 2025 年 9 月 5 日，欧盟委员会认定谷歌在广告技术上自我优待，罚款 29.5 亿欧元，命它结束自我优待，消除广告技术链条上固有的利益冲突；同时提出初步看法：只有出售部分业务，才能解决这一冲突。委员会先听取谷歌的方案，谷歌有六十日说明它打算怎样做；具体救济另定。谷歌 2025 年 11 月提交了整改方案，委员会在评估；谷歌与 Alphabet 已于 2025 年 11 月 20 日诉至普通法院。</p>
+<p>本系列照两处已作的认定写，不作本系列对谷歌的定性。</p>
+<p>两处看的是同一个结构。两处都认定了问题：美国法院认定违法垄断，欧盟委员会认定滥用支配地位。分歧落在结构救济上：美国法院在它的标准与证据之下，认定出售既不现实也不必要；欧盟委员会的初步看法是，只有出售一部分才能解决。</p>
+<p>要防一个误读：两者不是同一阶段的终局结果。美国这一边是一审关于救济的备忘意见，截至上面所说的报告，最终判决尚未作出；欧盟那一边是一项认定违法的决定，加上一份关于救济的初步看法，具体救济还没有定。不能把它们当作两份已经落地的结构安排来比。</p>
+<p>本系列不判哪一边对。结构救济该不该用、用到哪一步，在规则层与判断层；两处的法律标准不同，证据不同，程序也不同。规范层能说的，是本篇已经立的两句：整合是能力，也是倒不起的来路；可拆的准备在事前。两地在事后为同一个结构费的周折，显出事前准备值得问：一个位置若早有分开的接口、分开的账、预先的接续安排，事后要分、要接时，可以少一些不确定；能少多少，要对同一安排分别核。</p>
+<p>同一个结构，两地的救济取向不同，还牵出一件：一家跨好几国时，各国的措施怎样衔接。这一问，本系列只留接口：各国准入一侧的措施照市场论第七篇的跨境核法看；国与国之间怎样协作，交国家间协作论。第七篇再指一次。</p>
+<p>LD11　整合是能力，也是倒不起的来路；可拆的准备在事前。垂直整合可以是生产与服务的能力，制衡不以拆散能力为目的（承 E17）。整合使替代、分离或接续困难时，结构性影响已在，照实际依赖核。可拆与可接续的准备是事前制衡的一项；接口分开、分别记账、预先安排接续，可作规则层的例子，具体形态照作用、代价与替代核（推及 E11a、E41a，自担；代价照 E17 照实说明）。</p>
+<h2>这一篇停在哪里</h2>
+<p>这一篇立了两条：一层的控制不推成下一层的关门之权，推到下一层的照下一层另核，标准与接口作门时写的与采的各就其所写、所采作答（LD10）；整合是能力，也是倒不起的来路，可拆与可接续的准备在事前（LD11）。</p>
+<p>它没有证明的：垂直整合本身违法或越线；推到下一层即越线；没有拆分即免问。石仓没有被判卡住别家；灯塔的接口没有被判越线；田畴的规格没有被判是门；两地对谷歌的救济，本篇没有判哪一边对；英伟达与 Arm 一笔，读的是结构的可能，不判行为。</p>
+<p>交给第六篇的：算力、云、模型合在一处以后，合作与投资里的控制怎样核；远景里，机器下田合到一户人家的一天。</p>
+<p>交给第七篇的：可拆与可接续的准备，怎样作药方；粮与水的接续，怎样让它倒得起；跨好几国的结构，接口在哪里。</p>
+<p>留下的余项：接口分开、分别记账、预先安排接续的具体形态与门槛，在规则层；"风险很大"怎样核，在判断层；两地救济的衔接，照市场论第七篇与国家间协作论。</p>
+<h2>本篇命题（合列）</h2>
+<p>LD10　一层的控制，不推成下一层的关门之权。控制一层（操作系统、云、芯片、标准）的位置，不以这一层的控制，取得对下一层的关门之权；推到下一层的，照下一层另核，不随上一层的正当一并认可（推及 E18，自担；承市场论 SC8"自营排前、封住准入"）。标准与接口作门时，写标准的一方与采用的一方各就其所写、所采作答（推及学科论 S34：原说两个构，写的与采的是同一家时，两笔账都在它身上）。</p>
+<p>LD11　整合是能力，也是倒不起的来路；可拆的准备在事前。垂直整合可以是生产与服务的能力，制衡不以拆散能力为目的（承 E17）。整合使替代、分离或接续困难时，结构性影响已在，照实际依赖核。可拆与可接续的准备是事前制衡的一项；接口分开、分别记账、预先安排接续，可作规则层的例子，具体形态照作用、代价与替代核（推及 E11a、E41a，自担；代价照 E17 照实说明）。</p>
+<h2>参考文献</h2>
+<p>以下 SAE 文献一律为概念 DOI，始终指向最新版本。</p>
+<p><strong>一 · 本系统</strong></p>
+<p>秦汉. (2026). 追问与承担（SAE 政府论 第六篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23413511</p>
+<p>秦汉. (2026). 关口（SAE 政治经济学 第二篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23874140</p>
+<p>秦汉. (2026). 制衡（SAE 政治经济学 第三篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.23874142</p>
+<p>秦汉. (2026). 离得开，有的选（SAE 政治经济学 专论） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24021385</p>
+<p>秦汉. (2026). 市场的竞争（SAE 市场论 第四篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24183376</p>
+<p>秦汉. (2026). 市场的国界（SAE 市场论 第七篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24183384</p>
+<p>秦汉. (2026). 撤回（SAE 学科论 第六篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24177783</p>
+<p><strong>二 · 本系列</strong></p>
+<p>秦汉. (2026). 垄断的免问（SAE 垄断论 第二篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24377546</p>
+<p>秦汉. (2026). 数字与垄断（SAE 垄断论 第四篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24377556</p>
+<p>秦汉. (2026). AI 与垄断（SAE 垄断论 第六篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24377562</p>
+<p>秦汉. (2026). 垄断的药方（SAE 垄断论 第七篇） [预印本]. Zenodo. https://doi.org/10.5281/zenodo.24377564</p>
+<p><strong>三 · 现实案例</strong></p>
+<p>United States v. Microsoft Corp., 253 F.3d 34 (D.C. Cir. 2001) (en banc). 判词据 Justia 所载，B 档。</p>
+<p>United States v. American Telephone &amp; Telegraph Co., 552 F. Supp. 131 (D.D.C. 1982)（修正最终判决）；1984 年 1 月 1 日分拆生效。书目常识，待回原文。</p>
+<p>Competition and Markets Authority. NVIDIA/Arm, Executive Summary of the phase 1 report to the Secretary of State, 20 July 2021.（A 档）；NVIDIA / Arm merger inquiry, case page: case opened 6 January 2021; public interest intervention notice 19 April 2021; phase 2 reference 16 November 2021; inquiry cancelled 8 February 2022（A 档）；In the Matter of Nvidia Corp./Arm Ltd.（美国联邦贸易委员会行政诉讼，2021 年 12 月起诉，2022 年 2 月撤诉，A 档）。</p>
+<p>United States v. Google LLC, No. 1:23-cv-108 (E.D. Va.)，救济的备忘意见 2026 年 9 月 2 日（A 档，判决文本）；拟议最终判决 2026 年 10 月 2 日合交（B 档）；最终判决的状态据 Alphabet 2026 年 10 月 29 日提交的季度报告（A 档，见第二篇）。</p>
+<p>European Commission, Commission fines Google €2.95 billion over abusive practices in online advertising technology, IP/25/1992, 2025-09-05（新闻公告，A 档）；谷歌与 Alphabet 2025-11-20 诉至普通法院（B 档）。</p>
+<h2>接口</h2>
+<p><strong>主承：</strong> 政治经济学第三篇 E17、E18（推及自担）、E14a；第二篇 E11a（推及自担）；政治经济学专论 E41a（推及自担）；市场论第四篇 SC8；学科论第六篇 S34（推及自担）。</p>
+<p><strong>另用：</strong> 本系列第二篇（代理接口的问的路；两件关于救济的意见）；政府论第六篇 G36（经 E18）。</p>
+<p><strong>事例：</strong> 石仓的算力排期与合用团队；灯塔的代理接口（事实见第二篇）；通衢问路只许一个助手下单；机器下田（远景，设想）。均为设例。现实：美国诉微软；美国诉 AT&amp;T；英伟达拟收购 Arm（英国第一阶段认定；交易终止）；谷歌广告技术在美欧两地。</p>
+<p><strong>本系列：</strong> 第二篇（问不动；事后改结构的成本）；第四篇（问路作市集的规则）；第六篇（算力与模型；早期的制衡）；第七篇（让它倒得起；跨境的接口）。</p>
+<p><strong>交给第六篇：</strong> AI 一处，算力、云、模型、数据、分发合在一处，在形成中的集中怎样核。</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-monopoly-theory">5. 制度侧</a><span aria-hidden="true">›</span>
+    <span>垄断论系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-monopoly-theory-5.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-monopoly-theory-4.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>数字与垄断</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-monopoly-theory-6.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>AI 与垄断</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《技术与垄断》 (Technology and Monopoly). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.24377558</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.24377558" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-monopoly-theory-5.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-monopoly-theory-5.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

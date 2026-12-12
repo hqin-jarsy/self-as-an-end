@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 量子力学 Paper 6：玻恩规则——闭合的代数投影 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="玻恩规则——测量结果的概率由量子态的模平方给出——在标准量子力学中作为公设引入，由实验以极高精度确认，但其模平方形式的来源长期是量子力学基础的核心议题。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="SAE 量子力学 Paper 6：玻恩规则——闭合的代数投影">
+  <meta property="og:description" content="玻恩规则——测量结果的概率由量子态的模平方给出——在标准量子力学中作为公设引入，由实验以极高精度确认，但其模平方形式的来源长期是量子力学基础的核心议题。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-qm-p6.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-qm-p6.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-qm-p6.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-qm-p6.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-qm-p6.html">
+  <meta name="citation_title" content="SAE 量子力学 Paper 6：玻恩规则——闭合的代数投影">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-05-31">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.20479658">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/20479659/files/The%20Born%20Rule%20as%20the%20Algebraic%20Projection%20of%20Closure.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-qm-p6.html">
+  <meta name="citation_keywords" content="Born rule; modulus squared; Self-as-an-End; SAE; ρ-OR; causal slot; dual-orientation pairing; dual temporal orientation; dual-4DD; symplectic conjugation; quadratic readout; ontology of quantum measurement; Gleason; Many-Worlds; envariance; QBism; Bohmian; no-signaling; Tsirelson bound">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SAE 量子力学 Paper 6：玻恩规则——闭合的代数投影",
+    "description": "玻恩规则——测量结果的概率由量子态的模平方给出——在标准量子力学中作为公设引入，由实验以极高精度确认，但其模平方形式的来源长期是量子力学基础的核心议题。",
+    "abstract": "玻恩规则——测量结果的概率由量子态的模平方给出——在标准量子力学中作为公设引入，由实验以极高精度确认，但其模平方形式的来源长期是量子力学基础的核心议题。主流进路分别把这一来源放在 Hilbert 空间的数学唯一性（Gleason）、理性主体的决策规范（Deutsch–Wallace）、系统-环境纠缠的对称性（Zurek 的 envariance）、主观信念（QBism）或隐变量（Bohmian）之上。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-05-31",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-qm-p6.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-qm-p6.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "SAE量子力学系列",
+      "url": "https://self-as-an-end.net/zh/#sec-qm",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Born rule",
+      "modulus squared",
+      "Self-as-an-End",
+      "SAE",
+      "ρ-OR",
+      "causal slot",
+      "dual-orientation pairing",
+      "dual temporal orientation",
+      "dual-4DD",
+      "symplectic conjugation",
+      "quadratic readout",
+      "ontology of quantum measurement",
+      "Gleason",
+      "Many-Worlds",
+      "envariance",
+      "QBism",
+      "Bohmian",
+      "no-signaling",
+      "Tsirelson bound"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "SAE量子力学系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Born rule"
+      },
+      {
+        "@type": "Thing",
+        "name": "modulus squared"
+      },
+      {
+        "@type": "Thing",
+        "name": "ρ-OR"
+      },
+      {
+        "@type": "Thing",
+        "name": "causal slot"
+      },
+      {
+        "@type": "Thing",
+        "name": "dual-orientation pairing"
+      },
+      {
+        "@type": "Thing",
+        "name": "dual temporal orientation"
+      },
+      {
+        "@type": "Thing",
+        "name": "dual-4DD"
+      },
+      {
+        "@type": "Thing",
+        "name": "symplectic conjugation"
+      },
+      {
+        "@type": "Thing",
+        "name": "quadratic readout"
+      },
+      {
+        "@type": "Thing",
+        "name": "ontology of quantum measurement"
+      },
+      {
+        "@type": "Thing",
+        "name": "Gleason"
+      },
+      {
+        "@type": "Thing",
+        "name": "Many-Worlds"
+      },
+      {
+        "@type": "Thing",
+        "name": "envariance"
+      },
+      {
+        "@type": "Thing",
+        "name": "QBism"
+      },
+      {
+        "@type": "Thing",
+        "name": "Bohmian"
+      },
+      {
+        "@type": "Thing",
+        "name": "no-signaling"
+      }
+    ],
+    "alternativeHeadline": "SAE QM Paper 6: The Born Rule as the Algebraic Projection of Closure",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.20479658"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.20479659"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.20479658",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/20479659/files/The%20Born%20Rule%20as%20the%20Algebraic%20Projection%20of%20Closure.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "7. 物理哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-7"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "SAE 量子力学 Paper 6：玻恩规则——闭合的代数投影",
+        "item": "https://self-as-an-end.net/zh/papers/sae-qm-p6.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-qm-p6.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">7. 物理哲学 &nbsp;·&nbsp; SAE量子力学系列</div>
+      <h1>SAE 量子力学 Paper 6：玻恩规则——闭合的代数投影</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">SAE QM Paper 6: The Born Rule as the Algebraic Projection of Closure</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.20479658" target="_blank" rel="noopener">10.5281/zenodo.20479658</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-qm-p6.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>玻恩规则——测量结果的概率由量子态的模平方给出——在标准量子力学中作为公设引入，由实验以极高精度确认，但其模平方形式的来源长期是量子力学基础的核心议题。主流进路分别把这一来源放在 Hilbert 空间的数学唯一性（Gleason）、理性主体的决策规范（Deutsch–Wallace）、系统-环境纠缠的对称性（Zurek 的 envariance）、主观信念（QBism）或隐变量（Bohmian）之上。</p>
+<p>本文在 SAE 框架内，为模平方这一读出形式给出一个本体来源。核心论点是：模平方是因果槽以下、测不准波形态、同时受双侧时间箭头影响、因而无因果律的闭合前态的单侧读数。在此区域，时间箭头与因果律是两件不同的事：时间箭头在任何尺度都存在，量子在本侧（our frame）沿其时间箭头正常向前演化（动力学层，P3）；而因果律的本体内容是单向时间箭头的影响——因果槽以上只受本侧单向影响，故有因果律、呈现确定；因果槽以下同时受 our frame 与 opposite frame 双向时间箭头影响（二者同为这一 dual-4DD 结构的两面，Cosmo V 既立），无单一方向可定因果，故无因果律。正因量子同时受双侧影响、无因果律可定向，本侧的单侧读出读不到预先写就的确定局部内容，而呈现为概率分布（一般态；若已是某测量的本征态，则退化为 $P=1$ 的确定读出）。受双侧影响的是读出的呈现方式（读出层），不是量子的演化（演化在本侧照常向前）。单侧读取这样一个态，在振幅层表现为对偶取向的共轭配对（our frame 的 $e^{i\theta}$ 与 opposite frame 的 $e^{-i\theta}$）$\psi^\sharp\psi = A^2$，即模平方。读出事件本身发生在 $L_4$ 重激活（即 4DD 闭合）时；被读对象在闭合前，读出事件是闭合本身。</p>
+<p>本文区分三层强度。在标准数学层（T1），Born 测度的唯一性由 Gleason 类定理在其通常条件下给出，本文不重推、只与之接合。在 SAE 结构层（T2），本文给出二次型读出的强结构推导——这是本文的核心交付，但<strong>不是</strong> Gleason 等价的完整定理。在机制层（T3），本文给出双向取向单侧投影的本体图像，作为候选。</p>
+<p>本文回答了一个关键的本体问题：因果槽以下的双侧读出为何取乘性配对，而非如宇宙学层余项守恒那样取加性形式。回答是：互易（余项守恒）本身不规定加或乘，它规定一个侧面须与其对偶对应物在被读对象的原生代数中闭合——标量能量密度在加法群中闭合为加性归零（$\Lambda_1 + \Lambda_2 = 0$），复相位载体在 $U(1)$ 乘法群中闭合为乘性配对（$\psi^\sharp\psi = A^2$）。二者是同一互易原理在不同原生代数中的两种实现，而非两条规则。更深一层，两层底座同为互易的加性归零（$\theta + \theta^\sharp = 0$），微观层经指数对偶化后在载体层表现为乘性。</p>
+<p>本文据此给出：模平方与玻恩概率随机性的本体定位（随机非任意，而是因果槽以下无预写内容、统计权重由对偶取向配对给出）；与 Gleason、Many-Worlds、QBism、Bohmian 的关系（其中与 Many-Worlds 的区分以因果律的有无为防火墙：分支是带因果律的多重世界，双侧是无因果律的双向取向）；以及与 P4 跨阶梯读出、P5 Tsirelson 上界、无信号边缘分布的接合。强场下玻恩规则是否有修正，本文标记为开放问题：在缺乏后验支持时，玻恩规则与场强的关系无法先验给出。</p>
+      
+    </div>
+    <div class="paper-body"><h2>第一部分：玻恩规则起源的主流图景</h2>
+<p>玻恩规则自 1926 年提出以来，其地位与来源一直是量子力学基础中的核心议题。本部分综述主流的几条进路，作为后文 SAE 论述的背景。这些进路各有实质内容，也各有争议；本部分客观陈述，不作裁断。</p>
+<p><strong>作为公设的玻恩规则</strong>。在标准量子力学的通常表述中，玻恩规则作为一条独立公设引入：测量结果的概率由态矢量在相应本征态上投影的模平方给出。这一表述不追问模平方的来源，而把它作为连接形式体系与实验的桥梁，由实验以极高精度确认。围绕"模平方能否从其余公设导出、抑或必须独立假定"，长期存在讨论。</p>
+<p><strong>Gleason 进路</strong>。Gleason 于 1957 年证明：在维度不小于 3 的 Hilbert 空间上，满足非上下文性的概率测度唯一地由密度算子经迹公式给出，从而模平方形式被唯一确定。这一进路把玻恩规则的数学唯一性建立在 Hilbert 空间结构与非上下文性之上。其限制在于维度条件（二维 qubit 需额外假设或 POVM 版本、Busch 型推广）与对非上下文性前提的依赖。</p>
+<p><strong>决策论进路（Deutsch–Wallace）</strong>。在 Everett 诠释框架内，Deutsch 与 Wallace 尝试从理性主体的决策公理导出玻恩权重：一个理性主体在分支结构中下注，其理性约束迫使其按模平方分配信念。这一进路把概率的来源放在理性决策的规范性上。围绕其是否预设了所要导出的结论、以及分支计数与概率的关系，存在持续争论。</p>
+<p><strong>环境选择与 envariance（Zurek）</strong>。Zurek 提出，系统与环境的纠缠具有一种交换对称性（环境辅助不变性，envariance）；由这一对称性可论证，可观测的读出只依赖于振幅的模平方。这一进路把玻恩规则的来源放在系统-环境纠缠的对称性上。围绕 envariance 论证是否独立于玻恩规则本身，亦有讨论。</p>
+<p><strong>QBism</strong>。QBism（量子贝叶斯主义）把量子态解释为主体的信念状态，把玻恩规则解释为理性主体更新信念的规范性约束。在这一进路下，概率是主体的认知态度，而非外部世界的客观属性。</p>
+<p><strong>Bohmian 力学</strong>。Bohmian 力学引入确定的粒子轨道作为隐变量，把 $|\psi|^2$ 解释为初始位置的概率分布；测量随机性源于对确定但未知的初始位置的认知无知。在这一进路下，概率是认知性的，底层动力学是决定论的。</p>
+<p>这些进路在"玻恩规则是公设还是定理、其来源在数学结构、理性决策、环境对称性、主观信念还是隐变量"上，给出了不同的回答。后文的 SAE 论述不属于上述任何一条，而是为模平方这一读出形式给出一个本体来源；其与上述若干进路的具体关系，在论题丙中展开。</p>
+<hr>
+<h2>论题甲：模平方作因果槽以下测不准波态的单侧读数（该态同时受双侧时间箭头影响）</h2>
+<h3>甲·一　本节要回答与不回答什么</h3>
+<p>玻恩规则把量子态 $\psi$ 与测量结果的概率联系起来：在归一化的态上，结果 $i$ 的概率是 $|\psi_i|^2$。这条规则在标准量子力学中作为公设引入——它不从更基本的结构推出，而是被假定，再由近八十年的实验以极高精度确认。</p>
+<p>SAE 不复述这条公设，也不试图替换它在计算层面的任何结果。本节要回答的是一个标准量子力学不回答的问题：<strong>模平方这一读出形式的本体来源是什么——为什么是振幅的二次型，而不是一次型、三次型或其他幂次？</strong></p>
+<p>SAE 的论证落在三层强度，每一层的承诺边界不同：</p>
+<ul>
+<li><strong>T1（标准数学层，SAE 不重推）</strong>：任意 Hilbert 空间上 Born 测度的唯一性，由 Gleason 类定理在其通常的维度与测量结构条件下给出。SAE 不重新证明这些定理。</li>
+<li><strong>T2（SAE 结构层，可主张）</strong>：为什么 SAE 框架下的单侧读出<strong>必须</strong>是二次型读出——这是本节的核心交付。</li>
+<li><strong>T3（机制层，给候选）</strong>：双向时间取向与单侧投影如何具体生成 $\psi^\sharp\psi$ 的本体图像。</li>
+</ul>
+<p>本节给出的是二次型读出的强结构推导，<strong>不是</strong> Gleason 等价的完整定理。换言之，SAE 较强地主张"模平方不是特设，其结构来源在 $L_1\leftrightarrow L_2$ 闭合"；SAE 不主张"由 SAE 推出任意 Hilbert 空间上的 Born 测度唯一性"。后者作为 T1 的数学结果，由标准定理外部承接，本节与之接合（相容），而非将其作为 SAE 的推论。</p>
+<h3>甲·二　读出对象的精确定位：因果槽以下、测不准波形态、同时受双侧时间箭头影响的闭合前态</h3>
+<p>要问"模平方读什么"，先要定位被读的对象。</p>
+<p>SAE 的余项在因果槽两侧以两种不同形态展开。这一区分不是本文新立，而是贯穿 SAE 多个系列的既立结构，本节引用而不重述。</p>
+<p><strong>因果槽以下</strong>：余项以<strong>测不准波形态</strong>展开。其本体载体是 P2 既立的对偶化复振幅 $\psi = A\,e^{i\theta}$，其中 $A$ 是 1DD 标识层密度，$e^{i\theta}$ 是已形成的 $L_1\to L_2$ 对偶化的本体在场，$\theta$ 是单个元胞在其紧致 $U(1)$ 纤维上的静态位置参数。此区域的两个本体特征对本节是决定性的：</p>
+<p>其一，<strong>时间箭头存在，但因果律不存在</strong>。时间箭头与因果律在 SAE 中是两件不同的事。</p>
+<p>时间箭头在<strong>任何尺度都存在</strong>。普朗克基底层的时间照常向前——量子在本侧（our frame）沿其时间箭头正常向前演化。这一演化属于动力学层，由 P3 既立的 $i\hbar\,\partial_t = H$ 描述。量子并非"悬在某种双向状态里不动"——它有确定的本侧时间方向，正常演化。</p>
+<p>因果律则是另一件事。<strong>因果律的本体内容，是单向时间箭头的影响</strong>。要裁定先后、区分因与果、把过程定向成单一的因果序，需要余项只受<strong>单一方向</strong>的时间箭头影响。据此，因果槽两侧的差别在于受<strong>几个方向</strong>的时间箭头影响：</p>
+<ul>
+<li><strong>因果槽以上</strong>：余项只受本侧（our frame）单向时间箭头影响——单向，故<strong>有因果律</strong>，过程定向，呈现为确定的经典因果。</li>
+<li><strong>因果槽以下</strong>：余项<strong>同时受 our frame 与 opposite frame 两个方向的时间箭头影响</strong>（二者同为这一 dual-4DD 结构的两面，Cosmo V 既立）——双向，没有单一方向可裁定因果序，故<strong>无因果律</strong>。</li>
+</ul>
+<p>术语约定：因果槽以下双侧并存的情形，技术上称为<strong>双向时间取向</strong>（dual temporal orientation）；"时间箭头"一词在本文保留作直观表述。因果律本就是定向的，故定义因果律时用"单向时间方向"。</p>
+<p>这与信息论 P1 既立的"因果律是 4DD 闭合不对称性的结构后果"一致，并给出其更直接的本体内容：4DD 闭合之所以产生因果律，正是因为闭合把双向影响单向化（选定本侧为唯一的因果方向）；闭合之前（因果槽以下），双向影响并存，单向化尚未发生，故无因果律。</p>
+<p>其二，由"同时受双向时间箭头影响、无因果律"得到<strong>单侧读出的概率云呈现</strong>。因果律本会把过程定向、给出确定的结果序；它在因果槽以下尚未发生，于是当本侧对量子做单侧读出时，因为量子同时受 our frame 与 opposite frame 双向影响、无单一方向可定向，单侧读出读不到一份预先写就的确定局部内容，而呈现为概率分布。须把这一点说准两处。其一，"读不到确定内容"指的是：因果槽以下没有可被读出的预写结果内容，<strong>不是</strong>说任何读出在数值上都不可能确定——若态相对于给定测量划分已退化为单一可闭合分支（即处于该测量的本征态），则其权重退化为 $P=1$ 的确定读出，这与本节一致。所谓概率云，是一般态（非本征态）下读出按权重呈现的分布。其二，受双侧影响的，是量子被单侧读出时的<strong>呈现方式</strong>（概率分布），不是量子的演化本身——演化在本侧时间箭头里照常向前（动力学层），双侧影响的是读出呈现（读出层）。动力学层与读出层须分开。下文论题甲·三将给出这一"双侧影响"在振幅层的精确读出形式。</p>
+<p><strong>因果槽以上</strong>：余项改换形态，以<strong>引力波形态</strong>展开（相对论 P1/P2 既立：引力波是 4DD 拓扑刷新命令的普朗克基底层广播）。此区域因果律活跃、时间箭头单向、4DD 因果载荷 $I$ 进场。它不是本节读出的对象——一旦余项跨到因果槽以上，它就不再是 $\psi$ 测不准波，玻恩规则也不再读它。</p>
+<p>由此定位玻恩读出的对象：</p>
+<blockquote>
+<p><strong>玻恩读出的对象，是因果槽以下、测不准波形态、同时受 our frame 与 opposite frame 双向时间箭头影响、因而无因果律的闭合前态。</strong></p>
+</blockquote>
+<p>这里的"双向影响"指的是该态同时受两个方向时间箭头的作用，而非该态本身在做某种双向演化——量子沿本侧时间箭头正常向前演化（动力学层），"双向影响"刻画的是它被单侧读出时的呈现机制（读出层）。</p>
+<p>4DD 闭合所做的事，正是把这"双向影响"<strong>单向化</strong>——选定本侧为唯一的因果方向，于是因果律产生、过程定向，同时余项形态从测不准波切换为引力波。</p>
+<p>玻恩规则与 P5 既立的"测量即 $L_4$ 重激活"在时序上有一处关系，须分清以免读作矛盾——<strong>被读对象</strong>与<strong>读出事件</strong>是两件事：被读对象，是因果槽以下、尚未被单向化的态，它在闭合<strong>之前</strong>；读出事件，本体上正是 $L_4$ 重激活、即 4DD 闭合事件本身。二者不冲突——不是"在闭合前做了一次测量"，而是<strong>闭合这一动作截取并读取了那个闭合前的态</strong>。可一句固定：</p>
+<blockquote>
+<p><strong>玻恩规则的被读对象在因果槽以下；玻恩读出的事件发生在 $L_4$ 重激活时。</strong> 本文给出该事件读取闭合前态时的权重形式；单次闭合事件与测量装置的完整本体机制留 P7。</p>
+</blockquote>
+<p>这一时序分层可写成三阶段，使 P5 / P6 / P7 的边界清楚：闭合前，因果槽以下有 $\rho$-OR 载体与容量结构，无内容、无局部结果（被读对象）；$L_4$ 重激活选定一个闭合划分（测量装置提供结果划分 / 投影算子，此为 P5 既立的测量本体）；本文给该划分各分支赋权重 $w_i = \psi_i^\sharp\psi_i$（P6 辖区），单次结果如何实际记录则属 P7。</p>
+<p>下文将说明，单侧读取一个同时受双向影响的态，其读数必然是二次型。</p>
+<h3>甲·三　主推导：单侧读出是对偶取向的乘性配对</h3>
+<p>主推导的核心是：<strong>单侧读出读取的，是 $\psi$ 与其对偶取向对应物在本侧接口上的乘性配对，其最小实数形式即二次型。</strong></p>
+<p>设因果槽以下的测不准波载体为 $$\psi = A\,e^{i\theta}.$$</p>
+<p>其对偶取向对应物记为 $$\psi^\sharp = A\,e^{-i\theta}.$$</p>
+<p>$\psi^\sharp$ 的本体身份在三个层面上各有所指，三层不可混淆：</p>
+<ol>
+<li><strong>形式层</strong>：$\psi^\sharp$ 是同一 $\psi$ 在对偶取向下的形式对应物。</li>
+<li><strong>SAE 本体层</strong>：$\psi^\sharp$ 是同一 dual-4DD 结构的 opposite-frame 表示（Cosmo V 既立：宇宙具 dual-4DD 结构，our frame 与 opposite frame）。它<strong>不是第二个本体</strong>，不是第二个世界，不是第二条时间线。$\psi$ 与 $\psi^\sharp$ 是同一 dual-4DD 结构的两个 frame，自由度仍为 1——这与 P2 既立的"自由度恒为 1"一致。</li>
+<li><strong>标准量子力学层</strong>：在 Hilbert 表示中，$\psi^\sharp$ 对应 bra / 共轭对偶结构，而不是另一个 ket 态。</li>
+</ol>
+<p>$\psi^\sharp$ <strong>不是从对面侧传来的第二个波函数</strong>。因果槽以下不存在信息传递（信息论 P4 硬约束）；本节的配对不是跨侧通讯，而是单侧闭合事件对那个同时受双侧时间箭头影响、尚未被因果律单向化的态的一次读取。$\psi^\sharp$ 是这次读取所需的对偶槽，不被本体化为第二个自由度。</p>
+<p>单侧读出读取二者在本侧接口的交叠： $$R(\psi) = \psi^\sharp\,\psi = A\,e^{-i\theta}\cdot A\,e^{i\theta} = A^2.$$</p>
+<p>这一读数自动是实数、非负、相位规范不变。其结构含义是：</p>
+<ul>
+<li><strong>相位方向被消去</strong>：$e^{-i\theta}\,e^{i\theta} = 1$。对偶取向的相位在配对中相互归实，读数不再携带相位方向。</li>
+<li><strong>容量被保留</strong>：$A\cdot A = A^2$。1DD 标识层密度 $A$ 在配对后以 $A^2$ 留存，成为可归一化为概率权重的容量度量。</li>
+</ul>
+<p>这正是模平方。它来自"单侧读取一个同时受双侧时间箭头影响的态"这一结构事实：双侧影响在振幅层表现为对偶取向的共轭对（our frame 的 $e^{i\theta}$ 与 opposite frame 的 $e^{-i\theta}$），单侧读取该共轭对，必然得到二次型。</p>
+<h3>甲·四　为什么是乘性配对，而非加性——与宇宙学 $\Lambda$ 层的统一</h3>
+<p>主推导的第一步会立刻引出一个尖锐的问题：</p>
+<blockquote>
+<p>因果槽以下的双侧读出，为什么是<strong>乘性</strong>配对 $\psi^\sharp\psi$，而不是像宇宙学层的余项守恒那样取<strong>加性</strong>形式 $\Lambda_1 + \Lambda_2 = 0$？</p>
+</blockquote>
+<p>这个问题尖锐，是因为 SAE 在宇宙学层早已立下：余项守恒在双 4DD 结构上的场论表述是 $\Lambda_1 + \Lambda_2 = 0$，两侧宇宙学常数严格相消，每侧观测到的非零 $\Lambda$ 是只观测到对称结构一半的残差（Cosmo I/V 既立）。这是<strong>加性</strong>的。若本节凭空把同一守恒原理在微观层改成乘性，便是特设拼贴。</p>
+<p>回答须把三件事分开，各由不同的既立结构承担：<strong>互易</strong>回答"为什么有对偶侧 $\psi^\sharp$"，<strong>$L_1\leftrightarrow L_2$ 辛共轭</strong>回答"为什么对偶两侧以乘性配对闭合"，<strong>$i$ 的反转因子身份与 $U(1)$ 载体</strong>回答"为什么配对中是 $e^{i\theta}$ 与 $e^{-i\theta}$"。三者各司其职，合起来给出 $\psi^\sharp\psi$，且每一件都锚定既立工作，而非本节的临时选择。</p>
+<h4>甲·四·1　对偶侧的来源：互易关系（Cosmo I 既立）</h4>
+<p>"因果槽以下的态为什么受双侧共同决定、为什么读取时有 $\psi^\sharp$ 这一侧"，由 Cosmo I 既立的<strong>互易关系</strong>（reciprocity）回答，本节引用：</p>
+<blockquote>
+<p>果因侧的余项，就是因果侧的因果律。因果律压制余项；但从对侧看，我方的因果律恰是对侧未被压制的余项，反之亦然。余项与因果律不是两种不同的存在，而是同一个存在从相对两侧看到的。</p>
+</blockquote>
+<p>由此，"双侧"不是两个分离的东西各自施加影响，而是：因果槽以下，这个互易整体<strong>尚未被因果律劈开</strong>。3DD 对称产生时间相反的双 4DD；互易关系使两侧成为同一存在的相对两面；因果槽以下因果律未活跃，那个本应把双侧压制成单侧的裁定尚未发生，于是态内禀地是双侧的。单侧读取，读的就是这个尚未劈开的互易整体，因而必然读到双侧。</p>
+<p>须明确：互易关系到此只回答了<strong>对偶侧的来源</strong>——为什么读取时 $\psi$ 与 $\psi^\sharp$ 两侧都在场。它<strong>不</strong>回答"两侧以加性还是乘性闭合"；后者由下一层的辛共轭结构决定。</p>
+<h4>甲·四·2　配对的形式：$L_1\leftrightarrow L_2$ 辛共轭（P3 既立）</h4>
+<p>给定 $\psi$ 与其对偶对应物 $\psi^\sharp$，单侧内容读出需要从这两侧得到一个标量容量。这个标量取什么代数形式，由被读对象所处的层级结构决定。</p>
+<p>被读对象处于 $L_1\leftrightarrow L_2$ 辛共轭闭合层（P3 既立：$[\hat{x},\hat{p}] = i\hbar$ 是该层的不变形式，$S_{act} = \hbar\theta$ 是其裸读出）。<strong>辛结构是反对称双线性形式</strong>，其本征的配对运算不是把两个量相加，而是把载体与其对偶载体作求值配对——在标准 Hilbert 表示中即内积 $\langle\psi|\psi\rangle$，在一维复相位表示中即 $\psi^\sharp\psi = A^2$。</p>
+<p>这是乘性配对的<strong>直接本体来源</strong>：不是"因为振幅在 $U(1)$ 所以取乘法"这一句单独支撑，而是 $L_1\leftrightarrow L_2$ 辛共轭层在单侧内容读出时，其反对称双线性结构<strong>必须</strong>给出正定的 Hermitian 配对。加性相消 $\psi + \psi^\sharp$ 不是辛层的本征配对运算，它给不出辛结构所要求的双线性标量。</p>
+<blockquote>
+<p><strong>$\sharp$ 映射的最小刻画</strong>：把对偶取向写作映射 $\sharp:\mathcal{H}\to\mathcal{H}^*$，在常规弱场情形它表现为标准的反线性对偶（anti-linear dual / Hermitian conjugation）：$(\alpha\psi + \beta\phi)^\sharp = \alpha^*\psi^\sharp + \beta^*\phi^\sharp$，且 $\psi^\sharp(\psi) \geq 0$。$\psi^\sharp\psi$ 由此不是比喻，而是数学物理读者可识别的对偶求值 / Hermitian 配对结构。</p>
+</blockquote>
+<h4>甲·四·3　复相位载体的来源：既立依赖声明与 $i$ 的反转因子身份</h4>
+<p>上一层用到"被读对象是 $L_1\leftrightarrow L_2$ 复相位载体"，这一前提本身不在本文重新推导，而是承自既立工作。这里把依赖关系写明，以免"$U(1)$ 复相位载体"被误读为本节的自然事实或临时选择：本文不在 P6 内重新推导前闭合态为何是复相位载体——该命题由 P2 与 Foundation v2、P3 承担。P2 已立 $\psi = A\,e^{i\theta}$，其中 $\theta$ 是紧致 $U(1)$ 纤维上的静态位置，$i$ 与 $\pi$ 经指数映射互锁（自由度恒为 1）；Foundation v2 已立 $i$ 为因果槽拓扑闭合的代数反转因子；P3 已立 $L_1\leftrightarrow L_2$ 辛共轭闭合与 $S_{act} = \hbar\theta$。本文的新增命题不是"为什么有复振幅"，而是"给定这个复相位载体，为什么单侧内容读出的容量标量是 $\psi^\sharp\psi$，而非一次、三次或加性相消"。</p>
+<p>"为什么是复相位载体、而非实数向量场或四元数"这一问题的辖区在 P2 与 Foundation v2，不在 P6。但 $i$ 的反转因子身份与 $U(1)$ 之间有实质衔接，可在此写明，因为它正是 $e^{i\theta}$ 中那个 $i$ 的本体来源：</p>
+<p>$e^{i\theta}$ 中的 $i$ 不是任意的复数单位，而是 Foundation v2 既立的反转因子在紧致相位纤维上的指数化显现。反转因子的本体内容（$i^2 = -1$：两次反转复位）锁定了单个相位载体的群结构——它落在 $U(1)$ 这个<strong>交换</strong>群（两次反转回到原点），而非把单个标量相位载体的底层数域提升为三维非交换的四元数。这里须把锁定的范围说准：本文锁定的是<strong>单个 $\rho$-OR 标量相位载体</strong>为 $U(1)$，并不宣称四元数 / $SU(2)$ 结构在物理中处处不可出现（自旋、规范、空间旋转中的非交换结构不在此列）；所锁定的，仅是承载单元胞相位的那个标量载体的底层数域。反转因子与其反 ($i$ 与 $-i$) 在代数层严格共轭，相乘归一 ($e^{i\theta}\cdot e^{-i\theta} = 1$)。所以 $U(1)$ 不是本节临时挑的乘法群，而是 $i$ 作为 $L_1\leftrightarrow L_2$ 闭合反转因子在相位读出中的群作用；$U(1)$ 指出相位方向如何被共轭消去，辛共轭则指出整个载体如何生成容量标量。</p>
+<p>这一锁定有一个更深的几何根据，本文引用而不展开：四力前置篇（Prequel）既立的 DD 分裂结构中，单一空间轴的双 4DD（本侧 + 对侧）张成一个二维平面，其上的复结构即 $U(1)$（单平面旋转群 $SO(2)\cong U(1)$）；不同空间轴的 4DD 因果独立、互为直和，故单个相位载体被几何地约束在单一平面内，这正是它落在交换的 $U(1)$ 而非跨轴非交换结构的几何来源。本文只引用这一既立几何作为 $i$ 锁定 $U(1)$ 的背景，$i$ 本身的完整几何本体定义不在 P6 辖区，列为开放问题（见后）。</p>
+<p>由此可见 $\psi^\sharp$ 为何是<strong>共轭</strong>而非反号。振幅的对偶操作要<strong>保留容量、消去相位方向</strong>，而非消灭容量。若取反号 $\psi^\sharp = -\psi$，则配对候选会是 $\psi + \psi^\sharp = 0$——这是加性湮灭（类同数学阶梯上 $e^{i\pi}+1=0$ 的归零图像），它把振幅消灭为零，给不出概率云。共轭则只消去相位方向、保留容量：$A\,e^{i\theta}\mapsto A\,e^{-i\theta}$，于是 $e^{-i\theta}e^{i\theta}=1$ 消去相位方向，而 $A\cdot A = A^2$ 保留容量。</p>
+<h4>甲·四·4　并置验证：闭合操作由对象类型决定</h4>
+<p>把三层合起来：互易给对偶两侧，辛共轭给配对形式，$i$ 与 $U(1)$ 给复相位载体。由此可见微观的乘性与宇宙学的加性并非两条规则，而是<strong>同一互易原理在不同对象类型上、按各自层级代数闭合的两种实现</strong>。下表把两层（以及量子力学内部的两种合成）并置：</p>
+<table>
+<thead><tr>
+<th>被读对象所在部门</th>
+<th>被读对象</th>
+<th>对偶对应物</th>
+<th>原生闭合</th>
+<th>输出</th>
+</tr></thead><tbody>
+<tr><td>真空 / $\Lambda$</td><td>有符号标量密度</td><td>加性逆元 $-\Lambda$</td><td>加性平衡</td><td>$\Lambda_1 + \Lambda_2 = 0$</td></tr>
+<tr><td>振幅 / $\psi$</td><td>$L_1\leftrightarrow L_2$ 复相位载体</td><td>共轭对偶 $\psi^\sharp$</td><td>Hermitian 配对</td><td>$\psi^\sharp\psi = A^2$</td></tr>
+<tr><td>正交结果</td><td>分支权重</td><td>互异闭合槽</td><td>加性测度</td><td>$P(E\cup F) = P(E) + P(F)$</td></tr>
+<tr><td>相干态</td><td>闭合前振幅</td><td>同一载体</td><td>先矢量相加再配对</td><td>$P = \left|\sum_i \psi_i\right|^2$</td></tr>
+</tbody></table>
+<p>此表不是把"加 / 乘"任意分配给不同领域，而是显示每个部门的闭合操作由其对象类型决定。本文的主推导以 $L_1\leftrightarrow L_2$ 辛共轭配对为核心（甲·四·2），互易只提供对偶侧来源（甲·四·1）；加性并未被抛弃（真空与正交结果仍是加性），乘性也不是乱用（只在复相位载体与其共轭对偶的配对中出现）。</p>
+<blockquote>
+<p>若在振幅层也取加性 $\psi + \psi^\sharp$，得到的是 $2A\cos\theta$——它相位依赖、可正可负，不是相位不变的闭合容量；若把真空部门取乘性，则把有符号的标量平衡错读成正定的容量度量。两者都属范畴误配。</p>
+</blockquote>
+<h4>甲·四·5　深化：底座加性、表象乘性</h4>
+<p>上述区分还可以推到更深一层，这一层最能说明微观的乘性并非对宇宙学加性的背离——因为它显示<strong>两层在底座上其实同构，都是互易的加性归零</strong>。</p>
+<p>在因果槽以下，相位本身满足互易的加性归零： $$\theta + \theta^\sharp = 0.$$</p>
+<p>这与宇宙学层的 $\Lambda_1 + \Lambda_2 = 0$ 是同一种加性归零。差别只在于：微观层的本体不是裸相位，而是经指数映射对偶化成的复相位载体 $e^{i\theta}$（P2 既立）。单侧闭合读取的是这个载体，而不是裸相位。而载体层的代数法则，把底座相位的加性归零，<strong>自动地</strong>显现为载体的乘性配对： $$e^{i\theta}\cdot e^{i\theta^\sharp} = e^{i(\theta + (-\theta))} = e^0 = 1.$$</p>
+<p>于是：两层在底座上同构（都是互易加性归零 $\theta + \theta^\sharp = 0$ 与 $\Lambda_1 + \Lambda_2 = 0$），微观层只是多披了一层指数对偶化，使得加性归零在载体层表现为乘性配对。乘性不是对加性的背离，而是加性底座经指数对偶化后的表象。可以一句话概括两层的对偶操作之别：</p>
+<blockquote>
+<p>真空层的对偶是加性反号（保全总余项守恒）；振幅层的对偶是共轭取向（消去相位方向，保留闭合容量）。</p>
+</blockquote>
+<h3>甲·五　阶数根据：玻恩为何落在二阶结构族</h3>
+<p>前节的主推导回答了"单侧读出如何具体成为 $A^2$"。还有一个相关但不同的问题：<strong>为什么玻恩读出落在二阶（二次型）这个结构族，而不是三阶？</strong> 这一问由 SAE 质量系列的阶数根据回答；它的定位是框定玻恩落在哪个结构族，而非与主推导平级的第二条推导。</p>
+<p>SAE 质量系列 convergence 篇既立区段依赖的闭合族：闭合律的阶数等于从 1DD 到最深活跃层的 DD 突破数——2DD 活跃给一阶 $E = pc$，3DD 活跃给二阶 $E^2 = p^2c^2 + m^2c^4$，4DD 活跃给三阶 $E^3 = p^3c^3 + m^3c^6 + I^3c^9$。</p>
+<p>玻恩读出的对象是因果槽以下、$I$（4DD 因果载荷）尚未活跃的测不准波态。该区域落在二阶区段——这框定了玻恩读出属于二次型结构族，而非因果槽以上 $I$ 活跃的三阶（引力波形态）结构族。这一点澄清了一个表面张力：测量虽是 4DD 闭合事件，但玻恩读取的是闭合<strong>之前</strong>因果槽以下的态（$I$ 未活跃），故读数是二阶的二次型，而不是因果槽以上 $I$ 活跃的三阶能量-动量关系。二者在不同层，不冲突。</p>
+<p>阶数根据与主推导各司其职，并非重复：</p>
+<blockquote>
+<p>阶数根据框定结构族 —— 说明玻恩读出落在二阶；主推导给出读出的具体形式 —— 说明二阶结构在单侧读出中如何具体表现为 $\psi^\sharp\psi$；Gleason 类结果作 T1 外部数学锚 —— 给出标准 Hilbert 空间概率测度中 Born 测度的数学唯一性。</p>
+</blockquote>
+<p>阶数根据只需说明"玻恩落在二阶族"，<strong>不需</strong>把能量-动量闭合律的"二阶"$E^2$ 直接等同于概率振幅的"二次"$A^2$。两个"二"同源于因果槽以下的同一结构——它在闭合律层给二阶、在振幅读出层给二次型，是同一结构在两层的同步显现；阶数根据承担的只是结构族的框定，读出的具体形式由主推导独立完成。这一分工使两个"二"不再是两个独立巧合凑同一个数，而是结构族框定与读出推导的单向支撑：前者框定结构族，后者在族内推导。</p>
+<p>这里须避开一个量纲层面的误读。$E^2 = p^2c^2 + m^2c^4$ 带物理量纲（能量平方），而归一化后的概率权重 $A^2$ 是无量纲的容量度量；二者不可在量纲上直接等同。阶数根据框定的是<strong>代数结构族</strong>（均为二阶 / 二次型流形），而非物理量纲的直接映射：3DD 活跃所要求的"二阶"，在运动学层表现为带量纲的能量-动量平方关系，在容量读出层表现为需经二元配对（二次型）才能闭合的无量纲容量权重。结构族同一（都是二次型），各层读出的物理内涵各自独立。</p>
+<h3>甲·六　随机性的精确定位</h3>
+<p>由模平方读出，可得概率随机性的本体定位。</p>
+<p>随机<strong>不是任意性</strong>。因果槽以下不存在 4DD 内容——没有一个预先写就的结果可供因果律去裁定。但具体结果的统计<strong>权重</strong>由对偶取向配对给出： $$w_i = \psi_i^\sharp\,\psi_i.$$</p>
+<p>所以随机性的精确表述是：因果槽以下无预写内容（这来自无因果律——因果律本会裁定预写的先后，而它尚未产生），而各结果的统计权重由 $\psi^\sharp\psi$ 给出。本节解释的是这个权重为什么是二次型；<strong>单次</strong> 结果具体如何闭合为第 $i$ 个结果，属于测量事件的本体机制，留 P7。</p>
+<p>这一定位与 SAE 既立的容量-内容区分一致：模平方是容量读出，即概率密度作为容量的度量，而非内容通道。单次测量给出的具体结果，是从这一容量按权重的一次随机实现；随机来自因果槽以下无因果律可裁定哪一侧实现，而非隐变量、亦非结果的预先决定。</p>
+<p>本节并未预先假定"玻恩概率"。本节假定的只是：4DD 内容读出需要一个非负的容量权重。非负性由乘性配对自动满足（$\psi^\sharp\psi = A^2 \geq 0$），而加性对偶（$2A\cos\theta$）做不到（可正可负、相位依赖）。从容量权重到归一化概率是下一步： $$P_i = \frac{w_i}{\sum_j w_j} = \frac{\psi_i^\sharp\psi_i}{\sum_j \psi_j^\sharp\psi_j}.$$</p>
+<p>态归一化时即 $P_i = |\psi_i|^2$。完整的概率层形式（测度、投影、连续谱）在后续小节展开。</p>
+<h3>甲·七　干涉：先合成振幅，再配对</h3>
+<p>模平方读出的一个直接而关键的推论，关乎干涉的本体位置。其中一条次序是关键，次序一旦读反，整条图像便随之颠倒。</p>
+<p>玻恩规则在干涉情形的正确形式是<strong>先把振幅相加，再取模平方</strong>： $$P = \left|\sum_i \psi_i\right|^2 \neq \sum_i |\psi_i|^2.$$</p>
+<p>若把次序读反——先对每条可能态取模平方再相加——干涉项就被消去，干涉条纹随之消失。所以这条次序不是计算约定，而是本体次序。</p>
+<p>在 SAE 框架下，这条次序有明确的本体含义。因果槽以下是 ρ-OR 多容（remainder-preserving multiplicity，余项保留的多重性）区域，多个分支真实并存（这正是叠加的本体）。4DD 闭合不是先给每个分支各自一份独立概率、再把这些概率相加；而是先在 ρ-OR 域中把各分支的振幅<strong>合成</strong>为一个整体的测不准波载体，再对这个合成后的载体做一次对偶取向配对（即一次模平方读出）。</p>
+<p>此处有一个经典图像的误植须避开：合成不是"几条空间路径在屏幕上相遇叠加"。因果槽以下没有 3DD 空间舞台供波相遇——空间是闭合的产物，而非闭合前的背景。合成发生在闭合前的 ρ-OR 本体池中，是 $L_2$ 相干生成元在该池中的代数累积；只有当 4DD 闭合事件（如屏幕吸收）发生时，这个累积的整体才被读取为对偶取向配对。换言之，干涉来自闭合前分支层的 ρ-OR 振幅合成，而模平方读出作用在合成之后的整体上。</p>
+<p>求和与配对的次序关系（分配律）须分清，否则易读作"每个分支先各自配对再相加"。$\psi$ 与 $\psi^\sharp$ 是同一态的 our frame 与 opposite frame，二者始终并存：在 ρ-OR 域中，$L_2$ 相干生成元的代数累积是跨双侧同时进行的——our frame 累积为 $\sum_i\psi_i$，opposite frame 同步累积为 $\sum_i\psi_i^\sharp$。只有当 $L_4$ 重激活（如屏幕吸收）发生时，这两组已各自完成代数合成的双向载体，才在闭合接口处被整体配对： $$P = \left(\sum_i\psi_i^\sharp\right)\left(\sum_i\psi_i\right) = \left|\sum_i\psi_i\right|^2.$$ 配对作用在求和<strong>之后</strong>的整体上，而非对每个分支先配对再相加（后者会消去交叉项、抹掉干涉）。</p>
+<p>这条次序也直接服务于后文的波粒论述：所谓"波动性"，正是闭合前测不准波载体可在分支层合成（因而可干涉）的体现；所谓"粒子性"，是闭合后单侧结果的体现。二者由这条"先合成、再配对"的次序统一，详见波粒一节。</p>
+<hr>
+<h3>甲·八　概率层的完整形式：测度、归一、投影</h3>
+<p>玻恩规则不止于单点的 $A^2$；概率层的完整形式分三个层级。$\psi^\sharp\psi = A^2$ 给出的是<strong>最小标量容量密度</strong>；完整的概率还需要结果划分、测度与归一化。</p>
+<p><strong>离散正交结果</strong>。设结果集 $\{i\}$ 对应一组正交分支，各分支权重 $$w_i = \psi_i^\sharp\,\psi_i = |\psi_i|^2,$$ 归一化后 $$P_i = \frac{w_i}{\sum_j w_j}.$$ 当态已归一化时，$P_i = |\psi_i|^2$。这里正交分支之间是<strong>加性</strong>合成（互异的闭合槽，加性测度），与单一载体内部的乘性配对不冲突——二者分别对应前节表中的"正交结果"与"振幅"两行。</p>
+<p><strong>连续位置表示</strong>。在连续表示下，概率以密度形式给出： $$dP(x) = |\psi(x)|^2\, d\mu(x),$$ 其中 $d\mu(x)$ 是该表示下的测度。在平直、无约束的常规情形，$d\mu(x)$ 即 $d^3x$；在有曲率、有约束的坐标空间中，测度形式更复杂。连续测度 $d\mu(x)$ 在 SAE 中本身是表象层的对象，其更底层的结构（涉及因果槽以下的离散性）超出本文辖区，留后续论文按需展开；本节只在概率层的标准表象内使用 $d\mu(x)$。</p>
+<p><strong>抽象 Hilbert 表示</strong>。在投影算子语言中，结果 $a$ 的概率为 $$P(a) = \langle\psi|\Pi_a|\psi\rangle,$$ 其中 $\Pi_a$ 是对应结果的投影算子。完整的投影值测度与 POVM 形式，由标准数学层（T1）承接，本文不重述。</p>
+<p>三个层级共同表明：$\psi^\sharp\psi$ 给出最小标量容量密度，是模平方读出的本体核心；而具体概率需在其上叠加结果划分、测度与归一化。SAE 给出的是这个最小核心的本体来源，概率层的其余结构与标准量子力学完全向后兼容。</p>
+<h3>甲·九　Tsirelson 上界的深化：与 P5 的同源接合</h3>
+<p>模平方读出的算子形式，与 P5 既立的 Tsirelson 上界本体读法同源。本节把这一同源关系写清，既深化 P5，也为 P6 与量子关联上界的接合提供锚点。</p>
+<p>P5 既立 Tsirelson 上界 $2\sqrt 2$ 的本体读法：在 CHSH 算子 $B$ 上，标准代数推导给出 $\|B^2\| \le 4 + 2\cdot 2 = 8$，故 $\|B\| \le 2\sqrt 2$。其中因子 4 来自 $L_4$ 的二元读出语法（CHSH 四项），因子 $2\times 2$ 来自两端各自 $L_1\leftrightarrow L_2$ 的辛对易子界。十二个 4DD 拓扑不承担这一数值，以避免数字命理。</p>
+<p>数值层面的来源须交代清楚，否则易读作用"二"解释"2"。$\|B^2\| \le 8$ 与 $\|B\| \le 2\sqrt 2$ 的具体数值，来自标准 operator algebra——CHSH 算子由二元单位对合算子构成，其对易子的算子范数界给出这些数。本文不替代这一数值来源。</p>
+<p>P6 在此之上提供的是<strong>本体同型解释</strong>，不是数值推导。Tsirelson 推导中的 $\|B^2\|$ 本身，是模平方读出的算子版本——它是对算子 $B$ 的自配对取范数，与单侧读出对 $\psi$ 取 $\psi^\sharp\psi$ 在结构上同型：二者都是"载体与其对偶的双线性配对取正定标量"。在此同型下，每端局部不相容读出的范数界，可被本体化为该端 $L_1\leftrightarrow L_2$ 辛结构在 $L_4$ 二元读出语法中的最大可读强度；而"两端各自的局部结构"对应 P5 既立的因子分解。这是为什么"局部不相容读出"与"对偶取向配对"出自同一本体的解释，<strong>不是</strong>"因为双侧所以数字是 2"的数值断言。十二个 4DD 拓扑同样不承担这些数值。</p>
+<p>这一深化有两重作用。其一，P6 的玻恩形式与 Tsirelson 上界 $2\sqrt 2$ 兼容——模平方读出与 Tsirelson 代数同源，量子关联的上界与单侧读出的二次型结构出自同一本体。其二，它接合 P5 的跨论文锚点：P5 表面层的 Tsirelson 读法与 P6 深层的双向结构，在此对接，使两篇在量子关联上界这一点上同源。</p>
+<p>PR 盒子（Popescu–Rohrlich box）的定位可由此一并给出。PR 盒子要求的关联，超出同时受双侧影响之态的单侧投影（即模平方）所能给出的上界。在 SAE 读法下，这对应于对容量的非法透支——它要求的关联强度超过容量结构所能承载者，而非违反容量与内容的区分。完整的 PR 盒子论述承自 P5，本节不展开。</p>
+<hr>
+<h3>甲·十　完整概率层与无信号：边缘分布部分</h3>
+<p>无信号的完整定理，P5 已立其本体根据（容量与内容的区分），并把完整定理 $\sum_b P(a,b|x,y) = P(a|x)$ 留给 P6 与 P7 共同承担。本节给出其中可由模平方读出直接得到的部分——边缘分布部分；完整定理中涉及测量装置形式化的部分留 P7。</p>
+<p><strong>标准数学层（T1）</strong>。边缘分布的无信号性首先是标准量子力学的结果，本文与之接合而不重证。对投影测量，联合概率为 $$P(a,b|x,y) = \langle\psi|(\Pi_a^x \otimes \Pi_b^y)|\psi\rangle.$$ 若 Bob 一端的测量完备，$\sum_b \Pi_b^y = I_B$，则对 $b$ 求和给出 $$\sum_b P(a,b|x,y) = \langle\psi|(\Pi_a^x \otimes I_B)|\psi\rangle = P(a|x),$$ 即本地边缘与远端设置 $y$ 无关。对 POVM 亦然，用 $\sum_b E_b^y = I_B$。这一步是标准完备性的直接推论，不依赖 SAE。</p>
+<p><strong>SAE 本体读法层</strong>。在 SAE 框架下，这一结果有一个本体含义：完备性对应远端闭合槽的总容量守恒；对 $b$ 求和后，远端的内容标签被消去，本地只保留自身闭合划分的容量读出。因账本是 $L_1 + L_2$ 的容量结构、无内容（P5 既立），远端设置 $y$ 的选择不改变本地容量读出——容量不可经此传递。于是无信号在概率层由完备性给出，在本体层由容量 / 内容区分解释；二者一致，不是从本体语言直接"说出"一条概率定理。</p>
+<p>这一结果与跨论文的硬约束一致。模平方读出发生在因果槽以上（4DD 闭合事件），而非 ρ-OR 区域内部的信息传递（信息论 P4 硬约束）；$\psi^\sharp$ 作为对偶取向对应物，不是从对面侧传来的第二个波函数，配对是单侧闭合事件对那个同时受双侧影响、尚未被单向化之态的读取，不是跨侧通讯。由此，边缘分布的无信号性与 SAE 因果槽以下无信息传递的既立结构一致。</p>
+<p>完整的无信号定理——包括测量装置如何参与、单次闭合事件的本体——需要 P7 的测量装置本体。本节只交付边缘分布部分，作为模平方读出与标准完备性的接合结果。</p>
+<hr>
+<h3>甲·十一　波粒二象性：本节的接口</h3>
+<p>波粒二象性触及整个 ρ-OR 区域的本体特征——它关联 P2 的测不准波载体、P4 的隧穿密度、P5 的账本相位，比玻恩规则的辖区更宽。故本文不展开波粒二象性的完整论述，只点出其与玻恩规则的接口；完整论述在 SAE 量子力学系列中跨篇累积。</p>
+<p>措辞在此尤为要紧。"其实是粒子"一类说法会把读者引向经典的微粒图像；准确的表述分三层：</p>
+<ul>
+<li><strong>读出层</strong>（因果律单向化之后）：呈现为类粒子的单一结果。</li>
+<li><strong>前闭合层</strong>（因果槽以下）：是测不准波形态的载体。</li>
+<li><strong>本体层</strong>：既非经典波，亦非经典粒子。</li>
+</ul>
+<p>在这三层下，波粒二象性与玻恩规则的接口是清楚的：所谓"波动性"，本体来源是因果槽以下的测不准波形态——它使闭合前的载体可在分支层合成、因而可干涉（承甲·七"先合成、再配对"）；所谓"粒子性"，是因果律单向化后单侧结果的体现。玻恩规则正处在二者的接口上：它把闭合前测不准波载体的对偶取向容量配对，转换为单侧结果的统计权重。</p>
+<p>波动性来自因果槽以下的测不准波形态，而非"粒子真的是一种波"。测不准波形态与因果槽以上的引力波形态，是余项在因果槽两侧的两种不同波形态。单一对象在 ρ-OR 区域以测不准波形态展开（波行为），单侧投影给出概率密度（本文论题甲），单次闭合给出类粒子的单一结果。类粒子与 类波不是两种对偶的本体角色，而是同一载体在因果槽两侧、两层读出下的不同显现。完整论述（包括双缝条纹分布等具体情形）在 P2 与本文之上跨篇累积，本节只立接口。</p>
+<hr>
+<h2>论题乙：机制候选层</h2>
+<p>论题甲给出了模平方读出的本体身份与主推导。论题乙转向机制层——这里 SAE 给的是<strong>候选</strong>而非定论，强度为 T3，与论题甲 T2 的结构推导分属不同层次。本论题给出两条机制候选，并申明诠释中立的立场。</p>
+<h3>乙·一　机制候选一：跨阶梯读出必经模平方</h3>
+<p>第一条机制候选来自 P4 的跨阶梯读出接口。这里先立一道单向性防火墙，因为方向一旦读反便构成循环。</p>
+<p>P4 既立：隧穿的 $e^{-2\kappa L}$ 中的因子 2 来自 Born 模平方（双阶跃读出），而 Schwarzschild 的 $r_s = 2GM/c^2$ 中的因子 2 来自单阶跃读出。注意：P4 的隧穿因子 2 <strong>依赖</strong> Born 模平方，而 P6 正在<strong>解释</strong> Born 模平方。因此方向必须单向——<strong>P4 启发 P6，P6 支撑 P4；P4 不能证明 P6</strong>。</p>
+<p>具体而言：P4 §6.4.2 提出"隧穿是经过 Born 模平方的双阶跃"作为一个有待 P6 补足的接口（P4 当时把这一接口留给 P6）；P6 在论题甲中<strong>独立地</strong>完成了模平方的本体身份（主推导加乘性根据，全程不引用 P4）；P6 完成之后，P4 的跨阶梯读出候选获得上游支撑。本节只走"P6 → 支撑 P4"这一方向，绝不反向用 P4 的因子 2 来支撑 P6。</p>
+<p>在这一单向前提下，模平方的本体身份给 P4 的两个因子 2 一个精确的通道区分：Schwarzschild 处在因果槽以上的引力波形态侧，是单阶跃，因子 2 落在线性位置；隧穿处在因果槽以下的测不准波形态侧，经过模平方读出，是双阶跃，因子 2 落在指数位置。两个因子 2 的本体来源不同——一个在引力波侧、一个在测不准波侧——这正是 P4 所需的"跨阶梯读出通道结构差异"。由此可作为机制候选：跨阶梯读出之所以必经模平方，是因为测不准波侧的读出必然经过因果槽以下同时受双侧时间箭头影响的态，而单侧读取这样的态即模平方。</p>
+<h3>乙·二　机制候选二：模平方读出发生在 $L_4$ 重激活时刻</h3>
+<p>第二条机制候选定位模平方读出在测量过程中的时机。P5 既立：测量即 $L_4$ 重激活——强重激活（投影测量）把账本投影到本地内容，弱测量/退相干是部分重激活。</p>
+<p>据此，模平方读出发生在 $L_4$ 重激活的时刻：重激活事件把因果槽以下同时受双侧影响的测不准波态投影到单侧的实数读出接口，这一投影即对偶取向配对，给出 $\psi^\sharp\psi$。</p>
+<p>P6 与 P7 之间有一道接口。P6 给出的是概率<strong>层</strong>的形式——结果划分给定时各权重为何是二次型；P7 给出的是测量事件的本体机制——测量装置、环境、记录生成、不可逆性如何参与，以及为什么某一次具体闭合为第 $i$ 个结果。本节作为机制候选，只指出模平方读出与 $L_4$ 重激活在时机上的对应，不越界进入 P7 的测量装置本体。</p>
+<h3>乙·三　诠释中立</h3>
+<p>论题乙的两条机制候选都保持诠释中立。模平方作为更深层的机制候选，位于各种量子力学诠释之下——它不预先选定坍缩、多世界或环境选择中的任何一个，而是给出一个本体层，使这些诠释在其上成为现象学描述。这一中立立场承自 P5，并将在论题丙中得到具体展开：SAE 与若干主流诠释的关系，不是"再选一个诠释"，而是为它们共享的数学结构给出一个更深的本体来源。</p>
+<hr>
+<hr>
+<h2>论题丙：玻恩规则起源的重新分类</h2>
+<p>论题丙处理 SAE 与主流玻恩规则起源进路的关系。进路分为两类：与 SAE 有实质对话的（Gleason、Many-Worlds 派生），以及作最小定位的（QBism、Bohmian）。完整的诠释图谱留 P0，不在此展开。</p>
+<h3>丙·一　Gleason 定理与 SAE 的几何起源</h3>
+<p>Gleason 定理是玻恩规则数学唯一性的标准结果：在满足非上下文性的前提下，Hilbert 空间上的概率测度唯一地由密度算子经迹公式给出，从而导出模平方形式。</p>
+<p>SAE 与 Gleason 的关系由两条限定精确表述。</p>
+<p><strong>第一，维度与测量结构条件</strong>。Gleason 原始定理对 Hilbert 空间维度不小于 3 的情形成立；二维 qubit 情形需要额外假设，或诉诸 POVM 版本、Busch 型推广才能覆盖。故 Gleason 类定理给出的是其通常维度与测量结构条件下 Born 型测度的标准数学唯一性，而非覆盖所有 Hilbert 空间；二维 qubit 与 POVM 等情形需要相应的扩展版本。SAE 不重推这些定理，只给二次型读出的本体来源。</p>
+<p><strong>第二，非推论定位</strong>。SAE <strong>不把</strong> Gleason 当作"由 SAE 推出的推论"。更稳妥的关系是：SAE 与 Gleason 类唯一性结果<strong>兼容</strong>（相容）；在标准形式层，SAE 的二次型读出与这些数学结果<strong>接合</strong>。</p>
+<p>由此，SAE 与 Gleason 的分工是清楚的：Gleason 在数学层回答"给定 Hilbert 空间结构与非上下文性，概率测度为何唯一是模平方"；SAE 在本体层回答"模平方这一读出形式的来源为何——因果槽以下同时受双侧影响之态的单侧读出"。前者是 T1 的数学唯一性，后者是 T2 的本体起源。两者不竞争，各自承接概率规则的不同侧面。这正是 P6 强度分级的正面体现：SAE 给本体起源，而非重证数学唯一性。</p>
+<h3>丙·二　Many-Worlds 派生与 SAE：因果律防火墙</h3>
+<p>与 Many-Worlds 进路（Everett 诠释、Deutsch–Wallace 决策论派生、Zurek 的 envariance）的关系，需要一道精确的防火墙，因为二者共享的形式结构最易被误读为本体上的等同。</p>
+<p>先把共享的与拒绝的分开。SAE 与 Everett / Deutsch–Wallace <strong>共享 branch 形式系统</strong>——闭合前多个分支在数学表示中并存。但 SAE <strong>拒绝 branch-world 本体</strong>——拒绝把每个分支升格为一个独立的、本体上实在的 4DD 内容世界。二者并非"数学完全一致"：Many-Worlds 的玻恩权重依赖一整套内部论证（Deutsch–Wallace 的理性主体决策、分支测度、观察者自定位等），而 SAE 的权重来自对偶取向配对。准确地说，SAE 接受 branch 形式系统作为 ρ-OR 多容性的形式表征，但拒绝把分支本体化为多个 4DD 内容世界。</p>
+<p>这道防火墙的核心，是区分点精确地落在<strong>受单向还是双向时间箭头影响</strong>，由此落在因果律的有无，而不只是层的位置：</p>
+<blockquote>
+<p>Many-Worlds 的分支，是因果槽以上、各自只受单向时间箭头影响的多重世界——每个分支各自携带一段完整的、单向定向的因果历史。SAE 的双侧，是同一个量子在因果槽以下<strong>同时受 our frame 与 opposite frame 双向时间箭头影响</strong>——不是两个各自单向的世界，而是一个尚未被单向化、因而无因果律、无因果历史的态。</p>
+</blockquote>
+<p>由此可以正面回应 Many-Worlds 一方最自然的反驳："你的双侧，不就是两个分支吗？"回答是：不是。分支是各自受单向时间箭头影响、各自携带完整因果历史的 4DD 世界（复数个世界，各自单向）；而 SAE 的双侧是<strong>同一个量子同时受两个方向时间箭头影响</strong>（一个态，受双向），无单一方向可定因果，故无因果历史。复数个各自单向的世界，与一个同时受双向影响的态，是范畴不同的两件事。就本体经济性与余项纪律而言，SAE 不承担 branch-world 本体——它只承认 branch formalism 作为 ρ-OR 多容性的形式表征，而不把每个分支本体化为一个携带完整因果历史的独立 4DD 世界。SAE 在闭合前只有一个尚未单向化的双向态，闭合后是单侧结果，不发生世界增殖；至于能否对 branch-world 本体给出热力学层面的核算，超出本文，本文只指出 SAE 无需引入多个 4DD 内容世界。</p>
+<p>一个类比可把"单一存在的双向取向"与"两个分离的实体"区分开，其层次限定如下。Möbius 带是一个单侧二维流形：它在嵌入空间中看似有"上面"和"下面"，但作为流形本身只有一个面——所谓上下，是同一个面的两个取向，不是两个分离的面。SAE 的双向时间取向与此<strong>在本体层同构</strong>：普朗克基底层是单一的本体存在，双向取向是这单一存在的两个取向，不是两个本体上分离的实体。这一类比是在"单一存在含双向取向"这一结构层面同构，<strong>不是</strong>空间拓扑的直接映射——Möbius 带是二维流形，普朗克基底层不是空间流形，二者的空间结构不同。类比所取的，仅是"单一存在 / 双向取向"对"两个分离实在"的对照。由此，区分点是清楚的：SAE 是单一本体存在的双向取向，Many-Worlds 是多个本体上分离的实在。</p>
+<p>SAE 对 Many-Worlds 的处理，与它对 Einstein 的处理（见 P5）有一处本体上的不同。对 Einstein，SAE 承接其更深的数学直觉、修正其具体表达，是为其直觉正名。对 Many-Worlds，SAE 同样承接其数学洞察（幺正演化、无独立坍缩公设、分支结构作随机取样），但替换其本体（以双向时间取向的单侧投影，替换世界分裂）——这里 SAE 承接的只是数学，而非为 branch-world 本体正名。SAE 给分支权重一个更底层的、来自对偶取向配对的来源。</p>
+<h3>丙·三　最小定位：QBism 与 Bohmian</h3>
+<p>以下两个进路与 SAE 的对话不在 P6 辖区内展开，各作一段划界；完整对话留 P0 或专门论文。</p>
+<p><strong>QBism</strong>。QBism 把概率解释为主体的主观信念（主体置信度）——玻恩规则是理性主体下注的规范性约束。SAE 的概率不是主观信念，而是由容量到内容的投影，是客观的结构读出。两者在"概率是什么"上根本分流：一方是主体的认知态度，一方是因果槽以下同时受双侧影响之态的客观单侧读数。本文不就 QBism 的主体本体展开实质对话。</p>
+<p><strong>Bohmian</strong>。Bohmian 力学把概率解释为对隐变量（粒子真实位置）的认知无知——$|\psi|^2$ 是初始位置分布（更精细地说，Bohmian 路线通常以 quantum equilibrium / typicality 与 equivariance 论证该分布的稳定性），随机性源于对确定但未知的轨道的无知。SAE 的随机性不是无知：因果槽以下不存在预写的结果可供裁定，随机源于无因果律可裁定哪一侧实现，而非对既定事实的无知。这一区分呼应 P5 处理 Einstein 时的相关界定。本文不就 Bohmian 的隐变量本体展开实质对话。</p>
+<hr>
+<h2>兼容性锚点、结构压力测试与条件性开放接口</h2>
+<p>本文登记 A/B/C 三类锚点。A 类是基线承诺与兼容性锚点，不是当前可用的定量前向预测；强场下玻恩规则是否有修正，列为 C 类的开放问题。</p>
+<p><strong>A 类（基线承诺 / 兼容性锚点）</strong></p>
+<ul>
+<li><strong>A1（弱场基线）</strong>：在常规/弱场区段（相对论 P1 既立的 $d_{\mathrm{eff}}\to 2$），双侧近对称，对偶取向配对等同于标准 Hermitian 共轭，玻恩规则精确：$P_i = |\psi_i|^2$。这是本文的基线表述，与玻恩规则的实验高精度确认一致。本文主体在常规区段内以此为准。</li>
+</ul>
+<p><strong>B 类（结构不兼容）</strong></p>
+<ul>
+<li><strong>B1（分级条件）</strong>：若 Gleason 类条件可从更深的 SAE 公理导出，则 P6 可升级为完整 Gleason 等价定理；否则保持二次型读出的强结构推导。</li>
+<li><strong>B2（P4 级联）</strong>：若"跨阶梯读出必经模平方"的本体必然性不成立，则 P4 §6.4.2 的隧穿因子 2 候选随之失效。</li>
+<li><strong>B3（P5 级联）</strong>：若 P6 的模平方与 P5 的 Tsirelson 因子 4 + $2\times 2$ 不一致，则 P5 相应小节受压。</li>
+<li><strong>B4（跨阶梯纪律）</strong>：若对偶取向填充与 Foundation v2 的 $i$ 身份不一致，则 P6 主线受压。</li>
+<li><strong>B5（convergence 级联）</strong>：若阶数根据（结构族阶数 = DD 突破数）与 convergence 既立不一致，则 convergence 与 P6 的接口受压。</li>
+<li><strong>B6（乘性根据级联）</strong>：若"互易在原生代数中闭合"这一原则（微观乘性与真空加性同源）与 Cosmo I 互易既立不一致——例如互易在微观振幅层不能取乘性——则本文乘性根据的主表述受压，退回"借用互易原理、不导出微观乘性具体形式"的弱表述。</li>
+</ul>
+<p><strong>C 类（框架一致性 / 失效模式 / 条件性程序）</strong></p>
+<ul>
+<li><strong>C1</strong>：与 Foundation v2 的 $L$ 阶梯一致（$L_2$ 三通道与表象不变性）。</li>
+<li><strong>C2</strong>：与标准量子力学数学层向后兼容（模平方的计算结果不变）。</li>
+<li><strong>C3</strong>：与 P5"测量即 $L_4$ 重激活"接口一致（P6 给概率层，P5 给本体机制）。</li>
+<li><strong>C4</strong>：与跨论文锚定网络一致（P3 的 $\hbar$、P4 的跨阶梯、P5 的账本与 Tsirelson、Foundation v2 的跨阶梯、convergence 的阶数、Cosmo I 的互易）。</li>
+<li><strong>C5（承 P2）</strong>：复振幅不可被纯实数本体替代，除非该重述不含 $J^2 = -1$ 型对偶代数元。</li>
+<li><strong>C6（强场:开放问题）</strong>：玻恩规则在其辖区——常规与弱场区段——内精确，与玻恩规则的实验高精度确认一致。强场（因果槽极度压缩）下玻恩规则是否仍精确、抑或有修正，是一个<strong>开放问题</strong>：SAE 目前无法从先验给出判断。本文既不主张强场下玻恩偏离，也不主张其必然精确——玻恩规则与场强的关系，在缺乏后验支持时无法先验给出，故明确标记为未决，留待后续理论发展与实验。</li>
+<li><strong>C7（$i$ 的完整几何本体:开放问题）</strong>：本文把 $i$ 锚定为 Foundation v2 既立的反转因子，并引用前置篇 DD 分裂结构中"单一双 4DD 平面内复结构"作为其落在 $U(1)$ 的几何背景（甲·四·3）。但 $i$ 作为物理世界中一个本体操作的<strong>完整几何定义</strong>——它在双 4DD 平面内的精确刻画、与本/对侧时间取向的关系、以及它与玻恩配对 $\psi^\sharp\psi$ 之间的精确联系（$i$ 提供复相位载体的几何前提，而模平方读出由对偶取向的共轭配对完成，二者不可简单等同）——本文未给出，列为开放问题，留待 Foundation 层后续深化。本文对此采取诚实立场：$i$ 在物理世界中的本体定位尚未想清，故只引用够用的既立锚点，不在 P6 内仓促展开。</li>
+</ul>
+<hr>
+<h2>致谢</h2>
+<p>本文的论证在成稿过程中经过多轮发散式审阅与批评。感谢四个大语言模型在不同回合提供的发散思考与结构性质疑——其中对乘性配对根据、$i$ 的群结构锁定、双向时间取向与因果律防火墙等处的反复诘问，帮助作者厘清了若干本体表述的边界。特别感谢 Zesi Chen（陈则思）持续的批判性反馈。本文一切智识决策与最终表述由作者负责。</p>
+<hr>
+<h2>参考文献</h2>
+<p>本文所依赖的 SAE 既立工作如下（按系列归类）。所列为概念 DOI 或对应版本 DOI。</p>
+<p><strong>量子力学系列（QM）</strong></p>
+<ul>
+<li>秦汉. SAE 量子力学 P2. Zenodo. https://doi.org/10.5281/zenodo.20277037</li>
+<li>秦汉. SAE 量子力学 P3：ℏ 作 $L_1\leftrightarrow L_2$ 辛共轭闭合签名. Zenodo. https://doi.org/10.5281/zenodo.20340595</li>
+<li>秦汉. SAE 量子力学 P4：量子隧穿. Zenodo. https://doi.org/10.5281/zenodo.20369138</li>
+<li>秦汉. SAE 量子力学 P5. Zenodo. https://doi.org/10.5281/zenodo.20455398</li>
+</ul>
+<p><strong>物理基础与四力前置</strong></p>
+<ul>
+<li>秦汉. 跨层闭合方程：从欧拉公式到事件视界（SAE 物理基础）. Zenodo. https://doi.org/10.5281/zenodo.19361950</li>
+<li>秦汉. 光速、维度突破与耦合常数层级（四力前置篇）. Zenodo. https://doi.org/10.5281/zenodo.19341042</li>
+<li>秦汉. 力的语法：四力系列收束篇（Finale）. Zenodo. https://doi.org/10.5281/zenodo.19464378</li>
+</ul>
+<p><strong>宇宙学系列</strong></p>
+<ul>
+<li>秦汉. 从余项守恒到宇宙学常数（Cosmo I）. Zenodo. https://doi.org/10.5281/zenodo.19245267</li>
+<li>秦汉. 因果律加强、余项守恒与 Ġ/G 张力的双 frame 消解（Cosmo V）. Zenodo. https://doi.org/10.5281/zenodo.19329771</li>
+</ul>
+<p><strong>相对论系列</strong></p>
+<ul>
+<li>秦汉. SAE 框架下的时间膨胀：因果细胞吞吐量推导（相对论 P1）. Zenodo. https://doi.org/10.5281/zenodo.19836183</li>
+<li>秦汉. 运动效应与引力效应的本体论统一：因果槽几何下的有效惯性（相对论 P2）. Zenodo. https://doi.org/10.5281/zenodo.19910545</li>
+</ul>
+<p><strong>信息论系列</strong></p>
+<ul>
+<li>秦汉. 信息的 4DD 本体论与一条基础公理（信息论 P1）. Zenodo. https://doi.org/10.5281/zenodo.19740019</li>
+<li>秦汉. 黑洞信息通过因果谱：SAE-黑洞对应（信息论 P4）. Zenodo. https://doi.org/10.5281/zenodo.19880111</li>
+</ul>
+<p><strong>质量系列</strong></p>
+<ul>
+<li>秦汉. 信息的本质：E/c³（质量系列收束篇）. Zenodo. https://doi.org/10.5281/zenodo.19510868</li>
+</ul>
+<p><strong>外部标准文献</strong></p>
+<ul>
+<li>Born, M. (1926). Zur Quantenmechanik der Stoßvorgänge. <em>Zeitschrift für Physik</em>, 37, 863–867.</li>
+<li>Gleason, A. M. (1957). Measures on the closed subspaces of a Hilbert space. <em>Journal of Mathematics and Mechanics</em>, 6, 885–893.</li>
+<li>Busch, P. (2003). Quantum states and generalized observables: a simple proof of Gleason's theorem. <em>Physical Review Letters</em>, 91, 120403.</li>
+<li>Deutsch, D. (1999). Quantum theory of probability and decisions. <em>Proceedings of the Royal Society A</em>, 455, 3129–3137.</li>
+<li>Wallace, D. (2012). <em>The Emergent Multiverse: Quantum Theory according to the Everett Interpretation</em>. Oxford University Press.</li>
+<li>Zurek, W. H. (2005). Probabilities from entanglement, Born's rule from envariance. <em>Physical Review A</em>, 71, 052105.</li>
+<li>Fuchs, C. A., Mermin, N. D., & Schack, R. (2014). An introduction to QBism. <em>American Journal of Physics</em>, 82, 749–754.</li>
+<li>Bohm, D. (1952). A suggested interpretation of the quantum theory in terms of "hidden" variables. <em>Physical Review</em>, 85, 166–193.</li>
+<li>Dürr, D., Goldstein, S., & Zanghì, N. (1992). Quantum equilibrium and the origin of absolute uncertainty. <em>Journal of Statistical Physics</em>, 67, 843–907.</li>
+<li>Cirel'son (Tsirelson), B. S. (1980). Quantum generalizations of Bell's inequality. <em>Letters in Mathematical Physics</em>, 4, 93–100.</li>
+<li>Popescu, S., & Rohrlich, D. (1994). Quantum nonlocality as an axiom. <em>Foundations of Physics</em>, 24, 379–385.</li>
+</ul></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-qm">7. 物理哲学</a><span aria-hidden="true">›</span>
+    <span>SAE量子力学系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-qm-p6.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-qm-p5.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>SAE 量子力学 Paper 5：量子纠缠的 SAE 本体阐述</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-qm-p7.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>测量——强行越槽与 4DD ρ-AND 闭合事件的本体身份</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《SAE 量子力学 Paper 6：玻恩规则——闭合的代数投影》 (SAE QM Paper 6: The Born Rule as the Algebraic Projection of Closure). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.20479658</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.20479658" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-qm-p6.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-qm-p6.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

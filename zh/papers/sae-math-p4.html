@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L₂ 的复化阐述——覆叠结构、正则周期核心与不规则边界 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文是 SAE 数学系列的 $L_2$ 专题论文, 对 $L_2$ 作与 Paper 3 (10.5281/zenodo.20266351) 对 $L_1$ 同格式的四主步骤阐述.">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="L₂ 的复化阐述——覆叠结构、正则周期核心与不规则边界">
+  <meta property="og:description" content="本文是 SAE 数学系列的 $L_2$ 专题论文, 对 $L_2$ 作与 Paper 3 (10.5281/zenodo.20266351) 对 $L_1$ 同格式的四主步骤阐述.">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-math-p4.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-math-p4.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-math-p4.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-math-p4.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-math-p4.html">
+  <meta name="citation_title" content="L₂ 的复化阐述——覆叠结构、正则周期核心与不规则边界">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-07-21">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.21466721">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/21570794/files/Complexification%20as%20an%20Articulation%20of%20L2%20V2.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-math-p4.html">
+  <meta name="citation_keywords" content="SAE mathematics; L2 articulation; carrier migration; covering structure; period ring; operational defect algebra; Newton–Turrittin data; Stokes phenomenon; remainder ledger; layered articulation; Kontsevich–Zagier periods; irregular singularity; Riemann–Hilbert correspondence; exponential periods; philosophy of mathematics; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "L₂ 的复化阐述——覆叠结构、正则周期核心与不规则边界",
+    "description": "本文是 SAE 数学系列的 $L_2$ 专题论文, 对 $L_2$ 作与 Paper 3 (10.5281/zenodo.20266351) 对 $L_1$ 同格式的四主步骤阐述.",
+    "abstract": "本文是 SAE 数学系列的 $L_2$ 专题论文, 对 $L_2$ 作与 Paper 3 (10.5281/zenodo.20266351) 对 $L_1$ 同格式的四主步骤阐述. 本文识别一次捕获判据的类型迁移 (本文称 承载体迁移 , 属 SAE 登记而非数学事实): $L_1$ 阐述模式的捕获范围是一个在代数运算下闭合的 标量域 (实闭域 $\\mathbb{Q}^{\\rm alg}_{\\mathbb{R}}$); $L_2$ 阐述模式的捕获核心是 积分表达式经取值映射所得的像 (Kontsevich–Zagier 普通周期环 $\\mathcal{P}$). 二者不是同一类对象. 捕获判据随之由\"满足什么方程\"变为\"有什么表示\". 本文因此不使用\"饱和点\"一词, 而称取值核心, 并不主张 $\\mathcal{P}$ 穷尽 $L_2$ 基底.",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-07-21",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-math-p4.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-math-p4.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "SAE数学系列",
+      "url": "https://self-as-an-end.net/zh/#sec-sae-math",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "SAE mathematics",
+      "L2 articulation",
+      "carrier migration",
+      "covering structure",
+      "period ring",
+      "operational defect algebra",
+      "Newton–Turrittin data",
+      "Stokes phenomenon",
+      "remainder ledger",
+      "layered articulation",
+      "Kontsevich–Zagier periods",
+      "irregular singularity",
+      "Riemann–Hilbert correspondence",
+      "exponential periods",
+      "philosophy of mathematics",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "SAE数学系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "SAE mathematics"
+      },
+      {
+        "@type": "Thing",
+        "name": "L2 articulation"
+      },
+      {
+        "@type": "Thing",
+        "name": "carrier migration"
+      },
+      {
+        "@type": "Thing",
+        "name": "covering structure"
+      },
+      {
+        "@type": "Thing",
+        "name": "period ring"
+      },
+      {
+        "@type": "Thing",
+        "name": "operational defect algebra"
+      },
+      {
+        "@type": "Thing",
+        "name": "Newton–Turrittin data"
+      },
+      {
+        "@type": "Thing",
+        "name": "Stokes phenomenon"
+      },
+      {
+        "@type": "Thing",
+        "name": "remainder ledger"
+      },
+      {
+        "@type": "Thing",
+        "name": "layered articulation"
+      },
+      {
+        "@type": "Thing",
+        "name": "Kontsevich–Zagier periods"
+      },
+      {
+        "@type": "Thing",
+        "name": "irregular singularity"
+      },
+      {
+        "@type": "Thing",
+        "name": "Riemann–Hilbert correspondence"
+      },
+      {
+        "@type": "Thing",
+        "name": "exponential periods"
+      },
+      {
+        "@type": "Thing",
+        "name": "philosophy of mathematics"
+      }
+    ],
+    "alternativeHeadline": "Complexification as an Articulation of L₂: Covering Structure, the Regular Period Core, and the Irregular Boundary",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.21466721"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.21570794"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.21466721",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "2",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/21570794/files/Complexification%20as%20an%20Articulation%20of%20L2%20V2.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "L₂ 的复化阐述——覆叠结构、正则周期核心与不规则边界",
+        "item": "https://self-as-an-end.net/zh/papers/sae-math-p4.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-math-p4.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; SAE数学系列</div>
+      <h1>L₂ 的复化阐述——覆叠结构、正则周期核心与不规则边界</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Complexification as an Articulation of L₂: Covering Structure, the Regular Period Core, and the Irregular Boundary</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.21466721" target="_blank" rel="noopener">10.5281/zenodo.21466721</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-math-p4.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>本文是 SAE 数学系列的 $L_2$ 专题论文, 对 $L_2$ 作与 Paper 3 (10.5281/zenodo.20266351) 对 $L_1$ 同格式的四主步骤阐述.</p>
+<p><strong>本文识别一次捕获判据的类型迁移</strong> (本文称<strong>承载体迁移</strong>, 属 SAE 登记而非数学事实): $L_1$ 阐述模式的捕获范围是一个在代数运算下闭合的<strong>标量域</strong> (实闭域 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$); $L_2$ 阐述模式的捕获核心是<strong>积分表达式经取值映射所得的像</strong> (Kontsevich–Zagier 普通周期环 $\mathcal{P}$). 二者不是同一类对象. 捕获判据随之由"满足什么方程"变为"有什么表示". 本文因此不使用"饱和点"一词, 而称取值核心, 并不主张 $\mathcal{P}$ 穷尽 $L_2$ 基底.</p>
+<p><strong>本文识别的结构不对称</strong>: $L_1$ 主步骤 3 的二级反向追问以<strong>扩张标量基底</strong>释放压力 ($\mathbb{Q} \to \mathbb{Q}^{\rm alg}_{\mathbb{R}}$); $L_2$ 的同位反向追问因代数基本定理已无域可扩, 压力转而<strong>抬成覆叠</strong>. 即: 代数闭性消除了标量缺口, 但没有消除表示、路径与单值化缺口. 这条不对称是操作缺陷代数 $\omega_\rho^{(2)}$ 存在的理由——若压力仍以扩张基底释放, 主步骤 4 只需登记新数域, 无须一整套缺陷装置.</p>
+<p><strong>四主步骤</strong>: 标而不构 $i$ (跨层阈口类); 加法路径的二维化; 乘法路径的覆叠与旋转记忆 (全文数学脊柱); 闭合与余项账本. 末者按 Paper 3 § 8 的三分类登记为<strong>余项账本结构</strong>而非层内分形, 横跨三节: 正则周期核心 (除子、留数、周期与单值群)、不规则边界 (Newton–Turrittin 数据、Stokes 现象)、闭合与账本.</p>
+<p><strong>承重纪律</strong>: 本文的承重落在两条<strong>扩张</strong>上, 二者档次不同. 表达式类 $\mathsf{Int}_{\rm alg} \hookrightarrow \mathsf{Int}_{\exp}$ 是<strong>定义级</strong>的语法扩张; 正则联络到允许不规则奇点的联络, 是由 Levelt–Turrittin 等结果支撑的<strong>定理级</strong>扩张. 把二者登记为同一 SAE 边界的数值侧与函数侧呈现, 另列为 <strong>T2-条件项</strong>. $e \notin \mathcal{P}$ 是开放猜想, 只作候选严格性见证, <strong>不承重</strong>. <strong>$e$ 不承担任何承重角色</strong>; 其跃迁签名 (承 Foundation v2) 与候选数值见证两项登记均为非承重登记. $e$ 确定属于指数周期; 其是否属于普通周期未知.</p>
+<p><strong>Newton–Turrittin 数据按三层登记</strong>, 三层不可压成一条因果链: 斜率给出正则/不规则分界与决定多项式的次数; 完整指数因子的<strong>系数</strong>给出增长的型 (依赖 $|a_s|$) 与候选 Stokes 方向 (依赖指数因子之<strong>差</strong> $q_\alpha - q_\beta$ 的首项系数与其辐角); Stokes 乘子是形式分类之外的<strong>解析模量</strong>. 由此得一项识别: 增长的型与候选 Stokes 方向<strong>都需要第二层的系数数据, 均不由斜率单独决定</strong>; 二者不必由同一个首项系数决定.</p>
+<p><strong>闭合结构</strong>: $L_2$ 的闭合不是单一 compactification. 粗闭合 (Riemann 球面) 把方向压成一点; 不规则余项迫使该点经实定向吹起重新展开为方向圆.</p>
+<p><strong>部分偿付</strong>: Paper 1 § 11.1 所挂 $\omega_\rho^{(2)}$ 六分量合成律, 本文交付最小 typed composition 骨架 (各分量类型与内部运算表; $d\log$、小环路限制、Riemann–Hilbert 与其 wild 扩展、Ramis 稠密性四条跨分量接口), 未交付统一范畴封装, 后者登记为未还挂账.</p>
+<p><strong>本文不承担</strong>: 复分析的推导; $e \notin \mathcal{P}$ 的证明或反驳; $\omega_\rho^{(2)}$ 的完整合成律; $L_3$ 的 trajectory; "数学工具"边界的划定; 四元数分析自身的缺陷结构; 数学安放坐标.</p>
+      
+    </div>
+    <div class="paper-body"><h2>1. 引言与定位</h2>
+<h3>1.1 本文的位置</h3>
+<p>Paper 3 对 $L_1$ 的量维度作了完整的四主步骤阐述, 并在该文 § 6.4 明确: 后 $L_1$ 的诸阐述候选如何安放, 该文不预设, 留后续层级论文. 本文是该后续层级论文中处理复化主轨的一篇.</p>
+<p>本文对 $L_2$ 所做的, 与 Paper 3 对 $L_1$ 所做的是同一件事: 区分基底与阐述模式, 按四主步骤及其内层 sub-articulation 阐述该模式的展开, 给出捕获范围, 登记余项账本.</p>
+<p><strong>但有一处格式差别须先声明</strong>: 主步骤 4 的登记类别. 按 Paper 3 § 1.3 与 § 6.1 所立的三分类, 主步骤 4 是元层级闭合, 其 sub-articulation 是余项账本结构, 不遵循四步分形模式. 本文遵循该登记, 并以主步骤 4 横跨 § 6、§ 7、§ 8 三节的版面不对称承载之 (§ 2.1).</p>
+<p>本文不是 Paper 1 § 5 的重述. Paper 1 在建筑学层面阐述了 $L_2$ 的四步与 $\omega_\rho^{(2)}$ 六分量; 本文作专题展开, 并对 Paper 1 有四项上游处理 (§ 11.1), 其中一处标注为善意重构而非原意还原.</p>
+<h3>1.2 承接的四笔上游债务</h3>
+<p>本文承接四笔明确的上游债务, 各有其偿付状态.</p>
+<p><strong>其一, Paper 1 § 11.1 的合成律.</strong> 该文把 $\omega_\rho^{(2)}$ 六分量的合成律挂账给后续的 $L_2$ 专题论文, 并阐述: 若无合成律, 六元组只是清单. 本文作<strong>部分偿付</strong>——交付最小 typed composition 骨架 (§ 9), 未交付统一范畴封装, 后者登记为未还挂账 (§ 13.1).</p>
+<p><strong>其二, Paper 1 § 11.8 的 Cayley–Dickson.</strong> 该文问替代闭合是否提供 $L_2$ 的另一种实现, 以及充分性标准如何适用. 本文作答 (§ 10), 并修订 Paper 1 § 5.1 把该序列各项列为 $L_2$ 阐述候选的分类.</p>
+<p><strong>其三, Paper 3 § 6 的余项账本.</strong> 该文立三类余项与跨层 forcing 的判据. 本文在 $L_2$ 重排该账本 (§ 8.2), 并阐述第一类 (基底外) 在两层的地位不同——$i$ 由 $L_1$ 内部追问逼出, $\mathbb{H}$ 无对应来源.</p>
+<p><strong>其四, ZFCρ 线的单块 $\infty$.</strong> 该线所提的问题是 $L_1$ 的单块 $\infty$ 不能分辨 fine ratio. 本文清其<strong>阶</strong>的一半 (§ 6.2), 系数一半的接口定位于 Newton 多边形第二层但<strong>未接通</strong> (§ 7.4); 债务状态从"未接口"改登记为"有接口而未接通", 不得引作清账.</p>
+<p>另有一笔由 Paper 3 § 6.4 转来的开放问题——有效 Cauchy 阐述模式的落点——本文判定为与复化主轨并行的 side-branch (§ 11.3).</p>
+<h3>1.3 本文不主张</h3>
+<p>以下七条, 本文显式不主张. 其中若干在 § 2.6 的读者防误解表中另有展开, 在 § 12.1 的三档表中登记为"不得作本篇结论".</p>
+<p><strong>其一, 本文不推导复分析.</strong> 除子、留数、周期与单值群、Stokes 数据与渐近增长这一分层, 是经典复分析中既有的结果. 本文主张的是该分层<strong>在跨层比较中的位置</strong>, 不是该分层本身.</p>
+<p><strong>其二, 本文不主张 $\mathcal{P}$ 穷尽 $L_2$ 基底.</strong> $\mathcal{P}$ 可数而基底不可数; 且 $\mathcal{P}$ 连可计算实数都不穷尽. 更进一步, 本文所工作的曲线上的解析-覆叠脊柱, 亦不主张生成全部 $\mathcal{P}$ (§ 2.3 二轨声明).</p>
+<p><strong>其三, 本文不证明也不反驳 $e \notin \mathcal{P}$.</strong> 该命题是开放猜想. 本文承重不落于其上 (§ 7.1); 若它被证否, 须改动的句子清单见 § 12.3.</p>
+<p><strong>其四, 本文不给出 $\omega_\rho^{(2)}$ 的完整合成律.</strong> 见上文其一.</p>
+<p><strong>其五, 本文不撤回 Paper 1 对 $L_2$ 的建筑学阐述.</strong> 四项均登记为精化、善意重构或候选分类修订, 不作撤回 (§ 11.1).</p>
+<p><strong>其六, 本文不把四元数逐出 $L_2$.</strong> § 10 只得出 $\mathbb{H}$ 不共享本文这条 trajectory 的签名与缺陷系统; 关于它在全部 $L_2$ trajectory 空间中的位置, 本文不判断.</p>
+<p><strong>其七, 本文不预设 $L_3$ 的 trajectory.</strong> § 13.2 给出一条关于压力释放方式类型的 T3 纲领性预测, 并附操作化的证伪条件与已注册的反例候选; 该预测不是关于 $L_3$ 内容的.</p>
+<h3>1.4 章节安排</h3>
+<p><strong>§ 2</strong> 立四条防火墙: 基底与阐述模式 (含主步骤 4 的登记声明)、数值与函数与算子、表达式语法与取值像与表达式等价、数值命题与证明论状态与算法可判定性; 另附术语表与读者防误解表. 本文其后的每一项实质主张均可回溯到这四条之一.</p>
+<p><strong>§ 3 至 § 5</strong> 阐述主步骤 1 至 3. 其中 § 5 (乘法路径) 是全文的数学脊柱: 它给出反向追问的不对称 (§ 5.4)、$2\pi i$ 的双重身份 (§ 5.5), 而 § 6 至 § 8 的全部技术内容, 其存在理由在该节被阐述.</p>
+<p><strong>§ 6 至 § 8</strong> 是主步骤 4 的三节: 正则周期核心、不规则边界、闭合与余项账本. 三者的关系是<strong>核心与增强</strong>, 不是互斥分箱——不规则联络同样有除子、留数、单值群, § 7 所增加的是指数因子、方向与 Stokes 数据.</p>
+<p><strong>§ 9</strong> 交付操作缺陷代数的最小 typed composition. <strong>§ 10</strong> 处理 Cayley–Dickson. <strong>§ 11</strong> 登记与 Paper 1、Paper 2、Paper 3、ZFCρ 线及 SAE Physics Foundation v2 的关系. <strong>§ 12</strong> 给出 claim 三档表、辖区声明、双向可证伪性登记、反免疫声明与预测纪律. <strong>§ 13</strong> 列开放问题与后续 trajectory.</p>
+<hr>
+<h2>2. 四条防火墙</h2>
+<p>本节是全文的总防火墙. Paper 3 § 2 建立了基底与阐述模式的区分, 作为该文的总防火墙; 本文把该区分抬到 $L_2$, 并另立三条. 四条防火墙不是修辞性的免责声明, 而是本文承重结构所依赖的区分: § 3 至 § 9 的每一项实质主张, 都可回溯到这四条之一. 若四条中任一条被读穿, 相应的主张随之失效.</p>
+<p>四条防火墙分别区分: 基底与阐述模式 (§ 2.1)、数值与函数与算子 (§ 2.2)、表达式语法与取值像与表达式等价 (§ 2.3)、数值命题与证明论状态与算法可判定性 (§ 2.4). § 2.5 给出术语表, § 2.6 给出读者防误解表.</p>
+<h3>2.1 基底与阐述模式</h3>
+<p>Paper 3 § 2 阐述: 量维度基底与 $L_1$ 阐述模式是两个不同对象, 不得混同. 基底是沿量维度阐述的"诸量整体", 在经典数学构造层面经 ZFC 加 Dedekind 分割实现为实直线 $\mathbb{R}$ 作为完成对象; $L_1$ 阐述模式是 SAE 操作阐述视角下的有限代数工具集, 捕获实代数数 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$. 该文的防火墙陈述是: 本文不撤回经典构造; 本文阐述的是, 从 SAE 操作阐述视角看, <strong>没有任何单一阐述模式穷尽实直线基底</strong>.</p>
+<p>该陈述是全称的而非枚举的. 它在 Paper 3 § 6.3.2 由基数论证挣得: 对<strong>任何</strong>可数形式语言, 该语言中的公式总数至多 $\aleph_0$, 而实直线基数为 $2^{\aleph_0}$, 故不可定义余项对一切此类模式皆存在. 关键在于该论证不依赖于具体语言的选择——换一种语言、扩张语言, 只要仍可数, 结论不变. 本文继承该全称形式, 不重证; § 8.2 另给出该形式在 $L_2$ 处的一项展示.</p>
+<p>本文把同一区分抬到 $L_2$.</p>
+<p><strong>$L_2$ 基底</strong>是复平面与 Riemann 球面. 在经典数学构造层面, $\mathbb{C}$ 经 $\mathbb{R}^2$ 加乘法结构、或经 $\mathbb{R}[x]/(x^2+1)$ 实现为完成对象, $\hat{\mathbb{C}}$ 经一点紧化实现. 本文不撤回这些构造.</p>
+<p><strong>$L_2$ 阐述模式</strong>是代数 de Rham–Betti 积分与解析延拓. 其捕获范围的核心是普通周期环 $\mathcal{P}$ (§ 2.3 给出定义, § 6 给出实质阐述). 本文不主张 $\mathcal{P}$ 穷尽 $L_2$ 基底 (见 § 2.6 第二条).</p>
+<p><strong>捕获判据逐层不同, 这一点本身是本文的一项识别.</strong> Paper 3 的 $L_1$ 模式以<strong>有限代数约束</strong>为捕获判据: 一个实数被捕获, 当且仅当它满足 $\mathbb{Q}$ 上的有限多项式约束. 本文的 $L_2$ 模式以<strong>代数积分表示</strong>为捕获判据: 一个复数被捕获, 当且仅当它可表为代数数据在 $\mathbb{Q}$-半代数区域上的绝对收敛积分之值. 两条判据不是同一种判据的两个实例: 前者判定的是一个数与一族方程的关系, 后者判定的是一个数与一族几何积分表达式的关系. 这一类型跃迁在 § 6.1 以<strong>承载体迁移</strong>之名作实质阐述, 此处只作登记.</p>
+<p><strong>主步骤 4 的登记类别声明.</strong> Paper 3 § 1.3 与 § 6.1 把层内 sub-articulation 分为三类, 并明确: 跨层阈口 sub-articulation (主步骤 1)、层内分形 sub-articulation (主步骤 2 与 3)、以及主步骤 4——该文原文阐述"主步骤 4 是元层级闭合, 其 sub-articulation 是<strong>余项账本结构</strong>, 不遵循四步分形模式". 三类各有自己的登记标准.</p>
+<p>本文遵循同一登记. 主步骤 1 登记为跨层阈口类 (§ 3); 主步骤 2 与 3 登记为层内分形类 (§ 4、§ 5); <strong>主步骤 4 登记为余项账本结构</strong> (§ 6、§ 7、§ 8), 按"捕获核心 → 未捕获账本 → 下一层触发条件"组织, 不按四相重演组织.</p>
+<p>$\omega_\rho^{(2)}$ 六分量映射到的四阶段 (点态、局部-货币化、整体-圈、边界-扇区) 是<strong>类型分层</strong>上的尺度递进, 不是四相在主步骤 4 内部的再现. 本文以主步骤 4 横跨三节而主步骤 1 至 3 各占一节的版面不对称承载此登记: 形式即声明.</p>
+<p><strong>一笔继承的开放问题.</strong> Paper 3 § 6.4 把有效 Cauchy 阐述模式登记为 post-$L_1$ 的解析完备化分支, 并明确不预设它究竟作为 $L_2$ 主轨内的 sub-articulation、作为 $L_{1\to 2}$ 桥、还是作为与复化主轨并行的 side-branch, 该判定留给后续层级论文. 本文是该后续层级论文.</p>
+<p>本文所能给出的实质材料是捕获范围的比较. 有效 Cauchy 阐述模式以<strong>算法可逼近性</strong>为捕获判据, 捕获可计算实数; $L_2$ 模式以代数积分表示为捕获判据, 其实轴上的捕获核心是 $\mathcal{P} \cap \mathbb{R}$. 二者的关系是: $\mathcal{P} \cap \mathbb{R}$ 严格含于可计算实数之中 (周期可任意精度逼近; 而 Yoshinaga 已给出可计算但非周期的实数, 见 § 8.2). 因此有效 Cauchy 在实轴上捕获得严格多于 $L_2$ 的周期核心, 而三条捕获判据 (有限代数约束、代数积分表示、算法可逼近性) 互不为对方的特例.</p>
+<p>本文将在 § 11.3 把它登记为相对于本篇复化 trajectory 的并行 side-branch; 本节只预告比较材料, 不提前展开论证.</p>
+<h3>2.2 数值、函数与算子</h3>
+<p>$L_2$ 的阐述内容同时含三类对象, 而三类对象在通行数学语言中常共用同一个名字. 本节把它们分开.</p>
+<p><strong>数值</strong>: $\pi$、$e$、$2\pi i$、某个周期、某个留数值. 数值是取值映射的输出.</p>
+<p><strong>函数</strong>: $\exp$、$\log$、某个亚纯函数、某个全纯延拓的分支. 函数是 $L_2$ 阐述模式的作用对象.</p>
+<p><strong>算子</strong>: $\mathrm{div}(\cdot)$、$\mathrm{Res}_p(\cdot)$、沿路径的解析延拓、$\oint_\gamma(\cdot)$. 算子把函数送到数值或送到别的函数.</p>
+<p>这条区分不是学究式的. 本文的一项承重决定直接落在它上面: <strong>$L_2$ 正则周期核心的边界余项是指数映射 $\exp$ 这一函数, 而不是常数 $e$ 这一数值</strong> (§ 7.5). $e = \exp(1)$ 只是 $\exp$ 在 1 处的规范值. 把承重放在数值上, 会使全文结构依赖于一条关于该数值的开放猜想 ($e \notin \mathcal{P}$); 把承重从常数移到映射与表达式类上, 结构依赖的是<strong>定义级的语法扩张与定理级的联络分类</strong>, 而不依赖关于数值 $e$ 的开放猜想. 两种放法的认识论档次不同, 而它们的区别只有在数值与函数被分开之后才看得见.</p>
+<p>同一条区分也用于消解一处历史遗留的读法混淆. 留数不是一个数值范畴的原始对象: $\mathrm{Res}_p$ 是算子, 它作用于亚纯函数在点 $p$ 处的局部数据, 输出一个数值. § 9 阐述各分量的内部运算时, 分量的类型 (群、双线性配对、表示、群胚) 正是在这条区分上被指定的.</p>
+<h3>2.3 表达式语法、取值像与表达式等价</h3>
+<p>本条防火墙区分三个对象, 并给出本文关于周期的全部定义性承诺.</p>
+<p><strong>表达式语法.</strong> 记 $\mathsf{Int}_{\rm alg}$ 为普通周期表达式类: 被积数据为代数微分形式, 积分域为 $\mathbb{Q}$-半代数区域. 记 $\mathsf{Int}_{\exp}$ 为指数积分表达式类: 在被积函数中另允许 $e^{-f}$ 型因子, $f$ 为代数函数. 二者是<strong>语法</strong>层面的对象——它们是可以写下来的积分表达式的集合, 与这些表达式取什么值无关.</p>
+<p><strong>取值像.</strong> 取值映射 $\mathrm{ev}: \mathsf{Int}_{\rm alg} \to \mathbb{C}$ 把表达式送到它的值. 其像</p>
+<p>$$\mathcal{P} = \mathrm{im}(\mathrm{ev})$$</p>
+<p>即 <strong>Kontsevich–Zagier 普通周期环</strong>. 精确地说: 一个复数是周期, 当其实部与虚部均可表示为 $\mathbb{Q}$-有理函数在 $\mathbb{Q}$-半代数区域上的绝对收敛积分之值. 相应地 $\mathcal{P}^e = \mathrm{im}(\mathrm{ev}_{\exp})$ 为<strong>指数周期</strong>.</p>
+<p>四者构成一个交换方图, 以表格呈现. 表 1 呈现该方图: 左列是语法侧, 右列是取值侧, 上行是普通情形, 下行是指数扩张情形.</p>
+<p><strong>表 1 · 表达式类与取值像的交换方图</strong></p>
+<table>
+<thead><tr>
+<th>语法侧 (表达式类)</th>
+<th>取值映射</th>
+<th>取值侧 (数值集)</th>
+</tr></thead><tbody>
+<tr><td>$\mathsf{Int}_{\rm alg}$<br>被积数据代数, 积分域 $\mathbb{Q}$-半代数</td><td><strong>ev</strong> ⟶</td><td>$\mathcal{P}$<br>普通周期环</td></tr>
+<tr><td><strong>↓</strong> 语法扩张: 另允许 $e^{-f}$ 因子</td><td></td><td><strong>↓</strong> 含入</td></tr>
+<tr><td>$\mathsf{Int}_{\exp}$<br>另允许 $e^{-f}$ 型因子, $f$ 代数</td><td><strong>ev</strong>$_{\exp}$ ⟶</td><td>$\mathcal{P}^e$<br>指数周期</td></tr>
+</tbody></table>
+<p>方图的交换性内容是: 一个普通周期表达式, 先取值再含入指数周期, 与先视作 $f = 0$ 的指数积分表达式再取值, 结果相同. 换言之, <strong>语法扩张与取值映射相容</strong>. 这一相容性看似平凡, 但它正是本文得以把承重放在左列 (语法扩张) 而非右列 (数值集之间的严格包含关系) 的前提: 左列的扩张是构造性的、可判定的; 右列的 $\mathcal{P} \subsetneq \mathcal{P}^e$ 是否严格, 则是开放问题 (§ 2.6 其三).</p>
+<p>本文全部关于捕获范围的陈述均可定位到此表的某一角或某一箭头. 便于检索起见, 四角与三箭头的登记如下: 左上角与左下角是语法对象, 右上角与右下角是数值对象; 两条横箭头是取值映射, 左竖箭头是语法扩张 (T2 承重所在, § 7.1), 右竖箭头是数值含入 (其严格性未决, § 8.2).</p>
+<p><strong>表达式等价.</strong> 两个表达式取同一值, 是 $\ker(\mathrm{ev})$ 中的一条关系. Kontsevich–Zagier 的加性、变量替换与 Stokes 公式三条规则<strong>给出一族确定属于 $\ker(\mathrm{ev})$ 的标准关系</strong>; 而<strong>这些关系是否生成全部表达式等价, 正是 Kontsevich–Zagier 猜想的内容</strong>, 尚未证明.</p>
+<p>这一区分必须严格守住. 三条规则<strong>不是</strong>从零生成所有周期数的三个正向数值运算, 也<strong>不是</strong> $\mathcal{P}$ 的定义. $\mathcal{P}$ 的定义如上一段所给, 落在被积数据与积分域的代数性上, 定义中不含反函数算子. 本文凡涉及定义边界之处, 均改述在该定义上, 因而<strong>完全不依赖 Kontsevich–Zagier 猜想</strong>. 把定义边界接到三条规则上, 等于把一条定义性陈述接到一条开放猜想上; 本文不这样做. (相应的假朋友登记见 § 2.6.)</p>
+<p><strong>二轨声明.</strong> 本文有两条相交但不等同的脊柱.</p>
+<p>第一条是<strong>曲线上的解析-覆叠脊柱</strong>: $\mathbb{C}$、$\mathbb{P}^1$、$\mathbb{C}^\times$、万有覆叠、单值群、Stokes 数据. 它是一复变量的, 是 § 5 与 § 7 的实际工作场地.</p>
+<p>第二条是<strong>任意维代数几何中的 de Rham–Betti 取值脊柱</strong>: $\mathcal{P}$ 允许任意有限维代数簇与任意维半代数积分域.</p>
+<p><strong>本文不主张第一条脊柱生成全部 $\mathcal{P}$.</strong> $\mathcal{P}$ 在本文中充当一般取值核心, 而不是由 Riemann 球面单独推出的数值全集. 二者相交于本文实际使用的那些周期 (小环路周期、椭圆周期等), 但相交不是等同. 若无此声明, § 6 的捕获范围陈述会被读成"一复变量围道积分穷尽了周期", 那是一条本文不作、也无法作的主张.</p>
+<h3>2.4 数值命题、证明论状态与算法可判定性</h3>
+<p>本条防火墙管的是: 一个开放问题开放在哪一个层面上.</p>
+<p>$L_2$ 的余项账本中含若干未决命题, 其中最显眼的是 $e$ 是否属于 $\mathcal{P}$. 若不区分开放的层面, 这类命题极易被误读为层边界的证据或反证. 本文按三条正交坐标登记每一项.</p>
+<table>
+<thead><tr>
+<th>坐标</th>
+<th>可能状态</th>
+</tr></thead><tbody>
+<tr><td><strong>数值成员状态</strong></td><td>已证属于 / 已证不属于 / 未知</td></tr>
+<tr><td><strong>证明论状态</strong></td><td>已证 / 猜想 / 相对独立 / 未知</td></tr>
+<tr><td><strong>算法状态</strong></td><td>可判定 / 半可判定 / 受限类可判定 / 一般问题未知</td></tr>
+</tbody></table>
+<p>三条坐标正交: 一项命题的证明论状态不决定其数值成员状态, 数值成员状态也不决定算法状态.</p>
+<p>另设一栏登记该项在本文中承担的角色.</p>
+<table>
+<thead><tr>
+<th>SAE 角色</th>
+<th>含义</th>
+</tr></thead><tbody>
+<tr><td><strong>承重</strong></td><td>不依赖任何开放猜想; 本文的结构主张压在其上</td></tr>
+<tr><td><strong>见证</strong></td><td>与框架一致, 但<strong>不作为对框架的支持</strong>; 见 § 12.4 反免疫声明</td></tr>
+<tr><td><strong>接口</strong></td><td>把值层面的问题提升为表达式、规则或算法层面的问题</td></tr>
+</tbody></table>
+<p><strong>两条不同的边界必须分开.</strong></p>
+<p><strong>正则与不规则的分界, 是 $L_2$ 捕获范围的边界</strong>, 位于层内. 它由形式分类定理支撑 (§ 7.1), 是本文的 T2 承重.</p>
+<p><strong>值层面向规则层面的重框, 才是 $L_2$ 与 $L_3$ 的层边界</strong>. Paper 1 § 5.5 已阐述该触发判词: 触发 $L_3$ 的不是 $L_2$ 的难题本身, 而是问题被重框为规则与可判定性. 本文 § 8.4 作实质阐述.</p>
+<p>混同这两条边界会产生两个方向的错误. 一是把 Stokes 现象读成 $L_2/L_3$ 的层边界——Stokes 现象是 $L_2$ 模式内部的结构性事实, 不是层边界. 二是把某个数值命题的证明论状态读成对象的层归属——<strong>独立性是命题的属性, 不是对象的属性</strong>. 即便"$e \notin \mathcal{P}$"被证明相对某形式系统独立, 进入规则层的是该命题在该系统中的可证性; 数值 $e$ 本身不因此改变层归属 (§ 12.3 第二条反事实).</p>
+<p>本条防火墙置于 § 2 而非置于闭合部分, 是因为它是 § 6 至 § 8 全部捕获范围陈述的共同前提, 而非仅仅是 § 8 的收尾装置.</p>
+<h3>2.5 术语表</h3>
+<p>以下用词在本文中强制区分. 其中前四项在通行中文数学写作中常共用"周期"一词, 而本文的一项承重陈述恰落在它们的区别上 (§ 7.5).</p>
+<table>
+<thead><tr>
+<th>对象</th>
+<th>本文用词</th>
+<th>例</th>
+</tr></thead><tbody>
+<tr><td>$\mathcal{P}$ 意义上的周期 (数值)</td><td><strong>周期</strong></td><td>$\pi$、$\zeta(3)$、$\log 2$</td></tr>
+<tr><td>有平移不变性的函数</td><td><strong>周期函数</strong></td><td>$\exp$ (周期 $2\pi i$)</td></tr>
+<tr><td>在代数点取周期值的函数</td><td><strong>取周期值的函数</strong></td><td>$\log$</td></tr>
+<tr><td>$\mathcal{P}^e$ 的元素</td><td><strong>指数周期</strong></td><td>$e$、$\gamma$</td></tr>
+</tbody></table>
+<p><strong>全文禁用未限定的"周期函数"一词.</strong> 特别注意: $\log$ <strong>不是</strong>周期函数, $\exp$ 才是; 而 $\log$ 在代数点取周期值. 二者的角色在 § 5.5 与 § 7.5 各出现一次, 若混用则该两处论证均不可读.</p>
+<p>记号方面, 以下三者是三个不同对象, 不得共用记号.</p>
+<table>
+<thead><tr>
+<th>对象</th>
+<th>记号</th>
+<th>出处</th>
+</tr></thead><tbody>
+<tr><td>无穷处增长 (整函数的阶与型, 加 Phragmén–Lindelöf)</td><td>$G_\infty$</td><td>Paper 1 附录 B.5, 记号保留不改</td></tr>
+<tr><td>斜率过滤</td><td>$\mathrm{Slope}_\infty$</td><td>本文 § 7.2</td></tr>
+<tr><td>局部微分 Galois 群</td><td>$G_{\mathrm{diff,loc}}$</td><td>本文 § 7.3、§ 9.2</td></tr>
+</tbody></table>
+<p>Paper 1 的 $G_\infty$ 所配的内容是标量渐近不变量, 不是群对象; 记号中的 $G$ 不应被读为群. 本文不改该记号, 亦不替换该对象, 而在 § 7.3 为它登记 Newton–Turrittin 数据所提供的候选比较接口 (并明确该接口尚未证明同一性).</p>
+<p><strong>另有六组记号须分家</strong>, 以免在同一小节内换义:</p>
+<table>
+<thead><tr>
+<th>用途</th>
+<th>本文记号</th>
+</tr></thead><tbody>
+<tr><td>Newton 多边形的斜率</td><td>$\lambda$ (§ 7.2)</td></tr>
+<tr><td>Newton 边的水平长度</td><td>$m$ (§ 7.2)</td></tr>
+<tr><td>分歧指标</td><td>$\nu$ (§ 7.1、§ 7.2)</td></tr>
+<tr><td>整函数的阶</td><td>$\rho$ (Paper 1 附录 B.5; 与框架记号 $\omega_\rho^{(2)}$ 的下标同形而不同义, 后者是系列既定记号, 不改)</td></tr>
+<tr><td>模长</td><td>$r$ (§ 5)</td></tr>
+<tr><td>底空间上的点</td><td>$p$ (§ 6、§ 9)</td></tr>
+</tbody></table>
+<h3>2.6 读者防误解表</h3>
+<p>本文的主张分五种, 强度各不相同. 表中每一行注明该项属于哪一种.</p>
+<table>
+<thead><tr>
+<th>类型</th>
+<th>含义</th>
+</tr></thead><tbody>
+<tr><td><strong>标准定理</strong></td><td>数学界既有定理, 本文引用不证明</td></tr>
+<tr><td><strong>标准定义</strong></td><td>数学界既有定义, 本文采用不改动</td></tr>
+<tr><td><strong>SAE 登记</strong></td><td>本文在 SAE 框架内作出的识别性判定, 非数学定理</td></tr>
+<tr><td><strong>结构类比</strong></td><td>结构上的对位, 未主张同一性</td></tr>
+<tr><td><strong>开放猜想</strong></td><td>数学界未决, 本文不承重</td></tr>
+</tbody></table>
+<p>以下六条是本文预判最可能出现的误读, 逐条澄清.</p>
+<p><strong>其一, 本文不推导复分析.</strong> $\omega_\rho^{(2)}$ 六分量映射到的四阶段 (点态、局部-货币化、整体-圈、边界-扇区), 是经典复分析中既有的分层——除子、留数、周期与单值群、Stokes 数据与渐近增长, 各自的技术内容均由 19 世纪至 20 世纪的数学工作确立. <strong>本文主张的是该分层在跨层比较中的位置</strong> (即 § 5.4 所阐述的反向追问不对称), <strong>不是该分层本身</strong>. 表格化的呈现方式容易暗示四阶段生成了该分层; 此处显式否认该暗示. 〔类型: 归属声明〕</p>
+<p><strong>其二, 本文不主张 $\mathcal{P}$ 穷尽 $L_2$ 基底.</strong> $\mathcal{P}$ 可数, 而 $L_2$ 基底不可数; 且 $\mathcal{P}$ 连可计算实数都不穷尽 (§ 8.2). $\mathcal{P}$ 是 $L_2$ 正则代数积分阐述的<strong>取值核心</strong>, 把它认作 $L_2$ 的主要捕获范围是 SAE 登记. 〔类型: SAE 登记〕</p>
+<p><strong>其三, 本文不证明 $e \notin \mathcal{P}$, 也不以之承重.</strong> 该命题是开放猜想. 本文的 T2 承重落在表达式类与联络的扩张上 (§ 7.1), 不落在该命题上. 若该命题被证否, 本文须改动的句子清单见 § 12.3. 〔类型: 开放猜想〕</p>
+<p><strong>其四, 本文不撤回 Paper 1 对 $L_2$ 的建筑学阐述.</strong> 本文对 Paper 1 有四项上游处理 (边界闭合的强制性、Cayley–Dickson 候选分类、欧拉公式的落点、$G_\infty$ 的比较接口), 均在 § 11.1 如实登记为精化、善意重构或候选分类修订, 不作撤回. 其中 $G_\infty$ 一处, 本文明确登记为<strong>善意重构而非 Paper 1 原意</strong>. 〔类型: SAE 登记〕</p>
+<p><strong>其五, 本文不把四元数逐出 $L_2$.</strong> § 10 判定 $\mathbb{H}$ 不是本文这条可交换复周期 trajectory 的等价并列实现; 本文<strong>不据此</strong>判断它在全部 $L_2$ trajectory 空间中的最终位置. 〔类型: SAE 登记〕</p>
+<p><strong>其六, 本文不宣称 ZFCρ 的单块 $\infty$ 债务已清.</strong> § 6.2 阐述赋值给该 $\infty$ 装上整数刻度, 清的是阶那一半; 系数层面的 fine ratio 那一半仍欠, 其接口在 § 7.4 定位到 Newton 多边形, 但<strong>有接口不等于已接通</strong>. 〔类型: 结构类比 + 未清债务登记〕</p>
+<p><strong>假朋友登记.</strong> 以下两组同名不同物, 本文全程不得据以搭桥.</p>
+<p>其一, Kontsevich–Zagier 猜想第三条规则中的 <strong>Stokes 公式</strong>是 Stokes 定理 (微分形式的积分与其外微分的关系); $\omega_\rho^{(2)}$ 第四阶段的 <strong>Stokes 数据</strong>是发散级数在扇区边界上的 Stokes 现象. 二者以同一人命名, 内容无关.</p>
+<p>其二, Kontsevich–Zagier 的三条规则是<strong>周期数值之间</strong>的关系; Paper 1 § 11.1 所求的合成律是 $\omega_\rho^{(2)}$ <strong>六分量之间</strong>的关系. 二者经 Riemann–Hilbert 对应相关, 但不同一 (§ 9.3、§ 13.1).</p>
+<hr>
+<h2>3. 主步骤 1: 标而不构 $i$</h2>
+<h3>3.1 主步骤 1 与 inevitability 1</h3>
+<p>Paper 3 § 1.2 立: inevitability 1 对应主步骤 1, 其形式是<strong>标而不构</strong>——标记被固定为公众 token, 其运算地位被确定, 而它作为对象的构造并未给出. 在 $L_1$, 被标而不构者是单位 "1".</p>
+<p>在 $L_2$, 被标而不构者是 $i$.</p>
+<p><strong>登记类别</strong>: 跨层阈口类 (§ 2.1). 本主步骤阐述的不是 $L_2$ 内部的展开, 而是 $L_1 \to L_2$ 过渡本身. 其内层 1 的输入来自<strong>上一层</strong>, 而非来自本主步骤内部——这是跨层阈口类与层内分形类的登记差别.</p>
+<h3>3.2 内层步骤</h3>
+<h4>内层 1: $L_1$ 的闭合余项抵抗一维纳入</h4>
+<p>Paper 3 阐述 $L_1$ 主步骤 3 内层 4 的第二级反向追问闭合于实闭域 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$. 但</p>
+<p>$$x^2 + 1 = 0$$</p>
+<p>在实闭域中无解.</p>
+<p>须注意此处的结构: 提出该方程的是 $L_1$ <strong>自己的</strong>追问——多项式求根正是 $L_1$ 主步骤 3 的反向追问内容; 而 $L_1$ 的基底 (实直线) 不含答案. 故 $i$ 是 Paper 3 § 6 意义上的<strong>基底外余项</strong>: 不是"$L_1$ 模式未能捕获基底内的某物", 而是"所求之物不在基底之内".</p>
+<p>这条区分决定了 forcing 的类型. 基底外余项由本层内部的追问逼出, 故它迫使<strong>跨层</strong>, 而非迫使一条 lateral branch. Paper 3 据此把 $i$ 登记为跨层 forcing.</p>
+<p><strong>该区分在本文另有一处后果</strong>: $L_2$ 的基底外余项 ($\mathbb{H}$ 方向) 没有对应的内部追问逼出它——$\mathbb{C}$ 代数闭, 求根不再逼人. 故 $L_2$ 的第一类余项与 $L_1$ 的第一类余项地位不同 (§ 8.2), § 10 据此判 Cayley–Dickson 为代价支.</p>
+<h4>内层 2: 跨主体传播</h4>
+<p>Cardano 在三次方程的求解中遇到负数的平方根, 称之为"诡辩量"而拒绝承认其实在性——但仍在计算中使用它们. Bombelli 随后给出这些量的运算规则, 使它们可以在计算中一致地传递.</p>
+<p><strong>关键在于传播先于承认.</strong> 该 token 在被认作对象之前, 已经作为<strong>运算中可传递的记号</strong>在主体之间流通. 一个使用者写下的含负数平方根的中间步骤, 另一个使用者可以接着算下去并得到正确的实数解.</p>
+<p>这与 Paper 3 主步骤 1 内层 2 的跨主体传播同型: 标记的公众性不由其本体地位保证, 而由其在运算中的可传递性保证. 一个记号成为公众的, 是因为它在主体之间传递而不失效, 不是因为主体们就它是什么达成了一致.</p>
+<h4>内层 3: 符号的公众绑定</h4>
+<p>Euler 引入记号 $i$.</p>
+<p>绑定的效果是: 该量从"某个负数的平方根"这一<strong>描述性短语</strong>, 变为单一的公众 token. 描述性短语在每次使用时都要重新展开其所指; 单一 token 不必.</p>
+<p>绑定的两面 (承 Paper 3 § 4.2.3 的纪律, 不作价值判断):</p>
+<ul>
+<li>一面是所阐述的<strong>处理能力</strong>: $i$ 可以在公式中作为单一符号被操作, 与实数并列出现在同一表达式中;</li>
+<li>另一面是所阐述的<strong>余项</strong>: 记号掩盖了它究竟是什么. "$\sqrt{-1}$" 至少还携带一个 (虽然不可满足的) 描述; "$i$" 连描述也不携带.</li>
+</ul>
+<h4>内层 4: 构与余项</h4>
+<p><strong>构</strong>: 公众 token $i$, 连同关系 $i^2 = -1$.</p>
+<p>该构是<strong>标而不构</strong>的: $i$ 被固定为公众 token, 其运算规则被确定, 而它作为对象的<strong>栖居空间</strong>没有被构造. 在本主步骤结束时, $i$ 有完整的代数性质, 没有任何几何位置.</p>
+<p><strong>余项</strong>: $i$ 无栖居空间.</p>
+<p>该余项是主步骤 2 的输入 (§ 4.2).</p>
+<h3>3.3 与上游的对位</h3>
+<p><strong>Paper 1 § 5.1</strong> 阐述 $L_2$ 主步骤 1 为 $i$ 的标记, 并把 Cayley–Dickson 序列的各项列为 $L_2$ 阐述的候选. 本文 § 10 修订该候选分类 (§ 11.1 第二项上游登记).</p>
+<p><strong>Paper 3 § 6</strong> 给出基底外余项的登记与跨层 forcing 的判据; 本节的内层 1 是该判据在 $L_2$ 侧的接收端.</p>
+<p><strong>SAE Foundation v1 的跨层账本表</strong>把 $i$ 记为 $L_1 \to L_2$ 的余项一, 未给出理由. 本文 § 8.3 给出: $i$ 是<strong>跃迁的输入</strong>——它不是 $L_2$ 产生的, 是本主步骤从上一层接进来的.</p>
+<hr>
+<h2>4. 主步骤 2: 加法路径——二维化</h2>
+<h3>4.1 主步骤 2 与 inevitability 2</h3>
+<p>Paper 3 § 1.2 立: inevitability 2 对应主步骤 2 (加法路径), 其形式是标记的迭代与该迭代的反向追问. 在 $L_1$, 单位标记的迭代给出 $\mathbb{N}$, 反向追问给出 $\mathbb{Z}$.</p>
+<p>在 $L_2$, 主步骤 1 留下的余项是: $i$ 无栖居空间. 本主步骤为它构造栖居空间, 并沿加法路径闭合之.</p>
+<p><strong>登记类别</strong>: 层内 sub-fractal (§ 2.1).</p>
+<h3>4.2 内层步骤</h3>
+<h4>内层 1: 正交方向的 sub-mark</h4>
+<p>主体经 Via Negativa 拒绝阐述停在纯代数记号的状态, 阐述一个<strong>与实轴正交的方向</strong>作为 sub-mark.</p>
+<p>须注意该 sub-mark 不是从实直线内部导出的. 实直线上没有任何结构指定一个正交方向; 该方向是<strong>为安置 $i$ 而设的</strong>. 这与 $L_1$ 主步骤 2 内层 1 的情形不同——在 $L_1$, 迭代方向由单位标记自身给出, 不需另设.</p>
+<p>历史上这一步以 Wessel、Argand、Gauss 的几何表示实现, 距 Euler 的记号绑定约两个世纪. 时间差本身说明该 sub-mark 不是记号的直接推论.</p>
+<h4>内层 2: 分量加法的迭代</h4>
+<p>$$(a+bi) + (c+di) = (a+c) + (b+d)i.$$</p>
+<p>加法逐分量进行, 每一分量沿用 $L_1$ 已阐述的加法路径. 迭代给出整个平面——Argand 平面.</p>
+<p><strong>该迭代阐述的是平移, 不是转动.</strong> 这一点是本主步骤余项的来源 (内层 4).</p>
+<h4>内层 3: 有序对绑成单一 token</h4>
+<p><strong>代价</strong>: 若每个复数都写作"实部 $a$, 虚部 $b$"这一有序对, 则所有运算都须成对进行, 阐述长度加倍, 且每一次运算都要指明它作用于哪一分量.</p>
+<p><strong>绑定</strong>: $z = a + bi$ 作为单一 token. 在该 token 下, 运算可以整体施加于 $z$, 不必每次分解为分量.</p>
+<p>两面:</p>
+<ul>
+<li><strong>处理能力</strong>: 复数成为可以整体操作的单一对象; 后续的乘法路径 (§ 5) 得以在 $z$ 的层面上阐述, 而不必始终停留在分量层面;</li>
+<li><strong>余项</strong>: token 掩盖了它是有序对这一事实. 需要分量时须重新分解, 而分解不是 token 自带的操作.</li>
+</ul>
+<p>这与 $L_1$ 主步骤 2 内层 3 的进制绑定同位: 进制把重复的单位标记绑成紧凑记号, 此处把有序对绑成单一记号. 两者都是<strong>跨迭代</strong>的代价管理绑定.</p>
+<h4>内层 4: 构与余项</h4>
+<p><strong>反向追问</strong>: 加法反过来是减法; 而 $\mathbb{C}$ 对减法闭合——逐分量继承 $L_1$ 中 $\mathbb{Z}$ 已经闭合的结果, 不产生新的扩张要求.</p>
+<p>故本主步骤的反向追问是<strong>单次的</strong>, 不是嵌套级联. 这是 § 5.6 所阐述的 sub-fractal 深度不对称的另一端: 加法路径浅, 乘法路径深, 两层皆然.</p>
+<p><strong>构</strong>: $\mathbb{C}$ 作为二维加法闭合; 边界标记 $\hat\infty$ (见 § 4.3).</p>
+<p><strong>余项</strong>: 加法路径不阐述旋转.</p>
+<p>该余项是主步骤 3 的输入 (§ 5.2.1).</p>
+<h3>4.3 $\hat\infty$ 是被选择的规范闭合</h3>
+<p>Paper 1 § 5.2 阐述: $L_1$ 的 $+\infty$ 与 $-\infty$ 在过渡到 $L_2$ 时被等同为单一的 $\hat\infty$, 并说该等同"由拓扑学强制".</p>
+<p><strong>本文精化这一点.</strong></p>
+<p>拓扑并不唯一强制一点紧化. 一个局部紧 Hausdorff 空间可以有多种紧化——一点紧化、Stone–Čech 紧化、端点紧化等——它们彼此不同构, 而拓扑学本身不在其中作出选择.</p>
+<p>一点紧化是在<strong>亚纯与共形语境中</strong>被选择的规范闭合. 选择它的理由是具体的: 它使亚纯函数在 $\infty$ 处有良定义的行为 (§ 6.2 的 $\mathrm{ord}_\infty$ 依赖于此), 使 $z \mapsto 1/z$ 成为球面的自同构 (§ 5.3 的 $0 \leftrightarrow \hat\infty$ 边界对依赖于此), 使 $\mathbb{P}^1(\mathbb{C})$ 成为紧 Riemann 面 (§ 6.3 的全局留数定理依赖于此).</p>
+<p><strong>该选择有代价</strong>: 所有趋向无穷的方向被压成一点, 方向分辨率丢失.</p>
+<p>该代价在本文有确定的到期时间. 不规则奇点处需要方向分辨率 (§ 7.4), 而一点紧化已经把它压掉了; 故须在该点作实定向吹起, 把被压成一点者重新展开为方向圆. § 8.1 阐述由此得到的两级闭合结构.</p>
+<p>故本文对 Paper 1 § 5.2 的精化包含两部分: 把"拓扑强制"改述为"语境中的规范选择", 并把该选择的代价追踪到它到期的地方. 这是精化而非撤回——Paper 1 所阐述的等同本身不变, 变的是该等同的模态 (强制 vs 选择) 与其代价的可见性.</p>
+<p>〔类型: 上游精化. § 11.1 第一项.〕</p>
+<hr>
+<h2>5. 主步骤 3: 乘法路径——覆叠与旋转记忆</h2>
+<h3>5.1 主步骤 3 与 inevitability 3</h3>
+<p>Paper 3 § 1.2 立: inevitability 3 (比较不能孤立, 它传播; 不能不进一步发展) 对应主步骤 3 (乘法路径). 在 $L_1$, 该对应的实质内容是: 加法路径阐述完毕之后, 发展转向重复加法的更高阶阐述, 经 (计数, 单位) 绑定阐述为乘法路径.</p>
+<p>在 $L_2$, 主步骤 2 闭合于 $\mathbb{C}$, 其余项是: <strong>加法路径不阐述旋转</strong>.</p>
+<p><strong>一条归属声明</strong>: 本主步骤标题中的"旋转记忆"归<strong>覆叠</strong>, 不归乘法. $\mathbb{C}^\times$ 的乘法合成旋转, 但<strong>不记录绕数</strong>——绕数是覆叠空间才有的量 (§ 5.3). 内层 2 与内层 3 交付的是旋转的合成与分解, 内层 4 交付的才是记忆. 分量加法 $(a+bi)+(c+di) = (a+c)+(b+d)i$ 逐分量迭代; 它阐述平面上的平移, 不阐述平面上的转动. 主步骤 3 是对该余项的阐述回应.</p>
+<p>登记类别: 层内 sub-fractal (§ 2.1). 与 Paper 3 的 $L_1$ 主步骤 3 一样, 本主步骤的内层 4 含嵌套级联, 故其 sub-fractal 深度较主步骤 2 深一档; § 5.6 阐述该不对称.</p>
+<h3>5.2 内层步骤 1 至 3</h3>
+<h4>5.2.1 内层 1: 旋转余项迫使乘法 sub-mark</h4>
+<p>主步骤 2 内层 4 留下的余项是: 加法路径不阐述旋转. 主体作为有限存在, 经 Via Negativa 拒绝阐述停在只有平移的状态, 阐述 <strong>"$\times$" 作为 sub-mark</strong>.</p>
+<p>此处须注意 $\mathbb{C}$ 上的乘法<strong>不是</strong> $L_1$ 乘法的直接延续. $L_1$ 的乘法路径作用于一维直线, 只允许伸缩; $\mathbb{C}$ 的乘法允许伸缩与转动两者. 新的 sub-mark 承载的阐述内容因此严格多于它在 $L_1$ 的同名者.</p>
+<h4>5.2.2 内层 2: 模长相乘、旋转合成</h4>
+<p><strong>资源纪律</strong>: 本内层只调用纯代数手段. 实三角函数、指数函数与任何加性角度参数, 皆不在此处调用——前者是 $L_1$ 未捕获的对象 (§ 8.2 第二、三类; § 11.3), 后者是内层 4 的产物 (§ 5.3). 本内层所交付的两项, 都由 $\mathbb{C}$ 上的代数结构直接得出.</p>
+<p><strong>其一, 模长相乘.</strong> 由 $|z|^2 = z\bar{z}$ 与共轭的乘法性, 直接得</p>
+<p>$$|zw| = |z|\,|w|.$$</p>
+<p>模长 $|z|$ 延续 $L_1$ 主步骤 3 的乘法路径 (幅度相乘), 无新内容.</p>
+<p><strong>其二, 旋转合成.</strong> 记 $S^1 = \{w : |w| = 1\}$. 由上式, $S^1$ 在乘法下闭合且含逆, 故是乘法群. 而对 $|w| = 1$, 映射 $z \mapsto wz$ 是保模的 $\mathbb{R}$-线性映射, 其行列式为 $|w|^2 = 1$, 故属 $SO(2)$.</p>
+<p><strong>旋转由线性代数得出, 不需三角.</strong> 这是 $L_2$ 处真正新颖的内容: $L_1$ 的乘法只允许伸缩, 而 $\mathbb{C}$ 的乘法把伸缩与 $SO(2)$ 中的旋转合成分作两笔独立的账.</p>
+<p>常数 $i$ 在此阐述下, 最好不被理解为"以某种方式不实在的虚数", 而是 $S^1$ 中的一个<strong>四阶元</strong>: $|i| = 1$ 故 $i \in S^1$, 且乘以 $i$ 把 $1 \mapsto i \mapsto -1 \mapsto -i \mapsto 1$; $i^2 = -1$ 是该四阶性的代数陈述. 此处不需要"四分之一转"这一角度语言——四阶性是群论事实, 角度是内层 4 才有的参数. $i$ 在实直线上的非实在性, 是其作为旋转生成元这一功能的下游后果——$L_1$ 不能阐述旋转, 故旋转生成元不能位于 $L_1$ 的阐述范围之内.</p>
+<p>本内层留下代价余项. 若每次乘法都在分量形式下展开,</p>
+<p>$$(a+bi)(c+di) = (ac-bd) + (ad+bc)i,$$</p>
+<p>则单次乘法需四次实乘法与两次实加法; 迭代 $k$ 次的阐述长度随 $k$ 线性增长, 且每一步都须重新分离模长与旋转两笔账. 这与 Paper 3 § 5.2.2 阐述的重复乘法展开代价同型: 不是逻辑余项 (分量形式在 $\mathbb{C}$ 内逻辑闭合), 而是阐述代价性质的余项.</p>
+<h4>5.2.3 内层 3: 极分解的绑定</h4>
+<p>为使乘法迭代可被紧凑阐述, 主体经 Via Negativa 拒绝该阐述代价, 阐述<strong>极分解</strong></p>
+<p>$$z = r\,u, \qquad r = |z| \in \mathbb{R}_{>0},\quad u = z/|z| \in S^1$$</p>
+<p>作为绑定. 两笔已分离的账 (模长与旋转) 经该形式合成单一 token; 在该形式下乘法即 $(r_1 r_2,\ u_1 u_2)$——两个独立的乘法, 不再展开分量, 亦不需要任何角度参数.</p>
+<p>这是<strong>跨迭代绑定</strong>, 与 $L_1$ 主步骤 3 内层 3 的幂记号 (跨重复乘法绑定) 同位. Paper 3 § 5.2.3 把幂记号绑定阐述为 Via Rho 在绑定处的实例化, 绑定运作产生不可分的两面; 极坐标绑定同样:</p>
+<ul>
+<li>一面是绑定所阐述的<strong>处理能力</strong>: 幂在该形式下一步给出, $z^n = r^n u^n$; 模长的会计与旋转的会计彻底分离, 各自在自己的群中进行;</li>
+<li>另一面是绑定所阐述的<strong>余项</strong>: <strong>旋转群 $S^1$ 尚未被加性参数化</strong>. $S^1$ 是乘法群——它的元素之间可以相乘, 但没有"相差多少"这一加性度量. 迭代 $u^n$ 可以做, 却无法回答"绕了几圈"或"$u_1$ 与 $u_2$ 相隔多远".</li>
+</ul>
+<p>两面都是绑定运作所产生的实质内容; 本文不作价值判断 (承 Paper 3 § 4.2.3 纪律).</p>
+<p><strong>该余项在内层 4 被处理, 且是被一次处理的.</strong> 内层 4 的第二级反向追问产出覆叠映射 $\exp$, 而 $\exp$ <strong>一次同时给出</strong>三样: $S^1$ 的加性参数化 (角度 $\theta$ 由此才有定义)、该参数化的 $2\pi$ 不确定性、以及覆叠变换群 $2\pi i\mathbb{Z}$ (§ 5.3).</p>
+<p>这条接续是本主步骤内部 sub-fractal 的实质连接: 绑定所留的余项 (缺加性参数) 与反解所产出的结构 (覆叠) 是同一件事的两端. <strong>加性角度在本文中只有这一个来源.</strong></p>
+<p><strong>一条顺序登记.</strong> 本内层的绑定取极分解 $z = ru$ 而非三角形式 $r(\cos\theta + i\sin\theta)$, 亦非指数形式 $re^{i\theta}$. 这不是记法偏好, 而是资源纪律 (§ 5.2.2):</p>
+<ul>
+<li><strong>复指数</strong>是内层 4 第二级反向追问的产物 (§ 5.3), 在本内层尚不可用;</li>
+<li><strong>实三角函数</strong>同样不可用. 它们不是 $L_1$ 有限代数模式的产物 (§ 2.1), 而 $\pi$ 按 Paper 3 § 6 的账本是 $L_1$ 能命名不能捕获的基底内超越余项 (§ 8.3); 响应完备性余项的有效 Cauchy 模式则被判为并行 side-branch, 不在本条 trajectory 上 (§ 11.3). 在脊柱上进口本文别处判为未捕获的对象, 会使 § 5.4 的核心陈述失去独立性.</li>
+</ul>
+<p>该纪律有一项直接后果: <strong>$2\pi$ 在本文只有一个来源</strong>, 即内层 4 的 $\exp$ 之核 (§ 5.3), 而非从 $\cos$、$\sin$ 的周期性进口. § 5.5 的 $2\pi i$ 双重身份与 § 8.3 把 $\pi$ 阐述为覆叠变换群, 皆依赖此唯一来源.</p>
+<h3>5.3 内层 4: 嵌套级联的两级反向追问</h3>
+<p>主步骤 3 经 inevitability 4 (不能不被追问) 达成闭合. 在乘法路径的语境中, 追问的具体形式自然取<strong>反向追问</strong>的形式; 而与 Paper 3 的 $L_1$ 主步骤 3 一样, 此处的反向追问不是单次而是<strong>嵌套级联</strong>: 第一级反向追问产出一个新的阐述空间, 而该空间内仍有未闭合的余项, 进一步的反向追问产出第二层结构.</p>
+<h4>第一级反向追问: 乘法能否反过来</h4>
+<p>可以, 阐述<strong>除法</strong>. 除法在 $0$ 处不闭合, 故阐述空间为</p>
+<p>$$\mathbb{C}^\times = \mathbb{C}\setminus\{0\}.$$</p>
+<p>边界结构在此出现一项 $L_1$ 无对应者的现象: 在变换 $z \mapsto 1/z$ 下, $0$ 与 $\hat\infty$ 被彼此交换, 形成 Riemann 球面上乘法求逆的二周期边界对 (Paper 1 § 5.2). $L_1$ 的乘法路径边界标记是 $0$, 而其加法路径边界标记 $\pm\infty$ 与之无对偶关系; $L_2$ 的二维化把这两个边界标记配成一对.</p>
+<p>第一级闭合于 $\mathbb{C}^\times$.</p>
+<h4>第二级反向追问: 幂能否反过来</h4>
+<p>可以, 但反解分两支, 二者的余项类型不同. 这是本节的实质内容.</p>
+<p><strong>其一, 有限代数反向: $z \mapsto z^n$ 的反解.</strong></p>
+<p>$n$ 次根. 每个非零复数有 $n$ 个 $n$ 次根, 故反解是 $n$ 值的. 分支点在 $0$ 与 $\hat\infty$; 绕分支点一周, 诸根之间发生置换, 单值群是<strong>有限</strong>群 (循环群 $\mathbb{Z}/n$).</p>
+<p>关键之处在于: <strong>所有根仍在 $\mathbb{C}$ 内</strong>. 由代数基本定理, $\mathbb{C}$ 上任何非常数多项式有根. 故多项式求根这一反向追问, 在 $L_2$ 不再迫使标量基底扩张——这与 $L_1$ 的同位步骤形成对照 (§ 5.4).</p>
+<p>但反解仍需结构. 要在 $n$ 个根中选定一个并使选择在延拓下保持一致, 必须引入覆叠或分支结构. <strong>反解不扩张基底, 却要求在基底之上加一层结构</strong>——这是压力改变方向的第一处征兆.</p>
+<p><strong>其二, 超越反向: $\exp$ 的反解.</strong></p>
+<p>对数. 映射 $\exp: \mathbb{C} \to \mathbb{C}^\times$ 是满射但非单射:</p>
+<p>$$\exp(z) = \exp(z + 2\pi i k), \quad k \in \mathbb{Z}.$$</p>
+<p>故 $\log z$ 是<strong>无限</strong>多值的: $\log z + 2\pi i k$. 这正是内层 3 所留余项 (旋转群缺加性参数化) 被处理的方式: $\exp$ 给出 $S^1$ 的加性参数, 而该参数的代价就是它的 $2\pi$ 不确定性. <strong>加性角度与其不确定性同时诞生</strong>, 不是先有角度再发现它多值.</p>
+<p>该结构的完整形式是群的正合列:</p>
+<p>$$0 \longrightarrow 2\pi i\mathbb{Z} \longrightarrow (\mathbb{C}, +) \stackrel{\exp}{\longrightarrow} (\mathbb{C}^\times, \cdot) \longrightarrow 1.$$</p>
+<p>这条正合列一次阐述五件事: $2\pi i$ 的来源 (核); 对数的多值性 ($\exp$ 非单); 单值群为 $\mathbb{Z}$ (核同构于 $\mathbb{Z}$); 绕行产生 $2\pi i k$ 记忆 (核在纤维上的作用); 以及<strong>覆叠取代基底扩张</strong> ($\mathbb{C}$ 单连通, 故 $\exp$ 是 $\mathbb{C}^\times$ 的万有覆叠).</p>
+<h4>构与余项</h4>
+<p>构 $=$ $\mathbb{C}^\times$ 的万有覆叠, 覆叠变换群 $2\pi i\mathbb{Z}$.</p>
+<p>余项 $=$ <strong>路径依赖</strong>. 解析延拓的结果依赖于路径的同伦类. 该余项不是本主步骤内部可再化解的——反向追问在 $\mathbb{C}$ 内已经用尽. 它是主步骤 4 的周期与单值群所要阐述的对象 (§ 6.4).</p>
+<h3>5.4 核心结构陈述: 代数闭性消除标量缺口, 不消除表示缺口</h3>
+<p>本节把 § 5.3 与 Paper 3 § 5.2.4 放在<strong>同一格位</strong>上比较. 两处都是主步骤 3 内层 4 的第二级反向追问, 但产物类型不同.</p>
+<p><strong>$L_1$</strong>: 幂的反解 (开方与多项式求根) 在 $\mathbb{Q}$ 内不闭合. 压力的释放方式是<strong>扩张标量基底</strong>: $\mathbb{Q} \to \mathbb{Q}^{\rm alg}_{\mathbb{R}}$. 主步骤 3 闭合于实闭域. 基底变大了.</p>
+<p><strong>$L_2$</strong>: 幂的反解, 就多项式求根而言, 在 $\mathbb{C}$ 内已经闭合——代数基本定理. 压力无处向外释放, 因为标量基底在代数意义上已满. 压力的释放方式转为<strong>向上</strong>: 加一层覆叠.</p>
+<p>由此得到本文识别的结构不对称:</p>
+<blockquote>
+<p><strong>代数闭性消除了标量缺口, 但没有消除表示、路径与单值化缺口.</strong></p>
+</blockquote>
+<p>两点须说明.</p>
+<p><strong>其一, 不对称不是深度上的量差, 而是产物类型上的差别.</strong> $L_1$ 的反向追问产出一个更大的数域——标量对象. $L_2$ 的反向追问产出一个覆叠空间与一个群——拓扑对象与表示对象. 若只看"哪一层的反向追问更复杂", 会把这条不对称读成程度问题; 实际的差别在于压力被释放到了不同种类的对象上.</p>
+<p><strong>其二, 这条不对称是 $\omega_\rho^{(2)}$ 成为必要工作内容的结构条件.</strong> 若 $L_2$ 的反向追问也以扩张基底告终, 则主步骤 4 只需登记一个新的数域, 无须一整套操作缺陷代数. 此处是必要条件而非因果解释: 不对称的存在使缺陷代数成为有意义的工作内容, 而非"因为有不对称, 所以必须有缺陷代数". 缺陷代数之所以是 $L_2$ 的核心工作内容 (Paper 1 § 5.4), 正因为压力被抬成了覆叠、单值群、周期与 Stokes 数据这一族对象. 换言之, § 6 至 § 8 的全部技术内容, 其存在理由在本节被阐述.</p>
+<p>阐述链条:</p>
+<p>$$i \ \longrightarrow\ \mathbb{C} \ \longrightarrow\ \mathbb{C}^\times \ \longrightarrow\ \widetilde{\mathbb{C}^\times} \ \longrightarrow\ 2\pi i\mathbb{Z} \ \longrightarrow\ \mathrm{Mon}$$</p>
+<p>从主步骤 1 的复化种子, 经二维化与乘法路径, 到万有覆叠、覆叠变换群, 再到主步骤 4 的单值群. 该链条不跨出 $\mathbb{C}$ 一步.</p>
+<p><strong>登记后果.</strong> $\exp$ 在此被阐述为主步骤 3 内层 4 所产出的覆叠映射, 即 $L_2$ 的<strong>内部产物</strong>. 据此, 本文在当前 trajectory 内采用内部产物读: 指数方向作为 $L_2$ 的闭合余项 (§ 7.5), 而非作为 $L_1 \to L_2$ 跃迁映射的余项. <strong>跃迁读不再作为本篇的主登记</strong>; 本文不据此判断跃迁读在其他 trajectory 中的地位 (承 Paper 2 反本质化纪律).</p>
+<h3>5.5 $2\pi i$ 的双重身份</h3>
+<p>$2\pi i$ 在本文中出现于两处. 二者不是类比, 是同一条陈述的两种呈现.</p>
+<p><strong>主步骤 3</strong>: $2\pi i\mathbb{Z}$ 是 $\exp: \mathbb{C} \to \mathbb{C}^\times$ 的核, 即万有覆叠的覆叠变换群.</p>
+<p><strong>主步骤 4 内层 2</strong>: $2\pi i$ 是留数归一中的因子, $\oint_{|z|=1} dz/z = 2\pi i$ (§ 6.3).</p>
+<p>二者的同一性: <strong>沿逆时针单位圆绕行一周, $\log z$ 增加 $2\pi i$.</strong> 左边读作覆叠变换群的一个生成元在纤维上的作用, 右边读作 $dz/z$ 沿该圈的积分. 是同一件事的两种记法.</p>
+<p>这条同一性有两处用处.</p>
+<p><strong>其一</strong>, 它把 § 5 与 § 6 用一条恒等式锁住, 而不是靠章节顺序并置. Paper 1 § 4.5 把 $2\pi i$ 识别为 $L_2$ 的阐述交换单位 (本文称<strong>层内交换律阐述单位</strong>, 以与跃迁签名槽相区别, 见 § 11.5.3); 本节阐述该单位不只是留数演算的产物, 而是整个覆叠结构的产物. 交换律之所以能在 $L_2$ 成立, 其结构根据在主步骤 3.</p>
+<p><strong>其二</strong>, 它加强 § 10 对 Cayley–Dickson 的判据. 若签名只是留数定理中的一个因子, 则"付掉可交换性即付掉签名"是一条关于某个公式的观察; 而既然签名同时是覆叠变换群的生成元, 该判据所涉及的就是整层的覆叠结构, 而不只是某一条积分公式.</p>
+<p><strong>欧拉公式的位置.</strong> 欧拉公式</p>
+<p>$$\cos\theta + i\sin\theta = e^{i\theta}$$</p>
+<p>两边分属<strong>基底</strong>与<strong>模式</strong>两侧, 经两条来源不同的路线产出.</p>
+<p><strong>左边</strong>是<strong>基底级的经典构造</strong>: 实三角函数是 $\mathbb{R}$ 上分析的既有对象, 不是本文这条 trajectory 上任何一格的产物 (§ 5.2.3 资源纪律明确不在脊柱上调用它们).</p>
+<p><strong>右边</strong>是内层 4 经第二级反向追问阐述出的覆叠映射 $\exp$ 在虚轴上的限制: 即 $\mathbb{R} \to S^1$ 的万有覆叠参数化, 覆叠变换群 $2\pi\mathbb{Z}$.</p>
+<p>欧拉公式陈述这两个对象相等. 而 $e^{i\pi} + 1 = 0$ 是该等式在 $\theta = \pi$ 处的取值, 另加 $L_1$ 主步骤 4 的余项 $\pi$ 与 $L_1$ 的两个边界 token.</p>
+<p><strong>这是欧拉公式为叠加落点而非单点落点的结构理由</strong>: 它不住本 trajectory 的任何一格, 它是<strong>基底级经典构造与模式级产物之间的一次认同</strong>. 该认同所跨的是<strong>基底与模式</strong>这条本文的总防火墙 (§ 2.1). 本文因此把它登记为<strong>基底—模式叠加落点</strong>, 而非层内的跨格位认同. 仅以成分清点为据 (它同时含 $e, \pi, i, 1, 0$) 只能得到位置描述; 本节给出的是结构理由.</p>
+<p><strong>落点与闭合方程是两个不同的谓词, 不相竞争.</strong> 落点回答"它住哪"; 闭合方程回答"它闭合什么". 欧拉公式同时是两者: 就落点而言, 它是<strong>基底—模式叠加落点</strong> (本节); 就闭合而言, 它是 $L_1 \to L_2$ <strong>跃迁</strong>的闭合方程, 闭合该跃迁的两项余项 $i$ 与 $\pi$ (§ 8.3).</p>
+<p>须注意这里的"闭合"不是<strong>层</strong>的闭合. $L_2$ 这一层的闭合是粗闭合加方向细化 (§ 8.1), 与跃迁闭合是不同对象. Paper 1 § 5.3 阐述欧拉公式"是闭合的实例, 而非 $L_2$ 的完整闭合", 其准确内容即在此: 它是跃迁闭合的实例, 不是层闭合. 完整落点阐述在 § 8.3.</p>
+<p>须注意它<strong>不是覆叠的截面</strong>. 若存在全局截面 $s: \mathbb{C}^\times \to \mathbb{C}$ 使 $\exp \circ s = \mathrm{id}$, 那就是一个全局单值的对数, 而它恰恰不存在——这正是 § 5.3 第二级反向追问的实质内容. 欧拉公式是覆叠结构的<strong>规范参数化见证</strong>, 不是截面. 其<strong>基底—模式叠加落点</strong>的完整阐述见 § 8.3.</p>
+<h3>5.6 sub-fractal 深度不对称</h3>
+<p>Paper 3 § 5.3 阐述 $L_1$ 的一项 sub-fractal 深度不对称: 主步骤 3 内层 4 含嵌套级联 (除法 → $\mathbb{Q}$; 开方与多项式求根 → $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$), 而主步骤 2 内层 4 只有单次反向追问 (减法 → $\mathbb{Z}$). 故乘法路径的 sub-fractal 较加法路径深一档. 该文阐述此深度不对称不是阐述的人为产物, 而是实质事实: 代数阐述在完整精确化路径中的最大实质内容出现在乘法路径.</p>
+<p>$L_2$ 重现同一不对称, 且格位相同. 主步骤 2 内层 4 单次闭合于 $\mathbb{C}$; 主步骤 3 内层 4 是嵌套级联 (除法 → $\mathbb{C}^\times$; 开方与对数 → 覆叠).</p>
+<p><strong>但两层深处的内容不同.</strong> $L_1$ 深在扩张标量基底; $L_2$ 深在抬成覆叠 (§ 5.4). 故深度不对称这一形式在两层重现, 而不对称所承载的实质内容随层变化. 这与 Paper 3 对该不对称的读法一致: 它不是形式自相似, 而是<strong>实质内容在该格位上最厚</strong>. 形式在此是实质内容的指示器, 不是实质内容的来源.</p>
+<p>此与 <em>Methodology 6: 相变窗口</em> 阐述的 $r \approx 5$ 拓扑不对称在模式上一致: 四步不均匀, 中间步骤 (主步骤 2 与 3) 打开阐述空间, 末步 (主步骤 4) 闭合之. 乘法路径在中间步骤的位置进一步打开, 与它所承载的实质内容相称.</p>
+<hr>
+<h2>6. 主步骤 4(a): 正则周期核心</h2>
+<h3>6.0 主步骤 4 的组织</h3>
+<p>主步骤 4 是 $L_2$ 的闭合与余项登记. 按 § 2.1 的登记声明, 它的类别是<strong>余项账本结构</strong>, 不是层内 sub-fractal; 其内部按"捕获核心 → 未捕获账本 → 下一层触发条件"组织, 不按四相重演组织.</p>
+<p>主步骤 4 横跨三节: 本节 (§ 6) 阐述正则周期核心, § 7 阐述不规则边界, § 8 阐述闭合与余项账本. 三节各占一节而主步骤 1 至 3 各占一节, 这一版面不对称本身即上述登记 (§ 2.1).</p>
+<p><strong>§ 6 与 § 7 的关系是核心与增强, 不是互斥分箱.</strong> 这一点须先说明, 否则本节的阐述会被读成"除子、留数、周期、单值群只在正则情形存在". 实际上不规则联络同样有极点与除子、有形式留数、有单值群、有整体周期数据; § 7 所增加的是指数因子、方向与 Stokes 数据. 关系是</p>
+<p>$$\{\text{正则核心}\} \hookrightarrow \{\text{不规则增强}\},$$</p>
+<p>而不是两个并列的箱子. 本节阐述核心, § 7 阐述增强所加者.</p>
+<h3>6.1 承载体迁移</h3>
+<p>在进入四阶段的技术内容之前, 须先登记一项类型上的变化. 它不是本节的技术前提, 而是本文的一项识别.</p>
+<p>Paper 3 阐述 $L_1$ 模式的捕获范围是实闭域 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$: 一个<strong>在代数运算下闭合的标量域</strong>. 本文阐述 $L_2$ 模式的捕获核心是普通周期环 $\mathcal{P}$: <strong>积分表达式经取值映射所得的像</strong> (§ 2.3). 二者不是同一种对象.</p>
+<blockquote>
+<p><strong>承载体迁移</strong>: $L_1 \to L_2$ 之间, 捕获范围的承载体从标量域的代数闭合, 迁移到几何积分语言的取值像.</p>
+</blockquote>
+<p><strong>该识别的档次须先标明.</strong> 它是对两个既有数学定义 (实闭域; Kontsevich–Zagier 周期) 的<strong>对照性重新框定</strong>, 属 <strong>SAE 登记</strong>, 不是数学定理, 亦不主张发现了任何本体论跃迁. 本文之所以仍把它列为核心识别, 是因为它的三项后果在全文技术层面实际生效 (见下), 而非因为它本身构成新的数学内容.</p>
+<p>这一迁移有三项后果, 全文多处依赖之.</p>
+<p><strong>其一, "饱和"一词不再适用.</strong> 标量域可以说饱和——它对某族运算封闭, 且是含给定起点的最小者. 取值像没有对应的封闭性: $\mathcal{P}$ 是什么, 由语法侧 $\mathsf{Int}_{\rm alg}$ 决定, 不由 $\mathcal{P}$ 自身的运算封闭性决定. 故本文一律说<strong>取值核心</strong>, 不说饱和点 (§ 2.6 其二).</p>
+<p><strong>其二, 捕获判据的类型变了.</strong> $L_1$ 的判据是"满足什么方程", $L_2$ 的判据是"有什么表示" (§ 2.1). 前者是一个数与一族方程的关系, 后者是一个数与一族几何积分表达式的关系. 这条差别在 § 8.2 与有效 Cauchy 的算法可逼近性判据并列时再次出现: 三条判据互不为对方的特例.</p>
+<p><strong>其三, 环与域的差别不是疏忽.</strong> $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 是域; $\mathcal{P}$ 是环, 而它是否对取逆封闭未决——$1/\pi \in \mathcal{P}$ 至今未知, 故文献另设扩张 $\hat{\mathcal{P}} = \mathcal{P}[1/\pi]$. 读者会自然追问: 主步骤 3 已经阐述了除法并闭合于 $\mathbb{C}^\times$, 为何取值核心却止于一个环?</p>
+<p>答案在 § 2.2 的区分: 主步骤 3 的除法闭合是<strong>函数与路径层面</strong>的闭合; $\mathcal{P}$ 对取逆是否封闭是<strong>数值集合层面</strong>的问题. 二者分属不同层面, 前者不推出后者. 本文不主张函数层面的除法闭合迫使数值集合对取逆封闭.</p>
+<p><strong>二轨提醒.</strong> 本节所阐述的除子—留数—周期—单值群是<strong>曲线上的解析-覆叠脊柱</strong>; 而 $\mathcal{P}$ 的定义允许任意有限维代数簇与任意维半代数区域. 按 § 2.3 的二轨声明, 本文不主张前者生成全部 $\mathcal{P}$. 本节阐述的是四阶段在跨层比较中的位置, 不是 $\mathcal{P}$ 的生成方式.</p>
+<h3>6.2 点态: 除子与赋值</h3>
+<p>第一阶段的动作是: 把多值与奇点所留下的缺陷, 登记为离散点上的整数.</p>
+<p><strong>赋值.</strong> 对亚纯函数 $f$ 与点 $p$, $\mathrm{ord}_p(f)$ 是 $f$ 在 $p$ 处的零点阶 (正) 或极点阶 (负). 这是一个 $\mathbb{Z}$ 值的局部量.</p>
+<p><strong>除子.</strong> $\mathrm{div}(f) = \sum_p \mathrm{ord}_p(f)\cdot p$ 把各点的赋值打包为自由阿贝尔群 $\mathrm{Div}(X)$ 的一个元素. 主除子构成子群, 商群 $\mathrm{Cl}(X)$ 是除子类群 (Paper 1 附录 B.1).</p>
+<p>须注意<strong>赋值与除子是不同层级的对象</strong>: 赋值是点态的整数, 除子是它们的形式和. 这条区分在下一段与 § 9.1 的类型表中都要用到.</p>
+<p><strong>ZFCρ 债务的第一半.</strong></p>
+<p>$L_1$ 的 $\infty$ 是单块的: $L_1$ 阐述模式没有工具分辨不同的发散. 主步骤 2 把 $L_1$ 的 $+\infty$ 与 $-\infty$ 等同为单一的 $\hat\infty$ (§ 4.3), 这一步不但没有减少单块性, 反而加强了它——两个边界标记被合并为一个.</p>
+<p>赋值在此给 $\hat\infty$ 装上刻度. $\mathrm{ord}_\infty$ 是 $\mathbb{Z}$ 值的, 故 $\hat\infty$ 不再是无内部结构的一点, 而带有一个整数分级. 两个亚纯函数在 $\infty$ 处之比, 其阶为 $\mathrm{ord}_\infty(f) - \mathrm{ord}_\infty(g)$——曾在 $L_1$ 处导致塌缩的 $\infty/\infty$, 在此成为整数减法.</p>
+<p><strong>但这只清了阶那一半.</strong> ZFCρ 所欠的是 fine ratio, 而 fine ratio 是<strong>系数</strong>层面的量; 赋值分辨阶, 不分辨系数. 两个在 $\infty$ 处同阶的函数, 其渐近系数之比不被 $\mathrm{ord}_\infty$ 分辨.</p>
+<p>系数那一半的接口在 § 7.4 定位到 Newton 多边形. 但按 § 2.6 其六, <strong>有接口不等于已接通</strong>; 本文不宣称该债务已清, 只把它从"未接口"改登记为"有接口而未接通".</p>
+<p>附带登记: 与 ZFCρ 真正接口的是<strong>赋值</strong>, 不是除子——除子只是把各点的赋值打包. 本文若说"除子给 $\infty$ 装刻度", 是把打包动作误认为分级动作.</p>
+<h3>6.3 局部: 留数与 $2\pi i$</h3>
+<p>第二阶段的动作是: 把点态的整数刻度兑换为可积分的数值.</p>
+<p><strong>留数.</strong> $\mathrm{Res}_p(\omega)$ 是作用于亚纯微分形式在点 $p$ 处局部数据的线性泛函, 输出一个数值 (§ 2.2 算子与数值的区分). 紧 Riemann 面上的全局留数定理给出约束 $\sum_p \mathrm{Res}_p(\omega) = 0$.</p>
+<p><strong>与第一阶段的接口.</strong> 对数微分给出</p>
+<p>$$\mathrm{Res}_p\!\left(\frac{df}{f}\right) = \mathrm{ord}_p(f),$$</p>
+<p>故</p>
+<p>$$\deg\,\mathrm{div}(f) = \sum_p \mathrm{ord}_p(f) = \sum_p \mathrm{Res}_p\!\left(\frac{df}{f}\right) = 0.$$</p>
+<p>即: <strong>主除子次数为零, 是全局留数定理对对数微分 $d\log$ 的一个特殊化</strong>. 须注意这条接口只经 $d\log$ 这一张映射成立; 不可笼统说所有除子定理与所有留数定理是同一守恒的两种记法. § 9.2 把 $d\log$ 登记为跨分量接口之一.</p>
+<p><strong>$2\pi i$ 作为层内交换律阐述单位.</strong> 留数的兑换率是</p>
+<p>$$\oint_{|z|=1} \frac{dz}{z} = 2\pi i.$$</p>
+<p>§ 5.5 已阐述: 这与 $\exp$ 的覆叠变换群 $2\pi i\mathbb{Z}$ 是同一条陈述的两种呈现——沿逆时针单位圆绕行一周, $\log z$ 增加 $2\pi i$. 故本阶段的兑换率不是留数演算内部的常数, 而是主步骤 3 所产出的覆叠结构在积分语言中的呈现.</p>
+<p>Paper 1 § 4.5 立 $2\pi i$ 为 $L_2$ 的阐述交换单位. 该交换律在本阶段的具体形式是留数定理与辐角原理: 由</p>
+<p>$$\frac{1}{2\pi i}\oint_\gamma \frac{f'}{f}\,dz = N - P,$$</p>
+<p>"沿闭路积分"与"清点零点与极点"这两条不同的阐述路线可以交换次序, 而交换的代价恰是 $2\pi i$ 这一单位. 这正是 Paper 1 § 4.5 所阐述的交换律形式: 不是任意两个运算可交换, 而是两条阐述路线在某个单位下可交换.</p>
+<p><strong>"局部-货币化"一词在此不是比喻.</strong> 第一阶段产出的是整数 (阶); 本阶段把它兑换为积分量, 兑换率为 $2\pi i$; 而该兑换率同时是本文这条 trajectory 的<strong>层内交换律阐述单位</strong>. 兑换、汇率、以及汇率即本层身份, 三者齐备.</p>
+<p>(记号纪律: 本文有<strong>两个签名槽</strong>——跃迁签名与层内交换律阐述单位, 见 § 11.5.3. 全篇不裸称"$L_2$ 的签名".)</p>
+<h3>6.4 整体: 周期与单值群</h3>
+<p>第三阶段的动作是: 从局部数据过渡到整体数据.</p>
+<p><strong>单值群.</strong> $\mathrm{Mon}$ 是基本群 $\pi_1$ 的表示. 主步骤 3 内层 4 留下的余项——路径依赖 (§ 5.3)——在此被阐述为对象: 沿不同同伦类的路径解析延拓, 结果之差由该表示刻画. 对 $\log$, 该表示是 $\pi_1(\mathbb{C}^\times) = \mathbb{Z}$ 在纤维上以 $2\pi i\mathbb{Z}$ 平移作用; 对 $n$ 次根, 是 $\mathbb{Z}$ 经 $\mathbb{Z}/n$ 作用. § 5.3 的两级反向追问在此各自得到其表示。</p>
+<p><strong>周期.</strong> $\mathrm{Per}$ 是 de Rham 上同调与 Betti 同调之间的配对: $\int_\gamma \omega$, 其中 $\gamma \in H_1$, $\omega \in H^1_{\rm dR}$. 这是本文取值核心 $\mathcal{P}$ 的几何来源.</p>
+<p><strong>与第二阶段的接口, 及其方向.</strong> 小环路上的配对给出</p>
+<p>$$\oint_{\gamma_p}\omega = 2\pi i\,\mathrm{Res}_p(\omega).$$</p>
+<p>即: <strong>小环路周期是 $2\pi i$ 乘以留数</strong>. 方向须守住——不可由此式除以 $2\pi i$ 反推留数属于 $\mathcal{P}$, 因为 $1/\pi \in \mathcal{P}$ 未决 (§ 6.1 其三). 若 $\omega$ 是在 $\overline{\mathbb{Q}}$ 上定义的代数亚纯微分形式且 $p$ 是代数点, 则 $\mathrm{Res}_p(\omega)$ 是代数数, 因而属于 $\mathcal{P}$——但那是经 $\overline{\mathbb{Q}} \subset \mathcal{P}$ 的另一条理由, 不是从上式除得的.</p>
+<p>这条方向纪律是 § 6.1 第三项后果 (环非域) 在技术层面的第一次实际生效.</p>
+<p><strong>$\mathcal{P}$ 作为取值核心.</strong> 全部代数数属于 $\mathcal{P}$, 故 $\mathcal{P}$ 在包含关系上接在 $\mathbb{Q}^{\rm alg}_{\mathbb{R}}$ 之上. 但按 § 6.1, 这个"接在之上"只是集合包含, <strong>不是同类型对象的延续</strong>: 前者是代数闭合的标量域, 后者是取值像. 承载体迁移正发生在这个包含关系之内, 而包含关系本身会掩盖它.</p>
+<p>三条边界须同时登记:</p>
+<ul>
+<li>$\mathcal{P}$ 可数, 而 $L_2$ 基底不可数, 故 $\mathcal{P}$ 不穷尽基底;</li>
+<li>$\mathcal{P}$ 连可计算实数都不穷尽 (§ 8.2);</li>
+<li>本节的曲线脊柱不生成全部 $\mathcal{P}$ (§ 2.3 二轨声明).</li>
+</ul>
+<p><strong>本阶段的余项.</strong> 在正则情形下, $\mathrm{Per}$ 与 $\mathrm{Mon}$ 联合阐述了路径依赖: 单值群刻画绕行的效果, 周期给出积分的取值. 就正则奇点而言, 主步骤 3 留下的余项在此已被阐述为对象.</p>
+<p>但这只覆盖正则奇点. 在不规则奇点处, 形式解含指数因子, 而单值群不足以刻画其行为——同一个形式解在绕行奇点时, 其渐近有效性会在不同扇区之间失配. 这是 § 7 的入口, 也是第四阶段所增加者.</p>
+<hr>
+<h2>7. 主步骤 4(b): 不规则边界</h2>
+<h3>7.0 本节所增加者</h3>
+<p>§ 6 末阐述: 在正则情形下, 周期与单值群联合阐述了主步骤 3 留下的路径依赖余项. 本节处理该阐述所不覆盖的部分.</p>
+<p>按 § 6.0 的关系登记, 本节不是与 § 6 并列的另一个箱子. 不规则联络同样有极点与除子、有形式留数、有单值群、有整体周期数据; 本节所<strong>增加</strong>的是三样: 指数因子、方向、以及 Stokes 数据.</p>
+<p>$$\{\text{正则核心}\} \hookrightarrow \{\text{不规则增强}\}$$</p>
+<p>本节同时是本文<strong>承重的所在</strong>. § 2.6 其三已声明本文不以 $e \notin \mathcal{P}$ 承重; 承重由 § 7.1 的两条扩张共同承担——语法侧是<strong>定义级</strong>, 函数侧是<strong>定理级</strong>; 两侧被读作同一边界这一登记, 另列为 <strong>T2-条件项</strong>.</p>
+<h3>7.1 表达式类与联络的两条扩张</h3>
+<p>本文的 T2 承重是以下两条扩张.</p>
+<p><strong>语法侧</strong>:</p>
+<p>$$\mathsf{Int}_{\rm alg} \hookrightarrow \mathsf{Int}_{\exp}$$</p>
+<p>即在被积函数中另允许 $e^{-f}$ 型因子 ($f$ 代数). 这是 § 2.3 表 1 的左竖箭头.</p>
+<p><strong>函数侧</strong>:</p>
+<p>$$\{\text{正则奇点联络}\} \hookrightarrow \{\text{允许不规则奇点的联络}\}$$</p>
+<p>后者的分类由 Levelt–Turrittin 定理给出: 形式穿孔圆盘上的任一联络, 可分解为只含单个指数因子的初等联络之直和——含一个分歧指标为 $\nu$ 的分歧覆盖、形如 $E^\varphi = (\mathbb{C}((t)),\, d + d\varphi)$ 的指数部分, 以及一个正则联络 $R$.</p>
+<p><strong>两条扩张的认识论档次不同, 须分三档登记.</strong></p>
+<table>
+<thead><tr>
+<th>档</th>
+<th>内容</th>
+<th>性质</th>
+</tr></thead><tbody>
+<tr><td><strong>定义级承重</strong></td><td>普通积分语法可扩张为指数积分语法 ($\mathsf{Int}_{\rm alg} \hookrightarrow \mathsf{Int}_{\exp}$)</td><td>定义／语法; 由 $\mathcal{P}$ 与 $\mathcal{P}^e$ 的定义直接给出</td></tr>
+<tr><td><strong>定理级承重</strong></td><td>正则联络可扩展到允许不规则奇点的联络; 后者需要指数因子、方向与 Stokes 数据</td><td>定理 (Levelt–Turrittin 形式分类等)</td></tr>
+<tr><td><strong>条件性桥接</strong></td><td>上述两条扩张是同一 SAE 边界的数值侧与函数侧呈现</td><td><strong>T2-条件项</strong>; 属 exponential motives 一线的研究级对应</td></tr>
+</tbody></table>
+<p>三档不可混写. 特别是: <strong>Levelt–Turrittin 支撑的是第二档, 不是第一档, 更不是第三档.</strong> 第一档由定义给出, 无须定理; 第三档是本文在 SAE 框架内作出的对齐登记, 不是由第二档推出的数学结论.</p>
+<p>本文的 T2 承重由第一档与第二档共同承担; 第三档单列为条件项, 若该对齐在未来被证伪, 须改动的是本文把两侧读作同一边界这一登记, 而非两条扩张本身.</p>
+<p>这条区分是本文承重结构的关键. $e \notin \mathcal{P}$ 是开放猜想, 若以之承重, 猜想被证否则结构随之倒塌. 承重放在扩张上, 则该猜想的任何结局都不动摇本节 (§ 12.3).</p>
+<h3>7.2 Newton–Turrittin 数据作为不规则边界的形式组织器</h3>
+<p>不规则奇点处的形式数据可由 Newton 多边形组织. 但组织的范围必须精确划定: <strong>Newton 多边形组织形式分类, 不决定解析分类.</strong> 本节按三层阐述, 三层是三个不同的规定层级, 不构成一条因果链.</p>
+<h4>第一层 · 形式粗层: 斜率</h4>
+<p>联络的斜率由其微分算子 Newton 多边形边界的斜率给出, 且与算子的选取无关. 由此得到本文最基本的一条判据:</p>
+<blockquote>
+<p><strong>所有斜率为零者即正则奇点; 存在正斜率者即不规则奇点.</strong></p>
+</blockquote>
+<p>这正是 § 7.1 那条函数侧扩张的判据形式.</p>
+<p>各边的斜率恰是<strong>决定多项式的次数</strong> (含平凡多项式 $q \equiv 0$, 其次数为零); 若斜率为 $\lambda$ 的边水平长度为 $m$, 则有 $m$ 个次数为 $\lambda$ 的决定多项式.</p>
+<p>本层给出: 正则与不规则的分界、不规则度的粗粒度、分歧次数、Gevrey 层级, 以及解在奇点处的<strong>增长阶</strong>.</p>
+<h4>第二层 · 形式细层: 完整指数因子</h4>
+<p>指数因子的完整形式是 Puiseux 多项式</p>
+<p>$$q = \sum_{k=1}^{s} a_k\, z^{-k/\nu}, \qquad a_s \neq 0.$$</p>
+<p><strong>斜率只管指数 $k/\nu$; 系数 $a_k$ 在斜率之外.</strong> 这是本节的核心区分.</p>
+<p>由本层而非第一层决定的有两样:</p>
+<ul>
+<li><strong>增长的型</strong>. 第一层给出阶 (由次数决定); 型依赖首项系数 $|a_s|$, 斜率不决定它.</li>
+<li><strong>候选 Stokes 方向</strong>. 方向由指数因子之<strong>差</strong> $q_\alpha - q_\beta$ 决定, 特别依赖该差的首项系数及其辐角——即 $\mathrm{Re}(q_\alpha - q_\beta)$ 在何处变号. 相应地, level datum 定义为各 Galois 共轭之差 $q_0 - q_j$ 的非零斜率之集; 它是<strong>差</strong>的斜率, 不是 $q$ 自身的斜率.</li>
+</ul>
+<p><strong>本文由此拆分得到的一项识别</strong>: 型与候选 Stokes 方向<strong>都需要第二层的系数数据, 均不由斜率单独决定</strong>. 在把 Newton 多边形直接连到 Stokes 数据的两层说法下, 这条共同性是看不见的.</p>
+<p>(此处不写作"同源": Stokes 方向取决于指数因子之<strong>差</strong> $q_\alpha - q_\beta$, 个别首项可能发生抵消, 故二者不必由同一个首项系数决定. 本文所挣得的是它们<strong>同属第二层数据</strong>, 皆超出斜率粗层.)</p>
+<h4>第三层 · 解析层: Stokes 乘子</h4>
+<p>Levelt–Turrittin 定理所保证的形式亚纯联络同构, <strong>一般不能提升为整体的亚纯联络同构</strong>; 它只能在奇点的弧邻域上局部提升 (Hukuhara–Turrittin). 形式数据描述趋近奇点时的渐近行为, 而该行为的精确描述在绕奇点一周的过程中会改变.</p>
+<p>因此: 固定形式正规形之后, Stokes 矩阵仍提供额外的完整解析不变量. <strong>Stokes 乘子是形式分类之外的解析模量.</strong></p>
+<h4>三层不可压成一条链</h4>
+<blockquote>
+<p><strong>斜率不决定 Stokes 乘子.</strong></p>
+</blockquote>
+<p>把"斜率 → 指数因子 → Stokes 方向与 Stokes 乘子"写成一串因果, 是把形式分类与解析分类并成一步. 前两层同属形式分类, 第三层不属之; 第一层与第二层之间也不是决定关系, 而是粗与细的关系——斜率决定次数, 不决定系数.</p>
+<p>本文因此把 Newton–Turrittin 数据登记为不规则边界的<strong>形式组织器</strong>, 不登记为阶段 4 的共同发生器.</p>
+<h3>7.3 $G_\infty$ 的候选比较接口</h3>
+<p>Paper 1 附录 B.5 阐述 $G_\infty$ 为无穷处增长: 整函数的阶 $\rho$ 与型 $\sigma$, 配以 Phragmén–Lindelöf 原理. 该对象是标量渐近不变量; 记号中的 $G$ 不应被读为群 (§ 2.5).</p>
+<p>§ 7.2 第一层给出解在奇点处的增长阶, 第二层给出型. 这与阶和型的内容在形式上相合, 提示二者之间可能存在比较接口.</p>
+<p><strong>但本文只登记为候选接口, 不主张同一性.</strong> 理由: Paper 1 的 $G_\infty$ 是关于整函数一般的渐近不变量, 不专指微分方程解; 而 $\mathrm{Slope}_\infty$ 是亚纯联络的形式不变量. 二者是否为同一个不变量, 本文未证, 亦未在文献中找到该等同的陈述.</p>
+<p>故登记为:</p>
+<blockquote>
+<p>Newton–Turrittin 数据为 Paper 1 的 $G_\infty$ 提供一个<strong>候选比较接口</strong>, 尚未证明同一性. 斜率给出增长阶的候选对应; 型依赖指数因子的首项系数, 非斜率所能决定.</p>
+</blockquote>
+<p>§ 11.1 把该登记列为对上游的<strong>善意重构而非 Paper 1 原意</strong>——Paper 1 写下 $G_\infty$ 时所配的是标量内容, 说"记号预示群、本文补齐"是本文的重构, 不是还原.</p>
+<p>记号纪律 (§ 2.5): $G_\infty$ 保留为 Paper 1 原对象; 斜率过滤记 $\mathrm{Slope}_\infty$; 局部微分 Galois 群记 $G_{\mathrm{diff,loc}}$ (§ 9.2). 三者不共用记号.</p>
+<h3>7.4 扇区、实定向吹起与 ZFCρ 债务的第二半</h3>
+<h4>方向圆</h4>
+<p>不规则奇点处的方向结构不能由一点承载. 标准处理是在奇点处作<strong>实定向吹起</strong>: 其原像是一个圆, 圆上的点对应奇点周围的方向, 圆上的开集对应该处开扇区的芽. 指数因子于是被视为该方向圆上一个局部系统的截面 (Deligne–Malgrange 式表述).</p>
+<p>这是 § 8.1 "粗闭合加方向细化" 的技术内容; 本节给出该细化的对象, § 8.1 阐述它对 $L_2$ 闭合结构的意义.</p>
+<h4>扇区失配</h4>
+<p>同一个形式解在不同扇区上的渐近有效性不同. 沿方向圆绕行时, 精确解与形式解之间的对应关系发生改变——这是 Stokes 现象. 单值群不足以刻画它: 单值群记录绕行一周的整体效果, 而此处需要的是<strong>按方向排序的扇区过渡数据</strong>.</p>
+<p>这一点标明了 § 6.4 余项的确切位置: 周期与单值群阐述了正则情形的路径依赖, 而不规则情形的路径依赖含有方向分辨率, 超出单值群的记录能力.</p>
+<h4>ZFCρ 债务的第二半</h4>
+<p>§ 6.2 阐述: 赋值给单块 $\infty$ 装上整数刻度, 清的是<strong>阶</strong>那一半. ZFCρ 所欠的是 fine ratio, 而 fine ratio 是<strong>系数</strong>层面的量.</p>
+<p>按 § 7.2 的三层, 系数层面的量落在<strong>第二层</strong>: Newton 多边形给出斜率分层, 各斜率上另有特征方程, 而 fine ratio 是特征方程系数层面的量. 故该债务的接口位置可以精确到第二层, 不在第一层.</p>
+<p><strong>但有接口不等于已接通.</strong> 本文没有给出 ZFCρ 的 fine ratio 与某个特征方程系数之间的显式映射、保持量或函子. 债务状态因此从"未接口"改登记为"<strong>有接口而未接通</strong>" (§ 2.6 其六), 不得写作清账.</p>
+<p>一条内部一致性值得登记: 未接通的那一半, 恰好落在本层未捕获的那一层上——第二层与第三层正是 § 7.5 判为"标出而不进入"的部分. <strong>债务的未清与捕获的未及, 是同一条边界的两面.</strong></p>
+<h3>7.5 $\mathcal{P}^e$ 被标出而不被进入</h3>
+<p>本节至此阐述的全部内容——斜率、指数因子、方向圆、Stokes 数据——都在<strong>函数侧</strong>. 与之对应的数值侧对象是指数周期 $\mathcal{P}^e$ (§ 2.3 表 1 右下角).</p>
+<p>二者的关系是本节的结论:</p>
+<blockquote>
+<p>第四阶段以 Stokes 数据<strong>标出</strong>指数方向, 而<strong>不进入</strong> $\mathcal{P}^e$.</p>
+</blockquote>
+<p><strong>"不进入"须作操作定义</strong>: 它指的是<strong>不把 $\mathcal{P}^e$ 提升为本文当前 trajectory 的取值核心</strong>——本文的取值核心是 $\mathcal{P}$ (§ 6.4), 而阶段 4 的函数侧工作不改变该选定. 它<strong>不</strong>指本文不能定义、讨论或展示指数周期: 本节正定义了 $\mathcal{P}^e$, 并陈述 $e \in \mathcal{P}^e$ 已证. 二者不矛盾.</p>
+<p>且该陈述的档次是<strong>第三档 (条件性桥接)</strong>, 见 § 7.1 三档表——它是本文对函数侧与数值侧的对齐登记, 不是由 Levelt–Turrittin 单独推出的数学结论.</p>
+<p>这是主步骤 1 "标而不构" 在层末的再现. 主步骤 1 标出 $i$ 而不构成它的栖居空间 (§ 3); 主步骤 4 标出指数方向而不构成其取值. 同一动作在跨层阈口处与在层末闭合处各出现一次.</p>
+<p><strong>$L_2$ 的闭合余项因此是: 指数映射与指数积分方向.</strong></p>
+<h4>$e$ 的地位</h4>
+<p>$e$ 是该方向的规范数值见证, 不是承重项. 三条事实须分开陈述.</p>
+<p><strong>其一</strong>, $e = \exp(1)$. 而 $\exp$ 是主步骤 3 内层 4 所产出的覆叠映射 (§ 5.3), 即 $L_2$ 的内部产物. 故 $e$ 是一个内部产物在一点的取值.</p>
+<p><strong>其二</strong>, $e$ 确定属于 $\mathcal{P}^e$. 取 $f(x) = -x$、$\omega = dx$、积分域 $[0,1]$ (半代数), 则</p>
+<p>$$e = 1 + \int_0^1 e^x\,dx.$$</p>
+<p>这是定义与计算层面的事实, 不是猜想.</p>
+<p><strong>其三</strong>, $e$ 是否属于 $\mathcal{P}$ 未知. 这是开放猜想 (§ 2.6 其三).</p>
+<p>余项账本的精确形式因此是:</p>
+<table>
+<thead><tr>
+<th>问题</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr><td>$e \in \mathcal{P}^e$</td><td><strong>已证</strong></td></tr>
+<tr><td>$e \in \mathcal{P}$</td><td>未知</td></tr>
+<tr><td>指数表达式类是否严格大于普通周期表达式类</td><td><strong>语法上为严格扩张</strong> (§ 7.1, 定义级)</td></tr>
+<tr><td>其数值像是否由 $e$ 见证为严格包含</td><td>未知</td></tr>
+</tbody></table>
+<p>不得写作"$e$ 是基底内不捕获的余项"——那会把已证的一栏与未知的一栏混为一谈. 精确的写法是: <strong>在普通周期核心中的成员状态未知; 在指数周期扩张中已捕获; $e$ 只作候选严格性见证.</strong></p>
+<h4>反解指定, 及其限度</h4>
+<p>$e$ 另有一条与本文承重相关的表示:</p>
+<p>$$\int_1^e \frac{dx}{x} = 1.$$</p>
+<p>即 $e$ 由一个取周期值的函数的方程隐式指定. 该指定方式<strong>不属于普通周期表达式语法</strong>——它是反解式的, 而 $\mathsf{Int}_{\rm alg}$ 的定义中不含反函数算子 (§ 2.3). 而该积分即 $\log$, 正是 Paper 1 § 4.5 所立 $L_1$ 的阐述交换单位. 于是可以陈述:</p>
+<blockquote>
+<p>$L_1$ 的交换律单位在 $L_2$ 被实现为取周期值的函数; $e$ 是它的反解; 而反解式的指定方式落在普通周期表达式语法之外.</p>
+</blockquote>
+<p><strong>但此处必须守住 § 2.3 的纪律.</strong> 上式说的是"我们写下的这一个表达式以反解方式指定 $e$"; 它<strong>不能</strong>排除 $e$ 另有某个普通周期表示——而后者正是 $e \in \mathcal{P}$ 尚未决的内容. 故本小节的全部陈述都在<strong>表达式层面</strong>, 不得读作对数值成员状态的断言. 正向与反解的区分是<strong>表达式形成层面</strong>的区分, 不是 $e \notin \mathcal{P}$ 的定理级替代. 本文不以它承重, 只以它阐述 $e$ 在本层阐述结构中的位置.</p>
+<h4>承重定位</h4>
+<p>综上, 本文承重的分布是:</p>
+<ul>
+<li><strong>定义级承重</strong>: $\mathsf{Int}_{\rm alg} \hookrightarrow \mathsf{Int}_{\exp}$——由 $\mathcal{P}$ 与 $\mathcal{P}^e$ 的定义直接给出;</li>
+<li><strong>定理级承重</strong>: 正则联络扩展为允许不规则奇点的联络——由 Levelt–Turrittin 等形式分类支撑;</li>
+<li><strong>T2-条件项</strong>: 两侧被登记为同一边界的数值侧与函数侧呈现;</li>
+<li><strong>T3 见证</strong>: $e \notin \mathcal{P}$.</li>
+</ul>
+<p><strong>$e$ 不承担任何承重角色.</strong> 具体地: 它不承担正则／不规则边界的承重 (那由 § 7.1 两条扩张承担), 也不承担取值核心严格性的承重 (那是未决的 T3). 它保留两项<strong>非承重登记</strong>: 承 Foundation v2 的跃迁签名 (§ 11.5.3), 与本文的候选数值见证.</p>
+<p>若 $e$ 被证明是周期, 须改动的只有本节的见证一栏与 § 8.2 的账本一行; § 7.1 的两条扩张、§ 7.2 的三层、以及 § 5.4 的核心结构陈述皆不动 (§ 12.3).</p>
+<hr>
+<h2>8. 主步骤 4(c): 闭合与余项账本</h2>
+<h3>8.1 粗闭合与方向细化</h3>
+<p>主步骤 2 已给出 $\mathbb{C}$ 的一点紧化, 把 $L_1$ 的两个边界标记合并为单一的 $\hat\infty$; § 4.3 同时声明该合并是<strong>被选择的规范闭合</strong>, 不是拓扑学强制. 本节阐述该选择的代价在何处到期.</p>
+<p>§ 7.4 的方向圆与该一点紧化直接冲突: 前者要求保存趋近奇点时的方向, 后者把所有方向压成一点. 二者不能同时成立于同一分辨率上.</p>
+<p>解决方式不是二选一, 而是两级.</p>
+<p><strong>粗闭合</strong>: Riemann 球面. 这是亚纯与共形语境中的规范闭合. 它使 $0 \leftrightarrow \hat\infty$ 的二周期边界对成立 (§ 5.3), 使除子在 $\infty$ 处有定义 (§ 6.2), 使全局留数定理有紧致的底空间 (§ 6.3). 本节不撤回它.</p>
+<p><strong>方向细化</strong>: 实定向吹起. 不规则余项迫使被压掉的方向重新展开为方向圆 (§ 7.4).</p>
+<p>由此得到本文对 $L_2$ 闭合结构的一项识别:</p>
+<blockquote>
+<p><strong>$L_2$ 的闭合不是单一 compactification.</strong> 粗闭合把方向压成一点; 不规则余项又迫使该点重新展开为方向圆.</p>
+</blockquote>
+<p>这个形状值得单独指出: <strong>闭合 → 余项 → 闭合的再展开</strong>. 闭合不是终点; 闭合本身产生了要求把它重新打开的余项. 而再展开并不取消闭合——它是同一闭合的第二级分辨率.</p>
+<p><strong>一条纪律</strong>: 再展开不撤回粗闭合. 二者不是两个竞争的闭合, 而是同一闭合的两级分辨率. 除子、留数、周期在粗闭合上定义, 不因方向细化而失效; 方向细化只在需要方向分辨率的地方生效, 即不规则奇点处.</p>
+<p>与上游的关系: Paper 1 § 5.2 阐述 $\pm\infty$ 的等同"由拓扑学强制". 本文精化为: 拓扑并不唯一强制一点紧化, 一点紧化是在亚纯与共形语境中被选择的规范闭合; 而该选择的代价是方向分辨率, 该代价在不规则边界处到期. § 11.1 把此列为第一项上游精化.</p>
+<h3>8.2 余项账本</h3>
+<p>承 Paper 3 § 6 的三类划分, 在 $L_2$ 重排.</p>
+<h4>第一类: 基底外余项</h4>
+<p>在 $L_1$ 处, 该类的实例是 $i$——它被 $L_2$ 主步骤 1 接入 (§ 3). 在 $L_2$ 处, 该类指向 $\mathbb{C}$ 之外的方向, 即 Cayley–Dickson 序列 $\mathbb{H}$、$\mathbb{O}$.</p>
+<p><strong>但与 $L_1$ 的情形有一项关键差别.</strong> $i$ 是被 $L_1$ 内部的追问逼出来的: $x^2+1=0$ 在 $\mathbb{R}$ 无根, 而求根正是 $L_1$ 主步骤 3 自己的反向追问. Paper 3 据此把它登记为跨层 forcing, 不是 lateral branch.</p>
+<p>$\mathbb{H}$ 则没有这样的来源. $\mathbb{C}$ 代数闭, 求根不再逼人 (§ 5.4); 没有任何 $L_2$ 内部的追问逼出 $\mathbb{H}$. Cayley–Dickson 是可以施加的构造, 不是被迫接受的产物.</p>
+<p>故第一类在 $L_2$ 的地位与在 $L_1$ 不同: 它不是被迫的余项. § 10 据此把它判为<strong>代价支</strong>——由付掉可交换性而得, 而非由处理本层余项而得.</p>
+<p><strong>这条差别是 § 5.4 不对称的下游后果.</strong> 代数闭性消除标量缺口的同时, 也消除了生产被迫的基底外余项的那个机制.</p>
+<h4>第二类: 基底上的结构、模式不捕获</h4>
+<p><strong>该类的成员是指数方向这一结构对象, 不是数值 $e$.</strong> 类名中的"不捕获"是一条<strong>语法边界</strong>: 普通周期表达式语法 $\mathsf{Int}_{\rm alg}$ 不允许指数因子, 故本文选定的普通周期阐述模式不构造指数方向 (§ 7.1 定义级). 其取值像是否因此形成严格扩张, 即</p>
+<p>$$\mathcal{P} \subsetneq \mathcal{P}^e,$$</p>
+<p>则仍是<strong>数值侧的未决问题</strong>. 二者分属 § 2.3 的语法侧与取值侧, 不得并作一句.</p>
+<p><strong>另须一条推广定义</strong>: 此处"基底内"推广为"定义在该基底之上且取值仍落于该基底", <strong>不</strong>表示该对象作为元素属于 $\mathbb{C}$——指数方向是结构对象, 不是数. 类名沿用 Paper 3 § 6 的三分类措辞, 该推广仅为容纳结构对象.</p>
+<p>指数方向 (§ 7.5). 数值见证为 $e$.</p>
+<table>
+<thead><tr>
+<th>问题</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr><td>$e \in \mathcal{P}^e$</td><td><strong>已证</strong></td></tr>
+<tr><td>$e \in \mathcal{P}$</td><td>未知</td></tr>
+<tr><td>指数表达式类是否严格大于普通周期表达式类</td><td><strong>语法上为严格扩张</strong> (§ 7.1, 定义级)</td></tr>
+<tr><td>其数值像是否由 $e$ 见证为严格包含</td><td>未知</td></tr>
+</tbody></table>
+<p>精确的写法是: <strong>在普通周期核心中的成员状态未知; 在指数周期扩张中已捕获; $e$ 只作候选严格性见证.</strong> 不得写作"$e$ 是基底内不捕获的余项"——那会把已证的一栏与未知的一栏混为一谈.</p>
+<h4>第三类: 不可计算、不可定义</h4>
+<p>承自 $L_1$. Paper 3 § 6.3.2 由基数论证挣得: 对任何可数形式语言, 可定义实数至多可数, 而实直线基数为 $2^{\aleph_0}$ (§ 2.1). 该类在 $L_2$ 仍不被捕获.</p>
+<p>$L_2$ 处另有一项更强的事实: <strong>$\mathcal{P}$ 连可计算实数都不穷尽</strong>——Yoshinaga 已给出可计算但非周期的实数. 故 $L_2$ 的取值核心与第三类之间还隔着一层.</p>
+<h4>捕获链与多模式合力余项</h4>
+<p>把三条判据各自挣得的范围排在一处:</p>
+<p>$$\mathbb{Q}^{\rm alg}_{\mathbb{R}} \subsetneq \mathcal{P}\cap\mathbb{R} \subsetneq \text{可计算实数} \subsetneq \text{可定义实数} \subsetneq \mathbb{R}$$</p>
+<p>三条判据分别是: <strong>有限代数约束</strong> ($L_1$ 模式)、<strong>代数积分表示</strong> ($L_2$ 模式)、<strong>算法可逼近性</strong> (有效 Cauchy 阐述模式). 按 § 2.1, 三者互不为对方的特例——它们不是同一种判据的三个实例, 而是三种不同类型的判定标准.</p>
+<p>由此得到一项读法:</p>
+<blockquote>
+<p>三条判据各自挣得一层, 而其并集仍止于可定义实数. 这是本文所能展示的最强形式: <strong>不是单一模式的余项, 而是判据互异的多个模式合力之后的余项.</strong></p>
+</blockquote>
+<p><strong>辖区声明.</strong> 本文不据此主张所有数学工具的并集皆不穷尽基底. 三个不是全部; 该主张须先划定"工具"的边界——工具可以带参数, 可以构成不可数族, 故 Paper 3 § 6.3.2 的基数论证不能直接移植——而划定该边界超出本文辖区.</p>
+<p>全称形式的"框架不可穷尽"是 Paper 1 摘要已埋的元命题 (双重不可穷尽性的元层级一半), 其实质挣得属框架层论文的工作. 本文只作展示与前指, 不背书.</p>
+<p>〔类型: 结构展示 + 辖区声明〕</p>
+<p><strong>附带</strong>: 上式中有效 Cauchy 阐述模式的位置, 是 Paper 3 § 6.4 所留开放问题的材料 (§ 2.1). 该模式在实轴上捕获得严格多于 $L_2$ 的周期核心, 而其判据与 $L_1$、$L_2$ 两者皆不同类. 其落点判定在 § 11.3.</p>
+<h3>8.3 欧拉公式: 叠加落点与跃迁闭合方程</h3>
+<p>欧拉公式在本文中承担两个不同的谓词. 二者不相竞争, 且回答的是不同的问题.</p>
+<h4>作为落点</h4>
+<p>§ 5.5 已给出结构理由:</p>
+<p>$$\cos\theta + i\sin\theta = e^{i\theta}$$</p>
+<p>两边分属<strong>基底</strong>与<strong>模式</strong>两侧——左边是基底级的经典分析构造 (实三角函数; 按 § 5.2.3 的资源纪律, 本文不在脊柱上调用它们), 右边是主步骤 3 内层 4 的模式级产物 ($\exp$ 在虚轴上的限制). 公式陈述二者相等.</p>
+<p>故它<strong>不住本 trajectory 的任何一格</strong>: 它是基底级构造与模式级产物之间的一次认同. 本文因此把它登记为<strong>基底—模式叠加落点</strong>——所跨的是基底与模式这条总防火墙 (§ 2.1), 不是层内两格.</p>
+<p>成分清点可作为佐证, 但不是理由: $e^{i\pi}+1=0$ 中, $\pi$ 是 $L_1$ 主步骤 4 的余项, $1$ 与 $0$ 是 $L_1$ 的两个边界 token, $i$ 是 $L_2$ 主步骤 1 的产物, $e$ 是 $L_2$ 闭合余项的数值见证. 五项分属两层四处. 但清点只给出位置描述; 结构理由在两条阐述路线的认同.</p>
+<h4>作为闭合方程</h4>
+<p>SAE Foundation v1 的跨层账本表把 $L_1 \to L_2$ 的闭合方程记为 $e^{i\pi}+1=0$, 两项余项记为 $i$ 与 $\pi$. 该表未给出为何恰是这两项. 本文给出:</p>
+<p><strong>$i$ 是跃迁的输入.</strong> 它是 $L_1$ 的基底外余项, 经主步骤 1 标而不构接入 $L_2$ (§ 3). 它不是 $L_2$ 产生的, 是跃迁带进来的.</p>
+<p><strong>$\pi$ 是本层的第一个结构产物.</strong> 它是 $L_1$ 的基底内超越余项 (Paper 3 § 6 账本), $L_1$ 能命名而不能捕获. $L_2$ 先在主步骤 3 内层 4 把它阐述为覆叠变换群 $2\pi i\mathbb{Z}$ (§ 5.3), 再在主步骤 4 内层 3 作为周期捕获它 (§ 6.4).</p>
+<p>故闭合方程所绑定的是: <strong>跃迁的输入, 与本层的第一个结构产物</strong>.</p>
+<p>而绑定所用的那一项——$e$——在<strong>指数周期扩张中已被捕获</strong>, 而在<strong>普通周期核心中的成员状态至今未定</strong> (§ 7.5). 于是该方程可以读作: 两个已在普通周期核心中被捕获的余项, 经那个成员状态未定者, 回到 $L_1$ 自己的两个边界 token.</p>
+<h4>两个谓词的关系</h4>
+<p>落点回答"它住哪"; 闭合方程回答"它闭合什么". 一个对象可以同时是两者, 二者不相竞争.</p>
+<p><strong>且须注意: 它是跃迁的闭合方程, 不是层的闭合方程.</strong> $L_2$ 这一层的闭合是粗闭合加方向细化 (§ 8.1), 与跃迁闭合是不同对象.</p>
+<p>Paper 1 § 5.3 阐述欧拉公式"最好被理解为闭合的<strong>实例</strong>, 而非 $L_2$ 的完整闭合". 其准确内容即在此: 它是<strong>跃迁</strong>闭合的实例, 不是<strong>层</strong>闭合. § 11.1 把此列为第三项上游精化.</p>
+<p>关于 Foundation v1 该行的完整承接与重组 (含"行为"一列由指数映射改为复化), 见 § 11.5.4.</p>
+<h3>8.4 $L_2 \to L_3$ 触发: 值的层面与规则的层面</h3>
+<p>Paper 1 § 5.5 立触发判词: 触发 $L_3$ 的不是 $L_2$ 的难题本身, 而是问题被重框为规则与可判定性. 本节按 § 2.4 的三轴登记两个问题, 以显示它们分属不同层面.</p>
+<table>
+<thead><tr>
+<th>问题</th>
+<th>数值成员状态</th>
+<th>证明论状态</th>
+<th>算法状态</th>
+<th>层归属</th>
+</tr></thead><tbody>
+<tr><td>$e \in \mathcal{P}$?</td><td>未知</td><td>猜想</td><td>—</td><td>$L_2$ 内部未决</td></tr>
+<tr><td>一般周期表达式等同性问题是否可判定?</td><td>—</td><td>—</td><td>一般问题未知</td><td>$L_3$ 现象</td></tr>
+</tbody></table>
+<p><strong>第一行是值的层面</strong>: 其问题形式是一个具体数值与一个具体集合之间的成员关系. 该问题留在 $L_2$.</p>
+<p>(本文不判定该问题的<strong>障碍类型</strong>. 大纲阶段曾由"函数域类比已证"推"障碍属算术困难而非逻辑独立", 该推理无效已撤回, 此处不以任何措辞将其带回.)</p>
+<p><strong>第二行是规则的层面</strong>, 而规则层面本身含<strong>两个不同的槽</strong>, 不可混同.</p>
+<table>
+<thead><tr>
+<th>槽</th>
+<th>问题</th>
+<th>坐标</th>
+</tr></thead><tbody>
+<tr><td><strong>推导完备性</strong></td><td>KZ 三类变换是否完备生成全部普通周期表达式等价?</td><td>规则／证明系统</td></tr>
+<tr><td><strong>决策程序</strong></td><td>一般普通周期表达式等同性是否存在总终止的判定程序?</td><td>算法可判定性</td></tr>
+</tbody></table>
+<p><strong>完备性不单独推出可判定性.</strong> 一族规则完备刻画某等价关系, 不自动给出一个总会终止的判定程序; 还需另有终止性保证或对"不相等"的有限证书.</p>
+<p>就周期而言, 该额外要素恰好可得: <strong>周期是可计算的</strong>, 故对任意两个表达式可并行执行两支——数值求值至递增精度 (若二者不等, 终将分离, 给出不等证书), 与 KZ 变换链的枚举 (若二者相等且猜想成立, 终将找到链). 两支必有一支停机. 故</p>
+<p>$$\text{KZ 猜想} + \text{周期的可计算性} \ \Longrightarrow\ \text{一般周期表达式等同性可判定}.$$</p>
+<p><strong>须显式写出第二个前提</strong>: 由完备性单独推可判定性是一步跳跃; 本文不作该跳跃.</p>
+<p>由此, $L_2 \to L_3$ 的触发不是两段而是<strong>三段</strong>:</p>
+<p>$$\text{值问题} \longrightarrow \text{等价关系的完备刻画} \longrightarrow \text{判定程序}$$</p>
+<p>后两段皆属规则层面, 但分属不同的槽. 规则层因此不是单一的"可判定性"槽.</p>
+<p><strong>精确化</strong>: 须写"一般周期表达式等同性问题", 不可笼统写"周期相等性". 受限类别已有算法性结果 (1-periods 的超越性与线性关系计算); 未决的是一般问题.</p>
+<h4>两条混层禁令</h4>
+<p><strong>其一, 独立性是命题的属性, 不是对象的属性.</strong> 即便"$e \notin \mathcal{P}$"被证明相对某形式系统独立, 进入规则层的是该命题在该系统中的<strong>可证性</strong>; 数值 $e$、周期表达式、以及成员关系问题本身不因此改变层归属. 违反此条会当场破坏本节所建立的分栏 (§ 12.3 第二条反事实).</p>
+<p><strong>其二, 正则与不规则的分界不是层边界.</strong> 它是 $L_2$ <strong>捕获范围</strong>的边界, 位于层内 (§ 2.4). Stokes 现象是 $L_2$ 模式内部的结构性事实, 不是 $L_2$ 与 $L_3$ 之间的分界.</p>
+<h4>触发的形式</h4>
+<p>当问题从"这个值是多少 / 这个数属不属于某集合"转为"这一类等式能否由规则判定"时, 阐述已经离开 $L_2$ 的对象层面而进入规则层面. <strong>该重框不是 $L_2$ 内部的进展, 是层的转移.</strong></p>
+<p>$\omega_\rho^{(2)}$ 合成律的完整形式化亦落在此处: 六分量之间的统一封装是关于本层自身缺陷装置如何复合的元层级陈述, 其完整形式化要求范畴论, 而 Paper 1 § 11.4 已立范畴论结构主义的充分接洽须在 $L_2$ 与 $L_3$ 两处处理. § 9 交付最小合成骨架, 完整封装登记为未还挂账 (§ 13.1).</p>
+<p>本文不预设 $L_3$ 的 trajectory (§ 1.3). $L_3$ 论文的接口在 § 13.2.</p>
+<hr>
+<h2>9. 操作缺陷代数: 最小 typed composition</h2>
+<h3>9.0 本节交付什么、不交付什么</h3>
+<p>Paper 1 § 11.1 把 $\omega_\rho^{(2)}$ 六分量的合成律挂账给后续的 $L_2$ 专题论文, 并阐述: 若无合成律, 六元组只是清单, 尚不足以称为完整的操作缺陷代数.</p>
+<p>本文不还完整账. 但也<strong>不把"给不出"诊断为一项发现</strong>——那会违反 § 12.4 的反免疫声明: 一笔欠账不得转成一项识别. 本文的处理是部分偿付加明确挂账.</p>
+<p><strong>交付</strong>: 最小 typed composition 骨架, 即两张表与四条链——表一给出各分量的类型与内部运算 (§ 9.1), 表二给出跨分量接口 (§ 9.2).</p>
+<p><strong>不交付</strong>: 六类数据的统一范畴封装 (§ 9.3).</p>
+<p><strong>"部分偿付"的边界须写死</strong>: 本文所交付者是<strong>骨架级</strong>——它使六元组不再只是清单, 但<strong>不</strong>使它成为完整代数. 故"部分"二字不可省: 挂账<strong>仍然存在</strong>, 只是欠的内容由"整条合成律"缩小为"统一范畴封装"(§ 13.1). 交付了骨架而仍挂账, 二者不矛盾.</p>
+<p><strong>名称</strong>: "操作缺陷代数"之名保留. Paper 1 摘要已以此名指称 $\omega_\rho^{(2)}$; 在 $L_2$ 的专题论文中把该层的核心对象降名, 是自拆而非精化. 但本节须明写: <strong>交付的是最小合成骨架, 不是完整代数</strong>——名称保留不等于内容已足.</p>
+<p><strong>归属</strong>: 两张表与四条链的全部内容均为经典结果. 本文所做的是组织 (§ 9.4).</p>
+<h3>9.1 表一: 各分量的类型与内部运算</h3>
+<p>承 Paper 1 附录 B 的六分量定义, 逐项登记其类型 (§ 2.2 数值、函数、算子的区分在此生效) 与内部运算.</p>
+<table>
+<thead><tr>
+<th>分量</th>
+<th>类型</th>
+<th>内部运算</th>
+</tr></thead><tbody>
+<tr><td>$\mathrm{Div}$</td><td>自由阿贝尔群 $\mathrm{Div}(X)$</td><td>除子加法; 主除子构成子群, 商为除子类群 $\mathrm{Cl}(X)$</td></tr>
+<tr><td>$\mathrm{Res}$</td><td>局部线性泛函</td><td>留数向量的加法; 全局约束 $\sum_p \mathrm{Res}_p(\omega) = 0$</td></tr>
+<tr><td>$\mathrm{Per}$</td><td>双线性配对 $H_1 \times H^1_{\rm dR} \to \mathbb{C}$</td><td>配对的双线性性; 取值落在 $\mathcal{P}$</td></tr>
+<tr><td>$\mathrm{Mon}$</td><td>$\pi_1$ 的表示</td><td>路径连接对应矩阵复合</td></tr>
+<tr><td>$\mathrm{Stokes}$</td><td>按方向排序的算子族</td><td>沿方向圆的扇区过渡复合 (Stokes 群胚)</td></tr>
+<tr><td>$G_\infty$</td><td><strong>标量渐近不变量</strong> (阶 $\rho$ 与型 $\sigma$)</td><td>无群运算; 阶与型上的偏序</td></tr>
+</tbody></table>
+<p><strong>关于末行.</strong> $G_\infty$ 的类型须明写, 因为记号中的 $G$ 会诱导群的联想. Paper 1 附录 B.5 所配的内容是整函数的阶与型加 Phragmén–Lindelöf 原理, 即标量渐近不变量, 不是群对象 (§ 2.5、§ 7.3). 本表如实登记为标量不变量.</p>
+<p>由此产生一项类型上的不齐: 阶段 4 的两个分量中, $\mathrm{Stokes}$ 是矩阵族而 $G_\infty$ 是标量, 二者不构成群意义上的复合. § 7.2 的三层分析给出了处理方式——把该阶段的对象按层重新登记:</p>
+<table>
+<thead><tr>
+<th>对象</th>
+<th>类型</th>
+<th>位置</th>
+</tr></thead><tbody>
+<tr><td>$\mathrm{Slope}_\infty$</td><td>有理数族 (斜率过滤)</td><td>§ 7.2 第一层</td></tr>
+<tr><td>指数环面 $\mathcal{T}$</td><td>代数环面</td><td>§ 7.2 第二层</td></tr>
+<tr><td>$\mathrm{Stokes}$</td><td>按方向排序的算子族</td><td>§ 7.2 第三层</td></tr>
+<tr><td>$G_{\mathrm{diff,loc}}$</td><td>代数群</td><td>三层的 Zariski 闭包 (§ 9.2 链 4)</td></tr>
+</tbody></table>
+<p><strong>指数环面的类型有一条精确刻画值得单独登记</strong>: 它是李代数包含指数因子 $Q$ 之全部系数的<strong>最小子环面</strong>. 故它由第二层 (系数) 决定, 不由第一层 (斜率) 决定. 这从微分 Galois 理论一侧独立印证了 § 7.2 的分层——该分层不是本文为组织方便而设的, 它在这里被另一套理论以自己的语言重述.</p>
+<h3>9.2 表二: 跨分量接口</h3>
+<table>
+<thead><tr>
+<th>接口</th>
+<th>映射</th>
+<th>陈述</th>
+</tr></thead><tbody>
+<tr><td><strong>1↔2</strong></td><td>$d\log$</td><td>$\mathrm{Res}_p(df/f) = \mathrm{ord}_p(f)$</td></tr>
+<tr><td><strong>2↔3</strong></td><td>小环路限制</td><td>$\oint_{\gamma_p}\omega = 2\pi i\,\mathrm{Res}_p(\omega)$</td></tr>
+<tr><td><strong>3↔4</strong></td><td>(wild) Riemann–Hilbert</td><td>正则奇点联络 $\leftrightarrow$ 局部系统与 monodromy 数据; 不规则联络 $\leftrightarrow$ monodromy 加 Stokes 增强数据</td></tr>
+<tr><td><strong>4 内部</strong></td><td>Ramis 稠密性</td><td>形式单值、指数环面与 Stokes 算子生成的子群在 $G_{\mathrm{diff,loc}}$ 中 Zariski 稠密</td></tr>
+</tbody></table>
+<p>四条链各有一处须守的精确性.</p>
+<p><strong>链 1 · $d\log$.</strong> 对数微分的留数等于赋值的阶, 由此</p>
+<p>$$\deg\,\mathrm{div}(f) = \sum_p \mathrm{ord}_p(f) = \sum_p \mathrm{Res}_p\!\left(\frac{df}{f}\right) = 0.$$</p>
+<p>即主除子次数为零是全局留数定理对 $df/f$ 的一个特殊化. <strong>该接口只经 $d\log$ 这一张映射成立</strong>; 不可笼统说所有除子定理与所有留数定理是同一守恒的两种记法 (§ 6.3).</p>
+<p><strong>链 2 · 小环路限制.</strong> 小环路周期是 $2\pi i$ 乘以留数. <strong>方向不可逆</strong>: 不可由此式除以 $2\pi i$ 反推留数属于 $\mathcal{P}$, 因为 $1/\pi \in \mathcal{P}$ 未决 (§ 6.1、§ 6.4). 在代数数据条件下留数另因代数性属于 $\mathcal{P}$, 那是经 $\overline{\mathbb{Q}} \subset \mathcal{P}$ 的另一条理由.</p>
+<p><strong>链 3 · Riemann–Hilbert.</strong> 不规则侧<strong>仍然保留</strong> monodromy; Stokes 是增加项, 不是替换项. 经典 RH 与 wild RH 的区别正在于 Betti 数据被 Stokes 信息增强.</p>
+<p><strong>且稠密性定理自身即呈现这一结构</strong>: Schlesinger 定理对正则奇点情形只用单值群 (单值群在微分 Galois 群中稠密); Ramis 定理对不规则情形<strong>增加</strong>指数环面与 Stokes 算子. 故 § 6.0 所立的"核心 $\hookrightarrow$ 增强"关系不是本文强加的读法, 而是这一对定理自身的关系.</p>
+<p><strong>链 4 · Ramis 稠密性, 及其两级结构.</strong> 须写 <strong>Zariski 稠密</strong>, 不可写"拓扑生成"——后者是参数化版本 (Kolchin 拓扑) 的说法, 非参数化的 Ramis 定理给出的是 Zariski 稠密性.</p>
+<p>该链实际含两级, 且第一级是一条真正的合成律而非仅稠密性陈述:</p>
+<ul>
+<li><strong>形式层</strong>: 局部不规则 Riemann–Hilbert 对应在形式层给出范畴等价, 对应的群是<strong>半直积</strong></li>
+</ul>
+<p>$$G^{\rm formal} = \mathcal{T} \rtimes \overline{\langle \hat\gamma \rangle}^{\rm Zar},$$</p>
+<p>即指数环面与形式单值 $\hat\gamma$ 所生成群之 Zariski 闭包的半直积. 这是阶段 4 内部两个对象之间的确定复合关系.</p>
+<p><strong>须注意闭包不可省</strong>: $\mathcal{T} \rtimes \mathbb{Z}$ 是抽象生成群, $\mathbb{Z}$ 不是代数群; $G^{\rm formal}$ 是其 Zariski 闭包. 本文在本链前两行刚立"须写 Zariski 稠密"的纪律, 此处依同一纪律书写.</p>
+<ul>
+<li><strong>非形式层</strong>: 过渡到收敛 Laurent 级数时, 普遍微分 Galois 群获得<strong>附加生成元</strong>, 它们依赖发散级数的重求和, 与 Stokes 现象相关. 取 Zariski 闭包得 $G_{\mathrm{diff,loc}}$.</li>
+</ul>
+<p>故阶段 4 内部的合成是两级: 形式层的半直积, 加非形式层的 Stokes 生成元. 这一两级结构与 § 7.2 的形式层／解析层分界是同一条分界在群论语言中的呈现.</p>
+<h3>9.3 未还部分</h3>
+<p>明确登记本文未交付者.</p>
+<p><strong>未交付</strong>: 六类数据的统一范畴封装——即把 $\mathrm{Div}$、$\mathrm{Res}$、$\mathrm{Per}$、$\mathrm{Mon}$、$\mathrm{Stokes}$、$G_\infty$ 六者组织为单一范畴对象, 使 § 9.2 的全部接口成为该范畴内的态射.</p>
+<p><strong>障碍不是范畴论工具的缺失.</strong> Riemann–Hilbert 对应与其不规则 (wild) 扩展的完整形式化已经存在. 障碍在于六分量尚未被映到 Riemann–Hilbert 数据上; § 9.2 的四条链是该映射的局部片段, 不是全图. 尤其: 链 3 与链 4 已进入 RH 语言, 而链 1 与链 2 仍在经典复分析语言中, 二者之间的翻译本文未给出.</p>
+<p><strong>本文不把"给不出"诊断为发现.</strong> § 8.4 已阐述该封装具有元层级性质——它是关于本层缺陷装置如何复合的陈述, 而这类陈述按 Paper 1 § 5.5 的触发判词属规则层面. 但须区分两件事: "该封装具有元层级性质"是对<strong>该对象</strong>的描述, 与"本文给不出它"是两回事; 前者不构成后者的辩解. 按 § 12.4, 欠账登记为欠账.</p>
+<p><strong>登记</strong>: 未还挂账, 推至 $L_2 \to L_3$ 接口论文 (§ 13.1).</p>
+<h3>9.4 归属声明</h3>
+<p>两张表中的全部内容与四条链, 均为经典结果: 除子群与除子类群、留数定理、de Rham–Betti 配对、单值表示、Stokes 数据的扇区复合、对数微分的留数、小环路积分公式、Riemann–Hilbert 对应及其 wild 扩展、Ramis 稠密性定理. 本文引用而不证明这些结果.</p>
+<p><strong>本文所做的是组织</strong>: 按 § 7.2 的三层与 § 6.0 的核心-增强关系, 把六分量放到确定的位置上, 给出每一分量的类型, 并标出哪些接口已有、哪些尚无.</p>
+<p>本文不主张发现了这些接口, 也不主张这一组织方式是唯一的. 组织本身属 SAE 登记, 其价值在于使未还的部分<strong>可见</strong>——在 Paper 1 的六元组清单形态下, 缺什么是看不出来的.</p>
+<p>〔类型: 标准定理 (表与链的内容) + SAE 登记 (组织方式)〕</p>
+<hr>
+<h2>10. 侧支与替代闭合: Cayley–Dickson</h2>
+<h3>10.1 判定</h3>
+<p>Paper 1 § 11.8 挂出一个开放问题: Cayley–Dickson 序列在 $L_2$ 处是否提供替代闭合, 以及充分性标准如何适用于它们. 本节作答.</p>
+<p><strong>判定</strong>: $\mathbb{H}$ 与 $\mathbb{O}$ <strong>不是本文这条可交换复周期 trajectory 的等价并列实现</strong>.</p>
+<p><strong>判据是层内交换律阐述单位.</strong> 本文这条复化 trajectory 的层内交换律阐述单位是 $2\pi i$, 其交换律的具体形式是留数定理与辐角原理 (§ 6.3); 二者都要求可交换性. $\mathbb{H}$ 付掉的正是可交换性.</p>
+<p>(本判据只涉及<strong>层内</strong>槽, 不涉及跃迁签名槽. 故它不受 Foundation v2 把数学 $L_1 \to L_2$ 的跃迁签名派为 $e$ 的影响, 见 § 11.5.3.)</p>
+<p>按物理 Paper 1 所立的二层嵌套通则之一——子层不出新签名, 共用第一层签名——付掉该单位者不能算作同一层的并列实现.</p>
+<p><strong>该判据的力量来自 § 5.5.</strong> 若 $2\pi i$ 只是留数定理中的一个因子, 则"付掉可交换性即付掉它"只是一条关于某个公式的观察. 但 § 5.5 已阐述: $2\pi i$ 同时是 $\exp$ 的覆叠变换群的生成元, 与留数归一是同一条陈述的两种呈现. 故付掉可交换性所付掉的, 是整层覆叠结构在积分语言中的呈现, 而不只是某一条积分公式.</p>
+<h3>10.2 结论须收窄</h3>
+<p>本节的判定不能推得太远. 两处须明确.</p>
+<p><strong>其一, 纵向迭代论证撤回.</strong> 一种自然的论证是: Cayley–Dickson 是纵向迭代, $\mathbb{H} = \mathrm{CD}(\mathbb{C})$ 以 $\mathbb{C}$ 为输入, 故 $\mathbb{H}$ 本不是 $L_1 \to L_2$ 阈口上的兄弟. <strong>该论证不成立</strong>——因为 $\mathbb{C} = \mathrm{CD}(\mathbb{R})$ 同样成立. 若纵向迭代即意味着"下一级", 则该论证推出的是"$\mathbb{H}$ 是 $L_3$", 而不是"$\mathbb{H}$ 是侧支". 它证得太多. 本文不用它.</p>
+<p><strong>其二, 四元数分析并非失去全部 Cauchy 型结构.</strong> slice-regular 理论在每个复切片</p>
+<p>$$\mathbb{C}_J = \{x + Jy : x, y \in \mathbb{R}\}, \qquad J \in \mathbb{S}^2$$</p>
+<p>上恢复复分析型的结构, 并有相应的 Cauchy 核与积分公式. 故变化不是"签名彻底消失", 而是<strong>单一的全局 $i$ 被一族虚单位 $J \in \mathbb{S}^2$ 取代</strong>.</p>
+<p>因此本节所能得出的只是:</p>
+<blockquote>
+<p>$\mathbb{H}$ 不共享本文的单一 $2\pi i$ 签名, 亦不共享同一个六分量缺陷系统.</p>
+</blockquote>
+<p><strong>不得由此得出</strong> $\mathbb{H}$ 被逐出整个 $L_2$. 后者需要的是关于全部 $L_2$ trajectory 空间的判断, 而本文只研究了其中一条. 按 Paper 2 的反本质化纪律, 用当前 trajectory 的签名去排除其他 trajectory, 与"复化只是 $L_2$ 的一条阐述"这一立场直接冲突.</p>
+<p>〔类型: 不得作本篇结论——见 § 12.1〕</p>
+<h3>10.3 代价支与余项支</h3>
+<p>本节另立一条分类判据, 用以处理一个否则会出现的问题.</p>
+<p>若 $\mathbb{H}$ 是"$L_2$ 之后"的某物, 而规则层面 (§ 8.4) 也是"$L_2$ 之后"的某物, 则本文有两个互相竞争的后继候选, 而 § 13.2 的预测只谈其中一个.</p>
+<p><strong>判据</strong>: 区分分支的来源.</p>
+<ul>
+<li><strong>代价支</strong>: 由<strong>付掉签名</strong>而得. $\mathbb{H}$、$\mathbb{O}$ 属此. 它们不是对本层余项的处理, 而是对本层某项结构约束的放弃所换得的.</li>
+<li><strong>余项支</strong>: 由<strong>处理本层余项</strong>而得. 指数方向 (§ 7.5) 与规则层面 (§ 8.4) 属此.</li>
+</ul>
+<p>二者不同源, 故不竞争同一位置. $L_3$ 沿余项支而来; Cayley–Dickson 沿代价支而去. 二者不在同一条谱系上, 因而"两个后继候选"的问题不存在.</p>
+<p><strong>这条判据与 § 8.2 第一类余项的阐述相互支撑.</strong> § 8.2 阐述: $i$ 是被 $L_1$ 内部追问逼出的基底外余项, 故迫使跨层; 而 $\mathbb{C}$ 代数闭, 没有 $L_2$ 内部的追问逼出 $\mathbb{H}$. 用本节的语言: $L_2$ 没有被迫的代价支, 只有可施加的代价支.</p>
+<p>〔类型: SAE 的 T3 分类提案, 非经典数学结论〕</p>
+<h3>10.4 对上游候选分类的修订</h3>
+<p>Paper 1 § 5.1 把 Cayley–Dickson 序列的各项列为 $L_2$ 阐述的候选. 本文把它们改判为<strong>侧向 trajectory 候选</strong>.</p>
+<p>须说明这不只是偿还 Paper 1 § 11.8 的开放问题, 而是<strong>修订一项上游的候选分类</strong>. 前者是回答一个已被提出的问题, 后者是改变一个已被作出的归类. 本文按后者登记 (§ 11.1 第二项上游登记).</p>
+<p><strong>对 Paper 1 § 11.8 的直接回应</strong>: 替代闭合不支持同一个 $\omega_\rho^{(2)}$——签名不同, 六分量的类型随之不同. 但"不支持同一个"不等于"不支持任何缺陷系统": slice-regular 理论有其自身的结构, 其缺陷装置是什么, 本文未研究, 亦不预判.</p>
+<hr>
+<h2>11. 跨论文与跨系列关系</h2>
+<h3>11.1 对 Paper 1 的四项上游处理</h3>
+<p>本文对 Paper 1 有<strong>四项上游处理: 三项精化／善意重构, 一项候选分类修订</strong>. 按本系列纪律, 精化明写而不默改; 且每一项须说明<strong>变的是什么、不变的是什么</strong>.</p>
+<table>
+<thead><tr>
+<th>#</th>
+<th>Paper 1 原阐述</th>
+<th>本文处理</th>
+<th>位置</th>
+<th>类型</th>
+</tr></thead><tbody>
+<tr><td>一</td><td>§ 5.2: $\pm\infty$ 的等同"由拓扑学强制"</td><td>一点紧化是亚纯与共形语境中<strong>被选择</strong>的规范闭合; 该选择的代价是方向分辨率, 于不规则边界处到期</td><td>§ 4.3、§ 8.1</td><td>精化</td></tr>
+<tr><td>二</td><td>§ 5.1、§ 11.8: Cayley–Dickson 序列各项列为 $L_2$ 阐述候选</td><td>改判为<strong>侧向 trajectory 候选</strong>; 并回答 § 11.8: 替代闭合不支持同一个 $\omega_\rho^{(2)}$</td><td>§ 10.4</td><td>修订候选分类</td></tr>
+<tr><td>三</td><td>§ 5.3: 欧拉公式"是闭合的实例, 而非 $L_2$ 的完整闭合"</td><td>准确内容: 它是<strong>跃迁</strong>闭合方程, 不是<strong>层</strong>闭合方程; 另作<strong>基底—模式叠加落点</strong></td><td>§ 8.3</td><td>精化</td></tr>
+<tr><td>四</td><td>附录 B.5: $G_\infty$ 为整函数的阶与型加 Phragmén–Lindelöf</td><td>Newton–Turrittin 数据为之提供<strong>候选比较接口, 尚未证明同一性</strong></td><td>§ 7.3</td><td><strong>善意重构</strong></td></tr>
+</tbody></table>
+<p><strong>第一项</strong>: 等同本身不变——$\pm\infty$ 确实被合并为 $\hat\infty$; 变的是该等同的模态 (强制 → 语境中的选择) 与其代价的可见性.</p>
+<p><strong>第二项</strong>: 这不只是偿还一个已被提出的问题, 而是改变一个已被作出的归类. 按后者登记.</p>
+<p><strong>第三项</strong>: Paper 1 该句的判断不变——欧拉公式确实不是 $L_2$ 的完整闭合; 变的是给出了它<strong>是</strong>什么.</p>
+<p><strong>第四项须特别标注为善意重构.</strong> Paper 1 写下 $G_\infty$ 时所配的内容是标量渐近不变量; 说"记号预示群、本文补齐"是本文的重构, <strong>不是 Paper 1 的原意</strong>. 本文保留 $G_\infty$ 记号与其原对象, 另立 $\mathrm{Slope}_\infty$ 与 $G_{\mathrm{diff,loc}}$ (§ 2.5), 不以新对象顶替旧记号.</p>
+<p>此外, 本文兑现 Paper 1 § 11.1 所挂合成律债务的一部分 (§ 9), 未还部分明确登记为挂账 (§ 13.1); 并在 § 6.3 给出 Paper 1 § 4.5 所立 $L_2$ 交换律的具体形式 (留数定理与辐角原理).</p>
+<h3>11.2 与 Paper 2 的关系</h3>
+<p>Paper 2 立: $L_1$ 不是单一基础层级, 而是维度 × 路径的乘积; 并立反本质化纪律.</p>
+<p>本文的 $L_2$ 同样是<strong>一条 trajectory</strong>, 不是唯一的 $L_2$. 该纪律在本文有三处具体执行:</p>
+<ul>
+<li><strong>题目不称"复化层 $L_2$"</strong>——复化是 $L_2$ 的一条阐述, 不是 $L_2$ 的定义;</li>
+<li><strong>§ 5.4 的登记后果不写作"结构性排除"</strong>——本文在当前 trajectory 内采用内部产物读, 跃迁读不再作本篇的主登记, 但本文不判断跃迁读在其他 trajectory 中的地位;</li>
+<li><strong>§ 10.2 的结论收窄</strong>——只得出 $\mathbb{H}$ 不共享本文这条 trajectory 的签名与缺陷系统, 不得出它被逐出整个 $L_2$.</li>
+</ul>
+<p>关于 Paper 2 的三条闭合路径: 本文沿<strong>完整精确化路径</strong>. 有效 Cauchy 阐述模式属另一条路径上的模式, 其落点见 § 11.3.</p>
+<h3>11.3 与 Paper 3 的关系</h3>
+<p><strong>格式承接</strong>: 四主步骤各含四内层步骤, 承 Paper 3 的阐述格式.</p>
+<p><strong>但主步骤 4 的登记类别不同</strong>——按 Paper 3 § 1.3 与 § 6.1 所立的三分类, 主步骤 4 是元层级闭合, 其 sub-articulation 是余项账本结构, 不遵循四步分形模式. 本文遵循该登记, 并以主步骤 4 横跨 § 6、§ 7、§ 8 三节的版面不对称承载之 (§ 2.1).</p>
+<p><strong>基底与阐述模式的区分</strong>: 承 Paper 3 § 2 并抬到 $L_2$ (§ 2.1). 本文另阐述该区分在两层之间发生了类型变化——承载体迁移 (§ 6.1).</p>
+<p><strong>余项账本三类</strong>: 承 Paper 3 § 6 并在 $L_2$ 重排 (§ 8.2). 其中第一类 (基底外) 在两层的地位不同: $i$ 由 $L_1$ 内部追问逼出, $\mathbb{H}$ 无对应来源.</p>
+<p><strong>sub-fractal 深度不对称</strong>: Paper 3 § 5.3 阐述 $L_1$ 的乘法路径较加法路径深一档; 本文 § 5.6 阐述 $L_2$ 重现同一不对称且格位相同, 但两层深处的实质内容不同.</p>
+<p><strong>通则③的压测</strong>: 物理 Paper 1 立"子步 d 的产物即母层余项". 本文 $L_2$ 满足之——主步骤 4 的最末阶段 (边界-扇区, § 7) 所产出的指数方向, 正是整层的闭合余项 (§ 7.5). 该满足是自动的, 未作任何安排.</p>
+<p><strong>通则①的使用</strong>: 子层不出新签名, 共用第一层签名. 本文在 § 10.1 使用之.</p>
+<h4>有效 Cauchy 阐述模式的落点</h4>
+<p>Paper 3 § 6.4 把有效 Cauchy 阐述模式登记为 post-$L_1$ 的解析完备化分支, 并明确不预设它究竟作为 $L_2$ 主轨内的 sub-articulation、作为 $L_{1\to 2}$ 桥、还是作为与复化主轨并行的 side-branch; 该判定留给后续层级论文. 本文是该后续层级论文.</p>
+<p><strong>本文所备的材料</strong> (§ 8.2):</p>
+<p>第一, 捕获范围的比较. 有效 Cauchy 以算法可逼近性为判据, 捕获可计算实数; 而 $\mathcal{P} \cap \mathbb{R}$ 严格含于可计算实数之中. 故它在实轴上捕获得<strong>严格多于</strong> $L_2$ 的周期核心.</p>
+<p>第二, 判据的类型. 三条判据——有限代数约束、代数积分表示、算法可逼近性——互不为对方的特例.</p>
+<p>第三, 所响应的余项不同. 复化响应的是 $L_1$ 的<strong>基底外余项</strong> $i$ (§ 3.2); 有效 Cauchy 响应的是 $L_1$ 的<strong>完备性余项</strong>——有限代数模式不阐述 Cauchy 序列的收敛.</p>
+<p><strong>本文的判定</strong>: 相对于本文这条复化 trajectory, 有效 Cauchy 阐述模式登记为<strong>响应另一项 $L_1$ 余项的并行 side-branch</strong>. 理由如下.</p>
+<ul>
+<li><strong>不是本文所研究的普通周期捕获模式内部的 sub-articulation</strong>: 若是, 其捕获范围应含于 $\mathcal{P} \cap \mathbb{R}$ 之内; 而它在实轴上捕获得严格多. 须注意此条只排除它落在<strong>该捕获模式</strong>内部, 不排除它落在某个别的 $L_2$ sub-articulation 内——本文反复声明 $\mathcal{P}$ 只是取值核心而不穷尽 $L_2$ (§ 2.6 其二), 故不得由"多于核心"推"不在任何 $L_2$ 之内".</li>
+<li><strong>不是本文所构造的复化跃迁路线的必要桥</strong>: 本文 § 3 至 § 5 所阐述的 $L_1 \to L_2$ 路线 (标而不构 $i$ → 二维化 → 覆叠) 不经过它. 此条只排除它是<strong>这条路线</strong>的必要桥, 不排除它是其他 $L_1 \to L_2$ trajectory 的桥.</li>
+<li>是并行 side-branch: 按 § 10.3 的判据, 复化与有效 Cauchy 都是<strong>余项支</strong>——都由处理 $L_1$ 的某项余项而得——但所处理的余项不同. 二者是同层不同余项的两条回应, 故并行而不竞争.</li>
+</ul>
+<p>据此, Paper 3 § 6.4 所留的开放问题在本文闭合.</p>
+<p><strong>该判定的范围须限定.</strong> 本文判定的是有效 Cauchy 与<strong>本文这条复化 trajectory</strong> 的关系, 不判定它在全部 $L_2$ trajectory 空间中的位置——与 § 10.2 对 Cayley–Dickson 所守的同一条限度. 且本判定属 SAE 登记, 非数学结论: 三条捕获范围的包含关系是标准结果, 而由该包含关系判定阐述模式之间的分支关系, 是本文在 SAE 框架内作出的识别.</p>
+<p>〔类型: SAE 登记, 依据为 T2 事实 (捕获范围包含关系) 加 § 10.3 的分类判据〕</p>
+<h3>11.4 与 ZFCρ 线的关系</h3>
+<p>ZFCρ 线所提的问题是: $L_1$ 的单块 $\infty$ 不能分辨 fine ratio.</p>
+<p>本文的处理分两半, 状态不同:</p>
+<table>
+<thead><tr>
+<th>半</th>
+<th>位置</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr><td><strong>阶</strong></td><td>§ 6.2</td><td>由赋值 $\mathrm{ord}_p$ 清. $\hat\infty$ 获得 $\mathbb{Z}$ 值分级; $\infty/\infty$ 的阶为整数减法</td></tr>
+<tr><td><strong>系数</strong> (fine ratio)</td><td>§ 7.4</td><td><strong>未清</strong>. 接口定位于 Newton 多边形的第二层 (指数因子的首项系数), 但未接通</td></tr>
+</tbody></table>
+<p><strong>两点须守</strong>:</p>
+<p>其一, 与 ZFCρ 接口的是<strong>赋值</strong>, 不是除子——除子只是把各点的赋值打包 (§ 6.2). 说"除子给 $\infty$ 装刻度"是把打包动作误认为分级动作.</p>
+<p>其二, <strong>有接口不等于已接通</strong>. 本文未给出 fine ratio 与某个特征方程系数之间的显式映射、保持量或函子. 债务状态从"未接口"改登记为"有接口而未接通", 不得引作清账 (§ 2.6 其六、§ 12.1).</p>
+<p>ZFCρ 线论文引用本文时, 应引本表的状态列, 不应引作该债务已解决.</p>
+<h3>11.5 与 SAE Physics Foundation v2 的关系</h3>
+<h4>11.5.1 v2 的既有陈述</h4>
+<p>Foundation v2 是物理侧的系统性重述, 但其中含若干关于数学阶梯的陈述, 与本文直接相关:</p>
+<ul>
+<li><strong>§ 2.1 平行阶梯对照表</strong>: 数学 $L_1 \to L_2$ 为对偶化闭合, 闭合方程 $e^{i\pi}+1=0$, 余项 $i$ 与 $\pi$, <strong>签名 $e$</strong>;</li>
+<li><strong>§ 7.3</strong>: 数学 $e$ 是标量层级闭合签名, 数学 $\pi$ 是标量层级闭合余项, 物理 $\hbar$ 是算符层级闭合签名;</li>
+<li><strong>§ 7.2</strong>: 数学 $L_2$ 关闭的是数域, 基底为纯数层; 物理 $L_2$ 关闭的是共轭读出, 多一层状态依赖;</li>
+<li><strong>§ 1.2</strong>: 两阶梯平行, 结构同型而内容独立; 通过跨阶梯本体对应互助——例如 $i$ 在两阶梯各自<strong>原生</strong>出现, 不是物理借用数学符号.</li>
+</ul>
+<h4>11.5.2 本文与 v2 一致的三处</h4>
+<p><strong>余项 $i$ 与 $\pi$</strong>: 本文 § 8.3 与 v2 的派法一致. 本文另给出<strong>为何恰是这两项</strong>——$i$ 是跃迁的输入 (§ 3), $\pi$ 是本层的第一个结构产物 (§ 5.3 的 deck 格, § 6.4 的周期捕获). v2 未给出该理由.</p>
+<p><strong>$i$ 在两阶梯各自原生</strong>: 本文 § 3.2 阐述 $i$ 由 $L_1$ 自身的反向追问 (多项式求根) 逼出, 是 $L_1$ 的基底外余项. 这与 v2 "各自原生" 的立场一致, 且从数学侧提供了原生性的具体阐述.</p>
+<p><strong>数学 $L_2$ 的基底是纯数层</strong>: 与本文 § 2.1 一致. 但须区分基底与阐述模式——v2 所说的是<strong>基底</strong> ($\mathbb{C}$ 关闭数域), 本文 § 6.1 的承载体迁移所说的是<strong>模式的捕获核心</strong> ($\mathcal{P}$ 是取值像, 不是标量域). 二者不冲突; 并读时若不作此区分, 会误以为两篇对同一对象给出了不同类型的判定.</p>
+<h4>11.5.3 两个签名槽</h4>
+<p>v2 派给数学 $L_1 \to L_2$ 的签名是 $e$; Paper 1 § 4.5 派给 $L_2$ 的阐述交换单位是 $2\pi i$. 本文立: <strong>二者是两个不同的槽, 不是同一槽的两个候选.</strong></p>
+<table>
+<thead><tr>
+<th>槽</th>
+<th>内容</th>
+<th>签署什么</th>
+<th>位置</th>
+</tr></thead><tbody>
+<tr><td><strong>跃迁签名</strong></td><td>$e$</td><td>跨越本身: 在 $e^{i\pi}+1=0$ 中绑定两项余项</td><td>§ 8.3</td></tr>
+<tr><td><strong>层内交换律阐述单位</strong></td><td>$2\pi i$</td><td>本层两条阐述路线的可交换性: 留数定理与辐角原理</td><td>§ 6.3</td></tr>
+</tbody></table>
+<p><strong>一条结构后果值得登记</strong>: $e$ 既是跃迁签名, 又是本层闭合余项的数值见证 (§ 7.5). 即——<strong>签署这次跨越的那一项, 确定落在指数周期扩张之内, 而在本层普通周期核心中的成员状态至今未定.</strong></p>
+<p>(此处刻意不写作"这一层捕获不了的那一项": 后者在数值层面等价于断言 $e \notin \mathcal{P}$, 而该命题未决. 「确定在扩张内」是定理, 「不在核心内」是猜想; 结构张力由前者承担.)</p>
+<p>该双重身份与 § 5.5 所阐述的 $2\pi i$ 双重身份同型而方向不同: $2\pi i$ 的双重身份是同一对象在<strong>层内两处</strong> (deck 格与留数归一); $e$ 的双重身份是同一对象在<strong>跃迁与层内两处</strong>.</p>
+<p><strong>对 § 10 的影响</strong>: § 10 的 Cayley–Dickson 判据使用的是<strong>层内交换律单位</strong> $2\pi i$, 不是跃迁签名 $e$. 该判据因此不受 v2 派签名的影响.</p>
+<h4>11.5.4 本文对 v2 数学行的重组</h4>
+<p>v2 § 4 在阐述辛结构化时使用"数学 $L_1 \to L_2$ 指数映射"作为 act type. 本文 § 5.3 与 § 5.4 阐述 $\exp$ 为 $L_2$ 的<strong>内部产物</strong>——主步骤 3 内层 4 所产出的覆叠映射——故把跨层行为改述为<strong>复化</strong> (标而不构 $i$, § 3).</p>
+<p><strong>登记</strong>: Foundation v2 的主要工作在物理侧; 数学阶梯各行在 v2 中作平行对照而出现, 非专题阐述. 本文作为数学系列的 $L_2$ 专题论文, 在<strong>数学系列辖区内</strong>重组该行. 建议该重组在 Foundation v3 中被吸收.</p>
+<p><strong>本文取显式修订的模态, 不取兼容性解释.</strong> 即: Paper 4 修订 Foundation v2 数学行中 act type 的安放——把 $\exp$ 由跨层 act type 改判为 $L_2$ 内部产物. 该修订<strong>不影响 Foundation v2 的任何物理侧论证</strong>, 建议 Foundation v3 吸收.</p>
+<p>之所以不取"v2 说的是粗分辨率下的闭合关系, 本文说的是生成住址, 二者兼容"这一解释: 该解释虽可使两文并存, 但它是本文代 v2 作出的重新诠释, 而 v2 原文并未作此区分. 按本系列纪律, 代上游重新诠释比显式修订更不透明.</p>
+<h4>11.5.5 词汇不统一, 且这是有意的</h4>
+<p>v2 § 6.3 给数学 $L_2$ 闭合派了一对词汇: 裸读出形式 ($e^{i\pi}+1=0$) 与不变形式 ($e^{ix} = \cos x + i\sin x$, 以及 Cauchy–Riemann 方程、谱定理等).</p>
+<p><strong>本文不采用该词汇对</strong>, 而使用数学系列自身的词汇 (落点、跃迁闭合方程、叠加落点).</p>
+<p><strong>理由出自 v2 自身</strong>: v2 § 6.4 明确把双重阐述 pattern 的普适性限定在物理量阶梯的阐述范围内, 不提前扩成所有可能阶梯的普适定理; 而 § 1.2 立两阶梯内容独立. 故数学阶梯按数学系列自身的组织方式阐述, 是遵循 v2 的限定而非背离它.</p>
+<p>但须给出对照, 否则并读的读者会以为是两套互不相干的描述:</p>
+<table>
+<thead><tr>
+<th>v2 (物理量阶梯词汇)</th>
+<th>本文 (数学系列词汇)</th>
+<th>是否同一对象</th>
+</tr></thead><tbody>
+<tr><td>裸读出形式 $e^{i\pi}+1=0$</td><td>跃迁闭合方程 (§ 8.3)</td><td>是</td></tr>
+<tr><td>不变形式 $e^{ix} = \cos x + i\sin x$</td><td>基底级经典构造与模式级产物的认同 (§ 5.5)</td><td>是</td></tr>
+<tr><td>—</td><td>叠加落点 (§ 8.3)</td><td>本文另加的第三个谓词</td></tr>
+</tbody></table>
+<p><strong>一条收敛值得登记</strong>: 本文 § 5.5 由基底级经典构造与模式级产物 (内层 4 的覆叠映射在虚轴的限制) 相等, 推出 $\cos\theta + i\sin\theta = e^{i\theta}$ 的结构地位; v2 § 6.3 独立地把同一对象派为不变形式. 两条路线指向同一处. 该收敛不是重复, 是相互印证——本文由阐述过程的内部结构到达, v2 由跨阶梯的形式对照到达.</p>
+<h4>11.5.6 不焊的部分</h4>
+<p>$\hbar = h/2\pi$ 与 $[\hat x, \hat p] = i\hbar$ 同时含 $2\pi$ 与 $i$, 与数学 $L_2$ 的 $2\pi i$ 在形式上接近. 这是一处诱人的焊缝.</p>
+<p><strong>本文不焊.</strong></p>
+<p>v2 § 7.3 已给出为何 $\hbar$ 不是数学 $e$ 或 $\pi$ 的复制: 数学是标量层级闭合, 物理是算符层级闭合, 后者比前者多一层状态依赖. 本文接受该区分, 且<strong>不进一步焊接</strong>.</p>
+<p>理由: 焊接需要跨阶梯的本体对应论证. v2 § 1.2 只对 $i$ 给出了这样的论证 ($i$ 作为闭合结构的普适特征在两阶梯各自原生); 对 $2\pi$ 未给出. 本文不代为给出.</p>
+<p>〔登记为 <strong>T3 接口</strong>, § 12.1〕</p>
+<h4>11.5.7 数学 $L_2 \to L_3$</h4>
+<p>v2 § 2.1 把数学 $L_2 \to L_3$ 派为对角化, 签名 $\Omega_U$. 本文不处理该行 (§ 12.2 辖区).</p>
+<p>须登记一项待检: 本文 § 13.2 的迁移预测与该派法是否相容, 属 Paper 5 ($L_3$) 的工作. 本文既不主张相容, 亦不主张不相容.</p>
+<hr>
+<h2>12. claim 三档、辖区、可证伪性与预测纪律</h2>
+<h3>12.1 三档表</h3>
+<p>按物理 Paper 1 所立的三档 (T2 可锁 / T3 开放 / 不得作本篇结论), 本文主要陈述的档次如下.</p>
+<table>
+<thead><tr>
+<th>陈述</th>
+<th>档</th>
+<th>依据 / 位置</th>
+</tr></thead><tbody>
+<tr><td>$\mathsf{Int}_{\rm alg} \hookrightarrow \mathsf{Int}_{\exp}$</td><td><strong>定义级 T2</strong></td><td>普通周期与指数周期表达式类的定义; § 7.1</td></tr>
+<tr><td>正则联络扩展至允许不规则奇点的联络</td><td><strong>定理级 T2</strong></td><td>Levelt–Turrittin 等形式分类; § 7.1</td></tr>
+<tr><td>斜率全为零 $\Leftrightarrow$ 正则奇点</td><td><strong>T2</strong></td><td>标准斜率理论; § 7.2 一层</td></tr>
+<tr><td>斜率是决定多项式的次数</td><td><strong>T2</strong></td><td>同上</td></tr>
+<tr><td>增长的型依赖 $\lvert a_s\rvert$, 非斜率</td><td><strong>T2</strong></td><td>§ 7.2 二层</td></tr>
+<tr><td>候选 Stokes 方向依赖指数因子之<strong>差</strong> $q_\alpha - q_\beta$ 的首项系数与其辐角, 非斜率</td><td><strong>T2</strong></td><td>§ 7.2 二层</td></tr>
+<tr><td>Stokes 乘子是形式分类之外的解析模量</td><td><strong>T2</strong></td><td>Hukuhara–Turrittin; § 7.2 三层</td></tr>
+<tr><td>§ 9.2 四条链</td><td><strong>T2</strong></td><td>各条为经典结果; § 9.4 归属声明</td></tr>
+<tr><td>$\overline{\mathbb{Q}} \subset \mathcal{P}$; $\mathcal{P}$ 可数; 存在可计算而非周期的实数</td><td><strong>T2</strong></td><td>标准结果与 Yoshinaga; § 8.2</td></tr>
+<tr><td>$e \in \mathcal{P}^e$</td><td><strong>T2</strong></td><td>定义与计算; § 7.5</td></tr>
+<tr><td>"正则 $\leftrightarrow \mathcal{P}$、不规则 $\leftrightarrow \mathcal{P}^e$" 的对齐</td><td><strong>T2-条件项</strong></td><td>exponential motives 一线研究级对应; § 7.1</td></tr>
+<tr><td>$e \in \mathcal{P}$</td><td><strong>T3</strong></td><td>开放猜想; 作候选严格性见证</td></tr>
+<tr><td>一般周期表达式等同性问题的可判定性</td><td><strong>T3</strong></td><td>开放; § 8.4</td></tr>
+<tr><td>$G_\infty$ 与 $\mathrm{Slope}_\infty$ 的比较接口</td><td><strong>T3</strong></td><td>候选接口, 未证同一性; § 7.3</td></tr>
+<tr><td>承载体迁移</td><td><strong>SAE 登记</strong></td><td>§ 6.1</td></tr>
+<tr><td>$\mathcal{P}$ 为 $L_2$ 的主要捕获范围</td><td><strong>SAE 登记</strong></td><td>§ 6.4; 不宣称穷尽</td></tr>
+<tr><td>主步骤 3 反向追问的不对称</td><td><strong>SAE 登记</strong> (由 T2 事实支撑)</td><td>§ 5.4</td></tr>
+<tr><td>代价支／余项支判据</td><td><strong>SAE 的 T3 分类提案</strong></td><td>§ 10.3</td></tr>
+<tr><td>$L_3$ 的迁移预测</td><td><strong>T3 纲领性预测</strong></td><td>§ 13.2</td></tr>
+<tr><td>ZFCρ 的单块 $\infty$ 债务已清</td><td><strong>不得作本篇结论</strong></td><td>只清阶那一半; § 6.2、§ 7.4</td></tr>
+<tr><td>$\mathbb{H}$ 被逐出整个 $L_2$</td><td><strong>不得作本篇结论</strong></td><td>§ 10.2</td></tr>
+<tr><td>本文推导了复分析</td><td><strong>不得作本篇结论</strong></td><td>§ 2.6 其一</td></tr>
+<tr><td>本文证明或反驳了 $e \notin \mathcal{P}$</td><td><strong>不得作本篇结论</strong></td><td>§ 2.6 其三</td></tr>
+<tr><td>所有数学工具的并集不穷尽基底</td><td><strong>不得作本篇结论</strong></td><td>§ 8.2 辖区声明</td></tr>
+</tbody></table>
+<h3>12.2 辖区声明</h3>
+<p><strong>本文管</strong>: $L_2$ 阐述模式的捕获范围与余项账本; 四主步骤的 sub-articulation 及其登记类别; $\omega_\rho^{(2)}$ 六分量的类型与已有接口; 上述内容与 Paper 1、Paper 2、Paper 3 及 Foundation v1 的关系.</p>
+<p><strong>本文不管</strong>: 周期数论具体结果的归属与优先权; 复分析各技术定理的归属; $\omega_\rho^{(2)}$ 的完整合成律 (§ 9.3、§ 13.1); $L_3$ 的 trajectory (§ 1.3); "数学工具"边界的划定 (§ 8.2); 数学安放坐标 (§ 13.3); 四元数分析自身的缺陷结构 (§ 10.4).</p>
+<h3>12.3 可证伪性: 双向登记</h3>
+<p><strong>反事实一</strong>: 若 $e$ 被证明是周期 ($e \in \mathcal{P}$), 则须作<strong>结构性改写</strong>者, 只有 § 7.5 中 $e$ 的见证角色与 § 8.2 账本中的归类; 全文各处关于该命题"未知／开放"的<strong>事实状态说明</strong>须作机械同步更新 (摘要、§ 1.3、§ 2.6 其三、§ 12.1 三档表等). <strong>承重结构不动</strong>: § 7.1 的两条扩张、§ 7.2 的三层、§ 5.4 的核心结构陈述、§ 9 的两张表与四条链.</p>
+<p>此项成立的前提是本文的承重已从常数 $e$ 转到 $\exp$ 与表达式类扩张上 (§ 7.1). 若承重仍压在 $e \notin \mathcal{P}$ 上, 该反事实不成立——那时须改动的将包括全部余项阐述.</p>
+<p><strong>反事实二</strong>: 若"$e \notin \mathcal{P}$"被证明相对某形式系统 $F$ 独立, 则须更新者为该命题在 $F$ 中的<strong>证明论状态</strong> (§ 2.4 三轴之第二轴). 该更新<strong>不自动决定</strong>一般周期表达式等同性问题的算法状态, 亦<strong>不改变数值 $e$ 的对象类型</strong>——独立性是命题的属性, 不是对象的属性 (§ 8.4 混层禁令其一). 故 $L_2/L_3$ 分栏不受影响.</p>
+<p><strong>为何须并列登记第二条.</strong> 一篇立有反免疫声明的论文, 若其可证伪性节只登记对自身无害的反事实, 则该声明本身成为装饰. 本条的起草经过见附录 A「版本与审稿来源记录」.</p>
+<h3>12.4 反免疫声明</h3>
+<p>承 Paper 1 附录 A.8.5: 不得把每一个候选例行重新分类为模式更新的机会——那会使模式免疫于反驳, 摧毁可证伪性.</p>
+<p>本文有两处须执行该纪律.</p>
+<p><strong>其一, $e \notin \mathcal{P}$ 长期未被证伪, 只记为一致, 不记为支持.</strong> 该命题自 Kontsevich–Zagier 提出以来未被证伪, 这一事实与本文框架一致; 但<strong>不构成对框架的支持证据</strong>. 论证"若它是周期早该被找出表示"是似真性论证, 属本体边界一栏 (§ 7.5), 不进入承重.</p>
+<p><strong>其二, 合成律的欠账登记为欠账, 不转成发现.</strong> 完整合成律未被给出这一事实, 本身不构成对框架的任何支持——它是一笔欠账, 按 § 9.3 登记为未还挂账.</p>
+<p>特别地, 该欠账不得因"该封装具元层级性质" (§ 8.4) 而被重述为一项识别: <strong>对象的性质与本文是否给出它, 是两件事.</strong></p>
+<p>本文在起草过程中对该纪律有两处执行记录 (含一次自我改正), 见<strong>附录 A「版本与审稿来源记录」</strong>. 反免疫纪律的可信度取决于它在本文内部也被执行, 而非只在对外评价时被援引; 故该记录不省略, 只是不置于本节.</p>
+<h3>12.5 预测纪律</h3>
+<p><strong>本系列出预测. 预测可能错. 被证伪时认.</strong></p>
+<p>此姿态与 § 12.4 的反免疫声明互为表里: 不免疫的代价是可能错; 而<strong>拒绝出预测本身也是一种免疫</strong>——一个从不作可检验陈述的框架, 同样无法被反驳.</p>
+<p>Paper 1 已有先例: 该文明写交换律模式是"模式的一项非平凡跨层级预测", 并逐层列出检验结果.</p>
+<blockquote>
+<p><strong>〔v2 修订〕</strong> v1 此处续写: "本文 § 13.2 的预测按同一方式登记: 给出预测、给出操作化的证伪条件、并指出已知的反例候选." <strong>该句的前提已失效</strong> —— § 13.2 的证伪条件已撤回 (其裁决性读法为空), 反例候选表的第一行亦已撤回. § 13.2 现登记为<strong>无操作化证伪条件的 T3 解释性提案</strong>.</p>
+<p><strong>另</strong>: Paper 1 的交换律预测本身也已在其 v2 中下调 —— 五层证据经两阶梯拆分后, 数学侧只剩三项且第三项待定, 且三项是构造集而非检验集. 故此处的"先例"须连同该下调一并读.</p>
+</blockquote>
+<p><strong>时序凭据.</strong> 本文先于 $L_3$ 论文公开发表. 该终签版本的<strong>版本级 DOI</strong>、存档页面及其公开记录, 构成第三方可核验的<strong>公开在先凭据</strong>: 它证明 § 13.2 在 $L_3$ 论文公开之前已经进入公共记录; 它<strong>不</strong>证明作者私人工作区中的起草顺序, 也<strong>不</strong>构成对该预测的独立检验.</p>
+<p>引用与版本纪律: 应引该终签版本的<strong>版本级 DOI</strong>, 而非概念 DOI——后者的指向会随新版本移动. 后续若因 $L_3$ 论文而修改本文, 应发布为<strong>新版本</strong>, 不覆盖本版本; 本版本承载 § 13.2 的公开优先性.</p>
+<p>此处刻意不以作者自填的日期承重: 自填日期只是自我声明, 无法向外部读者证明任何事; 若以之承重, 预测纪律就压在自述上, 与本文对 $e \notin \mathcal{P}$ 所守的承重纪律形成双重标准 (§ 7.1). 承重的是发表记录本身, 不是本文的任何陈述.</p>
+<p><strong>但两条限制须同时登记, 二者皆与时序无关, 不因先行发表而解除.</strong></p>
+<p><strong>其一, 后续的 $L_3$ 论文不构成 § 13.2 的独立检验.</strong> 同一作者在同一框架内所写的续篇, 无论写出什么, 都不是对该预测的检验. 该预测的独立检验必须来自外部数学. <strong>这一条不因降档而改变.</strong></p>
+<blockquote>
+<p><strong>〔v2 修订〕</strong> v1 此处续写: "按 § 13.2 给出的操作化条件, <strong>真正能触发证伪的是对旧语言后果保守的对象扩张</strong>, 现登记的实例为保守的类理论扩张; 大基数扩展与强迫扩展仍是合法的压力测试对象, 但在当前证伪条件下不构成证伪路径."</p>
+<p><strong>该段整段撤回</strong>: (i) 保守对象扩张<strong>不可能</strong>裁决旧语言中原本不可判定的句子 (§ 13.2 (a)); (ii) 一旦把闭合目标精确化, 该条件对<strong>一切有效公理化扩张</strong>为空, 不分保守与否 (§ 13.2 (b)). 故"能触发者"与"不能触发者"的两栏划分本身不成立. 大基数与强迫扩展仍是合法的压力测试对象 —— 这一句保留, 但不再与"证伪路径"对举.</p>
+</blockquote>
+<p><strong>其二, 因而本文可主张"该预测在先", 不可主张"该预测已被检验".</strong> 二者差别不小: 前者由发表记录担保, 后者需要独立于本框架的检验者. 若后续 $L_3$ 论文与本预测相符, 本文<strong>不得据此声称预测已被证实</strong>.</p>
+<blockquote>
+<p><strong>〔v2 修订〕</strong> v1 此处收尾: "故 § 13.2 的可检验性主要由其<strong>操作化的证伪条件</strong>承担; 发表记录只保证它是预测而非回填, 不保证它已被检验."</p>
+<p><strong>前一半的承担者已失效</strong>: 该条件已撤回, § 13.2 现无操作化证伪条件, 故其可检验性<strong>当前无承担者</strong>. 后一半仍成立: 发表记录只保证它是提案而非回填.</p>
+</blockquote>
+<p><strong>因而须补一条本节此前未规定的案例</strong> 〔<strong>增补</strong>〕.</p>
+<p>v1 写"本系列出预测; 预测可能错; <strong>被证伪时认</strong>". 但本次发生的<strong>不是证伪</strong> —— 该预测未被任何反例推翻, 而是其<strong>证伪条件被发现为空</strong>. 该情形原节未规定. 拟补:</p>
+<blockquote>
+<p><strong>若某预测的证伪条件事后被证明为结构上不可满足, 则该条件失效, 该预测须降档为解释性提案或重建; 不得以"尚未被证伪"为由继续持有该预测.</strong></p>
+</blockquote>
+<p>理由: 一条只规定"错了要认"的纪律, 遇到"条件根本不可能触发"时是无声的 —— 而后者是更隐蔽的免疫形式. 故此补充是对本节的<strong>加强</strong>, 非削弱.</p>
+<p><strong>"结构上"三字有定理支撑</strong>: 由 § 13.2 (b), 一旦把闭合目标精确化为 $C_T^\vdash=C_{\mathbb{N}}^\vDash$, 该条件对一切有效公理化扩张为空. 这不是一条组合观察, 是全闭合障碍定理的直接后果.</p>
+<p><strong>修订后本节的执行状况</strong>: § 12.4 的反免疫纪律在本节的执行, 现由三件事承担 —— (i) 预测被降档而非被悄悄保留; (ii) 降档的理由与过程逐条登记 (§ 13.2 的 v2 修订); (iii) 上述新增案例把"条件为空"这一情形纳入纪律. 而<strong>不再</strong>由"§ 13.2 有一条操作化的证伪条件"承担.</p>
+<hr>
+<h2>13. 开放问题与后续 trajectory</h2>
+<h3>13.1 $\omega_\rho^{(2)}$ 的完整合成律</h3>
+<p><strong>状态</strong>: 未还挂账.</p>
+<p>Paper 1 § 11.1 所挂的六分量合成律, 本文交付最小 typed composition 骨架 (§ 9.1、§ 9.2), 未交付六类数据的统一范畴封装. 障碍不是范畴论工具的缺失, 而是六分量尚未被完整映到 Riemann–Hilbert 数据上——§ 9.2 的链 3 与链 4 已进入该语言, 链 1 与链 2 仍在经典复分析语言中, 二者之间的翻译本文未给出 (§ 9.3).</p>
+<p><strong>推至</strong>: $L_2 \to L_3$ 接口论文. 该封装具元层级性质 (§ 8.4), 而按 Paper 1 § 11.4, 范畴论结构主义的充分接洽须在 $L_2$ 与 $L_3$ 两处处理.</p>
+<h3>13.2 $L_3$ 的迁移预测</h3>
+<p><strong>预测</strong>: 在本文选定的完整精确化 trajectory 中, 反向追问的压力在对象域扩张耗尽之后, 转入表示与规则空间.</p>
+<p><strong>依据</strong>: § 5.4 的不对称 ($L_1$ 扩张标量基底; $L_2$ 因代数闭而转为覆叠) 与 § 8.4 的触发形式 (值的层面转为规则的层面). 两处显示同一方向: 压力在对象侧受阻时, 释放方式向表示与规则一侧转移.</p>
+<p><strong>证伪条件</strong> 〔<strong>v2 撤回, 详见本节末</strong>〕:</p>
+<blockquote>
+<p>若 $L_3$ 的主要闭合动作能够<strong>仅通过向对象论语言加入新对象种类</strong>完成, <strong>而无需改变等价、证明或可判定规则</strong>, 则本文所提"对象域至规则域的不对称迁移"被证伪.</p>
+</blockquote>
+<p>v1 认为如此表述使"对象域扩张"与"压力被释放"两者皆有可操作的判定标准. <strong>该判断不成立</strong> —— 条件从未定义"$L_3$ 的主要闭合动作"指什么, 故它精细描述了扩张机制而未给出闭合目标. 详本节末的 v2 修订.</p>
+<p><strong>v1 曾按是否能触发证伪条件登记两栏反例候选.</strong> 该表的第一行现已撤回:</p>
+<table>
+<thead><tr>
+<th>候选</th>
+<th>v1 判定</th>
+<th>v2 判定</th>
+</tr></thead><tbody>
+<tr><td><strong>保守的类理论扩张</strong> (如 NBG)</td><td><strong>能触发</strong></td><td><strong>不能触发</strong> —— 见下文 (a)</td></tr>
+<tr><td>非保守的类理论扩张 (如 MK)</td><td>否</td><td>否 (但理由须改, 见 (b))</td></tr>
+<tr><td>大基数扩展</td><td>否</td><td>否 (但理由须改, 见 (b))</td></tr>
+<tr><td>强迫公理 (MA、PFA 等)</td><td>否</td><td>否 (同上)</td></tr>
+</tbody></table>
+<p>v1 由该表得出"<strong>故证伪路径只有一条</strong>, 且须限定到保守的那一支", 并称保守性是有判定标准的数学性质, 故该预测的可证伪性是具体可查的问题. <strong>两条结论皆须撤回.</strong></p>
+<hr>
+<h3>13.2 的 v2 修订</h3>
+<p>本节的修订源于 SAE 数学 Paper 5 (<code>10.5281/zenodo.21538494</code>) § 11.2. 分四项.</p>
+<p><strong>(a) 撤回"NBG 能触发证伪"的登记</strong> 〔<strong>改错</strong>〕</p>
+<p>设 $S$ 在旧语言 $L$ 上保守扩张 $T$, $G$ 为 $L$-句且 $T\nvdash G$, $T\nvdash\neg G$. 若 $S\vdash G$, 由保守性得 $T\vdash G$, 矛盾; 对 $\neg G$ 同理. 故</p>
+<blockquote>
+<p><strong>保守的对象扩张不可能裁决旧语言中原本不可判定的句子.</strong></p>
+</blockquote>
+<p>v1 表格第一行的错在于: 它验证了 $S/T$ 保守且增加了类语言, 却未验证 $S$ 完成了 $L_3$ 的主要闭合. 二者不是一回事.</p>
+<p><strong>(b) 撤回"证伪路径只有一条", 且该路径为空的范围更大</strong> 〔<strong>改错</strong>〕</p>
+<p>由 (a), 保守那一支为空. 而由 Paper 5 § 7.1 的推论 7.2, <strong>该空可扩至一切有效扩张, 不分保守与否</strong>:</p>
+<table>
+<thead><tr>
+<th>扩张类型</th>
+<th>为何不触发</th>
+</tr></thead><tbody>
+<tr><td>保守 (NBG 型)</td><td>裁决不了任何旧语言独立句 (由 (a))</td></tr>
+<tr><td>非保守而仍有效 (大基数、强迫公理)</td><td>能裁决一些, 但<strong>永远达不到全闭合</strong> (推论 7.2)</td></tr>
+</tbody></table>
+<p>须注意 v1 对后两行的理由也不准: v1 说大基数"必然改变可证性故不满足无需改变证明规则", 这把<strong>改变可证后果</strong>与<strong>改变证明规则</strong>混为一谈 —— 二者分属下文 (d) 所列五轴中的 R3 与 R0.</p>
+<p><strong>但仍不可</strong>写成"原条件在所有读法下皆为空": 已证的是<strong>裁决性读法</strong>下为空; 表达性读法另论.</p>
+<p><strong>(c) 原证伪条件的地位</strong> 〔<strong>实质修订</strong>〕</p>
+<p>原条件<strong>未定义闭合目标</strong>. 它精细描述了扩张机制 (加什么、不许动什么), 却从未说明"$L_3$ 的主要闭合动作"指什么.</p>
+<p>Paper 5 把闭合目标精确化为句法后承闭包与标准算术语义闭包相等, 即 $C_T^\vdash=C_{\mathbb{N}}^\vDash$, 由此得到的<strong>不是</strong>一条新的证伪条件, 而是两条定理:</p>
+<ul>
+<li><strong>全闭合障碍</strong>: 不存在有效公理化的理论 $T$ 使 $C_T^\vdash=C_{\mathbb{N}}^\vDash$ (可靠性不是前提);</li>
+<li><strong>分片闭合阈值</strong>: 有效、$\Gamma$-可靠且 $\Gamma$-完备的理论存在 $\Rightarrow\mathrm{True}_\Gamma$ 是 c.e.; 阈值沿 $\Sigma$ 断在 $\Sigma_1\,|\,\Sigma_2$, 沿 $\Pi$ 自 $\Pi_1$ 即起, <strong>无中间地带</strong>.</li>
+</ul>
+<p><strong>该定理不证明本节的迁移预测.</strong> 定理划的轴是<strong>有效／非有效</strong>, 迁移预测划的轴是<strong>对象／规则</strong> —— 两根不同的轴. 事实上 $\mathrm{Th}(\mathbb{N})$ 达成全闭合而它并非有效规则系统, 也不必描述为"规则迁移" —— 它只是把完整语义真理直接放入公理集.</p>
+<p><strong>(d) 迁移句的地位</strong> 〔<strong>实质修订</strong>〕</p>
+<p><strong>档次不变, 仍为 T3</strong> —— v1 已如此登记. 变的是 claim 的类型:</p>
+<p>$$\text{T3 纲领性预测 (带操作化证伪条件)}\ \longrightarrow\ \text{T3 解释性提案 (无操作化证伪条件)}.$$</p>
+<p><strong>须说清发生了什么</strong>: 不可写"原预测后来被证明为定理" —— 那会掩盖对象的变化. 准确的登记是三件事的合取:</p>
+<p>$$\text{撤回旧预测的操作化}\ +\ \text{新增两条定理}\ +\ \text{原迁移解释降为提案}.$$</p>
+<p><strong>另一处词义须拆开</strong> 〔<strong>澄清</strong>〕: 原条件中的"规则"至少含五轴 —— <strong>R0</strong> 逻辑演算 · <strong>R1</strong> 语言／签名 · <strong>R2</strong> 非逻辑公理 · <strong>R3</strong> 旧语言可证后果 · <strong>R4</strong> 算法结构. 原文措辞"等价、证明或可判定规则"读起来像 R0, 而两栏表实际取 R3 (以保守性作判据). 元语言表达力属 R1, 非 R2. 后续任何相关条件须写成条件向量, 不得再用裸词"规则".</p>
+<p><strong>修订后本节还剩什么</strong>: 迁移观察本身仍在 —— § 5.4 的不对称与 § 8.4 的触发形式都是已挣得的文本事实; 变的是本节不再声称该观察配有一条可操作的证伪条件.</p>
+<p><strong>档次</strong>: <strong>T3 解释性提案</strong> (v1 作 T3 纲领性预测; 档次不变, claim 类型改, 见 (d)). <strong>不是数学定理的预测</strong>——本文不预言任何具体定理的成立与否, 只提出压力释放方式的一种类型学读法.</p>
+<p><strong>本文不预设 $L_3$ 的 trajectory</strong> (§ 1.3). 上述提案是关于释放方式类型的, 不是关于 $L_3$ 内容的; 后者见 Paper 5.</p>
+<p><strong>关于时序</strong>: 本文先于 $L_3$ 论文公开发表, 该终签版本的版本级 DOI 与存档记录即本节<strong>公开在先</strong>的外部凭据 (不是写作在先——发表记录不能证明私人工作区中的起草顺序). 但本文<strong>不因</strong>后续论文与本预测相符而声称该预测已被检验——同一作者同一框架内的续篇不构成独立检验. 见 § 12.5.</p>
+<p><strong>v2 补</strong>: 降档之后, "在先"的对象须分开陈述 —— <strong>观察在先</strong> (压力似乎转入规则空间, 该观察确实先于 $L_3$ 论文公开), 而<strong>预测主张撤回</strong> (其操作化不成立). 二者不分开会成为"保留优先权而撤回内容".</p>
+<h3>13.3 数学安放坐标</h3>
+<p>物理 Paper 1 立住址判据: 一个对象住在阐述它所需资源的最高根层. 该判据在数学侧的对应物——数学安放坐标——本文不做.</p>
+<p>本文只在需要时局部使用了落点词汇 (§ 8.3 的叠加落点), 未建立系统的安放坐标. 全面的安放 (各常数、各定理、各构造分别住在何处) 留待合篇时决定.</p>
+<h3>13.4 其他接口</h3>
+<p><strong>有效 Cauchy 阐述模式的落点</strong>: Paper 3 § 6.4 所留开放问题, 材料见 § 8.2, 判定见 § 11.3.</p>
+<p><strong>逻辑专题论文、审美数学专题论文、关系数学专题论文</strong>: 接口不变. 本文未涉及这三条线, 亦未改变 Paper 2 对它们所作的登记.</p>
+<p><strong>ZFCρ 线</strong>: 债务两半的状态见 § 6.2 与 § 7.4. 未清的一半 (系数层面的 fine ratio) 其接口定位于 Newton 多边形的第二层, 尚未接通.</p>
+<p><strong>Foundation 线</strong>: 本文承接并重组 Foundation v1 跨层账本表的 $L_1 \to L_2$ 行, 见 § 8.3 与 § 11.5.4.</p>
+<hr>
+<h2>附录 A · 版本与审稿来源记录</h2>
+<p>本文经四方内部审查 (Claude、ChatGPT、Gemini、Grok 各任一席), 大纲历 v1 → v2 → v2.1 redline 三轮, 其中 ChatGPT 席位对 v1 判 Major Revision.</p>
+<p><strong>此处所称 review 为作者组织的模型辅助内部结构审查, 不等同于期刊同行评审.</strong></p>
+<p><strong>两处与本文 § 12.4 反免疫声明直接相关的改正, 在此登记.</strong></p>
+<p><strong>其一.</strong> 大纲 v1 曾把"给不出完整合成律"诊断为 $L_2 \to L_3$ 触发的一个实例——即把一笔欠账转成一项识别. 该处理与本文对 $e \notin \mathcal{P}$ 所执行的同一纪律形成双重标准. 经审稿指出后改正; 现按 § 9.3 登记为未还挂账, 并按 § 9.1、§ 9.2 交付最小合成骨架作部分偿付.</p>
+<p><strong>其二.</strong> § 12.3 的可证伪性登记, 初稿只含良性反事实 (若 $e$ 被证明是周期). 一篇立有反免疫声明的论文, 若其可证伪性节只登记对自身无害的反事实, 该声明即成装饰. 且最初拟补的第二条反事实写作"余项本身成为 $L_3$ 对象"——该写法会破坏 § 8.4 所建立的值/规则分栏, 因为<strong>独立性是命题的属性, 不是对象的属性</strong>. 现按 § 12.3 作双向登记, 第二条采用修正后的形式.</p>
+<p><strong>另有三项承重决定在审稿过程中被降档或重组</strong>, 均已在正文相应位置登记: 捕获范围由"饱和于 $\mathcal{P}$"降为"正则周期取值核心" (§ 6.1); 余项的承重对象由常数 $e$ 改为指数映射 $\exp$ 与表达式类扩张 (§ 7.1、§ 7.5); Newton 多边形由"阶段 4 的共同发生器"改为"形式组织器", 且其与 Paper 1 附录 B.5 之 $G_\infty$ 的关系由"被安放"降为"候选比较接口, 尚未证明同一性" (§ 7.2、§ 7.3).</p>
+<p><strong>本附录承担的是来源可追踪功能, 不承担"论文因此可信"功能.</strong> § 12.4 反免疫声明的内部证据是正文自身: $e \notin \mathcal{P}$ 不承重 (§ 7.1)、合成律欠账未转成发现 (§ 9.3)、§ 12.3 登记了对本文不利的反事实. 本附录只补充版本链的可追溯性.</p>
+<hr>
+<h2>参考文献</h2>
+<h3>周期与超越性</h3>
+<ol>
+<li>M. Kontsevich, D. Zagier, "Periods", in B. Engquist, W. Schmid (eds.), <em>Mathematics Unlimited — 2001 and Beyond</em>, Springer, Berlin, 2001, pp. 771–808. — 普通周期环 $\mathcal{P}$ 的定义; 加性、变量替换、Stokes 公式三条规则与周期猜想; 指数周期; $e$ 与 $\gamma$ 不是普通周期的期望.</li>
+<li>M. Yoshinaga, "Periods and elementary real numbers", arXiv:0805.0349 [math.AG], 2008. — 周期可由初等有理 Cauchy 序列有效逼近; 构造出一个可计算而非周期的实数.</li>
+<li>J. Ayoub, "Une version relative de la conjecture des périodes de Kontsevich–Zagier", <em>Annals of Mathematics</em> <strong>181</strong> (2015), 915–992. — Kontsevich–Zagier 猜想的相对/函数域版本.</li>
+<li>J. Fresán, "Une introduction aux périodes", arXiv:2210.03407 [math.AG], 2022. — 周期理论综述; de Rham–Betti 配对.</li>
+<li>J. Ax, "On Schanuel's conjectures", <em>Annals of Mathematics</em> <strong>93</strong> (1971), no. 2, 252–268. — Ax–Schanuel 定理 (Schanuel 猜想的微分/函数域类比).</li>
+<li>Y. André, <em>Une introduction aux motifs (motifs purs, motifs mixtes, périodes)</em>, Panoramas et Synthèses <strong>17</strong>, Société Mathématique de France, 2004. — 周期与 motivic Galois 理论; Grothendieck 周期猜想.</li>
+<li>J. Fresán, P. Jossen, <em>Exponential motives</em>, 手稿, 可于第一作者主页获取. — 指数周期的 motivic 框架.</li>
+</ol>
+<h3>不规则奇点、形式分类与 Stokes 现象</h3>
+<ol>
+<li>H. L. Turrittin, "Convergent solutions of ordinary linear homogeneous differential equations in the neighborhood of an irregular singular point", <em>Acta Mathematica</em> <strong>93</strong> (1955), 27–66.</li>
+<li>A. H. M. Levelt, "Jordan decomposition for a class of singular differential operators", <em>Arkiv för Matematik</em> <strong>13</strong> (1975), no. 1–2, 1–27. DOI: 10.1007/BF02386195.</li>
+</ol>
+<blockquote>
+<p>条目 8、9 与 M. Hukuhara 的早期工作合称 <strong>Hukuhara–Levelt–Turrittin 定理</strong>: 形式穿孔圆盘上的联络, 经适当的有限分歧后, 分解为只含单个指数因子的初等联络之直和. 本文 § 7.1 与 § 7.2 的定理级承重出自此. Hukuhara 原始论文 (<em>Mémoires of the Faculty of Science, Kyushu University</em>, 1940 年代初) 未经直接查阅; 该定理的陈述与归属见下条目 14.</p>
+</blockquote>
+<ol>
+<li>W. Wasow, <em>Asymptotic Expansions for Ordinary Differential Equations</em>, Interscience, New York, 1965. — 不规则奇点处的渐近展开; 增长的阶与型; Stokes 扇区.</li>
+<li>M. Loday-Richaud, "Stokes phenomenon, multisummability and differential Galois groups", <em>Annales de l'Institut Fourier</em> <strong>44</strong> (1994), no. 3, 849–906. — Stokes 现象、多重求和与微分 Galois 群的关系.</li>
+<li>C. Sabbah, <em>Introduction to Stokes Structures</em>, Lecture Notes in Mathematics <strong>2060</strong>, Springer, 2013. — Stokes 结构; 实定向吹起与方向圆上的局部系统.</li>
+<li>K. S. Kedlaya, "Good formal structures for flat meromorphic connections, I–III", 2010–2015. — Hukuhara–Levelt–Turrittin 分解的高维推广; 不规则度与转折轨迹.</li>
+</ol>
+<h3>Riemann–Hilbert 与微分 Galois 理论</h3>
+<ol>
+<li>M. van der Put, M. F. Singer, <em>Galois Theory of Linear Differential Equations</em>, Grundlehren der mathematischen Wissenschaften <strong>328</strong>, Springer, Berlin, 2003. — 微分 Galois 理论的标准参考; 正则情形的 Schlesinger 稠密性; 不规则情形的 <strong>Ramis 稠密性定理</strong> (形式单值、指数环面与 Stokes 算子生成的子群在局部微分 Galois 群中 Zariski 稠密); 形式层的 $\mathcal{T} \rtimes \overline{\langle\hat\gamma\rangle}^{\rm Zar}$ 结构. 本文 § 9.2 链 4 出自此.</li>
+<li>P. P. Boalch, "Geometry and braiding of Stokes data; Fission and wild character varieties", <em>Annals of Mathematics</em> <strong>179</strong> (2014), 301–365. arXiv:1111.6228 [math.AG]. — wild character variety; 不规则 Riemann–Hilbert 对应.</li>
+<li>T. Mochizuki, <em>Wild Harmonic Bundles and Wild Pure Twistor D-modules</em>, Astérisque <strong>340</strong>, Société Mathématique de France, 2011. arXiv:0803.1344 [math.DG]. — 不规则联络的高维理论.</li>
+<li>N. M. Katz, "Nilpotent connections and the monodromy theorem: applications of a result of Turrittin", <em>Publications Mathématiques de l'IHÉS</em> <strong>39</strong> (1970), 175–232.</li>
+</ol>
+<h3>四元数分析</h3>
+<ol>
+<li>G. Gentili, D. C. Struppa, "A new theory of regular functions of a quaternionic variable", <em>Advances in Mathematics</em> <strong>216</strong> (2007), no. 1, 279–301. DOI: 10.1016/j.aim.2007.05.010. — slice regular 函数论的奠基论文: 沿 Cullen 的想法, 正则函数在每个复切片 $\mathbb{C}_J$ 上的限制是全纯的. 本文 § 10.2 前半出自此.</li>
+</ol>
+<ol>
+<li>G. Gentili, C. Stoppato, D. C. Struppa, <em>Regular functions of a quaternionic variable</em>, Springer Monographs in Mathematics, Springer, Berlin–Heidelberg, 2013; 第二版 2022. — 该理论的系统展开, 含切片上的 Cauchy 核与积分公式. 本文 § 10.2 所引的 Cauchy 型结构出自此条, 不出自条目 18.</li>
+</ol>
+<h3>经典复分析</h3>
+<p>除子与除子类群、留数定理、辐角原理、de Rham–Betti 配对、单值表示、代数基本定理、一点紧化与 Riemann 球面. 这些结果的技术内容由 19 世纪至 20 世纪的数学工作确立, 载于任何标准教科书. 按 § 2.6 其一, 本文引用而不主张推导它们.</p>
+<h3>SAE 系列</h3>
+<ol>
+<li>秦汉, 《SAE 数学奠基篇》(Paper 1). DOI: 10.5281/zenodo.20153791</li>
+<li>秦汉, 《从 $L_0$ 出发追问数学的不可避免性与多路径实现》(Paper 2). DOI: 10.5281/zenodo.20199082</li>
+<li>秦汉, <em>Finite Algebraic Articulation of the Quantitative Dimension $L_1$</em> (Paper 3). DOI: 10.5281/zenodo.20266351</li>
+<li>秦汉, <em>SAE Foundation</em> v1. DOI: 10.5281/zenodo.19361950 — 跨层账本表; 本文承接并重组其 $L_1 \to L_2$ 行 (§ 8.3、§ 11.5.4).</li>
+<li>秦汉, <em>SAE Physics Foundation</em> v2. DOI: 10.5281/zenodo.19361950 — 平行阶梯对照表; 算符层级与标量层级闭合的区分 (§ 11.5).</li>
+<li>秦汉, 《SAE 物理 Paper 1》. DOI: 10.5281/zenodo.21227329 — 二层嵌套通则; 单点/叠加落点; 本体边界与定义边界; claim 三档.</li>
+<li>秦汉, 《Methodology 6: 相变窗口》. DOI: 10.5281/zenodo.19464506</li>
+<li>秦汉, 《Methodology 00: Via Rho》. DOI: 10.5281/zenodo.19657439</li>
+</ol></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-sae-math">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>SAE数学系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-math-p4.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-math-p3.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>SAE 数学 Paper 3：量维度 L₁ 的有限代数阐述</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-math-p5.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>L₃ 的阐述：形式系统、可计算性与算术实数</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《L₂ 的复化阐述——覆叠结构、正则周期核心与不规则边界》 (Complexification as an Articulation of L₂: Covering Structure, the Regular Period Core, and the Irregular Boundary). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.21466721</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.21466721" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-math-p4.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-math-p4.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

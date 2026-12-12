@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一递归框架、Ω≤6 正斜率封闭信号与 Ω=2–8 斜率谱 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$']], tags: 'none' },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .thesis-box p + p { margin-top: 0.5rem; }
+    .milestone-box { background: #f4fbf4; border-left: 3px solid #2a7a2a; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .milestone-box p { margin: 0; }
+    .milestone-box p + p { margin-top: 0.5rem; }
+    .warning-box { background: #fff8f0; border-left: 3px solid #cc6600; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .warning-box p { margin: 0; }
+    .warning-box p + p { margin-top: 0.5rem; }
+    .proof-box { background: #f0f4ff; border: 1px solid #c8d4f0; border-radius: 4px; padding: 0.9rem 1.2rem; margin: 1rem 0; }
+    .proof-box p { margin: 0; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .abstract-box { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 5px; padding: 1.1rem 1.3rem; margin-bottom: 1.8rem; }
+    .abstract-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem 0; font-size: 0.88rem; }
+    th { background: #f0f0f0; font-weight: 600; text-align: left; padding: 0.45rem 0.7rem; border: 1px solid #ddd; }
+    td { padding: 0.4rem 0.7rem; border: 1px solid #ddd; vertical-align: top; }
+    tr:nth-child(even) td { background: #fafafa; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文建立了 Ω=k defect 的递归框架（含递归主链和 higher-power seed branch），并在 \(N = 10^{10}\) 上完成了 squarefree（sf）、single-square（ss）、higher-power（hp）三类 cores 的 Ω≤6 M̄ 正斜率验证…">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="统一递归框架、Ω≤6 正斜率封闭信号与 Ω=2–8 斜率谱">
+  <meta property="og:description" content="本文建立了 Ω=k defect 的递归框架（含递归主链和 higher-power seed branch），并在 \(N = 10^{10}\) 上完成了 squarefree（sf）、single-square（ss）、higher-power（hp）三类 cores 的 Ω≤6 M̄ 正斜率验证…">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho41.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho41.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho41.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho41.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho41.html">
+  <meta name="citation_title" content="统一递归框架、Ω≤6 正斜率封闭信号与 Ω=2–8 斜率谱">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-24">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19201877">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho41.html">
+  <meta name="citation_keywords" content="ZFCρ; integer complexity; recursive defect framework; Ω-layer slope spectrum; squarefree; non-squarefree; single-square; higher-power; harmonic density; positive-slope closure signal; multiplicative shadow; parity advantage; shifted-product deficit; turning point; Erdős-Kac; selection cost; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "统一递归框架、Ω≤6 正斜率封闭信号与 Ω=2–8 斜率谱",
+    "description": "本文建立了 Ω=k defect 的递归框架（含递归主链和 higher-power seed branch），并在 \\(N = 10^{10}\\) 上完成了 squarefree（sf）、single-square（ss）、higher-power（hp）三类 cores 的 Ω≤6 M̄ 正斜率验证…",
+    "abstract": "本文建立了 Ω=k defect 的递归框架（含递归主链和 higher-power seed branch），并在 \\(N = 10^{10}\\) 上完成了 squarefree（sf）、single-square（ss）、higher-power（hp）三类 cores 的 Ω≤6 M̄ 正斜率验证，以及 sf 的 Ω=7–8 斜率测量。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-24",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho41.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho41.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ZFCρ",
+      "integer complexity",
+      "recursive defect framework",
+      "Ω-layer slope spectrum",
+      "squarefree",
+      "non-squarefree",
+      "single-square",
+      "higher-power",
+      "harmonic density",
+      "positive-slope closure signal",
+      "multiplicative shadow",
+      "parity advantage",
+      "shifted-product deficit",
+      "turning point",
+      "Erdős-Kac",
+      "selection cost",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "recursive defect framework"
+      },
+      {
+        "@type": "Thing",
+        "name": "Ω-layer slope spectrum"
+      },
+      {
+        "@type": "Thing",
+        "name": "squarefree"
+      },
+      {
+        "@type": "Thing",
+        "name": "non-squarefree"
+      },
+      {
+        "@type": "Thing",
+        "name": "single-square"
+      },
+      {
+        "@type": "Thing",
+        "name": "higher-power"
+      },
+      {
+        "@type": "Thing",
+        "name": "harmonic density"
+      },
+      {
+        "@type": "Thing",
+        "name": "positive-slope closure signal"
+      },
+      {
+        "@type": "Thing",
+        "name": "multiplicative shadow"
+      },
+      {
+        "@type": "Thing",
+        "name": "parity advantage"
+      },
+      {
+        "@type": "Thing",
+        "name": "shifted-product deficit"
+      },
+      {
+        "@type": "Thing",
+        "name": "turning point"
+      },
+      {
+        "@type": "Thing",
+        "name": "Erdős-Kac"
+      },
+      {
+        "@type": "Thing",
+        "name": "selection cost"
+      }
+    ],
+    "alternativeHeadline": "Unified Recursive Framework, Ω≤6 Positive-Slope Closure Signal, and the Ω=2–8 Slope Spectrum",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19201877"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19201878"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19201877",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "统一递归框架、Ω≤6 正斜率封闭信号与 Ω=2–8 斜率谱",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho41.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho41.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>统一递归框架、Ω≤6 正斜率封闭信号与 Ω=2–8 斜率谱</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Unified Recursive Framework, Ω≤6 Positive-Slope Closure Signal, and the Ω=2–8 Slope Spectrum</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19201877" target="_blank" rel="noopener">10.5281/zenodo.19201877</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho41.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="paper-body">
+
+      <div class="abstract-box">
+        <div class="abstract-label">摘要</div>
+        <p>本文建立了 Ω=k defect 的递归框架（含递归主链和 higher-power seed branch），并在 \(N = 10^{10}\) 上完成了 squarefree（sf）、single-square（ss）、higher-power（hp）三类 cores 的 Ω≤6 M̄ 正斜率验证，以及 sf 的 Ω=7–8 斜率测量。</p>
+        <p><strong>核心发现：</strong></p>
+        <p><strong>(1) 递归框架。</strong>\(\bar{M}_{k,N}(m) = \rho(m) + 2 - E_q^{(h)}[\rho(mq-1) - \rho(q)]\)，core \(m\) 为任意 Ω=(k-1) 数，\(q\) 为素数且 \(q \nmid m\)。sf 和 ss cores 由递归主链生成；hp cores（\(p^3\)，\(p^2q^2\) 等）作为独立 seed 直接参与，共享同一 M̄ 公式。</p>
+        <p><strong>(2) Ω≤6 正斜率闭合信号。</strong>在三类 cores 上，Ω=2–6 全部给出显著正斜率：</p>
+        <table>
+          <thead><tr><th>类型</th><th>Ω≤6 密度</th><th>正斜率</th><th>σ 范围</th></tr></thead>
+          <tbody>
+            <tr><td>sf Ω=0,1 (trivial)</td><td>18.64%</td><td>trivial</td><td>—</td></tr>
+            <tr><td>sf Ω=2–6</td><td>45.08%</td><td>全正</td><td>&gt;10σ</td></tr>
+            <tr><td>ss Ω=2–6</td><td>19.02%</td><td>全正</td><td>&gt;4σ</td></tr>
+            <tr><td>hp Ω=3–6（主质量）</td><td>~11.5%</td><td>全正</td><td>&gt;2σ</td></tr>
+            <tr><td>hp residue</td><td>~0.2%</td><td>未单独测</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p>已测正斜率覆盖 Ω=2–6 的 sf + ss + hp 约 75.8% harmonic 密度；加上 trivial 的 Ω=0（\(h_0 = 4.24\%\)，n=1）和 Ω=1（\(h_1 = 14.40\%\)，素数密度 → 0），合计 <strong>94.39%</strong>。</p>
+        <p><strong>(3) Ω=7–8 转折。</strong>sf 斜率谱：Ω=7 为 −0.016 ± 0.013（−1.2σ，inconclusive），Ω=8 为 −0.088 ± 0.023（−3.8σ，显著负）。线性拟合零交叉 Ω ≈ 7.2（sf spectrum，当前窗口线性外推）。</p>
+        <p><strong>(4)</strong> Ω≥7 = 5.61% harmonic 密度，留待 Paper XLII 继续控制。</p>
+        <p><strong>关键词：</strong>递归框架，squarefree，non-squarefree，Ω 闭合，斜率谱，harmonic 密度分层</p>
+      </div>
+
+      <h2>§1 递归框架</h2>
+
+      <h3>1.1 递归主链</h3>
+      <p>设 \(m\) 为任意 Ω=(k-1) 数（Ω 含重数），\(Q_N(m) = \{\text{素数 } q : q \geq 3,\, q \nmid m,\, mq-1 \leq N\}\)。</p>
+      <div class="thesis-box">
+        <p><strong>\(\bar{M}_{k,N}(m) = \tau_m - E_q^{(h)}[\mathrm{diff}(m,q)]\)</strong></p>
+        <p>其中 \(\tau_m = \rho(m) + 2\)，\(\mathrm{diff}(m,q) = \rho(mq-1) - \rho(q)\)，\(E^{(h)}\) 为 harmonic 加权期望 \(\sum(\mathrm{diff}/q) / \sum(1/q)\)。</p>
+      </div>
+      <p>\(q \nmid m\) 保证 \(q\) 是 \(mq\) 的"新"素因子。递归主链从素数（Ω=1）出发，每次乘一个新素数：</p>
+      <ul>
+        <li><strong>sf 链：</strong>\(p \to pq \to pqr \to pqrs \to \ldots\)（素因子两两不同）</li>
+        <li><strong>ss 链：</strong>\(p^2 \to p^2q \to p^2qr \to \ldots\)（一个平方因子 + 其余新素数；\(p^2\) 是 Ω=2 的 seed，直接作为 Ω=3 递归的 core，不需要从 Ω=1 通过 \(q = p\) 生成，因为 \(q \nmid m\) 排除了 \(q = p\)。）</li>
+      </ul>
+
+      <h3>1.2 Higher-power seed branch</h3>
+      <p>递归主链不能生成所有 nsf 形式：</p>
+      <ul>
+        <li>\(p^2q^2\) 不能写成"某 Ω=3 core × 新素数"（第二个平方因子不是新素数带来的）</li>
+        <li>\(p^3\) 不能写成"\(p^2 \times p\)"（\(q = p\) 被排除）</li>
+        <li>\(p^4, p^3q^2\) 等同理</li>
+      </ul>
+      <p>这些 hp 结构作为<strong>独立 seed</strong> 直接参与 M̄ 测量：给定任意 hp core \(m\)，仍用同一公式 \(\bar{M} = \tau_m - E_q^{(h)}[\mathrm{diff}(m,q)]\)（\(q \nmid m\)）。hp 不在递归主链上，但共享同一 M̄ 测量公式。</p>
+
+      <h3>1.3 三类的精确定义</h3>
+      <table>
+        <thead><tr><th>类型</th><th>定义</th><th>递归状态</th></tr></thead>
+        <tbody>
+          <tr><td>sf</td><td>\(n\) 的所有素因子指数 = 1</td><td>递归主链</td></tr>
+          <tr><td>ss</td><td>恰好一个素因子指数 = 2，其余 = 1，无 \(p^3\)</td><td>递归主链（\(p^2\) seed）</td></tr>
+          <tr><td>hp</td><td>存在某素因子指数 ≥ 3，或多个素因子指数 ≥ 2</td><td>独立 seed</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box"><strong>索引约定。</strong>sf 主谱（§3）沿用 Paper XL 的 target-layer 记法："Ω=3"指 target layer Ω=3，其 core 为 Ω=2 的 semiprime。ss/hp 表格（§4–§5）使用 core-level 记法："Ω=2 ss (p²)"指 core \(m = p^2\)（Ω(m) = 2）参与 Ω=3 层的 shifted product 测量。每行均可读作 "core Ω=r → target Ω=r+1"。</div>
+
+      <h3>1.4 Shifted-product deficit</h3>
+      <p><strong>(a) 乘法阴影（无条件）。</strong>\(mq-1\) 在 \(mq\) 旁边，受益于 \(mq\) 的乘法结构。对任何 \(m\) 成立。</p>
+      <p><strong>(b) Parity（有条件）。</strong>当 \(m\) 为奇数且 \(q\) 为奇素数时，\(mq-1\) 为偶数，parity 红利存在。当 \(2 | m\) 时，\(mq-1\) 为奇数，parity 红利不存在。</p>
+      <p>实验表明乘法阴影本身已足以驱动正斜率，即使 parity 红利缺失。</p>
+      <p><strong>两种 q 约定。</strong>Relaxed（\(q \geq 3, q \nmid m\)，主结果）和 Canonical（\(q > P^+(m)\)）。Ω=2,3 验证了两种约定正号一致。</p>
+
+      <h2>§2 八组实验</h2>
+      <table>
+        <thead><tr><th>Block</th><th>测量</th><th>核心结果</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Ω=3 sf（canonical + relaxed）</td><td>+0.233/&gt;14σ（rel），+0.093/&gt;5σ（can）</td></tr>
+          <tr><td>2</td><td>Ω=4 sf（relaxed）</td><td>+0.171/&gt;10σ</td></tr>
+          <tr><td>3</td><td>Ω=5,6,7,8 sf（relaxed）</td><td>Ω=5–6 正，Ω=7 inconclusive，Ω=8 负</td></tr>
+          <tr><td>4</td><td>h_k(N) 修正版</td><td>Ω≤6 = 94.39%，Ω≥7 = 5.61%</td></tr>
+          <tr><td>5</td><td>sf/nsf 密度拆分</td><td>sf 63.70%，nsf 30.69%</td></tr>
+          <tr><td>6</td><td>ss M̄ 斜率</td><td>Ω=2–6 全正，&gt;4σ</td></tr>
+          <tr><td>7</td><td>sf/ss/hp 密度拆分（N=10¹⁰）</td><td>sf 63.70%，ss 19.02%，hp 11.67%</td></tr>
+          <tr><td>8</td><td>hp M̄ 斜率</td><td>Ω=3–6 全正，&gt;2σ</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box"><strong>Block 4 修正说明：</strong>原始脚本未计入大于 \(\sqrt{N}\) 的素因子，导致大素数被错归 Ω=0。修正后 Ω=0 count = 1（仅 n=1），H(N) = ln(N) + γ 精确吻合。</div>
+
+      <h2>§3 Squarefree 斜率谱</h2>
+
+      <h3>3.1 Ω=3</h3>
+      <p>3,000 个 sf semiprime cores，\(m \in [6, 100{,}000]\)。</p>
+      <p><strong>Relaxed：</strong>M̄ = +0.233·ln(m) − 1.86，SE = 0.017，<strong>&gt;14σ</strong>。<br>
+      <strong>Canonical：</strong>slope = +0.093 ± 0.016，<strong>&gt;5σ</strong>。</p>
+      <p>正号不依赖约定。Ω=3 relaxed 斜率（+0.233）大于 Paper XL 的 Ω=2 结果（+0.217，不同采样方案）和本文 Block 6 对照组重测（+0.173，2,000 primes）。差异来自样本方案，正号一致。</p>
+
+      <h3>3.2 Ω=4–6</h3>
+      <table>
+        <thead><tr><th>Ω</th><th>slope</th><th>SE</th><th>σ</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>+0.171</td><td>0.016</td><td>10.8</td></tr>
+          <tr><td>5</td><td>+0.185</td><td>0.009</td><td>20.2</td></tr>
+          <tr><td>6</td><td>+0.111</td><td>0.010</td><td>10.8</td></tr>
+        </tbody>
+      </table>
+      <p>全部 &gt;10σ。Ω=5 的异常高 σ 可能反映 core 大小分布差异（ln(m) 范围更宽，拟合 leverage 更大）。</p>
+
+      <h3>3.3 Ω=7–8</h3>
+      <table>
+        <thead><tr><th>Ω</th><th>slope</th><th>SE</th><th>σ</th><th>status</th></tr></thead>
+        <tbody>
+          <tr><td>7</td><td>−0.016</td><td>0.013</td><td>−1.2</td><td>inconclusive</td></tr>
+          <tr><td>8</td><td>−0.088</td><td>0.023</td><td>−3.8</td><td>负</td></tr>
+        </tbody>
+      </table>
+      <p>线性拟合零交叉 <strong>Ω ≈ 7.2</strong>（7 个点，非严格单调，当前窗口外推）。</p>
+
+      <h2>§4 Single-Square NSF</h2>
+      <table>
+        <thead><tr><th>Core</th><th>slope</th><th>SE</th><th>σ</th><th>⟨M̄⟩</th></tr></thead>
+        <tbody>
+          <tr><td>Ω=2 ss (p²)</td><td>+0.135</td><td>0.030</td><td>4.4</td><td>−0.18</td></tr>
+          <tr><td>Ω=3 ss (p²q)</td><td>+0.247</td><td>0.015</td><td>16.6</td><td>−0.10</td></tr>
+          <tr><td>Ω=4 ss (p²qr)</td><td>+0.300</td><td>0.019</td><td>16.2</td><td>−0.43</td></tr>
+          <tr><td>Ω=5 ss</td><td>+0.414</td><td>0.013</td><td>31.3</td><td>−0.82</td></tr>
+          <tr><td>Ω=6 ss</td><td>+0.231</td><td>0.013</td><td>17.6</td><td>−0.81</td></tr>
+        </tbody>
+      </table>
+      <p>全正，全 &gt;4σ。ss 斜率普遍不低于 sf，部分更大（Ω=4 ss +0.300 vs sf +0.171；Ω=5 ss +0.414 vs sf +0.185）。</p>
+
+      <h2>§5 Higher-Power NSF</h2>
+
+      <h3>5.1 测量结果</h3>
+      <table>
+        <thead><tr><th>Core</th><th>slope</th><th>SE</th><th>σ</th><th>⟨M̄⟩</th></tr></thead>
+        <tbody>
+          <tr><td>Ω=3 hp (p³)</td><td>+0.284</td><td>0.117</td><td>2.4</td><td>−0.55</td></tr>
+          <tr><td>Ω=4 hp (p²q²)</td><td>+0.252</td><td>0.039</td><td>6.5</td><td>−0.91</td></tr>
+          <tr><td>Ω=4 hp (p³q)</td><td>+0.259</td><td>0.016</td><td>16.7</td><td>−0.34</td></tr>
+          <tr><td>Ω=5 hp (p²q²r)</td><td>+0.388</td><td>0.025</td><td>15.6</td><td>−1.05</td></tr>
+          <tr><td>Ω=5 hp (p³qr)</td><td>+0.316</td><td>0.021</td><td>15.0</td><td>−0.65</td></tr>
+          <tr><td>Ω=6 hp (mixed)</td><td>+0.039</td><td>0.015</td><td>2.6</td><td>−1.07</td></tr>
+        </tbody>
+      </table>
+      <p>全正，全 &gt;2σ。Ω=6 hp 最弱（2.6σ）但过线。Ω=4 hp (p⁴) 因样本不足（7 cores）跳过。</p>
+
+      <h3>5.2 hp subtype 覆盖</h3>
+      <p>hp Ω≤6 的总 harmonic 密度 = 11.67%。Block 8 覆盖情况：</p>
+      <table>
+        <thead><tr><th>hp subtype</th><th>密度（定性）</th><th>Block 8</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr><td>p³</td><td>小</td><td>✓ 测了</td><td>+, 2.4σ</td></tr>
+          <tr><td>p²q²</td><td>中</td><td>✓ 测了</td><td>+, 6.5σ</td></tr>
+          <tr><td>p³q</td><td>中</td><td>✓ 测了</td><td>+, 16.7σ</td></tr>
+          <tr><td>p²q²r</td><td>大</td><td>✓ 测了</td><td>+, 15.6σ</td></tr>
+          <tr><td>p³qr</td><td>大</td><td>✓ 测了</td><td>+, 15.0σ</td></tr>
+          <tr><td>Ω=6 hp mixed</td><td>大</td><td>✓ 聚合测了</td><td>+, 2.6σ</td></tr>
+          <tr><td>p⁴</td><td>极小（Σ1/p⁴ ≈ 0.004）</td><td>样本不足</td><td>—</td></tr>
+          <tr><td>p⁴q, p⁵, p²q²r² 等</td><td>极小</td><td>未单独测</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p>Block 8 覆盖了 hp 11.67% 中的<strong>主质量</strong>。未测的极高幂次 residue 的 harmonic 密度极小（以 p⁴ 为例，\(\sum_{p \text{ prime}} 1/p^4 \approx 0.004\)，占 H(N) 的 ~0.02%）。这些 residue 合计不超过 hp 11.67% 的约 1–2%，即全体 harmonic 密度的 ~0.1–0.2%。</p>
+
+      <h2>§6 Harmonic 密度分层</h2>
+
+      <h3>6.1 定义</h3>
+      <p>\(H_k(N) = \sum_{n \leq N,\, \Omega(n)=k} 1/n\)（Ω 含重数）。\(h_k(N) = H_k(N) / H(N)\)，\(H(N) = \sum_{n \leq N} 1/n\)。</p>
+      <p>Ω(1) = 0（唯一的 Ω=0 正整数），\(H_0 = 1\)，\(h_0 = 1/H(N) \approx 4.24\%\)。</p>
+      <p>Sanity：\(H(10^{10}) = 23.603067\)，与 \(\ln(10^{10}) + \gamma = 23.6031\) 精确吻合。Ω=0 count = 1。</p>
+
+      <h3>6.2 总密度（N = 10¹⁰）</h3>
+      <table>
+        <thead><tr><th>Ω</th><th>h_k</th><th>累计 h_{≥k}</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>4.24%</td><td>100.00%</td></tr>
+          <tr><td>1</td><td>14.40%</td><td>95.76%</td></tr>
+          <tr><td>2</td><td>22.19%</td><td>81.37%</td></tr>
+          <tr><td>3</td><td>21.82%</td><td>59.17%</td></tr>
+          <tr><td>4</td><td>16.17%</td><td>37.35%</td></tr>
+          <tr><td>5</td><td>10.02%</td><td>21.19%</td></tr>
+          <tr><td>6</td><td>5.55%</td><td>11.17%</td></tr>
+          <tr><td>7</td><td>2.88%</td><td>5.61%</td></tr>
+          <tr><td>8</td><td>1.43%</td><td>2.74%</td></tr>
+          <tr><td>≥9</td><td>1.31%</td><td>1.31%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.3 sf/ss/hp 三类拆分（N = 10¹⁰）</h3>
+      <table>
+        <thead><tr><th>Ω</th><th>h_sf</th><th>h_ss</th><th>h_hp</th><th>ss/(ss+hp)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>4.24%</td><td>0</td><td>0</td><td>—</td></tr>
+          <tr><td>1</td><td>14.40%</td><td>0</td><td>0</td><td>—</td></tr>
+          <tr><td>2</td><td>20.28%</td><td>1.92%</td><td>0</td><td>100%</td></tr>
+          <tr><td>3</td><td>15.51%</td><td>5.58%</td><td>0.74%</td><td>88%</td></tr>
+          <tr><td>4</td><td>7.04%</td><td>6.43%</td><td>2.70%</td><td>70%</td></tr>
+          <tr><td>5</td><td>1.94%</td><td>3.83%</td><td>4.25%</td><td>47%</td></tr>
+          <tr><td>6</td><td>0.31%</td><td>1.26%</td><td>3.98%</td><td>24%</td></tr>
+          <tr><td>7</td><td>0.03%</td><td>0.23%</td><td>2.62%</td><td>8%</td></tr>
+        </tbody>
+      </table>
+      <p>sf 占比随 Ω 递减（100% at Ω=1 → 6% at Ω=6）；hp 占比随 Ω 递增。</p>
+
+      <h3>6.4 覆盖总结（N = 10¹⁰，H(N) = 23.603067）</h3>
+      <table>
+        <thead><tr><th>范围</th><th>密度</th><th>闭合状态</th></tr></thead>
+        <tbody>
+          <tr><td>Ω=0（n=1，trivial）</td><td>4.24%</td><td>trivial</td></tr>
+          <tr><td>Ω=1（素数，trivial）</td><td>14.40%</td><td>trivial（密度 → 0）</td></tr>
+          <tr><td>sf Ω=2–6（M̄ 正斜率实测）</td><td>45.08%</td><td><strong>正斜率信号，&gt;10σ</strong></td></tr>
+          <tr><td>ss Ω=2–6（M̄ 正斜率实测）</td><td>19.02%</td><td><strong>正斜率信号，&gt;4σ</strong></td></tr>
+          <tr><td>hp Ω=3–6 主质量（M̄ 正斜率实测）</td><td>~11.5%</td><td><strong>正斜率信号，&gt;2σ</strong></td></tr>
+          <tr><td>hp 极高幂次 residue（未单独测）</td><td>~0.2%</td><td>密度极小</td></tr>
+          <tr><td><strong>已测正斜率 + trivial 合计</strong></td><td><strong>~94.2%</strong></td><td></td></tr>
+          <tr><td>Ω≥7</td><td>5.61%</td><td>留 XLII</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.5 Multi-N 趋势</h3>
+      <table>
+        <thead><tr><th>N</th><th>sf Ω≤6</th><th>ss Ω≤6</th><th>hp Ω≤6</th><th>Ω≤6 总</th><th>Ω≥7</th></tr></thead>
+        <tbody>
+          <tr><td>10⁶</td><td>65.12%</td><td>18.86%</td><td>12.53%</td><td>96.51%</td><td>3.49%</td></tr>
+          <tr><td>10⁸</td><td>64.44%</td><td>18.98%</td><td>12.22%</td><td>95.64%</td><td>4.36%</td></tr>
+          <tr><td>10⁹</td><td>64.03%</td><td>19.02%</td><td>11.95%</td><td>95.00%</td><td>5.00%</td></tr>
+          <tr><td>10¹⁰</td><td>63.70%</td><td>19.02%</td><td>11.67%</td><td>94.39%</td><td>5.61%</td></tr>
+        </tbody>
+      </table>
+      <p>\(h(\Omega \geq 7)\) 缓慢增长（3.49% → 5.61%）。5.61% 是当前窗口数字，非渐近常数。</p>
+
+      <h2>§7 闭合论证</h2>
+
+      <h3>7.1 链条</h3>
+      <p>对 Ω=k（k = 2,...,6），在 sf + ss + hp 三类 cores 上：</p>
+      <ol>
+        <li>\(\bar{M}_{k,N}(m)\) 对 \(\ln(m)\) 有正斜率（sf &gt;10σ，ss &gt;4σ，hp 主质量 &gt;2σ）。</li>
+        <li>→ 在当前窗口内，数据与 \(\bar{M}_k \to \infty\) 一致。</li>
+        <li>\(V_k(m) = O(1)\)：Paper XXXIV 在 Ω=2 sf 确认 \(V \approx 1.4\)。高 Ω 和 nsf 合理预期有界但未单独验证。</li>
+        <li>→ \(\Gamma \to \infty\)，Cantelli \(c \to 0\)，Cesàro \(\bar{c}_h \to 0\)。</li>
+        <li>→ Ω=k 层 defect 贡献 → 0。</li>
+      </ol>
+
+      <h3>7.2 诚实的边界</h3>
+      <p><strong>(a)</strong> Ω=4–6 只有 relaxed 数据。Ω=2,3 验证了 relaxed/canonical 正号一致。</p>
+      <p><strong>(b)</strong> \(V_k = O(1)\) 在 Ω=3–6 和 nsf 上未单独验证。</p>
+      <p><strong>(c)</strong> 有限窗口 \(N = 10^{10}\)。</p>
+      <p><strong>(d)</strong> 以上是 <strong>positive-slope closure signal</strong>，非严格已证闭合。</p>
+      <p><strong>(e)</strong> hp Ω=6 最弱（+0.039，2.6σ），marginal。</p>
+      <p><strong>(f)</strong> hp 中极高幂次 residue（~0.2% 密度）未单独测。</p>
+
+      <h2>§8 有限窗口的启示与 Paper XLII</h2>
+
+      <h3>8.1 已建立</h3>
+      <ul>
+        <li>Ω=0,1：trivial（18.64%）</li>
+        <li>Ω=2–6：正斜率闭合信号——sf + ss + hp 三类，覆盖 75.75% harmonic 密度</li>
+        <li>已测正斜率 + trivial = 约 94.4%</li>
+        <li>Ω≥7：5.61%，不闭合</li>
+      </ul>
+
+      <h3>8.2 Paper XLII 的未解任务</h3>
+      <p><strong>(a)</strong> 控制 Ω≥7 的 5.61% harmonic 密度。</p>
+      <p><strong>(b)</strong> 处理 \(h(\geq 7)\) 随 N 增长（3.49% → 5.61%）。可能需要 moving cutoff \(K(N)\) 或统一衰减控制。</p>
+      <p><strong>(c)</strong> 完成 closure signal → closure：canonical 验证（Ω=4–6），\(V_k = O(1)\) 验证，渐近外推。</p>
+
+      <h2>§9 讨论</h2>
+
+      <h3>9.1 核心贡献</h3>
+      <p>(a) 递归框架（递归主链 + hp seed branch）——覆盖所有整数分解形式。</p>
+      <p>(b) sf Ω=2–8 + ss Ω=2–6 + hp Ω=3–6 的 M̄ 斜率谱。</p>
+      <p>(c) Turning point Ω ≈ 7.2（sf spectrum，当前窗口线性外推）。</p>
+      <p>(d) sf/ss/hp 密度拆分：已测正斜率 + trivial = 94.39%（N = 10¹⁰ 精确）。</p>
+      <p>(e) nsf（ss + hp）斜率不低于 sf，部分更大——乘法阴影在 parity 有无时都有效。</p>
+
+      <h3>9.2 为什么 nsf 斜率更大？</h3>
+      <p>nsf core 含重复素因子，\(\rho(m)\) 更小（DP 对重复因子分解更高效），\(\tau_m\) 增长更慢，而 diff 增长不受影响。M̄ 起点更低但斜率更大。</p>
+
+      <h3>9.3 为什么高 Ω 层斜率下降？</h3>
+      <p>(a) 组合复杂度：分解路径数随 k 指数增长。(b) 有限尺度效应。(c) 信噪比递减。</p>
+
+      <h2>§10 数据来源与可重复性</h2>
+      <table>
+        <thead><tr><th>脚本</th><th>测量</th><th>Block</th></tr></thead>
+        <tbody>
+          <tr><td>p41_omega3_mbar.py</td><td>Ω=3 sf（can + rel）</td><td>1</td></tr>
+          <tr><td>p41_omega4_test.py</td><td>Ω=4 sf</td><td>2</td></tr>
+          <tr><td>p41_omega5to8.py</td><td>Ω=5–8 sf</td><td>3</td></tr>
+          <tr><td>p41_density_fast.py</td><td>h_k(N) 修正版</td><td>4</td></tr>
+          <tr><td>p41_sf_density.py</td><td>sf/nsf 拆分</td><td>5</td></tr>
+          <tr><td>p41_nonsf_mbar.py</td><td>ss M̄</td><td>6</td></tr>
+          <tr><td>p41_partition_fast.py</td><td>sf/ss/hp 拆分（N=10¹⁰）</td><td>7</td></tr>
+          <tr><td>p41_hp_mbar.py</td><td>hp M̄</td><td>8</td></tr>
+        </tbody>
+      </table>
+      <p>数据：<code>rho_1e10.bin</code>（int16，N = 10¹⁰，<code>rho_dp.c</code>，Paper XXXII convention）。</p>
+
+      <h2>参考文献</h2>
+      <p>[1] H. Qin. ZFCρ Paper XL: Direct Positive Slope of M̄ and Strong Numerical Support for Ω=2 Closure. DOI: <a href="https://doi.org/10.5281/zenodo.19179778" target="_blank" rel="noopener">10.5281/zenodo.19179778</a>.</p>
+      <p>[2] H. Qin. ZFCρ Paper XXXIX: Shifted-Product Deficit and M_loc Growth at Ω=2. DOI: <a href="https://doi.org/10.5281/zenodo.19164588" target="_blank" rel="noopener">10.5281/zenodo.19164588</a>.</p>
+      <p>[3] H. Qin. ZFCρ Paper XXXIV: Upper-Margin Closure and Bounded-Variance. DOI: <a href="https://doi.org/10.5281/zenodo.19140015" target="_blank" rel="noopener">10.5281/zenodo.19140015</a>.</p>
+
+      <h2>致谢</h2>
+      <p>Claude（子路）设计递归框架和 Block 1–8 全部实验，编写八个脚本，起草 v1–v7 working notes 和正式文本。发现并修正 Block 4 的 Ω=0 bug（大素因子未被计入 Ω）。</p>
+      <p>Han Qin（作者）提出统一递归定义（"每个 Ω 都是上一个 Ω 加一个素数 q"），要求验证 Ω=4–8 完整谱，发现 turning point，提出"Ω≥4 打包还是 Ω≥7 打包"的决策问题，以及"能先跑数据就先跑，因为数据会 correct 我们"的方法论——直接导致 Block 5–8 的诞生，将已测覆盖率从 64% 推到 94.39%。</p>
+      <p>ChatGPT（公西华）在七轮 review（v1–v7）中逐层加深：v2 指出四个硬伤（parity 错误，squarefree 范围，relaxed/canonical 区别，Erdős-Kac 固定阈值）；v3 指出"95% 不等于已测覆盖率"催生 Block 5–6；v4 指出 nsf partition gap 和 Ω=0 bug 催生 Block 7–8 和密度修正；v5 指出 nsf 索引统一；v6 指出 hp 递归定位，同窗口精确对齐，hp subtype 覆盖；v7 区分"已测正斜率"和"trivial coverage"并最终给出 accept with moderate revisions。每一轮 review 都推动了更深的实验和更诚实的表述。</p>
+      <p>Gemini（子夏）和 Grok（子贡）在前期确认递归框架共识和斜率谱一致性，在后期持续 accept。</p>
+      <p>最终文本由作者独立完成。</p>
+</div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho41.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho40.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>M̄ 的直接正斜率与 Ω=2 封闭的强数值支持</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho42.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>H&#x27; 的条件闭合路线：Turning Point 消除、Uniform Weighted Lemma、Frontier 归约与三个残余输入</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《统一递归框架、Ω≤6 正斜率封闭信号与 Ω=2–8 斜率谱》 (Unified Recursive Framework, Ω≤6 Positive-Slope Closure Signal, and the Ω=2–8 Slope Spectrum). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19201877</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19201877" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho41.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho41.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ρ-算术的项模型 — 数学基础（ZFCρ 系列） — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .math-formula { font-family: 'Courier New', Courier, monospace; font-size: 0.92rem; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; line-height: 1.7; }
+    .appendix-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: #2c2c8c; text-transform: uppercase; margin-top: 2.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ol li { margin-bottom: 0.3rem; }
+    .struct-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+    .struct-table th, .struct-table td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
+    .struct-table th { background: #f0f0f0; font-weight: 600; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .key-line { background: #f8f8ff; border-left: 3px solid #888; padding: 0.7rem 1rem; margin: 1.2rem 0; font-style: italic; border-radius: 0 4px 4px 0; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
+    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
+    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。 T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="ρ-算术的项模型 — 数学基础（ZFCρ 系列）">
+  <meta property="og:description" content="本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。 T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho7.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho7.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho7.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho7.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho7.html">
+  <meta name="citation_title" content="ρ-算术的项模型">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-10">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.18943944">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho7.html">
+  <meta name="citation_keywords" content="ρ-arithmetic; term model; multi-sorted first-order theory; initial algebra; Presburger arithmetic; structural induction; compactification lemma; free term algebra; Σ-homomorphism; foundations of mathematics; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "ρ-算术的项模型",
+    "description": "本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。 T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。",
+    "abstract": "本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。 T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。W-sort的纯Σ_W-语言reduct是Presburger算术（完备，可判定），但整个T_ρ因包含N-sort的PA而不完备。val和ρ通过递归方程引入，在项模型中由初始代数泛性质唯一确定。T_ρ是可递归枚举的一阶理论。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-10",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho7.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho7.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ρ-arithmetic",
+      "term model",
+      "multi-sorted first-order theory",
+      "initial algebra",
+      "Presburger arithmetic",
+      "structural induction",
+      "compactification lemma",
+      "free term algebra",
+      "Σ-homomorphism",
+      "foundations of mathematics",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ρ-arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "term model"
+      },
+      {
+        "@type": "Thing",
+        "name": "multi-sorted first-order theory"
+      },
+      {
+        "@type": "Thing",
+        "name": "initial algebra"
+      },
+      {
+        "@type": "Thing",
+        "name": "Presburger arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "structural induction"
+      },
+      {
+        "@type": "Thing",
+        "name": "compactification lemma"
+      },
+      {
+        "@type": "Thing",
+        "name": "free term algebra"
+      },
+      {
+        "@type": "Thing",
+        "name": "Σ-homomorphism"
+      },
+      {
+        "@type": "Thing",
+        "name": "foundations of mathematics"
+      }
+    ],
+    "alternativeHeadline": "The Term Model of ρ-Arithmetic",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.18943944"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.18943945"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.18943944",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ρ-算术的项模型",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho7.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho7.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>ρ-算术的项模型</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">The Term Model of ρ-Arithmetic</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18943944" target="_blank" rel="noopener">10.5281/zenodo.18943944</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho7.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p>本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。</p>
+    <p>T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。W-sort的纯Σ_W-语言reduct是Presburger算术（完备，可判定），但整个T_ρ因包含N-sort的PA而不完备。val和ρ通过递归方程引入，在项模型中由初始代数泛性质唯一确定。T_ρ是可递归枚举的一阶理论。</p>
+    <p>项模型：H = T_Σ（自由项代数），N = ℕ，W = ℕ。在项模型中（而非一般模型中），val的纤维Hist(n)可数无穷，紧凑子集Hist*(n)有限，紧凑化引理成立，ρ_E良定义。</p>
+  </div>
+
+  <div class="paper-body">
+
+  <h2>1. 设计原则</h2>
+
+  <h3>1.1 严格对齐ZFC</h3>
+
+  <p>所有公理模式和归纳原则都使用标准ZFC工具。不引入新的元理论框架。项模型M_c̄是ZFC内的具体集合论对象。</p>
+
+  <h3>1.2 理论与模型的分离</h3>
+
+  <p>第2–3节只给出形式理论T_ρ（公理和签名）。第4–5节构造项模型并验证公理满足性。第6节确定项模型内的纤维结构。这个分离确保了清晰性：形式理论先呈现，然后讨论其模型。</p>
+
+  <h3>1.3 三个排序，三个标准公理来源</h3>
+
+  <p><strong>H-sort：</strong>结构归纳模式（平行PA归纳）。<strong>N-sort：</strong>PA公理模式。<strong>W-sort：</strong>Presburger算术签名（无乘法）。W-sort的纯Σ_W-语言reduct是Presburger算术（完备，可判定），但整个T_ρ不完备。</p>
+
+  <h2>2. 形式语言</h2>
+
+  <h3>2.1 排序</h3>
+
+  <p>三个排序：H（历史）、N（数）、W（权/代价）。</p>
+
+  <h3>2.2 签名</h3>
+
+  <div class="math-formula">H-sort Σ_H: 0_H, succ, add, mul
+跨排序: val: H → N, ρ: H → W
+N-sort Σ_N: 0_N, S_N, +_N, ×_N, ≤_N
+W-sort Σ_W: 0_W, S_W, +_W, ≤_W
+W-sort常数: c_S, c_⊕, c_⊗</div>
+
+  <h3>2.3 语言可定义的导出符号</h3>
+
+  <p>≡_E（外延等式）和Hist(n)可在T_ρ的语言内定义（与模型无关）。Hist*(n)、ρ_E、ρ_val是第6节介绍的项模型对象。</p>
+
+  <h2>3. 形式理论T_ρ（公理）</h2>
+
+  <h3>3.1 H-sort公理（生成和结构归纳）</h3>
+
+  <p><strong>G5结构归纳模式：</strong>对于任何一阶公式φ(x, ȳ)及任意排序的参数：</p>
+
+  <div class="math-formula">∀ȳ[(φ(0_H,ȳ) ∧ ∀h(φ(h,ȳ)→φ(succ(h),ȳ))
+  ∧ ∀h₁h₂(φ(h₁,ȳ)∧φ(h₂,ȳ)→φ(add(h₁,h₂),ȳ))
+  ∧ ∀h₁h₂(φ(h₁,ȳ)∧φ(h₂,ȳ)→φ(mul(h₁,h₂),ȳ)))
+  → ∀x φ(x,ȳ)]</div>
+
+  <p><strong>G6：</strong>构造器单射性：succ(h₁) = succ(h₂) ⟹ h₁ = h₂，add和mul类似。</p>
+
+  <p><strong>G7：</strong>构造器不相交性：不同的构造器产生的项永不相等。</p>
+
+  <h3>3.2 N-sort公理</h3>
+
+  <p>标准Peano公理：零的存在、后继的单射性和非零返性、加法乘法的标准性质、N-sort归纳模式。</p>
+
+  <h3>3.3 W-sort公理（Presburger算术）</h3>
+
+  <p>Presburger签名：S_W(w) ≠ 0_W，S_W单射，+_W通过∃u(w+u=v)递归定义，≤_W通过同样方式定义，W-sort归纳模式。<strong>非零摩擦公理：</strong>c_S ≠ 0_W ∧ c_⊕ ≠ 0_W ∧ c_⊗ ≠ 0_W。注意：N有乘法（val(mul需要），W没有（ρ只用加法和常数）。</p>
+
+  <h3>3.4 跨排序递归方程</h3>
+
+  <div class="math-formula">val(0_H) = 0_N
+val(succ(h)) = S_N(val(h))
+val(add(h₁,h₂)) = val(h₁) +_N val(h₂)
+val(mul(h₁,h₂)) = val(h₁) ×_N val(h₂)
+
+ρ(0_H) = 0_W
+ρ(succ(h)) = ρ(h) +_W c_S
+ρ(add(h₁,h₂)) = ρ(h₁) +_W ρ(h₂) +_W c_⊕
+ρ(mul(h₁,h₂)) = ρ(h₁) +_W ρ(h₂) +_W c_⊗</div>
+
+  <h2>4. 项模型的构造</h2>
+
+  <h3>4.1 承载集</h3>
+
+  <p><strong>H-sort：</strong>T_Σ，自由Σ_H-项代数。在ZFC中，这是签名Σ_H上所有有限标记根树的集合，可数。</p>
+
+  <p><strong>N-sort：</strong>ℕ（ω），ZFC中的标准自然数。</p>
+
+  <p><strong>W-sort：</strong>ℕ（同一个ω，但语义角色不同：Presburger结构，无乘法）。</p>
+
+  <h3>4.2 参数化</h3>
+
+  <p>对任何(c_S, c_⊕, c_⊗) ∈ ℕ³且所有分量 > 0，项模型M_c̄存在。默认：c_S = 1, c_⊕ = 1, c_⊗ = 2。</p>
+
+  <h2>5. 公理满足性</h2>
+
+  <h3>5.1 H-sort</h3>
+
+  <p><strong>G5：</strong>通过T_Σ在ZFC中的最小性满足。T_Σ上的结构归纳源于T_Σ是包含0_H并在succ、add、mul下闭包的最小集合这一事实。</p>
+
+  <p><strong>G6–G7：</strong>自由代数的性质：不同的构造器产生语法上不同的项。</p>
+
+  <h3>5.2 N-sort和W-sort</h3>
+
+  <p>ℕ满足PA和Presburger公理（ZFC中的标准结果）。完整语言归纳模式通过ω的归纳性质验证。</p>
+
+  <h3>5.3 val和ρ——两个规范投影</h3>
+
+  <p><strong>定理（初始代数泛性）。</strong>T_Σ是初始Σ_H-代数。val: T_Σ → 𝔑是到N-sort代数的唯一Σ_H-同态（看作带Σ_H-结构的ℕ：0_N, S_N, +_N, ×_N）。ρ: T_Σ → A_c̄是到代价代数的唯一Σ_H-同态，其中A_c̄ = (ℕ; 0, x↦x+c_S, (x,y)↦x+y+c_⊕, (x,y)↦x+y+c_⊗)。</p>
+
+  <p><strong>证明思路：</strong>在T_Σ的树结构上递归定义val和ρ，自底向上。唯一性源于初始性。</p>
+
+  <p><strong>意义：</strong>val投影到外延值；ρ投影到操作代价。两者都是规范的，因为它们是从初始代数出发的唯一同态。</p>
+
+  <h3>5.4 项模型存在定理</h3>
+
+  <p><strong>定理。</strong>在ZFC中，对任何正整数参数(c_S, c_⊕, c_⊗)，M_c̄满足T_ρ的所有公理和方程。</p>
+
+  <h2>6. 项模型的纤维结构</h2>
+
+  <h3>6.1 Hist(n)可数无穷</h3>
+
+  <p><strong>定理。</strong>|Hist(n)| = ℵ₀（可数无穷）。</p>
+
+  <p><strong>可数性证明：</strong>Hist(n) ⊆ T_Σ。由于T_Σ可数（有限树编码到ℕ），Hist(n)可数。</p>
+
+  <p><strong>无穷性证明：</strong>定义单射f: ω → Hist(n)，f(k) = succ^k(h_n^std)，其中h_n^std是标准历史（n重后继嵌套）。由G6（后继单射性），f单射。由G2（后继闭包），所有f(k) ∈ Hist(n)。∎</p>
+
+  <h3>6.2 Hist*(n)有限</h3>
+
+  <p><strong>定义（紧凑）：</strong>历史项h是紧凑的，当且仅当h的任何子项都不是平凡操作（加零、乘一、乘零）。</p>
+
+  <p><strong>定义：</strong>Hist*(n) = {h ∈ Hist(n) : h是紧凑的}。</p>
+
+  <p><strong>定理。</strong>Hist*(n)非空且有限。</p>
+
+  <p><strong>证明（草图）：</strong>非空性：h_n^std是紧凑的。有限性：紧凑性要求每个add子项的val > 0，每个mul子项的val > 1（Paper 6 §2）。每个子项的val严格小于父项的val，所以树深度被n有界。有限深度 + 有限分支 ⟹ 有限集。∎</p>
+
+  <h3>6.3 紧凑化引理</h3>
+
+  <p><strong>定理。</strong>对每个h ∈ Hist(n)，存在h* ∈ Hist*(n)使得ρ(h*) ≤_W ρ(h)。</p>
+
+  <p><strong>证明：</strong>自底向上应用六条跨排序语义化简规则R₁–R₆直到不可再化（通过ℕ的良基性保证终止）：</p>
+
+  <div class="math-formula">R₁: add(t₁,t₂) → t₂ 当 val(t₁) = 0
+R₂: add(t₁,t₂) → t₁ 当 val(t₂) = 0
+R₃: mul(t₁,t₂) → t₂ 当 val(t₁) = 1
+R₄: mul(t₁,t₂) → t₁ 当 val(t₂) = 1
+R₅: mul(t₁,t₂) → 0_H 当 val(t₁) = 0
+R₆: mul(t₁,t₂) → 0_H 当 val(t₂) = 0</div>
+
+  <p>每条规则严格减小ρ（非零摩擦 + Presburger单调性）。结果h*是紧凑的。∎</p>
+
+  <p><strong>注：</strong>紧凑化证明存在性，不证明唯一性。succ(succ(0_H))和add(succ(0_H), succ(0_H))都在Hist*(2)中但互不相同。</p>
+
+  <h3>6.4 ρ_E和ρ_val（项模型对象）</h3>
+
+  <p><strong>定义：</strong></p>
+
+  <div class="math-formula">ρ_E(n) = min_{Hist*(n)} ρ</div>
+
+  <p>由Hist*(n)的有限性和非空性良定义（§6.2）。</p>
+
+  <p><strong>定理（紧凑化刻画）：</strong>由§6.3，ρ_E(n) = inf_{Hist(n)} ρ。可数无穷集Hist(n)的下确界等于其有限子集Hist*(n)的最小值。</p>
+
+  <p><strong>定义：</strong></p>
+
+  <div class="math-formula">ρ_val(h) = ρ(h) − ρ_E(val(h)) ≥ 0</div>
+
+  <p><strong>注：</strong>ρ_E和ρ_val是项模型对象；在一般T_ρ-模型中不保证存在（因为Hist(n)可能不有限）。</p>
+
+  <h2>7. 范畴性质</h2>
+
+  <p>T_Σ是初始Σ_H-代数。val和ρ是其两个规范投影（Σ_H-代数范畴中的泛态射）。这个范畴视角统一了它们的定义。</p>
+
+  <h2>8. Paper 5–6的导出定理</h2>
+
+  <h3>8.1 结构定理（所有参数）</h3>
+
+  <p>Paper 5：val满射、≡_E同余、T_Σ/≡_E ≅ 𝔑。Paper 6：ρ_E递推和δ单调性。</p>
+
+  <h3>8.2 默认参数（c_S=1, c_⊕=1, c_⊗=2）</h3>
+
+  <p><strong>加法支配引理：</strong>对所有n ≥ 2，加法路径被后继路径支配。</p>
+
+  <p><strong>素数不动点定理：</strong>若n是素数，则δ(n) = δ(n-1)。</p>
+
+  <p><strong>ρ_E递推：</strong>ρ_E(n) = min(ρ_E(n-1) + 1, min_{ab=n, a,b>1} (ρ_E(a) + ρ_E(b) + 2))。</p>
+
+  <h2>9. 开放问题</h2>
+
+  <ol>
+    <li>|Hist*(n)|的增长率。紧凑项在Hist(n)中的密度是多少？</li>
+    <li>完整的相对一致性形式化：Con(ZFC) ⇒ Con(T_ρ)——Paper 8涵盖。</li>
+    <li>T_ρ的非标准模型。非标准模型是否存在？它们的H-sort纤维是什么？</li>
+    <li>非初始代数模型中val/ρ的唯一性。在非标准模型中，val和ρ仍是唯一确定的吗？</li>
+    <li>从T_Σ到其他Σ_H-代数的同态。态射对的一般结构是什么？</li>
+  </ol>
+</div><!-- end lang-zh -->
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho7.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho6.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>ρ的递归定义与表达式压缩复杂度</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho8.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>ρ-算术的证明论等价与保守扩张</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《ρ-算术的项模型》 (The Term Model of ρ-Arithmetic). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18943944</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.18943944" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho7.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho7.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

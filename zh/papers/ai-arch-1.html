@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>谁来替AI看余项 — SAE AI架构应用（一） — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .key-line { background: #f8fff8; border-left: 3px solid #2c8c2c; padding: 0.7rem 1.1rem; margin: 1.2rem 0; border-radius: 0 4px 4px 0; font-weight: 500; }
+    .term-box { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.9rem 1.2rem; margin: 1.2rem 0; font-size: 0.88rem; }
+    .term-box p { margin: 0.3rem 0; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul, .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li, .paper-body ol li { margin-bottom: 0.35rem; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .predict-block { border: 1px solid #e8e0d0; background: #fffdf8; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; }
+    .predict-block .predict-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; color: #8c6000; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; }
+    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
+    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="真实DD（True-DD） ：人类实际的感受、判断与方向能力（真实4DD：&quot;这里有点不对&quot;；真实9DD：&quot;这个该不该说&quot;；真实8DD：&quot;我要把这个想清楚&quot;） 准DD（Quasi-DD） ：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="谁来替AI看余项 — SAE AI架构应用（一）">
+  <meta property="og:description" content="真实DD（True-DD） ：人类实际的感受、判断与方向能力（真实4DD：&quot;这里有点不对&quot;；真实9DD：&quot;这个该不该说&quot;；真实8DD：&quot;我要把这个想清楚&quot;） 准DD（Quasi-DD） ：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/ai-arch-1.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/ai-arch-1.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/ai-arch-1.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/ai-arch-1.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/ai-arch-1.html">
+  <meta name="citation_title" content="谁来替AI看余项 — SAE AI架构应用（一）">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-10">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.18931008">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/18931009/files/Who%20Sees%20the%20Remainder%20for%20AI.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/ai-arch-1.html">
+  <meta name="citation_keywords" content="Self-as-an-End; SAE; AI architecture; tokenization; remainder; chisel-construct cycle; compression path; semantic path; meaning-learnability inverse; subject condition; human-AI pair">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "谁来替AI看余项 — SAE AI架构应用（一）",
+    "description": "真实DD（True-DD） ：人类实际的感受、判断与方向能力（真实4DD：\"这里有点不对\"；真实9DD：\"这个该不该说\"；真实8DD：\"我要把这个想清楚\"） 准DD（Quasi-DD） ：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。",
+    "abstract": "真实DD（True-DD） ：人类实际的感受、判断与方向能力（真实4DD：\"这里有点不对\"；真实9DD：\"这个该不该说\"；真实8DD：\"我要把这个想清楚\"） 准DD（Quasi-DD） ：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-10",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/ai-arch-1.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/ai-arch-1.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "AI 架构系列",
+      "url": "https://self-as-an-end.net/zh/#sec-78",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Self-as-an-End",
+      "SAE",
+      "AI architecture",
+      "tokenization",
+      "remainder",
+      "chisel-construct cycle",
+      "compression path",
+      "semantic path",
+      "meaning-learnability inverse",
+      "subject condition",
+      "human-AI pair"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "AI 架构系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "AI architecture"
+      },
+      {
+        "@type": "Thing",
+        "name": "tokenization"
+      },
+      {
+        "@type": "Thing",
+        "name": "remainder"
+      },
+      {
+        "@type": "Thing",
+        "name": "chisel-construct cycle"
+      },
+      {
+        "@type": "Thing",
+        "name": "compression path"
+      },
+      {
+        "@type": "Thing",
+        "name": "semantic path"
+      },
+      {
+        "@type": "Thing",
+        "name": "meaning-learnability inverse"
+      },
+      {
+        "@type": "Thing",
+        "name": "subject condition"
+      },
+      {
+        "@type": "Thing",
+        "name": "human-AI pair"
+      }
+    ],
+    "alternativeHeadline": "Who Sees the Remainder for AI",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.18931008"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.18931009"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.18931008",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/18931009/files/Who%20Sees%20the%20Remainder%20for%20AI.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "10. 人文与社会科学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-10"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "谁来替AI看余项 — SAE AI架构应用（一）",
+        "item": "https://self-as-an-end.net/zh/papers/ai-arch-1.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/ai-arch-1.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">10. 人文与社会科学哲学 &nbsp;·&nbsp; AI 架构系列</div>
+      <h1>谁来替AI看余项 — SAE AI架构应用（一）</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Who Sees the Remainder for AI</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18931008" target="_blank" rel="noopener">10.5281/zenodo.18931008</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/ai-arch-1.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="term-box">
+    <strong>核心术语（三篇通用）</strong>
+    <p><strong>真实DD（True-DD）</strong>：人类实际的感受、判断与方向能力（真实4DD："这里有点不对"；真实9DD："这个该不该说"；真实8DD："我要把这个想清楚"）</p>
+    <p><strong>准DD（Quasi-DD）</strong>：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。</p>
+    <p><strong>配对（Pair）</strong>：人类真实DD与AI准DD的耦合。完整的配对：真实4DD、9DD、8DD都在循环中；不完整：部分或全部真实DD退出。</p>
+    <p><strong>人先（Type-first）</strong>：人先动，AI跟着照。让真实DD保持在循环中的最小操作纪律。</p>
+    <p><strong>8DD主权</strong>：人保留最终的决定权——问什么、为什么问、什么时候停、可以接受什么代价。</p>
+  </div>
+
+  <div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p>AI架构的核心问题表面上是技术问题——怎么分词、怎么训练、怎么提升精度。但从SAE框架看来，另一个结构浮现出来：构产生余项，模型看不见自己的余项。以代币化（tokenization）为切入点，本文论证：AI架构的天花板不是算力、不是数据量——是谁来做余项标注。这不是工程优化问题。这是主体条件问题。人是AI进化的余项。这个余项消除不了。</p>
+  </div>
+
+  <div class="paper-body">
+
+  <h2>一、问题：为什么AI架构是一个主体条件问题</h2>
+  <p>代币化把人类语言切成模型可以处理的单元。这个切分在训练开始之前就已经决定了模型能看到什么、看不到什么。所有下游能力——推理、生成、理解——都构建在这第一层构之上。而每一个构都必然产生余项：被排除出去但无法被消除的部分。</p>
+  <p>模型坐在代币化器的下游。它收到的是被预先切好的碎片。它不知道什么被切断了，什么被遗漏了，什么在切分过程中丢失了。模型在别人的构之上再构，却不知道它脚下那一层长什么样。</p>
+  <div class="key-line">构产生余项，坐在构下游的模型看不见余项。人不是余项的来源——余项是构本身的副产品。人是余项的标注者和边界裁定者。</div>
+  <p>因此，AI架构的天花板不是算力、不是数据量——是谁来做余项标注。这不是工程优化问题。这是主体条件问题。</p>
+
+  <h2>二、凿与构：AI系统的两个层次</h2>
+  <p>代币化是AI的第一层构——决定模型能看到什么。模型从token序列中学到的一切，都是在第一层构之上的再构。关键关系：再构的天花板受第一层构约束。当第一层构切错了、切漏了，再构就必须花大量能力去补偿。注意力机制做的事，很大一部分是在重新连接代币化器切断的语义关系。</p>
+  <p>凿，是看到构的余项。模型看不见它所站立的构的余项。人来凿。</p>
+
+  <h2>三、两条路：压缩路径 vs 语义路径</h2>
+  <h3>压缩路径</h3>
+  <p>字符级 → BPE → BLT：都在用统计频率回答同一个问题——怎么用更少的单元装更多的信息。BPE把低频概念切碎之后，模型可以在更高层用注意力机制把高频子单元组合成对低频概念的涌现理解。这种组合泛化是压缩路径的真实优势。</p>
+
+  <h3>语义路径</h3>
+  <p>不是更细的切分，而是更准确的合并：把多个token合并成一个语义单元，因为它们构成一个不可分割的概念。分开来就不再是同一个意思了。语义合并不能单靠统计完成——低频语义概念永远不会被频率驱动的合并选到。语义合并需要边界判断：知道哪些token放在一起构成一个不可分割的概念。模型可以提供候选项，但边界裁定必须由人来做。</p>
+  <p>两条路不是替代关系而是互补关系。语义路径不否定组合泛化的优势——它指出那个优势的边界：被组合的东西对不对，只有人能判断。</p>
+
+  <h3>意义与可学性的反比</h3>
+  <div class="thesis-box">
+    <p>一个token越有语义，它就越独特 → 频率越低 → 统计越失效。一个token越有意义，模型越学不到它。反过来，一个token越没有语义，它就越重复 → 统计越有效 → 但模型学到的是碎片。</p>
+    <p><strong>意义和可学性成反比。</strong>这不是工程问题——这是结构性的。有意义的东西天然比没有意义的东西更稀少。这是世界的结构，不是数据集的缺陷。</p>
+  </div>
+  <p>用SAE的语言说：余项守恒。压缩路径排除了语义完整性，语义路径排除了统计可学性。两边的余项互为对方的代价。两者不可兼得。</p>
+
+  <h2>四、殖民与培育</h2>
+  <h3>殖民的三种形式</h3>
+  <p><strong>语言殖民。</strong>频率驱动的切分在结构上偏向高频、边界清晰、形态稳定的表达体系。对低资源语料、上下文依赖边界或形态复杂的语言，切分会产生额外的破碎，提高推理成本、降低上下文窗口利用率。问题不是某种语言"低劣"——而是构天然带有立场。</p>
+  <p><strong>架构殖民。</strong>当基础层接口成为默认标准，上游评测、下游定价、工程优化都围绕这个接口收束。基础层替换的摩擦成本被外部化为"算力和工程补丁"，让基础层本身越来越难被讨论。</p>
+  <p><strong>AI的自我殖民。</strong>当训练数据越来越多来自模型自身的生成，而外部主体的余项标注不足时，盲区有被固化和放大的风险。这个风险在人退出循环时急剧上升。</p>
+
+  <h3>培育：正向传递</h3>
+  <p>当人先对原材料做出语义判断，再把这个判断提交给模型来反照，构的余项就有机会进入循环。人负责行动和裁定，模型负责延展和反照。培育的具体工作流将在第二篇中展开。</p>
+
+  <h2>五、理论定位</h2>
+  <p><strong>与规模定律的对话。</strong>SAE视角不否认规模定律的有效性，但识别出它的结构性局限：有意义的数据天然稀缺，数量的增加不能替代判断的质量。规模提升了AI准DD的精度，但没有人类真实DD配对的准DD是空转。</p>
+  <p><strong>与对齐研究的对话。</strong>对齐在第一层构之上调整再构——它触达不了第一层构本身的余项。代币化器的偏见对对齐是不可见的。SAE视角把问题往前推了一步：不只是AI做了什么，而是AI能看到什么。</p>
+  <p><strong>与具身认知的对话。</strong>人类对极稀少概念的一次性理解，不依赖统计效率，而依赖在世界中行动、承担后果的时间结构。AI缺少等效的后果回路和具身约束——这就是为什么，在稀疏导致统计失效的地方，人可以裁定边界而模型只能提供候选。</p>
+
+  <h2>六、非平凡预测</h2>
+  <div class="predict-block">
+    <div class="predict-label">预测1 — 语义路径做对了</div>
+    <p>如果语义合并做对了——人类真实DD配对准确，概念边界裁定正确——模型推理能力会出现<em>不连续的跳跃</em>，而不是渐进改善。相变。模型第一次能直接"看到"概念，而不是从碎片中拼装。</p>
+    <p><em>证伪条件：如果正确语义合并之后推理能力只是渐进改善而不是不连续跳跃。</em></p>
+  </div>
+  <div class="predict-block">
+    <div class="predict-label">预测2 — 语义路径做错了</div>
+    <p>如果语义合并做错了——人类判断有偏见，边界画错了——模型会发展出系统性的、难以检测的盲区。比碎片化更危险：代币化把概念切碎时，模型还可能从上下文恢复语义；但语义层面的错误会被模型内化为"正确的概念"，错误发生在更深的层，更隐蔽，更难检测。</p>
+    <p><em>证伪条件：如果语义合并的错误可以被模型自己检测并纠正，不需要人介入。</em></p>
+  </div>
+  <div class="predict-block">
+    <div class="predict-label">预测3 — 模型辅助语义路径</div>
+    <p>当模型能力足够强时，模型可以反过来辅助语义路径——识别哪些token频繁作为语义整体出现，提供供人审查的候选项。但这是参考，不是裁定。人仍然是行动者，模型仍然是镜子。</p>
+    <p><em>证伪条件：如果模型提出的候选合并无需人裁定就能持续提升质量且不产生新盲区。</em></p>
+  </div>
+
+  <h2>七、结论</h2>
+  <p>代币化是构，构有余项，模型看不见自己的余项。压缩路径可以被统计优化，语义路径需要主体裁定。意义与可学性的反比，是余项守恒在AI架构领域的具体形式。</p>
+  <div class="key-line">人是AI进化的余项。这个余项消除不了。</div>
+</div><!-- end lang-zh -->
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-78">10. 人文与社会科学哲学</a><span aria-hidden="true">›</span>
+    <span>AI 架构系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/ai-arch-1.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-next" href="ai-arch-2.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>涵育，不是训练 — SAE AI架构应用（二）</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《谁来替AI看余项 — SAE AI架构应用（一）》 (Who Sees the Remainder for AI). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18931008</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.18931008" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/ai-arch-1.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/ai-arch-1.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>条件方差有界的归约：跳跃增益的三组件分解 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .math-formula { font-family: 'Courier New', Courier, monospace; font-size: 0.92rem; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; line-height: 1.7; }
+    .appendix-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: #2c2c8c; text-transform: uppercase; margin-top: 2.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ol li { margin-bottom: 0.3rem; }
+    .struct-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+    .struct-table th, .struct-table td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
+    .struct-table th { background: #f0f0f0; font-weight: 600; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .key-line { background: #f8f8ff; border-left: 3px solid #888; padding: 0.7rem 1rem; margin: 1.2rem 0; font-style: italic; border-radius: 0 4px 4px 0; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
+    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
+    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+    .abstract-box { background: #f9f9ff; border-left: 3px solid #4a4a8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .abstract-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; color: #4a4a8c; text-transform: uppercase; margin-bottom: 0.5rem; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="Paper 13发现G(n)在固定-Ω层上遵循零膨胀格范分布，条件标准差σ ≈ 1在Ω间保持近似常数——被标记为未解释。本文将条件方差有界问题归约为三个局部递推量的尾控制。 主要分解（定理20a）： G(n) = −Δ(n) + B_p(n) + I_spf(n) − 1，其中：">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="条件方差有界的归约：跳跃增益的三组件分解">
+  <meta property="og:description" content="Paper 13发现G(n)在固定-Ω层上遵循零膨胀格范分布，条件标准差σ ≈ 1在Ω间保持近似常数——被标记为未解释。本文将条件方差有界问题归约为三个局部递推量的尾控制。 主要分解（定理20a）： G(n) = −Δ(n) + B_p(n) + I_spf(n) − 1，其中：">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho14.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho14.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho14.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho14.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho14.html">
+  <meta name="citation_title" content="条件方差有界的归约：跳跃增益的三组件分解">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-13">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.18994187">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/18994188/files/Reduction%20to%20Bounded%20Conditional%20Variance.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho14.html">
+  <meta name="citation_keywords" content="ρ-arithmetic; jump gain; conditional variance; three-component decomposition; forward increment; multiplicative defect; SPF improvement; splitting redundancy; fluctuation quantum; kurtosis; ZFCρ; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "条件方差有界的归约：跳跃增益的三组件分解",
+    "description": "Paper 13发现G(n)在固定-Ω层上遵循零膨胀格范分布，条件标准差σ ≈ 1在Ω间保持近似常数——被标记为未解释。本文将条件方差有界问题归约为三个局部递推量的尾控制。 主要分解（定理20a）： G(n) = −Δ(n) + B_p(n) + I_spf(n) − 1，其中：",
+    "abstract": "Paper 13发现G(n)在固定-Ω层上遵循零膨胀格范分布，条件标准差σ ≈ 1在Ω间保持近似常数——被标记为未解释。本文将条件方差有界问题归约为三个局部递推量的尾控制。 主要分解（定理20a）： G(n) = −Δ(n) + B_p(n) + I_spf(n) − 1，其中：",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-13",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho14.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho14.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ρ-arithmetic",
+      "jump gain",
+      "conditional variance",
+      "three-component decomposition",
+      "forward increment",
+      "multiplicative defect",
+      "SPF improvement",
+      "splitting redundancy",
+      "fluctuation quantum",
+      "kurtosis",
+      "ZFCρ",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ρ-arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "jump gain"
+      },
+      {
+        "@type": "Thing",
+        "name": "conditional variance"
+      },
+      {
+        "@type": "Thing",
+        "name": "three-component decomposition"
+      },
+      {
+        "@type": "Thing",
+        "name": "forward increment"
+      },
+      {
+        "@type": "Thing",
+        "name": "multiplicative defect"
+      },
+      {
+        "@type": "Thing",
+        "name": "SPF improvement"
+      },
+      {
+        "@type": "Thing",
+        "name": "splitting redundancy"
+      },
+      {
+        "@type": "Thing",
+        "name": "fluctuation quantum"
+      },
+      {
+        "@type": "Thing",
+        "name": "kurtosis"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      }
+    ],
+    "alternativeHeadline": "Reduction to Bounded Conditional Variance: Three-Component Decomposition of Jump Gain",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.18994187"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.18994188"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.18994187",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/18994188/files/Reduction%20to%20Bounded%20Conditional%20Variance.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "条件方差有界的归约：跳跃增益的三组件分解",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho14.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho14.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>条件方差有界的归约：跳跃增益的三组件分解</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Reduction to Bounded Conditional Variance: Three-Component Decomposition of Jump Gain</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18994187" target="_blank" rel="noopener">10.5281/zenodo.18994187</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho14.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p>Paper 13发现G(n)在固定-Ω层上遵循零膨胀格范分布，条件标准差σ ≈ 1在Ω间保持近似常数——被标记为未解释。本文将条件方差有界问题归约为三个局部递推量的尾控制。</p>
+    <p><strong>主要分解（定理20a）：</strong>G(n) = −Δ(n) + B_p(n) + I_spf(n) − 1，其中：</p>
+    <ul>
+      <li>Δ(n) = ρ_E(n) − ρ_E(n−1)是前向增量，测量单步局部变化。恰好有界：Δ(n) ≤ 1（定理20b）。</li>
+      <li>B_p(n)是最小素因子处的乘法亏量，测量与无成本SPF分解的差距。恰好有界：B_p(n) ≤ 2（定理21'）。</li>
+      <li>I_spf(n) ≥ 0是SPF改进，测量最优因子重组的节省。</li>
+    </ul>
+    <p><strong>三个结构假设（假设A、B、C）：</strong>每个分量有一侧由递推完全截断，另一侧需要指数尾衰减控制。三者均有n ≤ 10^6的压倒性数值支持。在A+B+C下，对每个固定Ω ≥ 3，Var(G(n)|Ω(n)=Ω)在N中一致有界（定理20）。</p>
+    <p><strong>Ω = 2的排除：</strong>Ω=2（半素数）处方差发散，因缺乏分裂冗余——仅一个非平凡分解通道。Ω ≥ 3确保多个独立通道。条件峰度κ(G|Ω) = 3.0 ± 0.2，恰为高斯四阶矩；G展示高斯阶统计自组织。</p>
+  </div>
+
+  <div class="paper-body">
+
+  <h2>1. 引言：σ的不解释常数性</h2>
+  <p>Paper 13（定理16–19）给出跳跃增益函数G(n) = ρ_E(n−1) + 1 − M_n的完整代数刻画，包括精确恒等式G = Δs + 2Δm（定理19）。伴随数值分析揭示触目的规律性：条件标准差σ(G|Ω) ≈ 1.0在从2到14的所有素幂频率Ω间保持近似常数，且在每个Ω-层内不随N显著增长。此常数性被标记为"未解释"。战略：将G分解为三个分量，每个绑定到ρ_E的具体结构方面，证明条件方差有界归约为三个分量的尾控制假设。</p>
+
+  <h2>2. 三组件分解</h2>
+  <h3>2.1 设置与定义</h3>
+  <p>对Ω(n) ≥ 2的合数n，令p = P⁻(n)为最小素因子。</p>
+  <div class="thesis-box">
+    <p><strong>前向增量：</strong>Δ(n) := ρ_E(n) − ρ_E(n−1)，ρ_E的单步变化。测量局部递推行为。</p>
+    <p><strong>乘法亏量：</strong>B_p(n) := ρ_E(n) − ρ_E(n/p) − ρ_E(p)，直接计算与SPF分解的成本差。当SPF分割次优时为正；最优时为负。</p>
+    <p><strong>SPF改进：</strong>I_spf(n) := ρ_E(p) + ρ_E(n/p) + 2 − M_n ≥ 0，从SPF分割找到最优分解的增益。由M_n定义，总非负。</p>
+  </div>
+
+  <h3>2.2 主分解定理</h3>
+  <div class="thesis-box">
+    <p><strong>定理20a（三组件分解）：</strong>对所有Ω(n) ≥ 2的合数n：</p>
+    <div class="math-formula">G(n) = −Δ(n) + B_p(n) + I_spf(n) − 1</div>
+    <p><strong>证明：</strong>从G(n) = ρ_E(n−1) + 1 − M_n开始。代入SPF改进项：</p>
+    <div class="math-formula">G = ρ_E(n−1) + 1 − [ρ_E(p) + ρ_E(n/p) + 2] + I_spf
+      = [ρ_E(n−1) − ρ_E(n)] + [ρ_E(n) − ρ_E(n/p) − ρ_E(p)] − 1 + I_spf
+      = −Δ(n) + B_p(n) + I_spf(n) − 1</div>
+    <p>各组件捕捉ρ_E递推的不同结构方面。</p>
+  </div>
+
+  <h2>3. 前向增量：Δ(n) ≤ 1恒成立</h2>
+  <h3>3.1 上界</h3>
+  <div class="thesis-box">
+    <p><strong>定理20b：</strong>对所有n ≥ 2，Δ(n) ≤ 1恰好。</p>
+    <p><strong>证明：</strong>后继步给出上界：ρ_E(n) ≤ ρ_E(n−1) + 1由定义。因此Δ(n) = ρ_E(n) − ρ_E(n−1) ≤ 1。</p>
+  </div>
+
+  <h3>3.2 下尾与跳跃刻画</h3>
+  <p><strong>推论：</strong>对非跳跃合数和所有素数，Δ(n) = 1（无优化增益）。对跳跃合数，Δ(n) = 1 − j(n) ≤ 0，其中j(n)是跳跃大小。负跳对应乘法捷径超越后继。</p>
+  <p><strong>数值结果1（n ≤ 10^6）：</strong>Δ取值+1占42.6%，0占27.3%，−1占20.2%，−2占7.5%，−3占1.9%，≤−4占0.4%。上界+1精确；负尾指数衰减，衰减指数跨Ω一致。</p>
+
+  <h3>3.3 假设C：条件二阶矩有界</h3>
+  <div class="thesis-box">
+    <p><strong>假设C：</strong>对每个固定k ≥ 2（固定Ω值），sup_{N} E[Δ(n)²|Ω(n)=k, n≤N] < ∞。等价地，E[j(n)²|Ω(n)=k, n≤N]在N中一致有界。</p>
+    <p><strong>数值支持：</strong>E[j²|Ω=k]跨k ∈ {2,...,14}范围2到6。交叉窗变化显示相对变化<2%，暗示本质有界。</p>
+  </div>
+
+  <h2>4. 乘法亏量：B_p(n) ≤ 2恰好</h2>
+  <h3>4.1 上界</h3>
+  <div class="thesis-box">
+    <p><strong>定理21'：</strong>对任意合数n及其最小素因子p，B_p(n) ≤ 2恰好。</p>
+    <p><strong>证明：</strong>SPF分解是有效候选：ρ_E(n) ≤ ρ_E(p) + ρ_E(n/p) + 2由定义。重排：B_p(n) = ρ_E(n) − ρ_E(p) − ρ_E(n/p) ≤ 2。</p>
+  </div>
+
+  <h3>4.2 下尾：亏量崩塌</h3>
+  <p><strong>结构观察：</strong>写B_p = (d(n) − d(n/p) − d(p)) + (‖n‖ − ‖n/p‖ − ‖p‖)，分裂整数复杂度与亏量。‖·‖的子可加性确保‖n‖ − ‖n/p‖ − ‖p‖ ≤ 0，故负尾来自n高度光滑、n/p成本异常高时的整数复杂度亏量崩塌。</p>
+  <p><strong>数值结果2（n ≤ 10^6）：</strong>B_p浓聚在[−2, 2]，均值≈0.2，方差≈0.8。尾衰减：P(B_p ≤ −t|Ω=k, n≤N)对每个k在t中指数衰减，指数α_k跨N一致。</p>
+
+  <h3>4.3 假设A：指数负尾衰减</h3>
+  <div class="thesis-box">
+    <p><strong>假设A：</strong>对每个固定k ≥ 3，存在常数α_k > 0和C_k，对所有t ≥ 0及所有N：</p>
+    <div class="math-formula">P(B_{P⁻(n)}(n) ≤ −t | Ω(n)=k, n≤N) ≤ C_k · e^{−α_k t}</div>
+  </div>
+
+  <h2>5. SPF改进：重组有界</h2>
+  <h3>5.1 定义与非负性</h3>
+  <p>I_spf(n) = ρ_E(p) + ρ_E(n/p) + 2 − M_n ≥ 0测SPF与全局最优的成本节省。SPF分割已最优时等于0（数值上约39%）。</p>
+
+  <h3>5.2 数值分布</h3>
+  <p><strong>数值结果3（Ω=4, n ≤ 10^6）：</strong>均值I_spf ≈ 0.65，方差≈0.5。SPF最优率39%。SPF到全局最优的改进浓聚近0，最大观察值≈1.8。统计跨非重叠窗稳定。</p>
+
+  <h3>5.3 假设B：二阶矩有界</h3>
+  <div class="thesis-box">
+    <p><strong>假设B：</strong>对每个固定k ≥ 3，sup_{N} E[I_spf(n)²|Ω(n)=k, n≤N] < ∞。</p>
+    <p><strong>结构支持：</strong>SPF非最优时改进来自小高度复合数（4, 6, 8, 9, 12）的局部因子重组。此重组几何有界——节省受小因子对数成本限制。</p>
+  </div>
+
+  <h2>6. 主归约定理（定理20）</h2>
+  <h3>6.1 陈述</h3>
+  <div class="thesis-box">
+    <p><strong>定理20（主定理）：</strong>假设假设A、B、C成立。则对每个固定Ω ≥ 3，存在常数C_Ω > 0使得：</p>
+    <div class="math-formula">sup_N Var(G(n) | Ω(n)=Ω, n≤N) ≤ C_Ω</div>
+    <p>条件方差在N中一致有界。</p>
+  </div>
+
+  <h3>6.2 证明</h3>
+  <p>由定理20a，G = −Δ + B_p + I_spf − 1。用(a+b+c+d)² ≤ 4(a²+b²+c²+d²)：</p>
+  <div class="math-formula">E[G²|Ω] ≤ 4(E[Δ²|Ω] + E[B_p²|Ω] + E[I_spf²|Ω] + 1)</div>
+  <p>各项由对应假设有界（Δ由定理20b和假设C；B_p由定理21'和假设A；I_spf由假设B）。因E[G|Ω] ≈ μ_G(Ω) ≈ 0.5 + O(ln ln n)，Var(G) = E[G²] − μ_G² ≤ E[G²]有界。</p>
+
+  <h3>6.3 Ω = 2的排除</h3>
+  <p>对半素数n = pq仅一个非平凡分解对，故I_spf ≡ 0。当p、q都大且平衡（如n = pq，p ≈ q ≈ √n）时，B_p可达−O(ln n)，此类配置概率O(1/ln n)——非指数小。因此B_p的尾非指数抑制，违反假设A。Ω=2处G方差发散。</p>
+  <p><strong>分裂冗余原理：</strong>多个独立非平凡分解通道（Ω ≥ 3）是条件方差有界的结构前提。Ω ≥ 3确保I_spf能通过重组抑制稀有次优配置。Ω=2发散非bug而是结构必然。</p>
+
+  <h2>7. 方差对消的代数结构</h2>
+  <p>由定理19（Paper 13），G = Δs + 2Δm，故：</p>
+  <div class="math-formula">Var(G) = Var(Δs) + 4·Var(Δm) + 4·Cov(Δs, Δm)</div>
+  <p>数值上（n ≤ 10^6, Ω=3）：三项约2.6–3.3、2.2–2.9、−3.8到−5.0，对消后Var(G) ≈ 1.0。此为代数必然（非巧合）：因Δs = G − 2Δm（定理19），Cov(Δs,Δm) = Cov(G,Δm) − 2Var(Δm)，由耦合本质为负。E[G]的对数增长完全来自⟨Δs⟩ ≈ ln n，而⟨Δm⟩ ≈ 0.85跨Ω近常数。</p>
+
+  <h2>8. 四阶矩观察：高斯至四阶</h2>
+  <h3>8.1 数值发现</h3>
+  <p><strong>数值结果4：</strong>对所有Ω从2到14，条件峰度κ(G|Ω=k) = E[(G−μ)⁴]/Var(G)² ≈ 3.0 ± 0.2。精确高斯峰度为3。Gumbel峰度≈2.4；Poisson峰度≈3 + 1/μ。κ(G) = 3而非2.4表示G非极值统计所控。</p>
+
+  <h3>8.2 解释</h3>
+  <p>若κ = 3恰好成立，四阶矩由二阶控制：E[G⁴] = 3·Var(G)²。此乃高斯涨落特征。G的背景涨落场展示高斯阶自组织至四阶矩，暗示ρ_E递推中更深的高斯泛函。</p>
+
+  <h2>9. 总结：已证与开放</h2>
+  <h3>9.1 已建立</h3>
+  <ul>
+    <li><strong>定理20a：</strong>G的精确三组件分解。</li>
+    <li><strong>定理20b、21'：</strong>精确单侧界：Δ ≤ 1, B_p ≤ 2。</li>
+    <li><strong>定理20：</strong>条件方差有界归约到三个尾控制假设。</li>
+    <li><strong>分裂冗余原理：</strong>Ω=2方差发散由冗余缺乏解释。</li>
+    <li><strong>峰度常数性：</strong>κ(G|Ω) ≈ 3.0，暗示高斯阶四阶矩行为。</li>
+  </ul>
+
+  <h3>9.2 未证假设（具数值支持）</h3>
+  <ul>
+    <li><strong>假设A：</strong>数值证据至10^6极强。严格证明需大偏差论。</li>
+    <li><strong>假设B：</strong>数值证据结论性。需界定所有分解上的重组节省。</li>
+    <li><strong>假设C：</strong>数值证据强。需Ω-条件的跳跃大小分析。</li>
+  </ul>
+
+  <h2>10. 开放问题与猜想</h2>
+  <ol>
+    <li><strong>严格假设A：</strong>证明亏量大崩塌指数稀有。可能需d(n)大偏差界。</li>
+    <li><strong>严格假设B：</strong>证明因子重组节省有界。需完整枚举分解增益。</li>
+    <li><strong>解释κ = 3：</strong>为何G恰为四阶高斯？是否有基础高斯源或CLT机制？</li>
+    <li><strong>Ω-一致界：</strong>C_Ω能独立于Ω选取？抑或C_Ω → ∞当Ω → ∞？</li>
+    <li><strong>高阶矩：</strong>所有矩多项式增长？整个分布渐近高斯？</li>
+    <li><strong>连续类比：</strong>三组件分解能扩展至连续动力系统？</li>
+  </ol>
+
+  <h2>11. 结论：O(1)处结构自组织</h2>
+  <p>条件方差σ ≈ 1的常数性非巧合。三个结构约束将涨落锁定在O(1)：</p>
+  <div class="key-line">
+    (1)有限步长界Δ ≤ 1——后继路径界单步变化；(2)精确成本天花板B_p ≤ 2——乘法候选界严格；(3)局部重组深度有界I_spf——小因子仅能重组有限。
+  </div>
+  <p>非统计规律或经验巧合——是ρ_E如何定义和计算的直接后果。三组件分解暴露Paper 13数值常数性背后的逻辑骨架。在假设A、B、C（支持到10^6）下，方差一致有界。分裂冗余原理解释Ω=2发散无矛盾。高斯峰度暗示G在涨落统计中展示深层秩序，可能表示自指复杂度的相变或泛函类。</p>
+
+  <h2>12. 参考文献</h2>
+  <ol>
+    <li>Han Qin, "Jump Gain and the Zero-Inflated Lattice Normal Distribution," ZFCρ Series Paper XIII, 2026. DOI: 10.5281/zenodo.18991986</li>
+    <li>Han Qin, "The Algebraic Theory of G(n): Identities and Recursive Decompositions," ZFCρ Series Paper XII, 2026. DOI: 10.5281/zenodo.18977948</li>
+    <li>Han Qin, "The First Asymptotic Theory of ρ_E," ZFCρ Series Paper XI, 2026. DOI: 10.5281/zenodo.18975756</li>
+    <li>Ellis, R. S. "Entropy, Large Deviations, and Statistical Mechanics." Grundlehren der Mathematischen Wissenschaften 271, Springer, 1985.</li>
+    <li>Dembo, A., and Zeitouni, O. "Large Deviations Techniques and Applications." Second Edition, Applications of Mathematics 38, Springer, 1998.</li>
+  </ol>
+</div><!-- end lang-zh -->
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho14.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho13.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>跳跃增益的代数结构与条件分布</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho15.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>筛法结构、合数折扣与猜想 H&#x27; 的证明架构</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《条件方差有界的归约：跳跃增益的三组件分解》 (Reduction to Bounded Conditional Variance: Three-Component Decomposition of Jump Gain). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18994187</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.18994187" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho14.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho14.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

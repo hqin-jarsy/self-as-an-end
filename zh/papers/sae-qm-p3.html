@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 量子力学 Paper 3：ℏ 作为 SAE 物理量阶梯 L₁↔L₂ 辛共轭闭合签名 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        tags: 'none'
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文承接 SAE 量子力学系列 P1 (10.5281/zenodo.20252029) 与 P2 (10.5281/zenodo.20277037) 已确立的 ρ-OR 域 (ρ-OR realm) 框架与逐细胞 (cell-wise) 静态 ψ 阐述…">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="SAE 量子力学 Paper 3：ℏ 作为 SAE 物理量阶梯 L₁↔L₂ 辛共轭闭合签名">
+  <meta property="og:description" content="本文承接 SAE 量子力学系列 P1 (10.5281/zenodo.20252029) 与 P2 (10.5281/zenodo.20277037) 已确立的 ρ-OR 域 (ρ-OR realm) 框架与逐细胞 (cell-wise) 静态 ψ 阐述…">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-qm-p3.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-qm-p3.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-qm-p3.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-qm-p3.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-qm-p3.html">
+  <meta name="citation_title" content="SAE 量子力学 Paper 3：ℏ 作为 SAE 物理量阶梯 L₁↔L₂ 辛共轭闭合签名">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-05-22">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.20340595">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-qm-p3.html">
+  <meta name="citation_keywords" content="SAE framework; Self-as-an-End; ℏ ontology; Planck constant; physical-quantity ladder; symplectic-conjugation closure; transformation signature; quantum mechanics; commutation relation; Schrödinger equation; phase kernel; path integral; ρ-OR realm; cell-tick evolution; foundations of quantum mechanics; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SAE 量子力学 Paper 3：ℏ 作为 SAE 物理量阶梯 L₁↔L₂ 辛共轭闭合签名",
+    "description": "本文承接 SAE 量子力学系列 P1 (10.5281/zenodo.20252029) 与 P2 (10.5281/zenodo.20277037) 已确立的 ρ-OR 域 (ρ-OR realm) 框架与逐细胞 (cell-wise) 静态 ψ 阐述…",
+    "abstract": "本文承接 SAE 量子力学系列 P1 (10.5281/zenodo.20252029) 与 P2 (10.5281/zenodo.20277037) 已确立的 ρ-OR 域 (ρ-OR realm) 框架与逐细胞 (cell-wise) 静态 ψ 阐述, 并继承 Foundation v2 (10.5281/zenodo.19361950, v2) 已系统化的物理量阶梯与签名纪律, 给出 ℏ 在 SAE 物理本体论内的身份: ℏ 是物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名, 作用维度上的普适度规尺度 。它继承 Mass series convergence (10.5281/zenodo.19510868) 已锁定的 \"DD 突破在作用维度上的代价\" 身份, 此身份在 ρ-OR 域内显现为三种不同的结构角色: 在物理 L₁↔L₂ 作为辛共轭闭合签名 (含裸读出形式 S_act = ℏθ 与不变形式 [x̂, p̂] = iℏ, 以及由其生成的平移算符 U(a) = e^(-iap̂/ℏ) 与不确定关系 Δx · Δp ≥ ℏ/2); 作为 L₂ 签名在 L₄ 活跃因果时间通道上的显现, 出现于 E = hν = ℏω, 通过 E = ∂S_act/∂t, ω = ∂θ/∂t 由 L₂ 裸读出衍生; 在 ρ-OR 域内的 cell-tick 动力学中作为作用到相位的归一化 (iℏ∂_t = H 与 e^(iS/ℏ))。三处共享同一 ℏ 尺度, 由其单一 SAE 身份强制, 这是量子相位与量子化尺度的本体论根源, 与 c 的普适时空签名强制 Lorentz 不变性精确成立同型。ℏ 的数值不可从 SAE 推出, 是宇宙层级的边界条件, 与 c 同型 (Foundation v2 §8.2 已确立)。 本文不主张所有作用量只能取 ℏ 的整数倍 (标准量子力学中 e^(iS/ℏ) 对任意实数 S/ℏ 都有定义), 不推导离散能谱本身 (后者来自闭合、边界、投影或拓扑一致性条件), 不处理完整路径积分 (留 P10), 也不处理测量事件本体 (留 P7)。本文阐述的是: 上述各种量子化机制共享同一 ℏ 尺度这件事的本体论根源, 是 ℏ 作为普适作用签名这一 SAE 身份。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-05-22",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-qm-p3.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-qm-p3.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "SAE量子力学系列",
+      "url": "https://self-as-an-end.net/zh/#sec-qm",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "SAE framework",
+      "Self-as-an-End",
+      "ℏ ontology",
+      "Planck constant",
+      "physical-quantity ladder",
+      "symplectic-conjugation closure",
+      "transformation signature",
+      "quantum mechanics",
+      "commutation relation",
+      "Schrödinger equation",
+      "phase kernel",
+      "path integral",
+      "ρ-OR realm",
+      "cell-tick evolution",
+      "foundations of quantum mechanics",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "SAE量子力学系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "SAE framework"
+      },
+      {
+        "@type": "Thing",
+        "name": "ℏ ontology"
+      },
+      {
+        "@type": "Thing",
+        "name": "Planck constant"
+      },
+      {
+        "@type": "Thing",
+        "name": "physical-quantity ladder"
+      },
+      {
+        "@type": "Thing",
+        "name": "symplectic-conjugation closure"
+      },
+      {
+        "@type": "Thing",
+        "name": "transformation signature"
+      },
+      {
+        "@type": "Thing",
+        "name": "quantum mechanics"
+      },
+      {
+        "@type": "Thing",
+        "name": "commutation relation"
+      },
+      {
+        "@type": "Thing",
+        "name": "Schrödinger equation"
+      },
+      {
+        "@type": "Thing",
+        "name": "phase kernel"
+      },
+      {
+        "@type": "Thing",
+        "name": "path integral"
+      },
+      {
+        "@type": "Thing",
+        "name": "ρ-OR realm"
+      },
+      {
+        "@type": "Thing",
+        "name": "cell-tick evolution"
+      },
+      {
+        "@type": "Thing",
+        "name": "foundations of quantum mechanics"
+      }
+    ],
+    "alternativeHeadline": "SAE QM Paper 3: ℏ as the L₁↔L₂ Symplectic-Conjugation Closure Signature of the SAE Physical-Quantity Ladder",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.20340595"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.20340596"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.20340595",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "7. 物理哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-7"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "SAE 量子力学 Paper 3：ℏ 作为 SAE 物理量阶梯 L₁↔L₂ 辛共轭闭合签名",
+        "item": "https://self-as-an-end.net/zh/papers/sae-qm-p3.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-qm-p3.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">7. 物理哲学 &nbsp;·&nbsp; SAE量子力学系列</div>
+      <h1>SAE 量子力学 Paper 3：ℏ 作为 SAE 物理量阶梯 L₁↔L₂ 辛共轭闭合签名</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">SAE QM Paper 3: ℏ as the L₁↔L₂ Symplectic-Conjugation Closure Signature of the SAE Physical-Quantity Ladder</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.20340595" target="_blank" rel="noopener">10.5281/zenodo.20340595</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-qm-p3.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>本文承接 SAE 量子力学系列 P1 (10.5281/zenodo.20252029) 与 P2 (10.5281/zenodo.20277037) 已确立的 ρ-OR 域 (ρ-OR realm) 框架与逐细胞 (cell-wise) 静态 ψ 阐述, 并继承 Foundation v2 (10.5281/zenodo.19361950, v2) 已系统化的物理量阶梯与签名纪律, 给出 ℏ 在 SAE 物理本体论内的身份: <strong>ℏ 是物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名, 作用维度上的普适度规尺度</strong>。它继承 Mass series convergence (10.5281/zenodo.19510868) 已锁定的 "DD 突破在作用维度上的代价" 身份, 此身份在 ρ-OR 域内显现为三种不同的结构角色: 在物理 L₁↔L₂ 作为辛共轭闭合签名 (含裸读出形式 S_act = ℏθ 与不变形式 [x̂, p̂] = iℏ, 以及由其生成的平移算符 U(a) = e^(-iap̂/ℏ) 与不确定关系 Δx · Δp ≥ ℏ/2); 作为 L₂ 签名在 L₄ 活跃因果时间通道上的显现, 出现于 E = hν = ℏω, 通过 E = ∂S_act/∂t, ω = ∂θ/∂t 由 L₂ 裸读出衍生; 在 ρ-OR 域内的 cell-tick 动力学中作为作用到相位的归一化 (iℏ∂_t = H 与 e^(iS/ℏ))。三处共享同一 ℏ 尺度, 由其单一 SAE 身份强制, 这是量子相位与量子化尺度的本体论根源, 与 c 的普适时空签名强制 Lorentz 不变性精确成立同型。ℏ 的数值不可从 SAE 推出, 是宇宙层级的边界条件, 与 c 同型 (Foundation v2 §8.2 已确立)。</p>
+<p>本文不主张所有作用量只能取 ℏ 的整数倍 (标准量子力学中 e^(iS/ℏ) 对任意实数 S/ℏ 都有定义), 不推导离散能谱本身 (后者来自闭合、边界、投影或拓扑一致性条件), 不处理完整路径积分 (留 P10), 也不处理测量事件本体 (留 P7)。本文阐述的是: 上述各种量子化机制共享同一 ℏ 尺度这件事的本体论根源, 是 ℏ 作为普适作用签名这一 SAE 身份。</p>
+      <div class="keywords"><strong>关键词：</strong></div>
+    </div>
+    <div class="paper-body"><h2>摘要</h2>
+<p>本文承接 SAE 量子力学系列 P1 (10.5281/zenodo.20252029) 与 P2 (10.5281/zenodo.20277037) 已确立的 ρ-OR 域 (ρ-OR realm) 框架与逐细胞 (cell-wise) 静态 ψ 阐述, 并继承 Foundation v2 (10.5281/zenodo.19361950, v2) 已系统化的物理量阶梯与签名纪律, 给出 ℏ 在 SAE 物理本体论内的身份: <strong>ℏ 是物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名, 作用维度上的普适度规尺度</strong>。它继承 Mass series convergence (10.5281/zenodo.19510868) 已锁定的 "DD 突破在作用维度上的代价" 身份, 此身份在 ρ-OR 域内显现为三种不同的结构角色: 在物理 L₁↔L₂ 作为辛共轭闭合签名 (含裸读出形式 S_act = ℏθ 与不变形式 [x̂, p̂] = iℏ, 以及由其生成的平移算符 U(a) = e^(-iap̂/ℏ) 与不确定关系 Δx · Δp ≥ ℏ/2); 作为 L₂ 签名在 L₄ 活跃因果时间通道上的显现, 出现于 E = hν = ℏω, 通过 E = ∂S_act/∂t, ω = ∂θ/∂t 由 L₂ 裸读出衍生; 在 ρ-OR 域内的 cell-tick 动力学中作为作用到相位的归一化 (iℏ∂_t = H 与 e^(iS/ℏ))。三处共享同一 ℏ 尺度, 由其单一 SAE 身份强制, 这是量子相位与量子化尺度的本体论根源, 与 c 的普适时空签名强制 Lorentz 不变性精确成立同型。ℏ 的数值不可从 SAE 推出, 是宇宙层级的边界条件, 与 c 同型 (Foundation v2 §8.2 已确立)。</p>
+<p>本文不主张所有作用量只能取 ℏ 的整数倍 (标准量子力学中 e^(iS/ℏ) 对任意实数 S/ℏ 都有定义), 不推导离散能谱本身 (后者来自闭合、边界、投影或拓扑一致性条件), 不处理完整路径积分 (留 P10), 也不处理测量事件本体 (留 P7)。本文阐述的是: 上述各种量子化机制共享同一 ℏ 尺度这件事的本体论根源, 是 ℏ 作为普适作用签名这一 SAE 身份。</p>
+<hr>
+<h2>§1 系谱: 物理量阶梯框架与 ℏ 的既往痕迹</h2>
+<h3>§1.0 工作框架声明</h3>
+<p>本文继承 Foundation v2 (10.5281/zenodo.19361950, v2) 已系统化的物理量阶梯阐述。Foundation v2 §3 给出物理量阶梯 L₀-L₅ 完整阐述, §4 确立签名类型分层 (转换签名 vs 响应签名), §5 调和 c 与 ℏ 适用范围, §6 确立裸读出形式与不变形式双重阐述, §7 区分算符层级闭合与标量层级闭合的基底差异。本文 §1.1-§1.4 仅给出物理量阶梯在 P3 范围内的最小必要内容与术语对齐, 不重述 Foundation v2 已系统阐述的部分。</p>
+<h3>§1.1 物理量阶梯的最小阐述</h3>
+<p>物理学最底层的区分是 "有东西" 与 "没东西"。这件区分是物理量阶梯的起点, 类比数学阶梯 L₀ 处理纯抽象 distinction, 物理 L₀ 处理物理实例化 (physical instantiation): 存在的前量化状态。</p>
+<p><strong>物理 L₀ → L₁</strong> (能量标识强制读出): act 是对存在进行强度强制量化; 余项是 E (1DD 能量标识 / 强度读出); 单余项非闭合。</p>
+<p>存在一旦确立, 下一问必然是 "这个存在是什么 / 多少 / 多强"。这要求对存在进行强度强制量化, 即在物理量阶梯上强制读出能量标识。这个量化结果就是 1DD 能量。E 是物理量阶梯的 "原始余项", 类比数学阶梯 L₀→L₁ 的余项 2。Foundation v2 §3.2 阐述 E 是静态量级载体 (1DD 拓扑标识), 不预设动力学诺特意义的守恒积分量; 诺特能量是 L₁ E 与 L₄ 活跃因果时间共同显现的衍生身份, 不是 L₁ E 自身的身份。本文继承此区分, 不在 P3 内重复阐述。</p>
+<p><strong>物理 L₁ ↔ L₂</strong> (辛结构化, symplectification): act 是位置标识读出与加性平移生成元之间形成可逆共轭结构; 余项是 x̂ (1DD 标识读出) 与 p̂ (2DD 加性生成元读出); 闭合裸读出形式 S_act = ℏθ (action-phase 裸读出); 闭合不变形式 [x̂, p̂] = iℏ (算符层级辛不变性); 签名 ℏ (作用签名, 转换类型)。</p>
+<p>此命名锚定在哈密顿/辛传统。L₁↔L₂ 的核心不是 "平移操作" 本身, 而是标识读出与加性生成元之间形成可逆共轭结构, ℏ 是这个共轭结构的最小作用面积单位。详 §3。</p>
+<p><strong>物理 L₂ ↔ L₃</strong> (空间化, 即体积绑定 volumetric binding): act 是使存在能够绑定为承载体积的对象; 余项是 m (3DD 空间质量, 静止系中 m = E/c²); 闭合裸读出 E = mc²; 不变形式 E² - p²c² = m²c⁴; 签名 c (空间化转换签名)。3D 是承载质量所需 1D loop 拓扑闭合稳定嵌入的最低且自然几何维度 (Foundation v2 §10 详论)。</p>
+<p><strong>物理 L₃ ↔ L₄</strong> (因果化, causalization): act 是引入因果连接; 余项是 I (4DD 因果负载, I = E/c³); 闭合裸读出 r_s c = 2 G_N I (等价 r_s c² = 2 G_N M); 不变形式 爱因斯坦场方程 ℛ_μν - (1/2) g_μν ℛ = (8π G_N / c⁴) T_μν; 签名 G_N (响应签名, 不是转换签名也不是余项, 控制质能对几何曲率的响应强度)。</p>
+<p><strong>物理 L₄ ↔ L₅</strong> (不可逆化, irreversibilization): act 是集合层级闭合与多重态到熵的读出; 余项是 S (entropy, 5DD 不可逆性的物理量阶梯投影, 不是 5DD 全部本体); 闭合裸读出 S = k_B ln W; 不变形式候选族 (含涨落定理); 签名 k_B (转换签名)。</p>
+<p>Mass series convergence 已确立的 E/c^k 序列与物理量阶梯 L₁ 到 L₄ 一一对应: E (1DD), p = E/c (2DD), m = E/c² (3DD), I = E/c³ (4DD)。本文主要工作位于物理量阶梯 L₁ 到 L₃ 之内, 即 QM P1 阐述的 ρ-OR 前闭合域; ℏ 在 ρ-OR 域内的动力学显现延伸贯穿此范围。</p>
+<p><strong>数学阶梯与物理量阶梯</strong>: 两者是平行阶梯, 结构同型, 内容独立 (Foundation v2 §2)。各自 L₀→L₁ 都是单余项非闭合 (数学余项为 2, 物理余项为 E); 各自 L₁→L₂ 都是对偶化闭合 (数学闭合 e^(iπ)+1=0, 余项为 i 与 π, 签名为 e; 物理闭合 [x̂, p̂] = iℏ, 余项为 x̂ 与 p̂, 签名为 ℏ)。两者不是数学阶梯内的多通道, 而是两个独立的阶梯。</p>
+<p><strong>跨阶梯本体对应纪律</strong> (cross-ladder ontological correspondence): 数学阶梯与物理量阶梯虽然平行独立, 但共享某些普适的本体元素。最重要的例子是 i: i 作为闭合结构的普适特征, 在数学 L₁→L₂ 闭合 e^(iπ)+1=0 中作为代数余项原生显现, 同时在物理量阶梯 L₁↔L₂ 闭合 [x̂, p̂] = iℏ 中作为对易子的代数反转因子原生显现, 在波函数 ψ ∈ ℂ、薛定谔方程 iℏ∂_t ψ = H ψ、相位核 e^(iS/ℏ) 中持续显现。i 不是 <em>从</em> 数学阶梯转移 <em>到</em> 物理量阶梯, 而是 <em>作为闭合结构的普适特征在两阶梯各自原生显现</em> (Foundation v2 §2.2)。本文采用 "跨阶梯本体对应" 表述 (与 Foundation v2 §2.2 对齐, 不用 "跨阶梯转移" / "借用" 等隐含方向性的表述)。每一次此类对应, 本文都显式标注, 不留隐含假设 (具体实例见 §3.5 与 §6.1)。</p>
+<h3>§1.2 SAE 签名模板与签名类型分层</h3>
+<p>Foundation v2 §4 确立签名纪律: 物理量阶梯四个签名按类型分层为转换签名与响应签名两类。</p>
+<table><thead><tr><th>签名</th><th>阶梯位置</th><th>类型</th><th>显现</th></tr></thead><tbody><tr><td><strong>ℏ</strong></td><td>物理 L₁↔L₂</td><td>转换</td><td>S_act = ℏθ; [x̂, p̂] = iℏ; E = ℏω; iℏ∂_t ψ = H ψ; e^(iS/ℏ); U(a) = e^(-iap̂/ℏ)</td></tr><tr><td><strong>c</strong></td><td>物理 L₂↔L₃</td><td>转换</td><td>E = mc²; E² - p²c² = m²c⁴</td></tr><tr><td><strong>G_N</strong></td><td>物理 L₃↔L₄</td><td><strong>响应</strong></td><td>r_s c = 2 G_N I; 爱因斯坦场方程</td></tr><tr><td><strong>k_B</strong></td><td>物理 L₄↔L₅</td><td>转换</td><td>S = k_B ln W; 涨落定理</td></tr></tbody></table>
+<p><strong>转换签名</strong> (ℏ, c, k_B): 在闭合方程中作为 <em>直接换算系数</em> 出现, 把同一物理本体在不同读出语法下的表达互相换算 (一元操作)。</p>
+<p><strong>响应签名</strong> (G_N): 控制两个不同物理本体之间的耦合强度 (二元操作), 不是同一本体的不同读出之间换算。</p>
+<p>"c 与 ℏ 适用范围不对称" 是一个可能的潜在问题: c 在 E/c^k 序列中跨多层出现, ℏ 仅在 L₁↔L₂ 显现, 看似两者范围不对称。Foundation v2 §5 已系统调和: c 在 E/c^k 序列中的多次出现不是 c 作为转换签名跨每层重新签名, 而是 c 在 L₂↔L₃ 完成空间化后, 作为已建立的度规被后续层承载延伸 (例如 m = E/c², I = E/c³ 中 c 是 <em>已建立度规的延伸使用</em>, 不是 L₃↔L₄, L₄↔L₅ 的新转换签名); ℏ 在 ρ-OR 域内的延伸是 <em>动力学显现</em>, 也不是跨层签名承载 (ρ-OR 域是 SAE QM 框架内的特定范围, 涉及量子叠加状态的多容并存, 在此范围内 ℏ 通过 ρ-OR 动力学持续显现, 但这些动力学都在 L₂ 闭合的辛共轭结构内, 不是 L₃, L₄, L₅ 的跨层签名)。两者适用范围实际上对称 — 都是单层独属转换签名, 都不跨层重新签名。详 Foundation v2 §5。</p>
+<p>本文 §7.5 在收束部分以此对称性为基础阐述 ℏ-c 同型。</p>
+<h3>§1.3 ℏ 在 SAE 系谱中的既往痕迹</h3>
+<p><strong>Mass series convergence</strong> (10.5281/zenodo.19510868) 已将 ℏ 阐述为 "DD 突破的代价"。这是本文之前 SAE 系列内对 ℏ 的现象层面表述。在物理量阶梯框架下, 此表述精确化为 "ℏ 是物理 L₁↔L₂ 辛共轭闭合的转换签名"。</p>
+<p><strong>量子力学文献内 ℏ 出现的方程清单</strong>: 在标准量子力学中, ℏ 出现于若干典型位置, 包括对易关系 [x̂, p̂] = iℏ, 普朗克-爱因斯坦关系 E = hν = ℏω, 薛定谔方程 iℏ∂_t ψ = H ψ, 相位核 e^(iS/ℏ), 海森堡不确定关系 Δx · Δp ≥ ℏ/2, 平移算符 U(a) = e^(-iap̂/ℏ), 等等。这些方程的共同特征是: ℏ 在每一处都在做转换或归一化的工作 (将对易子维度归一、桥接能量与频率、将作用量转换为相位、将位移转换为纤维上的角度), 而不是作为层内的余项。Foundation v2 §3.3 把 L₂ 闭合的真正裸读出形式确立为 S_act = ℏθ, 这是 ℏ 在 L₂ 辛共轭闭合上的最小直接显现, 把无量纲相位 θ 换算为有量纲作用 S_act, 不需要因果时间作为前提。</p>
+<p><strong>QM P2 留给本文的锚点</strong>: QM P2 §9 显式留给本文三件锚点: 位置-动量 Fourier 对偶在物理 L₂ 层的本体身份, 紧致 U(1) 纤维上的静态 θ 作为逐细胞波函数的纤维坐标载体, 逐细胞 ψ 作为 ρ-OR 域内的承载结构。本文在 §3-§6 直接继承这三件锚点, 不重新论证。</p>
+<h3>§1.4 ℏ 的本体身份: 物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名</h3>
+<p>综合 §1.2 的签名模板与 §1.3 的既往痕迹, ℏ 满足 SAE 转换签名的全部特征:</p>
+<p>第一, ℏ 是普适不变量, 不依赖具体实例或观察者;</p>
+<p>第二, ℏ 的数值不可从阶梯内结构推出, 是宇宙层级的边界条件 (详见 §8);</p>
+<p>第三, ℏ 携带作用维度 [J · s], 即能量与时间的乘积维度;</p>
+<p>第四, ℏ 在所有显现中数值锁定 (同一物理常数在不同方程中共享同一数值, 此事实是经验观测加 2019 SI 修订后由定义统一)。</p>
+<p>由此 ℏ 在 SAE 物理本体论内的身份是: <strong>物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名, 同时其动力学显现延伸至 ρ-OR 域 (物理 L₁ 到 L₃) 全程</strong>。L₂ 内的核心显现包括裸读出形式 S_act = ℏθ 与不变形式 [x̂, p̂] = iℏ; L₂ 签名在 L₄ 活跃因果时间通道上的显现是 E = ℏω; ρ-OR 域内的动力学显现是薛定谔演化 iℏ∂_t ψ = H ψ 与相位核 e^(iS/ℏ)。</p>
+<h3>§1.5 与 Foundation v2 的跨论文协议</h3>
+<p>Foundation v2 (10.5281/zenodo.19361950, v2, 2026-05-19) 已发表, 系统接管物理量阶梯独立阐述、签名类型分层、裸读出与不变形式双重阐述、跨阶梯本体对应纪律, 以及 c 与 ℏ 适用范围调和等架构级内容 (Foundation v1 → v2 的具体实质重定范围由 Foundation v2 §1.5 与 §11.4 详述, 本文不重复)。本文按 Foundation v2 全面对齐, 后续 SAE 论文引用 Paper 3 框架时应继承本文阐述。此跨论文对齐协议与 SAE 数学系列 P3 已确立的协议同型。</p>
+<hr>
+<h2>§2 主线论题、范围防火墙、ℏ-c 同型、最短公式、贡献主张</h2>
+<h3>§2.1 论题的完整陈述</h3>
+<p>本文主线论题由 §1 系谱推出:</p>
+<blockquote>
+<p>ℏ 是 SAE 物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名, 作用维度上的普适度规尺度。它继承 Mass series convergence 锁定的 "DD 突破在作用维度上的代价" 身份, 此身份在 ρ-OR 域内显现为三种不同的结构角色:</p>
+<p><strong>第一</strong>, 在物理 L₁↔L₂ 作为辛共轭闭合签名, 同时显现为裸读出形式 S_act = ℏθ (action-phase 裸读出, action-phase readout) 与不变形式 [x̂, p̂] = iℏ (算符层级辛不变性), 由 L₂ 闭合衍生出平移算符 U(a) = e^(-iap̂/ℏ) 与不确定关系 Δx · Δp ≥ ℏ/2;</p>
+<p><strong>第二</strong>, 作为 L₂ 签名在 L₄ 活跃因果时间通道上的显现, 出现于 E = hν = ℏω, 通过 E = ∂S_act/∂t, ω = ∂θ/∂t 由 L₂ 裸读出衍生;</p>
+<p><strong>第三</strong>, 在 ρ-OR 域内 cell-tick 动力学中作为作用到相位的归一化, 出现于 iℏ∂_t ψ = H ψ 与 e^(iS/ℏ)。</p>
+<p>三处显现使用同一 ℏ 尺度, 由 ℏ 的单一 SAE 身份 (普适作用签名) 强制。这是量子相位与量子化尺度的本体论根源, 与 c 的普适时空签名强制 Lorentz 不变性精确成立同型。</p>
+<p>ℏ 的数值不可从 SAE 推出, 是宇宙层级的边界条件, 与 c 同型 (Foundation v2 §8.2 已确立)。</p>
+</blockquote>
+<h3>§2.2 ℏ-c 同型: 转换签名的两个典范</h3>
+<p>c 与 ℏ 在 SAE 物理本体论内是同型的转换签名 (Foundation v2 §4.1 已确立两者同属转换类型)。两者三栏对照如下:</p>
+<table><thead><tr><th>常数</th><th>阶梯位置 / 维度签名</th><th>典型显现</th></tr></thead><tbody><tr><td><strong>c</strong></td><td>L₂↔L₃ 空间化转换签名</td><td>E = mc²; E² - p²c² = m²c⁴; (后续层 c 出现是已建立度规延伸: 洛伦兹因子 γ = 1/√(1-v²/c²); Schwarzschild 度规; 普朗克长度 l_P 与普朗克时间 t_P; 等等)</td></tr><tr><td><strong>ℏ</strong></td><td>L₁↔L₂ 辛结构化转换签名</td><td>S_act = ℏθ; [x̂, p̂] = iℏ; (ρ-OR 域内动力学显现: E = ℏω; iℏ∂_t ψ = H ψ; e^(iS/ℏ); U(a) = e^(-iap̂/ℏ))</td></tr></tbody></table>
+<p>c 的同型性由 Foundation v2 §5 已论证: c 的单一 SAE 身份 (L₂↔L₃ 转换签名 + 后续层已建立度规延伸) 强制所有惯性系共享同一 c 值, 这是 Lorentz 不变性精确成立的本体论根源。本文不重新论证 c 的同型性, 而是继承此模板应用于 ℏ。</p>
+<p>关于 c 与 ℏ 范围对称性: Foundation v2 §5 已系统调和潜在的 "c 与 ℏ 适用范围不对称" 表观: 两者都是单层独属转换签名, 各自的延伸 (c 在后续层作度规承载, ℏ 在 ρ-OR 域作动力学显现) 都不是跨层签名重新签名。本文在 §7.5 收束此 ℏ-c 同型, 不以 "范围不对称" 框定。</p>
+<h3>§2.3 本文的核心最短公式</h3>
+<p>本文论题可以压缩为一行公式:</p>
+<p>$$d\theta = \frac{dS}{\hbar}$$</p>
+<p>其中 θ 是 QM P2 已确立的紧致 U(1) 纤维上的相位坐标, S 是物理过程中累积的作用量。此公式说: 作用量增量 dS 通过 ℏ 转换为 U(1) 纤维上的角度增量 dθ。ℏ 是作用到角度的转换尺度。</p>
+<p><strong>最短公式与 L₂ 裸读出形式的对应</strong>: 此最短公式直接是 Foundation v2 §3.3 已确立的 L₂ 裸读出形式 <strong>S_act = ℏθ</strong> 的微分形式 (取微分: dS_act = ℏ dθ, 即 dθ = dS_act/ℏ)。换言之, dθ = dS/ℏ 不只是本文方便的简记, 而是 L₂ 闭合裸读出形式的微分表达, 在 SAE 物理量阶梯框架内有原生本体地位。S_act = ℏθ 作 L₂ 裸读出只涉及 L₂ 本体维度 (作用) 与 ℏ 签名, 不预设 L₄ 活跃因果时间, 是 L₂ 闭合的原生最小读出 (Foundation v2 §3.3)。本文最短公式 dθ = dS/ℏ 的此本体地位让 §3 至 §6 各种显现都获得统一的最短公式根。</p>
+<p>此最短公式贯穿本文三处显现:</p>
+<p><strong>第一</strong>, 在 §3 L₂ 闭合中, L₂ 裸读出 S_act = ℏθ 直接是最短公式的积分形式; 平移情况下取 S = p · a 为空间平移的作用量, dθ = (p · da)/ℏ, 对应 U(a) = e^(-iap̂/ℏ) (符号约定);</p>
+<p><strong>第二</strong>, 在 §4 频率-能量关系中, 沿 tick 累积 θ_total = E · t / ℏ, 对应 e^(-iEt/ℏ) 的相位累积速率 ω = E/ℏ, 即 E = ℏω。此显现需要 L₄ 活跃因果时间通道才能由 L₂ 裸读出衍生 (E = ∂S_act/∂t, ω = ∂θ/∂t);</p>
+<p><strong>第三</strong>, 在 §5 §6 动力学中, 沿 cell-tick 累积 θ_total = ∫(L/ℏ) dt = S/ℏ, 对应相位核 e^(iS/ℏ) 与薛定谔方程 iℏ∂_t ψ = H ψ 的相位演化。</p>
+<p>三处显现是同一公式 dθ = dS/ℏ (即 L₂ 裸读出 S_act = ℏθ) 在不同读出形式下的展开。</p>
+<p><strong>符号约定</strong> (sign convention):</p>
+<p>本文 θ 默认采用 <strong>magnitude convention</strong> — θ 是相位累积的正定 magnitude (正定的相位累积量), sign 在 exponential 内吸收: ψ(t) = e^(-iθ_total) ψ(0), 定态情况 θ_total = E · t / ℏ ≥ 0, dθ/dt = ω = E / ℏ ≥ 0 (与标准 QM 形式 ψ = e^(-iEt/ℏ) ψ(0) 自动一致)。本文最短公式 dθ = dS/ℏ 在 magnitude convention 内, S 默认取正定义 (例如定态 S = E · t, 空间平移 S = p · a, Lagrangian 积分 S = ∫ L dt 等), 给出 dθ ≥ 0 的相位累积。</p>
+<p>§6 路径积分 framing 内 (按 standard Feynman 形式 e^(iS_HJ/ℏ) articulate), 定态情况采用 <strong>Hamilton-Jacobi convention</strong>: S_HJ = -E · t, 对应相位 θ_HJ = S_HJ / ℏ = -E · t / ℏ ≤ 0, 给出 e^(iθ_HJ) = e^(-iEt/ℏ) (与 magnitude convention 通过 sign 在 exponential 内的吸收互相 reconciled — e^(iS_HJ/ℏ) = e^(-iS_magnitude/ℏ), 都给出 standard QM phase factor)。</p>
+<p>两种 convention 在 standard QM 内一致, 不冲突: magnitude convention 把 sign 显式放在 exponential 内 (e^(-iθ_magnitude)), HJ convention 把 sign 吸进 S_HJ 自身 (S_HJ = -Et, e^(iS_HJ/ℏ))。本文 §4.2 与 §5.4 主用 magnitude convention; §6.3 主用 HJ convention; 各处具体上下文的 sign convention 在文中显式说明, 避免读者跨节混读。</p>
+<h3>§2.4 三处显现的预览</h3>
+<p>本文 §3 至 §7 阐述上述三处显现在 SAE 物理量阶梯内的本体身份。预览如下:</p>
+<p><strong>§3</strong> 处理物理 L₁↔L₂ 辛结构化闭合: 位置算符 x̂ 与动量算符 p̂ 作为强制跨层读出 (forced cross-layer readouts) 在 cell-aggregate 共轭状态空间上显现, 通过 ℏ 完成辛共轭闭合; L₂ 闭合同时具有裸读出形式 S_act = ℏθ 与不变形式 [x̂, p̂] = iℏ; 平移算符 U(a) 的 SAE 读法; 海森堡不确定关系 Δx · Δp ≥ ℏ/2 作为不变形式的代数推论。</p>
+<p><strong>§4</strong> 处理 L₂ 签名在 L₄ 活跃因果时间通道上的显现: E = hν = ℏω 不是 L₂ 闭合的原生裸读出, 而是 L₂ 签名通过活跃因果时间通道由裸读出 S_act = ℏθ 衍生 (E = ∂S_act/∂t, ω = ∂θ/∂t); h 与 ℏ 作为圈数归一与弧度归一两种语法; 因子 2π 的本体来源是 QM P2 紧致 U(1) 纤维一周闭合。</p>
+<p><strong>§5</strong> 与 <strong>§6</strong> 处理 ρ-OR 域内的 cell-tick 动力学: §5 阐述薛定谔方程 iℏ∂_t ψ = H ψ 的逐项本体读法; §6 阐述相位核 e^(iS/ℏ) 沿单一经典路径的累积。两者是同一相位累积机制的微分形式与积分形式, 全程位于 ρ-OR 域内 (跨物理 L₁ 到 L₃), 不涉及 L₃→L₄ 因果读出活性激活 (后者是 P7 工作范围, 测量事件本体)。</p>
+<p><strong>§7</strong> 收束三处显现, 阐述单一签名数值锁定与量子相位、量子化尺度的本体论根源, 并立闭合敏感性 (closure-sensitivity) 防火墙。</p>
+<h3>§2.5 边界条件性质的前置说明</h3>
+<p>ℏ 的数值不可从 SAE 内部结构推出, 是宇宙层级的边界条件, 与 c, G_N, k_B 同型 (Foundation v2 §8.2 已系统推广)。详细论证留 §8。本节前置说明的作用是让读者明白: 本文不会出现 "从 SAE 推出 ℏ 数值" 的努力, 也不会在 §3 至 §7 的阐述中暗中依赖此类推导。</p>
+<p>ℏ 与其他跨层签名 (例如 c, G_N, k_B, e 等) 之间的无量纲比 (例如精细结构常数 α, 普朗克单位) 是 SAE 潜在可阐述的方向, 但本文不展开 (§8.4 仅作前向指引)。</p>
+<h3>§2.6 范围声明: 本文范围与防火墙</h3>
+<p>本文阐述:</p>
+<p>第一, ℏ 作为物理量阶梯 L₁↔L₂ 辛共轭闭合转换签名的本体身份;</p>
+<p>第二, ℏ 在三处显现中的 SAE 内部阐述;</p>
+<p>第三, 量子相位与量子化尺度的本体论根源, 即三处显现共享同一 ℏ 尺度这件事的本体论解释。</p>
+<p>本文 <strong>不</strong> 处理以下内容:</p>
+<p>ℏ 数值的推导。ℏ 是宇宙层级的边界条件, 结构上不可推导。</p>
+<p>"所有作用量只能取 ℏ 的整数倍" 这一主张。标准量子力学中 e^(iS/ℏ) 对任意实数 S/ℏ 都有定义, 作用量 S 通常是连续实数。本文不主张此类作用量整数化。</p>
+<p>离散能谱的推导。具体光谱量子化、角动量量子化等离散性来自闭合、边界、投影或拓扑一致性条件 (这是 P6 工作范围), 不是本文推出。</p>
+<p>完整路径积分本体。多路径叠加、测度、边界条件等留 P10。</p>
+<p>哈密顿算符 H 的具体结构推导。H 的动量项、势能项、相互作用项等结构留后续 papers。</p>
+<p>测量本体身份与塌缩机制。L₃↔L₄ 因果读出活性激活是测量事件, 是 P7 工作范围。</p>
+<p>隧穿 (留 P4)、纠缠 (留 P5)、玻恩规则 (留 P6)、退相干 (留 P8)、场的粗粒化阐述 (留 P9)。</p>
+<h3>§2.7 现有文献处理光谱与本文贡献主张</h3>
+<p>本文的实质原创贡献是 <strong>本体身份阐述</strong> (ontological identity articulation): 给出 ℏ 在物理本体论内是 <em>什么类型</em> 的实体 (物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名)。在本体身份这一维度上, 现有量子力学文献中暂无同型的阐述案例。</p>
+<p>简要扫视现有传统对 ℏ 的处理类型:</p>
+<p><strong>哥本哈根诠释与操作主义路径</strong>接受 ℏ 为普适常数, 但拒绝阐述 "ℏ 是什么"。问 "是什么" 在此路径中被视为不当问题 (ill-posed), 这是一种 <em>拒绝阐述本体论</em> 的立场。</p>
+<p><strong>2019 SI 重新定义路径</strong>将 h 固定为 6.62607015 × 10⁻³⁴ J · s 作为计量学定义, 并以此定义千克。这是 <em>构造主义</em> 路径, 即由使用定义 (define-by-use), 不追问本体论。</p>
+<p><strong>Bohmian 力学路径</strong>在量子势 Q = -(ℏ²/2m) · (∇²√ρ/√ρ) 中使用 ℏ, 将 ℏ 看作量子-经典界面的尺度。但 Bohmian 力学自身不阐述 "为何 ℏ 尺度取此值", ℏ 被作为已给常数使用而非解释。</p>
+<p><strong>量子场论与有效场论路径</strong>将 ℏ 视为微扰展开参数 (经典极限 ℏ → 0), 阐述了 ℏ 的 <em>角色</em> (作为展开参数), 但不解释 "为何此常数"。这仍是 <em>实用主义</em> 立场。</p>
+<p><strong>几何量子化与形变量子化路径</strong>将 ℏ 识别为 Poisson 代数到非交换代数的形变参数 (deformation parameter), 给出 ℏ 的 <em>数学</em> 身份。然而数学身份不等于本体论阐述, 此类路径不回答 "为何物理世界承载这个形变"。</p>
+<p><strong>信息论重构</strong> (例如 Hardy, Chiribella 等) 将量子力学公理化为信息处理约束, ℏ 作为公理集的边界常数出现。此类路径阐述 ℏ 在 <em>公理结构</em> 内的角色, 但公理角色不等于本体身份。</p>
+<p><strong>QBism 与关系性量子力学路径</strong>将 ℏ 阐述为主体-系统界面的尺度, 给出一种 <em>认识论</em> 阐述, 而非物理本体论阐述。</p>
+<p><strong>自发塌缩模型</strong> (GRW, CSL 等) 与 <strong>圈量子引力 / 弦理论</strong> 路径中, ℏ 仍是已给的背景常数, 此类模型即便量子化时空也不阐述 ℏ 本体。</p>
+<p>综合上述: 现有传统在两个聚类上, 一是 <em>拒绝阐述本体论</em>, 二是 <em>构造性或实用性阐述 ℏ 的使用或角色</em>。<strong>在本文所关心的 SAE 式本体身份维度上, 上述扫描的主流路径暂无同型的阐述案例</strong>: 它们通常将 ℏ 作为常数、形变参数、计量定义、展开参数或公理结构中的尺度使用, 而不是把它阐述为物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名。本文贡献的是这一 SAE 框架内的本体身份阐述, 不主张其他路径没有任何关于 ℏ 的深层解释 (此判断限于本文已扫描的 8 个 framework, 不主张穷尽全部路径)。这件本体身份的空缺在 SAE-关心 维度上真实存在。</p>
+<p>本文落点不同于上述任一类型: ℏ 是物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名, 单一 SAE 身份跨显现数值锁定, 这是一种本体身份阐述。</p>
+<p><strong>认识论立场</strong>: 本文阐述的 ℏ 本体身份是 SAE 框架内的解读, 不主张此解读是 ℏ 本体唯一正确的阐述。其他框架 (工具主义、构造主义、实用主义、信息论等) 自洽程度各异, 各自有实质价值。本文的贡献是: 在本体身份这一维度上, SAE 提供一个现有文献中暂无同型案例的实质阐述。此阐述是否 "对", 由 SAE 框架自身一致性、与其他框架的对照、后续交叉检验共同决定, 不由本文单篇 paper 裁决。此立场与 Foundation v2 §1.4 与 §8.1 阐述 的 SAE 认识论立场同型: SAE 是一种框架, 不主张唯一正确。</p>
+<hr>
+<h2>§3 物理 L₁↔L₂ 辛结构化闭合: 双重阐述、平移算符、不确定关系</h2>
+<p>物理 L₁↔L₂ 是 1DD 标识读出与 2DD 加性平移生成元之间的辛共轭闭合。ℏ 是此辛共轭闭合的转换签名。本节阐述 ℏ 在此层的具体显现: 闭合的裸读出形式 S_act = ℏθ 与不变形式 [x̂, p̂] = iℏ (双重阐述), 由不变形式衍生的平移算符 U(a) = e^(-iap̂/ℏ), 以及作为代数推论的海森堡不确定关系 Δx · Δp ≥ ℏ/2。</p>
+<h3>§3.1 QM P2 留给本文的锚点</h3>
+<p>QM P2 §9 已确立位置-动量 Fourier 对偶在物理 L₂ 层的本体身份: 位置基是物理 1DD 标识读出, 动量基是物理 2DD 加性生成元读出, 两者通过 Fourier 对偶锁定。同时 P2 已确立紧致 U(1) 纤维作为逐细胞波函数的相位坐标载体, 静态 θ 是其上的位置参数。本文直接继承这两件锚点, 不重新论证。</p>
+<h3>§3.2 x̂ 作 L₁ 型 configuration-label 读出, p̂ 作 L₂ 加性生成元读出</h3>
+<p><strong>关于 L₁ 原始余项 vs x̂ 的本体身份区分</strong>:</p>
+<p>Foundation v2 §3.2 已确立物理量阶梯 L₀→L₁ 原始余项是 E (能量标识), 不是 x。本文 §3.2 阐述的 x̂ 不是第二个 L₁ 原始余项, 而是 <em>在 L₁↔L₂ 辛共轭闭合内, L₁ 型标识在 cell-aggregate 共轭状态空间上的 configuration-label 读出</em> — 位置作为 1DD 标识的几何坐标化显现, 是同一 L₁ 标识能力在 spatial-coordinate readout 维度上的实例化, 不取代 E 作为 L₀→L₁ 原始余项。</p>
+<p>具体而言, L₁ 在物理量阶梯内承担 <em>标识能力</em> (能量量级标识 + 几何坐标标识), 不同 readout 维度给出不同具体读出 (能量量级给出 E, 几何坐标给出 x̂); 但 <em>原始余项</em> (L₀→L₁ 闭合不可消的标量) 仍是 E。x̂ 作为算符是 L₁ 型标识能力在 L₁↔L₂ 辛共轭闭合中具体化为 cell-aggregate 状态空间上的位置读出, 不是独立的 L₁ 原始余项。这件区分守住 Foundation v2 物理量阶梯主线 (E, p, m, I, S) 不被破坏, 同时给 x̂ 作为 QM 算符以 SAE 内本体身份。</p>
+<p><strong>x̂ 与 p̂ 在 cell-aggregate 共轭状态空间上的算符显现</strong>:</p>
+<p>x̂ 是 L₁ 型 configuration-label readout 在 cell-aggregate 共轭状态空间上的具体算符显现。p̂ 是 L₂ 加性生成元 (跨越相邻 1DD 标识的累积操作的生成元) 在同一 cell-aggregate 状态空间上的具体算符显现。</p>
+<p>Foundation v2 §7.2 已确立物理 L₂ 闭合的原生基底是 cell-aggregate 共轭状态空间, 希尔伯特空间是其数学极限表象, 不是原生物理基底。QM P2 §5.1, §6.5 也已把 ψ 的本体钉在 cells 集合上 cell-by-cell 的离散复值赋值。两者 cross-paper align: <em>P2 cell-by-cell 离散赋值</em> 与 <em>Foundation v2 cell-aggregate 共轭状态空间</em> 是 同一基底的不同 articulation — P2 强调离散赋值, Foundation v2 强调共轭结构, 两者是 cross-paper convergent articulation 不是 cross-paper tension。本文继承此基底阐述。</p>
+<p><strong>x̂ 与 p̂ 作为强制跨层读出: cell-aggregate 共轭状态空间上的结构性约束</strong>:</p>
+<p>x̂ 与 p̂ 是 <em>cell-aggregate 共轭状态空间上的结构性约束</em> — 即 强制跨层读出 (forced cross-layer readouts): 在 ρ-OR 域多容并存系统上, 1DD 离散标识结构被要求提供经典位置本征值读出时, L₁↔L₂ 辛结构化在 cell-aggregate 共轭状态空间上强制挤出 x̂; 2DD 加性生成元结构被要求与离散位置兼容时, 同一辛结构化在同一状态空间上强制挤出 p̂。这件 "强制" 的主体不是物理测量装置, 也不是 cell-tick 演化本性, 而是 <em>cell-aggregate 共轭状态空间上 L₁↔L₂ 辛结构化 act 本身的本体性质</em> — 算符数学定义必须选择读出基 (位置基或动量基), 此结构性约束即是强制读出。</p>
+<p><strong>强制读出与测量事件的区分</strong>:</p>
+<p>强制跨层读出是 <em>结构性的</em> 而非 <em>事件性的</em>。它是算符数学定义本身在 ρ-OR 域 cell-aggregate 上的本体性质。算符定义必须选择读出基 (位置基或动量基), 此结构性约束即是强制读出。"强制" 的主体不是物理测量装置, 也不是 cell-tick 演化本性, 而是 <em>数学阐述本身在 ρ-OR 域上的本体性质</em>。</p>
+<p>强制读出与测量事件是实质上不同类型:</p>
+<p>第一, 强制读出 (本节阐述) 是阐述层面的结构性约束, 处于 ρ-OR 域前闭合内, 给出 x̂ p̂ 作为算符的本体身份;</p>
+<p>第二, 测量事件 (留 P7) 是事件性的因果读出活性激活, 是 L₃↔L₄ 跃迁触发, 给出单一读出值的实现 (Foundation v2 §9 升级阐述: L₃↔L₄ 跃迁不是 "区域内 vs 外", 而是 <em>因果读出活性</em> 是否活跃; 测量事件是某种因果读出塌缩实例, 黑洞视界是另一典范几何实例)。</p>
+<p>本文阐述前者; 后者留 P7。本节不涉及测量塌缩、装置介入、观察者参考系等概念。</p>
+<h3>§3.3 L₂ 闭合的双重阐述: 裸读出 S_act = ℏθ 与不变形式 [x̂, p̂] = iℏ</h3>
+<p>Foundation v2 §6 确立 SAE 物理量阶梯闭合的普适 pattern: 每个物理闭合都同时有裸读出形式与不变形式两种原生表达。L₂ 闭合的具体双重阐述:</p>
+<p><strong>L₂ 裸读出形式</strong>: S_act = ℏθ (action-phase 裸读出, action-phase readout)</p>
+<p>其中 θ 是无量纲相位 / 循环计数 (cycle counting), S_act 是作用 (action) 量级, ℏ 把无量纲相位换算为有量纲作用。此裸读出只涉及 L₂ 本体维度 (作用) 与 ℏ 签名, 不预设 L₄ 活跃因果时间, 是 L₂ 闭合的原生最小读出。</p>
+<p><strong>S_act 的本体身份: 无时间几何读出, 不是 ∫ L dt</strong>:</p>
+<p>此处 S_act 是 L₂ 共轭对 (x̂, p̂) 在 cell-aggregate 共轭状态空间上 <em>无时间</em> 的 action-phase 读出 (静态共轭包围量), 跟相位 θ 通过 ℏ 几何绑定。S_act 不是 Lagrangian 沿时间的积分 ∫ L dt — 后者是 L₂ 签名在 L₄ 活跃因果时间通道接入之后, S_act 通过 dS_act = L dt 衍生的动力学积累形式 (详 §6.1)。L₂ 裸读出 S_act = ℏθ 在 L₄ 活跃时间通道未接入时仍然成立, 是 L₂ 闭合的原生最小读出。</p>
+<p>物理读者需要严守此区分: §3.3 的 S_act 是 <em>L₂ 静态共轭包围量</em> (几何读出, 不依赖时间积分参数), §6 的 S = ∫ L dt 是 <em>L₄ 活跃时间通道接入之后由 S_act 衍生的动力学积累量</em>。两者共享同一符号 'S' 但本体身份分层不同, 不应混读为同一对象。S_act 的具体几何形式 (例如紧致 U(1) 纤维上的相位累积、phase space 上的 action-angle 共轭包围量等) 取决于具体 L₂ 共轭对的读出 setup; 核心特征是 <em>时间无关</em> (geometric / symplectic, not dynamical-integral)。</p>
+<p><strong>关于 θ 的相位坐标性质</strong>:</p>
+<p>θ 是 QM P2 已确立的紧致 U(1) 纤维上的相位坐标, 物理上定义到 modulo 2π。因此 S_act = ℏθ 在局部 lift 上严格成立; 全局不变量是相位因子 e^(iS_act/ℏ) = e^(iθ), 不是 S_act/ℏ 的绝对实数值。U(1) 纤维的全局 lift 结构由 QM P2 已系统处理, 不在本文范围内。此 caveat 与 §7.4 闭合敏感性防火墙一致: 量子化来自闭合 / 边界 / 拓扑一致性, 不是相位坐标本身的离散。</p>
+<p>关于 E = ℏω 是否 L₂ 闭合的纯裸读出: Foundation v2 §3.3 已识别此为层级误配 — E = ℏω 中 ω 是单位时间内循环数, 预设活跃时间通道作为外部参考, 而活跃因果时间通道在 L₃↔L₄ 才被引入。因此 E = ℏω 不是 L₂ 闭合的纯裸读出, 是 L₂ 签名在 L₄ 活跃因果时间通道上的显现 (留本文 §4 处理)。L₂ 真正的裸读出是 S_act = ℏθ。</p>
+<p><strong>L₂ 不变形式</strong>: [x̂, p̂] = iℏ (算符层级辛不变性)</p>
+<p>此不变形式把 L₂ 闭合表述为算符代数恒等式, 在 cell-aggregate 共轭状态空间上原生显现 (其数学极限表象为希尔伯特空间), 不变性类型是 <em>表象不变性</em> (Foundation v2 §6.5): 算符恒等式在所有希尔伯特空间基底下不变。</p>
+<p>两形式的本体论意义:</p>
+<p>第一, 裸读出 S_act = ℏθ 是 L₂ 闭合的 <em>量纲基础</em>: ℏ 携带量纲换算 (作用 ↔ 相位);</p>
+<p>第二, 不变形式 [x̂, p̂] = iℏ 是 L₂ 闭合的 <em>对称性基础</em>: ℏ 携带辛不变群作用 (表象变换下保持)。</p>
+<p>两者不是同一闭合的冗余表达, 而是两个层级的本体论承诺。Foundation v2 §6.2 已系统阐述此双重阐述的本体论意义。本文继承此阐述, 用于 L₂ 闭合的 SAE 解读。</p>
+<p><strong>关于 i 的跨阶梯本体对应</strong>:</p>
+<p>不变形式右侧出现的 i 不是 "物理借用数学符号"。i 作为闭合结构的普适特征, 在数学 L₁→L₂ 闭合 e^(iπ)+1=0 中作为代数余项原生显现, 在物理 L₁↔L₂ 闭合 [x̂, p̂] = iℏ 中作为对易子的代数反转因子原生显现 (Foundation v2 §2.2)。i 不是 <em>从</em> 数学阶梯转移 <em>到</em> 物理量阶梯, 而是 <em>作为闭合结构的普适特征在两阶梯各自原生显现</em>。当物理系统在 ρ-OR 域内被强制进行跨层读出 (L₁ 位置与 L₂ 动量), 系统为了维持因果槽的拓扑闭合, 在 SAE 工作阐述层级上显现此代数反转因子。本文 §1.1 已确立跨阶梯本体对应纪律: i 在物理量阶梯内出现的每一处, 都是闭合结构普适特征的双阶梯原生显现, 不是物理量阶梯内独立生成的对象, 也不是物理量阶梯从数学阶梯借用的符号。此处 iℏ 对易子是跨阶梯本体对应的典范案例, §5.3 与 §6.1 还会再次显式标注。</p>
+<h3>§3.4 平移算符 U(a) = e^(-iap̂/ℏ)</h3>
+<p>空间平移算符 U(a) 把波函数 ψ(x) 移到 ψ(x - a):</p>
+<p>$$U(a) \, \psi(x) = \psi(x - a)$$</p>
+<p>在标准量子力学中, U(a) 由动量算符 p̂ 生成:</p>
+<p>$$U(a) = e^{-ia\hat{p}/\hbar}$$</p>
+<p>这一指数关系说: p̂ 是空间平移的生成元, ℏ 是把 2DD 加性位移 (a) 转换为 U(1) 纤维上相位增量 (-a p̂ / ℏ) 的转换尺度。</p>
+<p>从 SAE 视角读, 这是 §2.3 最短公式 dθ = dS/ℏ 在空间平移情况下的具体实例: 取 S = p · a (空间平移的经典作用量), 则 dθ = dS/ℏ = (p · da)/ℏ, 对应 U(a) 中相位 -a p̂ / ℏ 的累积速率 (符号约定遵循标准量子力学惯例)。这也是 L₂ 裸读出 S_act = ℏθ 在 "平移生成" 这一具体情境下的实例化。</p>
+<p>ℏ 在此承担作用到纤维角度的转换角色: 把空间平移量 a 通过生成元 p̂ 与 ℏ 转换为紧致 U(1) 纤维上的相位旋转。这是 ℏ 作为辛共轭闭合签名在 L₁↔L₂ 显现中由不变形式衍生的具体使用。</p>
+<p><strong>辛结构化与数学 L₁→L₂ 指数映射的 act type 对应</strong>: Foundation v2 §3.3 阐述, 物理 L₁↔L₂ 辛结构化与数学 L₁→L₂ 指数映射在 act type 上呈现跨阶梯对应。U(a) = e^(-iap̂/ℏ) 是 p̂ 的指数映射, 数学 L₁→L₂ 闭合 e^(iπ)+1=0 通过指数函数把 π 与 i 闭合, 两阶梯的 act type 都涉及指数映射, 作用对象不同 (数学 act 作用于纯数, 物理 act 作用于 cell-aggregate 共轭状态空间), 但 act operation structure 同型。本文 U(a) 的指数形式是物理 L₁↔L₂ act type 的具体显现。</p>
+<h3>§3.5 [x̂, p̂] = iℏ 的条件性推导与 SAE 阐述</h3>
+<p>L₂ 不变形式是本节的核心方程。本节给出标准量子力学的 T1 条件性推导, 以及 SAE 在 T2 框架层的阐述。</p>
+<p><strong>T1 条件性 (标准量子力学)</strong>:</p>
+<p>给定 QM P2 已确立的位置-动量 Fourier 对偶锚点, 并采用标准平移表象, 即位置算符 x̂ 是位置表象内的乘法算符 (x̂ ψ)(x) = x · ψ(x), 动量算符 p̂ 是平移生成元 p̂ = -iℏ ∂_x, 则对易子的计算如下:</p>
+<p>$$[\hat{x}, \hat{p}] \, \psi(x) = \hat{x} \hat{p} \, \psi(x) - \hat{p} \hat{x} \, \psi(x)$$</p>
+<p>$$= x \cdot (-i\hbar \, \partial_x \psi(x)) - (-i\hbar \, \partial_x)(x \cdot \psi(x))$$</p>
+<p>$$= -i\hbar \, x \, \partial_x \psi(x) + i\hbar \, \psi(x) + i\hbar \, x \, \partial_x \psi(x)$$</p>
+<p>$$= i\hbar \, \psi(x)$$</p>
+<p>因此 $[\hat{x}, \hat{p}] = i\hbar$。</p>
+<p>此推导是标准数学结果, 在给定表象后是确定的。本文不替代此数学事实, 仅在其上做 SAE 本体论阐述。</p>
+<p>(数学物理 caveat: 严格地说 x̂ 与 p̂ 是无界算符, 上述对易子计算在共同稠密定义域上成立, 例如 Schwartz functions 空间 𝒮(ℝ); 多维情形推广为 [x̂_j, p̂_k] = iℏ δ_jk。具体定义域处理见标准数学物理文献。)</p>
+<p><strong>T2 SAE 阐述</strong>:</p>
+<p>本文不重新推导对易关系本身, 而是阐述一个不同类型的问题: 为什么这个不变形式中的作用尺度必须是同一个 ℏ?</p>
+<p>回答: ℏ 是物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名。给定 §1 已确立的单一 SAE 身份 (普适作用签名), L₁↔L₂ 辛共轭闭合内任何转换系数都必须取此 ℏ 数值。不变形式中的 ℏ 与裸读出 S_act = ℏθ、§4 频率-能量转换、§5 §6 动力学归一化中的 ℏ, 是同一签名的不同显现, 数值锁定由单一 SAE 身份强制。</p>
+<p>这是本文在 §3.5 的具体贡献: 不替代标准量子力学的对易关系推导, 而是阐述此关系内 ℏ 尺度选择的本体论根源。</p>
+<h3>§3.6 海森堡不确定关系 Δx · Δp ≥ ℏ/2 作为不变形式的代数推论</h3>
+<p>不确定关系在标准量子力学中是 Robertson 不等式应用于 [x̂, p̂] = iℏ 的代数推论。给定任意态 |ψ⟩, 定义 Δx = √⟨(x̂ - ⟨x̂⟩)²⟩ 与 Δp = √⟨(p̂ - ⟨p̂⟩)²⟩, 则:</p>
+<p>$$\Delta x \cdot \Delta p \geq \frac{1}{2} \left| \langle [\hat{x}, \hat{p}] \rangle \right| = \frac{1}{2} \left| i\hbar \right| = \frac{\hbar}{2}$$</p>
+<p>此推论的 T1 状态与不变形式本身一致: 给定标准表象, 不确定关系是数学事实。</p>
+<p>从 SAE 视角, 不确定关系不是独立的 ℏ 显现, 而是 [x̂, p̂] = iℏ 不变形式的代数后果。ℏ 在此承担同一角色, 即 L₁↔L₂ 辛共轭闭合的转换签名; 不确定关系继承 ℏ 尺度来自不变形式的单一 SAE 身份。本文不在 §3.6 重复阐述, 仅记录此推论结构。</p>
+<h3>§3.7 此显现在论题中的地位</h3>
+<p>物理 L₁↔L₂ 辛共轭闭合是 ℏ 作为转换签名的最直接显现。在此层, ℏ 不携带时间演化结构 (无动力学), 不携带具体哈密顿结构 (无谱内容), 仅作为辛共轭闭合的转换签名出现在裸读出 (S_act = ℏθ)、不变形式 ([x̂, p̂] = iℏ)、平移算符 (U(a))、不确定关系 (Δx · Δp ≥ ℏ/2) 这一组结构性方程中。</p>
+<p>这一 "最直接" 的性质让 §3 显现成为本文的锚点显现: 任何其他的本体论阐述都必须解释为何裸读出与不变形式中的转换尺度取此值, 为何与 §4 §5 §6 中的 ℏ 尺度一致。SAE 的答案是: 由单一 SAE 身份强制 (普适作用签名在所有显现中数值锁定)。</p>
+<hr>
+<h2>§4 E = hν = ℏω: L₂ 签名在 L₄ 活跃因果时间通道上的显现</h2>
+<p>普朗克-爱因斯坦关系 (Planck 1900, Einstein 1905) 是量子力学历史上最早出现 ℏ 的方程。在 SAE 物理量阶梯框架内, 此方程 <strong>不是 L₂ 闭合的原生裸读出</strong>, 而是 <strong>L₂ 签名在 L₄ 活跃因果时间通道上的显现</strong> (Foundation v2 §3.3, §3.7)。本节阐述此显现的层级归属、与 L₂ 裸读出 S_act = ℏθ 的关系, 以及 h 与 ℏ 作为两种语法的本体来源。</p>
+<h3>§4.1 层级归属与本体定位</h3>
+<p>普朗克-爱因斯坦关系 E = hν = ℏω 中 ω 是单位时间内循环数 (即 ω = dθ/dt), 这预设活跃时间通道作为外部参考。但活跃因果时间通道在 SAE 物理量阶梯内不是 L₂ 内置的, 而是 L₃↔L₄ 因果化激活后才作为活跃读出通道引入 (Foundation v2 §9 阐述 L₃ vs L₄ 是 <em>因果读出活性</em> 是否活跃的区段区分)。因此 E = ℏω 不是 L₂ 闭合的纯裸读出, 而是 L₂ 签名通过 L₄ 活跃时间通道由裸读出衍生:</p>
+<p>$$E = \frac{\partial S_{\text{act}}}{\partial t}, \quad \omega = \frac{\partial \theta}{\partial t}$$</p>
+<p>代入 L₂ 裸读出 S_act = ℏθ 取时间导数, 立即得到 E = ℏω。换言之, E = ℏω 是 L₂ 裸读出 S_act = ℏθ 在活跃因果时间通道上的微分形式。</p>
+<table><thead><tr><th>量</th><th>物理量阶梯归属</th><th>角色</th></tr></thead><tbody><tr><td>E</td><td>1DD 能量标识</td><td>Mass series convergence 已确立</td></tr><tr><td>圈数计数 / θ</td><td>L₂ 内 (无量纲相位 / 循环计数)</td><td>2DD 加性读出</td></tr><tr><td>ν (圈数每单位时间)</td><td>L₂ 签名在 L₄ 时间通道上的显现</td><td>tick 频率</td></tr><tr><td>ω = 2πν</td><td>L₂ 签名在 L₄ 时间通道上的显现 (角向)</td><td>角向相位速率</td></tr><tr><td>h, ℏ</td><td>L₁↔L₂ 辛共轭闭合的转换签名</td><td>作用签名</td></tr></tbody></table>
+<p>由此 E = hν 不是简单的 "L₁↔L₂ 桥接", 而是 L₂ 签名 ℏ 与 L₁ 能量标识 E 之间通过 L₄ 活跃因果时间通道建立的关系: 在 ρ-OR 域内 (含活跃时间通道), L₂ 裸读出 S_act = ℏθ 的时间微分给出 E = ℏω; 由 ω = 2πν 关联到 ν 形式。</p>
+<h3>§4.2 E = ℏω 的角向相位形式与裸读出的衔接</h3>
+<p>普朗克-爱因斯坦关系最纯的形式是角向相位表述:</p>
+<p>$$E = \hbar \omega$$</p>
+<p>其中 ω 是紧致 U(1) 纤维上相位随 tick 累积的速率, 即 ω = dθ/dt。此公式直接读出 ℏ 在此显现中的角色: ℏ 是相位速率 (ω) 到能量 (E) 的转换尺度。</p>
+<p><strong>与 L₂ 裸读出 S_act = ℏθ 的衔接</strong>: L₂ 裸读出 S_act = ℏθ 是无时间的标量关系, 在活跃因果时间通道上沿时间取导数:</p>
+<p>$$\frac{dS_{\text{act}}}{dt} = \hbar \frac{d\theta}{dt}$$</p>
+<p>定义 E = dS_act/dt (即作用量对时间的瞬时变化率, 在定态情况对应能量本征值), ω = dθ/dt (相位累积速率), 则:</p>
+<p>$$E = \hbar \omega$$</p>
+<p>由此 E = ℏω 直接从 L₂ 裸读出 S_act = ℏθ 衍生, 衍生条件是 L₄ 活跃因果时间通道已激活。这也是 §2.3 最短公式 dθ = dS/ℏ 在定态情况下的积分形式 (取 S = E · t, 则 θ = E · t / ℏ, 因此 dθ/dt = E/ℏ = ω, 即 E = ℏω)。</p>
+<p>ω 与 ν 通过 ω = 2πν 关联。在圈数归一语法下, 频率 ν 单位是圈/秒; 在弧度归一语法下, ω 单位是弧度/秒。</p>
+<h3>§4.3 h 与 ℏ 作为圈数归一与弧度归一的两种语法</h3>
+<p>历史上量子力学引入了两个常数: 普朗克常数 h 与约化普朗克常数 ℏ = h/(2π)。从 SAE 视角, h 与 ℏ 不是两个独立的物理常数, 而是同一作用签名在两种读出语法下的表述。</p>
+<p><strong>h</strong> 是圈数归一作用尺度: 在圈数归一视角下 (频率 ν 单位圈/秒), 作用签名取 h 形式, 公式 E = hν;</p>
+<p><strong>ℏ</strong> 是弧度归一作用尺度: 在弧度视角下 (角频率 ω 单位弧度/秒), 作用签名取 ℏ 形式, 公式 E = ℏω;</p>
+<p>两者通过因子 2π 关联: h = 2π ℏ。</p>
+<p><strong>因子 2π 的本体来源</strong>: 2π 不是 ad hoc 的数学因子, 而是紧致 U(1) 纤维一周闭合的几何实体。QM P2 已确立逐细胞波函数的相位结构栖身于紧致 U(1) 纤维, 纤维上一周相位累积量恰好是 2π 弧度, 对应 1 个完整圈。因此 h 与 ℏ 之间的转换实质上是圈数计数 (2π 弧度等同 1 圈) 与逐弧度计数之间的语法转换, 而 2π 是这一转换的几何系数。</p>
+<p>此阐述的意义在于: 圈数归一与弧度归一不是数学上等价但任意选择的两种公式, 而是 <em>同一 ℏ 作为签名在两种读出语法下的显现</em>。选哪种语法取决于具体物理上下文 (例如波动相关研究偏 ν 形式, 算符与生成元相关研究偏 ω 形式), 但两者背后是同一个 L₁↔L₂ 转换签名, 数值锁定由单一 SAE 身份强制。</p>
+<h3>§4.4 与 QM P2 静态 θ 的衔接</h3>
+<p>QM P2 已确立逐细胞波函数的相位坐标 θ 是紧致 U(1) 纤维上的静态位置参数。本节 §4 给此静态 θ 一个最小的动态桥: 当系统在 ρ-OR 域内沿 cell-tick 演化时 (活跃因果时间通道已激活), θ 随 tick 累积, 速率 dθ/dt = ω。</p>
+<p>此衔接是 §2.3 最短公式 dθ = dS/ℏ 在频率形式下的表现, 也即 L₂ 裸读出 S_act = ℏθ 沿时间取导数的表现: 沿单位时间 tick 累积的作用量增量 dS = E · dt (对定态情况), 因此 dθ = (E · dt)/ℏ, 即 dθ/dt = E/ℏ = ω。</p>
+<p>由此 QM P2 静态 θ 在本文内通过 ℏ 获得动态意义: θ 不仅是纤维上的位置参数, 也是沿 cell-tick 累积的相位变量。ℏ 是连接静态 θ (P2) 与动态相位累积 (P3) 的关键签名, 这一连接需要 L₄ 活跃因果时间通道作为前提。</p>
+<h3>§4.5 ν 与 ω 的参考系限定</h3>
+<p>E = hν = ℏω 中的频率 ν 与 ω 是在给定 tick 或读出参考系下定义的频率。本文不在此处理相对论性频率转换 (例如不同惯性系间的多普勒效应)、不同观察者参考系之间的频率翻译、或宇宙学红移等问题。这些属于将 ℏ 作为签名的阐述与具体参考系变换框架结合的后续工作, 不在本文范围内。</p>
+<p>本节仅阐述: 在任一给定参考系内 (活跃因果时间通道已激活), E 与 ν, ω 通过同一 ℏ 数值锁定, 此锁定由单一 SAE 身份强制。参考系之间的 ℏ 数值一致性是 ℏ 作为宇宙层级边界条件的具体表现 (与 c 作为宇宙层级签名在所有惯性系数值一致同型, 见 §8)。</p>
+<h3>§4.6 此显现在论题中的地位</h3>
+<p>E = hν = ℏω 是 ℏ 在 L₄ 活跃因果时间通道上的显现, 也是 ℏ 作为签名最早进入物理学历史的显现 (Planck 1900, Einstein 1905)。它不涉及算符代数, 不涉及具体哈密顿, 不涉及波函数结构, 不涉及测量, 仅作为能量与频率之间的维度桥接 (通过 L₂ 裸读出 S_act = ℏθ 沿时间取导数衍生)。</p>
+<p>正因如此, E = hν 成为 SAE 论题最难被替代解释的显现之一: 任何其他的解释框架 (工具主义、构造主义、实用主义等) 都必须解释为何 ℏ 在频率-能量转换中数值恰好如此, 为何此数值与 §3 不变形式、§5 薛定谔演化、§6 相位核中的 ℏ 一致。SAE 的答案是: ℏ 的单一 SAE 身份 (L₁↔L₂ 辛共轭闭合的转换签名) 强制所有显现共享同一尺度, E = hν 中的 ℏ 与其他显现中的 ℏ 是同一签名在不同读出通道上的不同显现 (此处是 L₄ 活跃时间通道), 而非数值上偶然相等的多个独立常数。</p>
+<hr>
+<h2>§5 ρ-OR 域内的薛定谔演化: iℏ ∂_t ψ = H ψ</h2>
+<p>薛定谔方程在标准量子力学中是描述波函数随时间演化的偏微分方程。在 SAE 物理量阶梯框架内, 此方程是 ℏ 在 ρ-OR 域内 cell-tick 动力学中承担作用到相位归一化的微分形式。本节阐述此显现, 不推导方程本身, 也不推导具体哈密顿结构。</p>
+<h3>§5.1 ρ-OR 域框架的继承</h3>
+<p>QM P1 已确立量子力学的本体位置: 量子力学栖身于物理 1DD 到 3DD 的前闭合 ρ-OR 域。测量塌缩位于 ρ-OR 域与 4DD ρ-AND 闭合之间的边界 (P7 工作范围)。</p>
+<p>由此, 薛定谔演化是测量事件之间的 ρ-OR 域内演化, 全程发生在物理 L₁ 到 L₃ 之内, <strong>不在 L₃↔L₄ 因果读出活性激活上</strong>。后者是测量事件本身, 是 P7 工作范围, 不属本文。</p>
+<p><strong>关于 L₃/L₄ 区段的精细化</strong> (Foundation v2 §9 升级阐述): Foundation v2 §9 阐述 L₃/L₄ 区分不是 "区域内 vs 外", 而是 <em>因果读出活性</em> 是否活跃: L₃ 是质量-绑定基底在没有可外读因果时间时的区段, L₄ 是该基底被因果化后能被外部世界线读成时间演化的区段。测量事件是 L₃↔L₄ 跃迁的具体实例 (某种因果读出塌缩实例), 黑洞视界是另一典范几何实例。本文继承 Foundation v2 §9 阐述, §5.1 的核心论点 (薛定谔演化在 ρ-OR 域内, 不跨 L₃↔L₄ 边界) 与此精细化兼容。</p>
+<p>此层级定位的意义在于: 薛定谔演化是 ρ-OR 域的 <em>内部</em> 动力学, 它描述波函数在多容并存状态下的确定性演化, 不产生闭合 (闭合是测量事件)。这一区分是本文 §3-§7 阐述与 P7 阐述之间的清晰边界。</p>
+<h3>§5.2 Cell-tick 沿因果槽演化</h3>
+<p>继承 Relativity P4 与 QM P1, P2 已确立的 cell-tick 框架, 物理时间在 ρ-OR 域内沿因果槽以 cell-tick 为最小演化单元。每一 cell tick 是 cell-aggregate 波函数沿因果槽的一步演化, 是 ρ-OR 域内动力学的基本对象。</p>
+<p><strong>关于 ρ-OR 域内时间通道的本体身份: 参数时间通道 vs 事件性因果读出激活</strong>:</p>
+<p>ρ-OR 域内的薛定谔演化使用的是 <strong>参数时间通道</strong> (parametric time channel): 它允许 cell-aggregate 波函数沿 tick 累积相位 (使 S_act = ℏθ 在时间参数上显现为相位累积), 但本身不产生事件性闭合。此通道是 Foundation v2 §9 阐述的 L₄ 活跃因果时间在 ρ-OR 域内部的具体显现 — 作为 <em>演化参数</em> (evolution parameter) 已可用, 但 <em>事件性因果读出激活</em> (eventive causal readout activation) 尚未发生 (后者是 L₃↔L₄ 跃迁的具体实例 / 测量事件, P7 工作范围)。</p>
+<p>两件不同:</p>
+<p>第一, <strong>参数时间通道</strong> (本节 §5 处理): 在 ρ-OR 域内可用, 让相位沿 tick 累积有 well-defined sense, 但不产生事件性闭合。系统 <em>状态</em> 仍在 ρ-OR 域内 (L₁ 到 L₃) 多容并存, 时间作 readout reference 不导致 state collapse;</p>
+<p>第二, <strong>事件性因果读出激活</strong> (P7 处理): L₃↔L₄ 跃迁的具体实例, 产生单一读出值, 构成测量事件。此激活不发生在 ρ-OR 域内, 是 ρ-OR 域与 ρ-AND 闭合之间的边界。</p>
+<p>本节 §5 阐述的活跃时间通道全程指 <em>参数时间通道</em>, 不涉及 <em>事件性因果读出激活</em>。两件分层让 ρ-OR 域内的薛定谔演化框架 well-defined: 系统 state 留在 L₁-L₃, 时间作 evolution parameter 已 available, 但 L₃↔L₄ closure event 不触发。</p>
+<h3>§5.3 iℏ ∂_t ψ = H ψ 的逐项本体读法</h3>
+<p>薛定谔方程的标准形式:</p>
+<p>$$i\hbar \, \partial_t \psi = H \psi$$</p>
+<p>在 SAE 本体论内, 此方程的每一项都有具体身份。逐项读如下:</p>
+<p><strong>i</strong>: 闭合结构的普适特征通过跨阶梯本体对应进入物理量阶梯动力学阐述 (与 §3.3 不变形式中的 i 同源, 见 §1.1 跨阶梯本体对应纪律);</p>
+<p><strong>∂_t</strong>: 时间导数, 在 SAE 内对应单位 cell tick 内波函数的变化率;</p>
+<p><strong>H</strong>: cell-aggregate 波函数演化的生成元, 即标准量子力学中的哈密顿算符。具体 H 结构 (含动量项、势能项、相互作用项等) 不在本文推导, 留后续 papers 阐述;</p>
+<p><strong>ℏ</strong>: 作用到相位的转换尺度, 将哈密顿算符的能量量 (具有 [J] 维度) 转换为相位随 tick 累积的速率 (具有 [1/s] 维度)。</p>
+<p>整体读法: 在定态情况 (即 H 具有本征值 E, ψ = e^(-iEt/ℏ) ψ₀), 方程化简为 ψ 的相位以速率 E/ℏ = ω 沿 tick 累积。这正是 §2.3 最短公式 dθ = dS/ℏ 在薛定谔框架下的微分表现, 也即 L₂ 裸读出 S_act = ℏθ 沿时间取导数的动力学表现。</p>
+<h3>§5.4 相位沿 cell-tick 的累积</h3>
+<p>每一 cell tick 内 ψ 累积的相位增量为:</p>
+<p>$$d\theta = \frac{E \cdot dt}{\hbar}$$</p>
+<p>(对定态情况, E 是哈密顿本征值 H ψ_n = E_n ψ_n, ψ_n 累积单一相位 dθ_n = E_n · dt / ℏ ≥ 0 (magnitude convention, 见 §2.3 sign convention); 对一般非定态, 系统不能由单一标量 E(t) 控制整体相位演化 — 一般态在能量本征基底分解 ψ(t) = Σ_n c_n e^(-iE_n t/ℏ) ψ_n, 每个本征分量独立累积相位 E_n · t / ℏ, 完整动力学由 H 作用在态上 (而非单一标量 E_eff(t)) 给出。本节 §5.4 阐述限于定态或单一能量本征分量情形, 说明 ℏ 在相位累积归一化中的角色; 一般非定态的完整 articulation 涉及哈密顿算符在态空间中的谱分解、局部传播子或路径作用泛函, 不在本节展开。)</p>
+<p>相位在所有 tick 中由同一 ℏ 归一化。ℏ 在所有 tick 中数值定常, 是普适作用签名在动力学中的具体显现。</p>
+<p>由此薛定谔演化可以读作 ρ-OR 域内 cell-aggregate 波函数的相位沿因果槽累积过程, 每 tick 累积速率由当下能量与普适 ℏ 共同决定。ℏ 在此显现内承担的角色是作用到相位的归一化, 即 §2.3 最短公式 / L₂ 裸读出形式的动力学表现。</p>
+<h3>§5.5 范围纪律</h3>
+<p>本文不推导薛定谔方程本身。方程作为标准量子力学的核心动力学公设, 其数学结构在本文之前已确立。本文阐述的是: 给定波函数演化框架, ℏ 出现在 iℏ ∂_t 位置的本体论根源是其作为普适作用签名的时间-能量归一化功能。</p>
+<p>本文不阐述哈密顿算符 H 的具体结构 (含动能项、势能项、相互作用项等), 不推导能谱的离散性 (这是边界条件与 H 结构共同决定的, 不是 ℏ 本身决定的, 详见 §7.3 与 §7.4 阐述), 不处理多体系统、关联函数、近似方法等具体物理问题。</p>
+<hr>
+<h2>§6 ρ-OR 域内的相位核: e^(iS/ℏ)</h2>
+<p>相位核 e^(iS/ℏ) 在量子力学中出现于多个位置, 包括 WKB 近似的相位部分、路径积分中单一路径的贡献因子等。 (注: 几何相位 (Berry phase, 几何相位等) 也涉及相位 holonomy 的重要性, 但其本体阐述涉及参数空间上的几何联络与曲率, 不直接是 classical action S 除以 ℏ; 本文不展开几何相位的 SAE 阐述, 该工作留后续。) 在 SAE 物理量阶梯框架内, e^(iS/ℏ) 是 §5 薛定谔演化的积分形式, ℏ 在此承担作用到相位归一化的角色, 显现为相位沿因果路径上 cell-tick 的累积。</p>
+<h3>§6.1 经典作用量 S 与相位的关系</h3>
+<p>经典作用量是 Lagrangian 沿时间的积分:</p>
+<p>$$S = \int L \, dt$$</p>
+<p>在 SAE 物理量阶梯内, S 是涉及活跃因果时间通道的积分量, Lagrangian L 是瞬时量。S/ℏ 是无量纲比: 由于 ℏ 携带作用维度 [J·s], 与 S 维度相同, S/ℏ 是无量纲相位。ℏ 在此承担有量纲作用量到普适相位单位的转换角色, 也即 L₂ 裸读出 S_act = ℏθ 在路径积分情境下的实例化。</p>
+<p><strong>与 §3.3 L₂ 静态 S_act 的本体身份区分</strong>:</p>
+<p>§3.3 阐述的 L₂ 裸读出 S_act = ℏθ 是 <em>无时间的几何读出</em> (L₂ 共轭对在 cell-aggregate 共轭状态空间上的静态共轭包围量, 不依赖 ∫ dt)。本节 §6.1 的 S = ∫ L dt 是 <em>L₄ 活跃因果时间通道接入之后</em> 由 L₂ 裸读出衍生的动力学积累量, 通过 dS_act = L dt 与 §3.3 的静态 S_act 衔接。</p>
+<p>两者共享符号 'S' 但本体身份分层不同:</p>
+<p>第一, <strong>§3.3 静态 S_act</strong> (L₂ 原生): 无时间几何读出, 在 L₄ 活跃时间通道未接入时仍然 well-defined; 形式上是 cell-aggregate 共轭状态空间上的几何标量;</p>
+<p>第二, <strong>§6.1 动力学 S = ∫ L dt</strong> (L₂ + L₄ 衍生): 时间积累量, 需 L₄ 活跃因果时间通道作为前提; 形式上是 Lagrangian 沿时间的路径积分;</p>
+<p>两者通过 dS = L dt 衔接, 不应混读为同一对象。本节 §6 路径积分 framing 使用动力学 S, 因此 §6 全程预设参数时间通道已接入 (§5.2 二分定义)。</p>
+<p><strong>i 的跨阶梯本体对应 (再次显式)</strong>: 相位核 e^(iS/ℏ) 中的 i 与 §3.3, §3.5 [x̂, p̂] = iℏ 中的 i、§5.3 iℏ ∂_t = H 中的 i 同源, 都是闭合结构的普适特征在物理量阶梯动力学阐述中的具体显现 (Foundation v2 §2.2)。物理量阶梯内出现的所有 i, 都是此类跨阶梯本体对应的具体实例, 不是物理量阶梯内独立生成的对象, 也不是物理量阶梯从数学阶梯借用的符号。本文 §1.1 已确立此纪律, §3.3, §3.5 与本节具体展示。</p>
+<h3>§6.2 Cell-tick 累积的相位表述</h3>
+<p>沿单一经典路径上的相位累积可以用 cell-tick 表述。</p>
+<p>每 cell tick 累积的相位增量:</p>
+<p>$$d\theta = \frac{L \cdot dt}{\hbar}$$</p>
+<p>沿全路径累积:</p>
+<p>$$\theta_{\text{total}} = \int \frac{L}{\hbar} \, dt = \frac{S}{\hbar}$$</p>
+<p>因此相位因子沿单一经典路径的形式为:</p>
+<p>$$e^{i\theta_{\text{total}}} = e^{iS/\hbar}$$</p>
+<p>此即相位核的来源: ρ-OR 域内沿单一因果路径累积的相位由 ℏ 归一化, 整体相位因子是 e^(iS/ℏ)。</p>
+<h3>§6.3 与 §5 薛定谔演化的统一</h3>
+<p>§5 与本节描述的是同一相位累积机制的两个表现形式:</p>
+<p>第一, §5 是微分形式: 每一 cell tick 内相位的瞬时累积速率, 表述为 ∂_t ψ = (-i/ℏ) H ψ;</p>
+<p>第二, §6 是积分形式: 沿全路径的累积相位, 表述为 e^(iS/ℏ)。</p>
+<p>在定态情况 (H 具有本征值 E), §5 给出 ψ(t) = e^(-iEt/ℏ) ψ(0)。这正是 §6 e^(iS/ℏ) 在 Hamilton-Jacobi convention 下 S_HJ = -E · t 的特例 (详 §2.3 sign convention block: §6 路径积分 framing 主用 HJ convention, S_HJ = -E · t, 与 magnitude convention 通过 sign 在 exponential 内吸收互相 reconciled)。两者描述同一现象的不同视角, 同一物理 phase factor e^(-iEt/ℏ) 在不同 convention 下表达。</p>
+<h3>§6.4 §2 最短公式的积分形式与 L₂ 裸读出对应</h3>
+<p>§2.3 已确立 dθ = dS/ℏ 作为本文的核心最短公式, 同时也是 L₂ 裸读出 S_act = ℏθ 的微分表达。沿一条路径积分给出:</p>
+<p>$$\theta_{\text{total}} = \frac{S}{\hbar}$$</p>
+<p>对应相位因子:</p>
+<p>$$e^{i\theta_{\text{total}}} = e^{iS/\hbar}$$</p>
+<p>这是本文论题的所有动力学显现的统一表达: §3 不变形式与平移通过 dθ = (p · da)/ℏ 出现; §4 频率-能量通过 dθ/dt = E/ℏ = ω 出现 (L₂ 签名在活跃时间通道上的衍生); §5 薛定谔通过 dθ/dt = E/ℏ 的微分形式出现; §6 相位核通过 θ_total = S/ℏ 的积分形式出现。所有动力学显现都是同一最短公式 (即 L₂ 裸读出 S_act = ℏθ) 在不同读出形式下的展开。</p>
+<h3>§6.5 单路径基本形式的防火墙</h3>
+<p>本文阐述的是单一经典路径上的 e^(iS/ℏ) 基本形式。完整路径积分本体 (包括多路径叠加 sum over histories、测度的定义、边界条件的处理、不同路径之间的相干性) 留 P10 阐述。</p>
+<p>本文不处理路径加和的收敛性、Feynman 路径积分的数学基础、最小作用量原理在量子层的本体身份、Lorentzian 与 Euclidean 路径积分之间的转换、有效作用量等具体问题。</p>
+<p>本节仅阐述: 在单一路径上, e^(iS/ℏ) 是 ℏ 作为作用到相位归一化签名的具体显现; 多路径叠加结构的本体论阐述是 P10 的独立工作。</p>
+<hr>
+<h2>§7 三处显现的单一签名收束与闭合敏感性防火墙</h2>
+<p>§3 至 §6 分别阐述了 ℏ 在三处不同结构角色中的显现: 物理 L₁↔L₂ 辛共轭闭合签名 (含裸读出 S_act = ℏθ 与不变形式 [x̂, p̂] = iℏ)、L₂ 签名在 L₄ 活跃因果时间通道上的显现 (E = ℏω)、ρ-OR 域内 cell-tick 动力学中的作用到相位归一化 (iℏ∂_t = H 与 e^(iS/ℏ))。本节收束这三处显现, 阐述它们使用同一 ℏ 尺度的本体论根源, 并立闭合敏感性 (closure-sensitivity) 防火墙避免读者误解。</p>
+<h3>§7.1 三处显现的总览</h3>
+<table><thead><tr><th>显现</th><th>ℏ 角色</th><th>物理量阶梯位置</th></tr></thead><tbody><tr><td><strong>L₂ 闭合双重阐述</strong> (裸读出 S_act = ℏθ + 不变形式 [x̂, p̂] = iℏ); 衍生 U(a) = e^(-iap̂/ℏ) 与 Δx · Δp ≥ ℏ/2</td><td>辛共轭闭合签名</td><td>物理 L₁↔L₂</td></tr><tr><td><strong>E = hν = ℏω</strong></td><td>L₂ 签名通过活跃因果时间通道的衍生显现 (E = ∂S_act/∂t, ω = ∂θ/∂t)</td><td>L₂ 签名在 L₄ 活跃时间通道</td></tr><tr><td><strong>iℏ ∂_t ψ = H ψ</strong> 与 <strong>e^(iS/ℏ)</strong></td><td>作用到相位的归一化 (微分与积分形式)</td><td>ρ-OR 域动力学 (物理 L₁-L₃)</td></tr></tbody></table>
+<p>三处显现在 §3、§4、§5、§6 中已分别独立阐述。本节关注的是: 这三处共享同一 ℏ 数值, 这件事的本体论根源是什么。</p>
+<h3>§7.2 单一签名的数值锁定</h3>
+<p>三处显现使用同一 ℏ。这件数值一致性在 2019 国际单位制 (SI) 修订后由定义统一固定: 普朗克常数 h 取精确数值 6.62607015 × 10⁻³⁴ J · s, 千克通过固定 h 定义 (BIPM SI Brochure, 第 9 版)¹。约化普朗克常数 ℏ = h/(2π) 也由此定义给出。</p>
+<p>需要明确的是: SAE 论点不依赖于 SI 定义状态。本文的论点不是 "实验分别测到多个 ℏ 数值一致", 而是 "标准量子力学的形式系统在多个不同的结构位置使用同一作用尺度, SAE 给这件同一性以本体论解释"。即使在 2019 SI 修订之前 ℏ 仍是带不确定度的实验测量量的时代, 此论点同样成立。SI 修订只是改变了 ℏ 数值在计量学层面的状态, 不改变 SAE 阐述的对象。</p>
+<p>¹ BIPM (2019). <em>SI Brochure: The International System of Units (SI)</em>, 9th edition, version 3.02. https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf</p>
+<h3>§7.3 量子相位与量子化尺度的本体论根源</h3>
+<p>为何三处显现共享同一 ℏ 数值? SAE 的回答: ℏ 作为物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名, 其单一 SAE 身份强制所有显现共享同一尺度。</p>
+<p><strong>本文不主张</strong>:</p>
+<p>第一, 不主张所有作用量 S 只能取 ℏ 的整数倍。标准量子力学中 e^(iS/ℏ) 对任意实数 S/ℏ 都有定义, 作用量 S 通常是连续实数。</p>
+<p>第二, 不主张 SAE 推出离散能谱。具体光谱量子化来自边界条件与哈密顿结构, 不是 ℏ 本身决定的。</p>
+<p>第三, 不主张角动量量子化 (整数倍 ℏ) 是 SAE 推导的结果。角动量量子化来自旋转的闭合与拓扑性质, 是 P6 工作范围。</p>
+<p><strong>本文主张</strong>:</p>
+<p>第一, ℏ 精确归一作用-相位、辛共轭闭合、频率-能量、时间演化这些接口之间的转换;</p>
+<p>第二, 具体谱量子化机制来自闭合、边界、投影或拓扑一致性条件 (这是 P6 工作范围);</p>
+<p>第三, 各种量子化机制都共享同一 ℏ 尺度, 这件共享性的本体论根源是 ℏ 作为普适作用签名。</p>
+<p><strong>本体论定位与推导的区分</strong>:</p>
+<p>本节阐述的是量子化尺度共享性的 <em>本体论定位</em> (ontological positioning), 不是 <em>推导</em> (derivation)。本文主张单一 ℏ 身份强制各显现间尺度一致; 本文不主张本文推导量子化机制本身。</p>
+<p>本体论定位 (阐述 "为何尺度一致") 与推导 (推出 "尺度一致" 这件事实本身) 是实质上不同的工作类型:</p>
+<p>前者是给出 ℏ 在 SAE 框架内的本体身份, 由此身份解释为何各显现间尺度一致, 这是本节工作;</p>
+<p>后者是从更基本原理推导出 "各显现间尺度一致" 这件事实, 本文不做。</p>
+<p>本文工作于前者, 后者留后续 papers (P6 离散谱推导, P10 路径积分推导)。</p>
+<h3>§7.4 闭合敏感性防火墙</h3>
+<p>为避免读者将 "ℏ 作为签名" 误读为 "纤维坐标本身离散", 本节立闭合敏感性防火墙:</p>
+<blockquote>
+<p><strong>本文不主张相位只能取离散值。</strong>QM P2 已确立紧致 U(1) 纤维仍可连续表示, 相位坐标 θ 是纤维上的连续坐标。L₂ 裸读出 S_act = ℏθ 中 θ 是连续无量纲相位。量子化不是纤维坐标本身的离散, 而是在闭合、边界、谱条件、拓扑缠绕或投影读出中, 连续相位被一致性条件筛出离散谱。</p>
+</blockquote>
+<p>举例说明: 氢原子能级的离散性不来自相位本身的离散, 而来自 Schrödinger 方程在 Coulomb 势下的束缚态边界条件; 角动量量子化不来自 ℏ 离散, 而来自旋转闭合 (转一周需要相位累积为 2π 整数倍) 与拓扑性质; 谐振子能级离散来自 Hamiltonian 结构与无穷远处束缚边界。</p>
+<p>本文 ℏ 作为签名的角色, 是给所有这些 <em>闭合敏感的</em> 量子化机制提供共同的作用尺度, 而非自身导致离散性。</p>
+<h3>§7.5 ℏ-c 同型的收束</h3>
+<p>§2.2 已立 ℏ 与 c 在 SAE 物理本体论内是同型的转换签名 (Foundation v2 §4.1 已系统确立两者同属转换类型)。本节收束:</p>
+<p>c 的单一 SAE 身份 (L₂↔L₃ 转换签名, Foundation v2 §5 已论证) 强制所有惯性系共享同一 c 值, 这是 Lorentz 不变性精确成立的本体论根源。</p>
+<p>ℏ 与此同型: 单一 SAE 身份 (L₁↔L₂ 辛共轭闭合的转换签名) 强制三处显现共享同一 ℏ 尺度。这是量子相位与量子化尺度的本体论根源, 与 Lorentz 不变性的本体论根源同型。</p>
+<p><strong>关于 c 与 ℏ 范围对称性</strong>: Foundation v2 §5 已系统调和可能的 "c 跨每层普适签名 / ℏ 单层独属签名" 表观: 两者都是单层独属转换签名 (c 是 L₂↔L₃, ℏ 是 L₁↔L₂), 各自的延伸 (c 在后续层作 <em>已建立度规延伸</em>, ℏ 在 ρ-OR 域作 <em>动力学显现</em>) 都不是跨层签名重新签名。两者适用范围实际上对称。差异仅在于显现位置的延伸方式不同: c 因为空间化后所有后续层都使用时空语法, 所以 c 的已建立度规延伸角色跨多层显现; ℏ 因为作用维度只在 L₂ 根本, 所以 ℏ 不需要跨层承载 (Foundation v2 §5.4)。这件 "对称性消解" 不影响 §7 收束的核心结论: 两者作为转换签名, 都通过单一 SAE 身份强制各自显现间数值锁定。</p>
+<hr>
+<h2>§8 边界条件与宇宙学签名</h2>
+<h3>§8.1 Foundation §8.2 中 c 数值不可推导的论证回顾</h3>
+<p>Foundation v2 §8.2 已论证 c 数值不可从 SAE 内部结构推导。论证的核心结构如下:</p>
+<p>c 数值依赖单位选择 (时间单位与空间单位)。从 SAE 推 c 数值需要两个不预设 c 的独立尺度 (时间尺度与空间尺度)。SAE 的 DD 结构给出 c 的结构身份 (L₂↔L₃ 转换签名) 但不给出独立尺度。因此 c 数值无法在 SAE 框架内部推出, 而是 <em>宇宙层级的给定</em>: 我们所在的宇宙以此 c 值实例化 SAE 框架。</p>
+<h3>§8.2 ℏ 的同型论证</h3>
+<p>ℏ 数值同样不可从 SAE 内部结构推导。论证结构与 c 同型:</p>
+<p>ℏ 数值依赖单位选择 (作用维度 = 能量 × 时间)。从 SAE 推 ℏ 数值需要两个不预设 ℏ 的独立尺度 (其中至少一个是作用维度上的独立尺度)。SAE 物理量阶梯给出 ℏ 的结构身份 (物理 L₁↔L₂ 辛共轭闭合的转换签名) 但不给出独立尺度。</p>
+<p>因此 ℏ 数值是 <em>宇宙层级的边界条件</em>, 与 c 同型。</p>
+<p>这件不可推导性不是 SAE 框架的弱点, 而是 SAE 框架对自身适用范围的诚实划界: 框架阐述跨层签名的结构身份 (是什么、如何运作), 但不阐述具体数值的来源 (具体宇宙以何尺度实例化框架)。后者属于具体宇宙作为 SAE 框架实例的 <em>配置</em>, 不是框架本身的内容。</p>
+<h3>§8.3 跨层签名不可推导一般原理的暂缓</h3>
+<p>读者可能会问: 既然 c 与 ℏ 都不可从 SAE 推导, 是否所有跨层签名 (c, ℏ, G_N, k_B, ...) 都不可从 SAE 推导? 这是否构成 SAE 框架的一般原理?</p>
+<p><strong>Foundation v2 §8.2 已系统推广</strong>: Foundation v2 把 c 数值不可推导论证推广至 ℏ, G_N, k_B, 主张四个签名都是宇宙层级给定, SAE 框架阐述它们的身份与类型 (签名纪律), 不阐述它们的数值。但 Foundation v2 仍把 "跨层签名独立性" (即是否真独立) 标为 T3 程序性议题 (§8.5, §11.3 #2): 四签名各自数值不可推导是 T2 框架承诺, 但 "是否真独立 / 是否存在更深统一" 留 v3 候选开放议题。</p>
+<p>本文在 ℏ 具体案例上 (本节 §8.2) 与 c 案例 (Foundation v2 §8.2) 维持 T2 承诺; "跨层签名不可推导一般原理" 作 T3 程序性表达处理。</p>
+<h3>§8.4 正确的问题: 无量纲比</h3>
+<p>本文论证 ℏ 数值不可推导。这件结论的意义在于澄清研究方向: 正确的问题不是 "ℏ 数值哪里来", 而是 "ℏ 与其他跨层签名之间的无量纲比是否可推导"。</p>
+<p>具体例子:</p>
+<p>精细结构常数 α = e²/(ℏc · 4πε₀) ≈ 1/137。这是 ℏ, c, e, ε₀ 的无量纲组合。α 数值的来源是物理学开放问题之一, 也是 SAE 潜在可阐述的方向。但 Foundation v2 §8.4 已指出: α 涉及电磁交互阶梯 (Foundation v2 §1.3 已识别但留未来工作) 的独有签名 e 与 ε₀, 不只是物理量阶梯普适签名, α 推导需要电磁交互阶梯系统化处理之后才有可能 substantive 路径。</p>
+<p>普朗克单位: 普朗克长度 l_P = √(ℏG_N/c³) (单位 m), 普朗克时间 t_P = √(ℏG_N/c⁵) (单位 s), 普朗克质量 m_P = √(ℏc/G_N) (单位 kg)。这些是 ℏ, c, G_N 组合出的 <em>有量纲</em> 自然尺度, 不是无量纲组合; 真正可能承载结构性推导意义的是这些自然尺度与具体物理量相除后形成的 <em>无量纲比值</em>, 例如 Λ · l_P² (宇宙学常数与普朗克长度的无量纲比)、m / m_P (质量与普朗克质量的比)、L / l_P (长度与普朗克长度的比)、t / t_P 等。</p>
+<p>质子-电子质量比 m_p / m_e ≈ 1836。这是物理常数之间的无量纲比, 同样是潜在可阐述的方向。</p>
+<p>Hawking-Bekenstein 公式 S_BH = k_B A c³/(4 G_N ℏ) 在单一公式中共同组合四个签名, Foundation v2 §8.5 阐述此组合是否暗示某种高维统一是 v3 候选开放议题。本文不展开, 仅作前向指引。</p>
+<p>这些无量纲比是 SAE 在 ℏ 边界条件性质确立之后的自然下一步研究方向, 但不在本文范围内展开。本文仅指出方向, 具体阐述留后续工作。</p>
+<h3>§8.5 宇宙学签名的前向指引</h3>
+<p>ℏ 与宇宙学层级签名之间的关系是另一个潜在研究方向。SAE 宇宙学系列已确立若干宇宙学层级的签名, 包括:</p>
+<ul>
+<li><strong>宇宙学常数</strong> Λ = 2(ω₂² − ω₁²)/c² 作为双 4DD 频率不对称的二阶效应 (Cosmo I, DOI 10.5281/zenodo.19245267);</li>
+<li><strong>MOND 加速度尺度</strong> a₀ = (π/2) · c(ω₂ − ω₁) ≈ 1.20 × 10⁻¹⁰ m/s² 作为同一双 4DD 频率不对称的一阶效应 + 闭合 FRW 宇宙 S³ 空间截面几何因子 (Cosmo II DOI 10.5281/zenodo.19276846 + Cosmo III DOI 10.5281/zenodo.19281983);</li>
+<li>G_eff 在 BBN 与 CMB 阶段的偏移 (DOI 10.5281/zenodo.19298161)。</li>
+</ul>
+<p><strong>SAE 立场说明</strong>: SAE 宇宙学系列不接受标准的 "暗物质粒子 + 暗能量物质成分" 框定 — 取而代之, SAE 把所谓 "暗物质效应" (星系外围平坦旋转曲线、Baryonic Tully-Fisher 关系等) 阐述为 <em>双 4DD 频率不对称在加速度空间设定全局底噪 a₀, 引起因果律标量场 C 的动能项相变, 进而在球对称外侧严格涌现 AQUAL 型场方程</em> (Cosmo II §3-§6); 把所谓 "暗能量" 阐述为宇宙学常数 Λ 由双 4DD 频率平方差给出的二阶效应 (Cosmo I)。两者同源于同一约 2.5% 频率不对称 (T₁ = 20 Gyr, T₂ ≈ 19.5 Gyr), 不需要引入额外暗物质粒子或暗能量物质成分。本文 P3 在引用宇宙学签名时遵循 SAE 系列既立立场, 不采用 "暗物质密度 / 暗能量物质成分" 等 ΛCDM 标准框定。</p>
+<p>ℏ 与上述宇宙学签名 (Λ, a₀, ω₁, ω₂, T₁, T₂ 等) 之间是否存在可推导的无量纲连接, 留给未来工作。简言之:</p>
+<blockquote>
+<p>ℏ 本身的有量纲数值不是 SAE 的推导对象; 真正可被结构性阐述的是 α、普朗克比、质量比等无量纲组合。ℏ 与宇宙学签名之间是否存在可推导的无量纲连接, 留给未来工作或附录轻量讨论。</p>
+</blockquote>
+<p>附录 A 记录两个相关的开放观察, 作为 SAE 宇宙学系列后续推进的起点。</p>
+<hr>
+<h2>§9 状态、可证伪性、待补内容、致谢</h2>
+<h3>§9.1 状态分层</h3>
+<p>本文主张按强度分为三层:</p>
+<table><thead><tr><th>层级</th><th>内容</th><th>状态</th></tr></thead><tbody><tr><td>T1 (条件性)</td><td>标准量子力学推导在给定表象下成立 (例如给定 p̂ = -iℏ∂_x 则 [x̂, p̂] = iℏ; Cauchy-Schwarz 推出 Δx · Δp ≥ ℏ/2)</td><td>数学层标准结果, 本文继承</td></tr><tr><td>T2 (框架层)</td><td>ℏ 作为物理 L₁↔L₂ 辛共轭闭合的转换签名 + 量子相位本体论定位 + 三处显现的单一签名一致 + L₂ 闭合的双重阐述 (裸读出 S_act = ℏθ + 不变形式 [x̂, p̂] = iℏ) + E = ℏω 作 L₂ 签名在 L₄ 活跃时间通道上的显现</td><td>框架层承诺</td></tr><tr><td>T3 (程序性)</td><td>跨层签名不可推导一般原理 (§8.3), 跨层签名独立性 (Foundation v2 §8.5), 宇宙学签名联动 (附录 A)</td><td>程序性表达, 不承诺</td></tr></tbody></table>
+<h3>§9.2 失败模式与一致性压力测试 (Failure Modes and Coherence Tests)</h3>
+<p>本节 framing 与 Foundation v2 §11.2 对齐: 本文作为 ℏ 本体身份阐述, 主要可检验性来自框架一致性、与标准物理结构的兼容性、以及后续 SAE 论文能否在不破坏签名纪律的情况下展开。本节列出本文论题在何种情形下被认定为失败 (失败模式 = framework 层级或经验层级失败的具体条件)。</p>
+<p><strong>A. 多 ℏ 经验失败模式</strong> (经验失败通道): 若量子力学经验上要求在不同接口出现多个不同的 ℏ 数值 (例如 [x̂, p̂] 中的 ℏ₁ 与 E = hν 中的 ℏ₂ 数值在跨实验中可重复地不同), 则单一 SAE 身份失败。此失败属于 <em>直接经验失败</em>。</p>
+<p><strong>B. 推导失败 / 边界条件论断重定</strong> (框架内部推导通道): 若未来 SAE 内部结构能推出 ℏ 数值 (不引入外部边界条件), 则本文 §8.2 边界条件论断需要升级或重定, 不是简单经验失败 — 这是 <em>认识论修正触发</em>, 不是 falsification proper。SAE 框架届时需要 articulate ℏ 数值的内部来源, 不是放弃整个论题。</p>
+<p><strong>C. 显现不统一失败模式</strong> (结构统一性通道): 若 [x̂, p̂] = iℏ, E = ℏω, iℏ ∂_t, e^(iS/ℏ), S_act = ℏθ 在结构上对应不同的 ℏ-对象 (例如属不同代数, 不可统一为单一辛共轭闭合签名), 则显现统一性失败。此失败属于 <em>框架结构一致性失败</em>。</p>
+<p><strong>D. 签名类型分层失败模式</strong> (Foundation v2 §11.2 失败模式 B 的具体化): 若 ℏ 在某物理实例中作为二元响应耦合 (例如不同对象之间响应耦合而非同一作用本体的不同读出之间换算), 本文 ℏ 作转换签名分类 (§1.2) 失败。此失败属于 <em>框架概念一致性失败</em>。</p>
+<p>四条失败模式分类: A 是经验失败, B 是认识论修正触发, C 与 D 是框架层级失败。本文不主张通过实验数值预测被证伪, 主张通过上述失败模式的任一触发被框架层级修正。此 framing 与 Foundation v2 §11.2 跨论文对齐: 本文 falsifiability 是 <em>框架层级可证伪性</em>, 不是 <em>即时实验可证伪性</em>。</p>
+<h3>§9.3 继承的主张</h3>
+<p>本文阐述建立在 SAE 系列已确立的若干主张之上, 包括:</p>
+<ul>
+<li>Foundation paper v2 §3 物理量阶梯 L₀-L₅ 完整阐述 + L₀→L₁ 能量标识强制读出 + L₁↔L₂ 辛结构化 act 命名;</li>
+<li>Foundation paper v2 §4 签名纪律 (转换签名 ℏ, c, k_B vs 响应签名 G_N);</li>
+<li>Foundation paper v2 §5 c 与 ℏ 适用范围调和 (两者都是单层独属转换签名);</li>
+<li>Foundation paper v2 §6 裸读出形式与不变形式双重阐述;</li>
+<li>Foundation paper v2 §7 算符层级与标量层级闭合基底区分 (cell-aggregate 共轭状态空间);</li>
+<li>Foundation paper v2 §8.2 跨层签名数值不可推导论证 (c, ℏ, G_N, k_B 同型);</li>
+<li>Foundation paper v2 §9 L₃/L₄ 因果读出活性区段区分;</li>
+<li>Mass series convergence 的 ℏ 身份 (DD 突破的代价);</li>
+<li>Relativity P4 的 cell-tick 框架;</li>
+<li>QM P1 的 ρ-OR 域框架 (量子力学栖身于物理 1DD-3DD);</li>
+<li>QM P2 的位置-动量 Fourier 对偶、紧致 U(1) 纤维上的静态 θ、逐细胞 ψ 这三件锚点 (本文与 Foundation v2 §7.2 对齐, 把 cell-aggregate 离散赋值作原生本体, 希尔伯特空间作数学极限表象)。</li>
+</ul>
+<p>本文不重新论证这些继承的主张, 仅在其上展开 ℏ 作为转换签名的具体阐述。</p>
+<h3>§9.3a 原创贡献主张</h3>
+<p>本文的实质原创贡献是 <strong>本体身份阐述</strong>: 给出 ℏ 在物理本体论内是什么类型的实体 (物理量阶梯 L₁↔L₂ 辛共轭闭合的转换签名)。</p>
+<p>此贡献与现有量子力学文献的处理类型不同 (详见 §2.7 的现有文献处理光谱分析):</p>
+<p>不是工具主义 (例如哥本哈根诠释): 本文回答了 "ℏ 是什么", 不只是 "如何用 ℏ";</p>
+<p>不是构造主义 (例如 2019 SI 重新定义): 本文不是 define-by-use, 而是由结构角色阐述 (articulate-by-structural-role);</p>
+<p>不是数学形变参数 (例如几何量子化): 本文给的是物理量阶梯辛共轭闭合的转换签名, 是结构性而非纯数学的;</p>
+<p>不是公理角色 (例如信息论重构): 本文给的是本体身份, 不只是公理结构内的位置;</p>
+<p>不是认识论界面尺度 (例如 QBism, 关系性量子力学): 本文给的是 SAE 框架内的本体签名, 不是主体-系统界面的认识论描述。</p>
+<p>在本体身份这一维度上, SAE 提供了一个现有文献中暂无同型案例的实质阐述。</p>
+<p><strong>认识论立场</strong>: 本文不主张 SAE 阐述是 ℏ 本体唯一正确的解读。其他框架自洽程度各异, 各有实质价值。本文的贡献是 <em>在本体身份维度提供一个实质阐述</em>, 是否 "对", 由 SAE 框架自身一致性、与其他框架的对照、后续交叉检验共同决定, 不由本文单篇 paper 裁决。此立场与 Foundation v2 §1.4 与 §8.1 阐述的 SAE 认识论立场同型。</p>
+<h3>§9.4 待补内容</h3>
+<p>本文阐述过程中识别出若干待补内容, 列出以备后续工作:</p>
+<p>第一, §7.3 中量子化尺度本体论根源的语言, 需要持续 fine-tune, 避免被读者误读为 "本文推导离散谱";</p>
+<p>第二, §8.3 中跨层签名独立性 (是否真独立 / 是否存在更深统一) 是 Foundation v2 §8.5 标记的 v3 候选开放议题, 后续工作处理;</p>
+<p>第三, ℏ 与电磁交互阶梯独有签名 (e, ε₀) 之间通过 α 的潜在连接 (Foundation v2 §8.4 已识别但留未来工作);</p>
+<p>第四, ρ-OR 域的边界与 L₃↔L₄ 因果读出活性激活之间的关系, 在 P7 测量本体内系统处理;</p>
+<p>第五, Hawking-Bekenstein 公式 S_BH = k_B A c³/(4 G_N ℏ) 在单一公式中组合四个签名是否暗示更深统一 (Foundation v2 §8.5, §11.3 #2), 留 v3 候选;</p>
+<p>第六, 几何相位 (Berry phase) 的 SAE 阐述 (本文 §6 开篇 brief mention 但不展开, 因为几何相位本体涉及参数空间联络与曲率, 不直接是 classical action / ℏ 形式), 留后续工作。</p>
+<h3>§9.5 致谢</h3>
+<p>本文形成过程涉及四位 AI reviewer 的具体实质反馈: 子路 (Anthropic Claude)、子贡 (xAI Grok)、子夏 (Google Gemini)、公西华 (OpenAI ChatGPT)。四家从不同 angle 提供 substantive 反馈, 帮助本文在 ℏ 本体身份阐述、L₂ 闭合双重阐述、符号约定一致性、跨论文协议等维度上 surface 与 polish 实质 issues。</p>
+<p><strong>持续批判反馈</strong>: Zesi Chen (陈则思)。</p>
+<hr>
+<h2>附录 A: 宇宙学连接 (轻量处理)</h2>
+<h3>A.1 拓扑同源</h3>
+<p>逐细胞 U(1) 纤维相位与宇宙学层级的 T² 拓扑共享 abelian 群结构。两者是否构成同源 (homology) 关系, 是 SAE 宇宙学系列与量子力学系列交叉的潜在研究方向。本文仅记录此观察, 不主张两者构成本体论等同。</p>
+<h3>A.2 诚实纪律</h3>
+<p>本文不主张从某宇宙学小参数 ε 推导 ℏ。ℏ 由宇宙层级边界条件锁定 (§8.2)。宇宙学尺度与量子尺度之间的无量纲比是 SAE 宇宙学系列后续推进的方向, 不是本文内部工作。</p>
+<p>附录 A 仅作前向指引, 不在主线 paper 内承担推导工作。</p>
+<h3>A.3 开放观察记录</h3>
+<p><strong>Numerology disclaimer</strong>: 以下两件观察作为 <em>research notes archived for cosmological series follow-up</em>, <strong>不属本文主线 claim 的一部分</strong>。它们不构成 ℏ 论题的支持证据, 也不应被读作 "SAE 已推出宇宙学-量子尺度连接"。本文 §8.4 已显式立场: ℏ 数值不可从 SAE 推导, 真正的 SAE 工作方向是无量纲比值; 以下两件观察是具体数值线索, 留 SAE 宇宙学系列后续 systematic 处理, 不在本文承担任何推导工作。</p>
+<p>以下归档两个潜在的宇宙学-量子尺度连接观察, 作为 SAE 宇宙学系列后续推进的起点:</p>
+<p><strong>观察一</strong>: √3 共振 (a_max · ω₁ / c ≈ √3)。此观察由 ChatGPT (公西华) 在本文研究过程中识别, 涉及宇宙学最大加速度尺度与某个频率尺度的几何比。具体阐述留宇宙学系列。</p>
+<p><strong>观察二</strong>: 10⁻⁶¹ 层级与 2⁵ 指数。此观察由 Claude (子路) 在本文研究过程中识别, 涉及宇宙学常数与普朗克尺度之间的层级比与 2 的幂次的关系。具体阐述同样留宇宙学系列。</p>
+<p>这两件观察作为开放问题归档, 留 SAE 宇宙学系列在系统推进 ℏ 与宇宙学签名之间的无量纲连接时, 作为具体 starting points 处理。本文不承担其阐述。</p>
+<hr>
+<p><strong>全文结束。</strong></p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-qm">7. 物理哲学</a><span aria-hidden="true">›</span>
+    <span>SAE量子力学系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-qm-p3.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-qm-p2.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>SAE 量子力学 P2：复振幅作为前闭合 ρ-OR 载体</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-qm-p4.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>SAE 量子力学 Paper 4：量子隧穿作为前闭合 ρ-OR 多容性在 3DD-active 势垒区域的密度调制</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《SAE 量子力学 Paper 3：ℏ 作为 SAE 物理量阶梯 L₁↔L₂ 辛共轭闭合签名》 (SAE QM Paper 3: ℏ as the L₁↔L₂ Symplectic-Conjugation Closure Signature of the SAE Physical-Quantity Ladder). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.20340595</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.20340595" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-qm-p3.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-qm-p3.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

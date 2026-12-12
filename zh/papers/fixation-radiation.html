@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>固、脆弱与辐射：大灭绝动力学的结构性理论 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Georgia', serif; background: #faf9f7; color: #1a1a1a; line-height: 1.7; }
+    header { background: #1a1a1a; color: #faf9f7; padding: 2rem 2rem 1.5rem; }
+    header .site-title { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.4rem; }
+    header .site-title a { color: inherit; text-decoration: none; }
+    header .site-title a:hover { opacity: 1; }
+    header h1 { font-size: 1.5rem; font-weight: 400; line-height: 1.4; }
+    header .series-label { margin-top: 0.6rem; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.5; }
+    .lang-toggle { display: flex; gap: 0; margin: 1.5rem 2rem 0; border-bottom: 1px solid #ddd; }
+    .lang-toggle button { background: none; border: none; padding: 0.6rem 1.4rem; cursor: pointer; font-size: 0.85rem; letter-spacing: 0.04em; color: #666; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s, border-color 0.2s; }
+    .lang-toggle button.active { color: #1a1a1a; border-bottom-color: #1a1a1a; font-weight: 600; }
+    .lang-toggle button:hover { color: #1a1a1a; }
+    .content { max-width: 780px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .meta { font-size: 0.82rem; color: #888; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e8e8e8; line-height: 1.6; }
+    .meta strong { color: #555; }
+    .abstract { background: #f2f0eb; border-left: 3px solid #1a1a1a; padding: 1.2rem 1.5rem; margin-bottom: 2.5rem; font-size: 0.92rem; line-height: 1.75; }
+    .abstract .label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
+    .keywords { margin-top: 0.8rem; font-size: 0.82rem; color: #888; }
+    h2 { font-size: 1.15rem; font-weight: 600; margin: 2.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid #e8e8e8; }
+    h3 { font-size: 1rem; font-weight: 600; margin: 1.8rem 0 0.7rem; color: #333; }
+    p { margin-bottom: 1rem; font-size: 0.95rem; }
+    .core-thesis { font-style: italic; color: #555; margin-bottom: 1.2rem; font-size: 0.9rem; padding-left: 1rem; border-left: 2px solid #ccc; }
+    .prediction-item { margin-bottom: 1.2rem; padding-left: 1rem; border-left: 2px solid #ccc; font-size: 0.92rem; }
+    .prediction-item .pred-label { font-weight: 600; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: #888; margin-bottom: 0.3rem; }
+    .references { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e8e8e8; font-size: 0.82rem; color: #777; line-height: 1.6; }
+    .references p { margin-bottom: 0.4rem; font-size: 0.82rem; }
+    .doi-link { display: inline-block; margin-top: 1.5rem; padding: 0.5rem 1.2rem; background: #1a1a1a; color: #faf9f7; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .doi-link:hover { background: #444; }
+    .nav-links { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e8e8e8; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; }
+    .nav-links a { color: #555; text-decoration: none; }
+    .nav-links a:hover { color: #1a1a1a; }
+    .series-nav { margin-top: 2rem; padding: 1rem 1.2rem; background: #f2f0eb; font-size: 0.82rem; }
+    .series-nav .label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
+    .series-nav a { display: block; color: #555; text-decoration: none; padding: 0.2rem 0; }
+    .series-nav a:hover { color: #1a1a1a; }
+    .series-nav a.current { color: #1a1a1a; font-weight: 600; }
+    .writing-statement { font-size: 0.8rem; color: #999; margin-bottom: 1rem; font-style: italic; }
+    .event-block { margin: 1.8rem 0; padding: 1.2rem 1.5rem; border: 1px solid #e8e8e8; background: #faf9f7; }
+    .event-block h3 { margin-top: 0; border: none; padding: 0; margin-bottom: 0.8rem; font-size: 1rem; }
+    .event-block .event-meta { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: #aaa; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 1.5rem 0; }
+    th, td { border: 1px solid #ddd; padding: 0.5rem 0.7rem; text-align: left; }
+    th { background: #f2f0eb; font-weight: 600; }
+    tr:nth-child(even) { background: #faf9f7; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="五次大灭绝共享一个共同的宏演化结构，而现有框架——无论是灾变论还是渐进论——都未能将其统一。本文提出：决定灭绝脆弱性的主要因素不是环境扰动的性质（变冷、变热、缺氧、酸化），而是一个谱系在危机开始前所积累的演化锁死程度——路径依赖、选择性确认偏误和能量精简的深度。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="固、脆弱与辐射：大灭绝动力学的结构性理论">
+  <meta property="og:description" content="五次大灭绝共享一个共同的宏演化结构，而现有框架——无论是灾变论还是渐进论——都未能将其统一。本文提出：决定灭绝脆弱性的主要因素不是环境扰动的性质（变冷、变热、缺氧、酸化），而是一个谱系在危机开始前所积累的演化锁死程度——路径依赖、选择性确认偏误和能量精简的深度。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/fixation-radiation.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/fixation-radiation.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/fixation-radiation.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/fixation-radiation.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/fixation-radiation.html">
+  <meta name="citation_title" content="固、脆弱与辐射：大灭绝动力学的结构性理论">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-25">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19225113">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/19225114/files/Fixation%2C%20Fragility%2C%20and%20Radiation.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/fixation-radiation.html">
+  <meta name="citation_keywords" content="mass extinction; selectivity; path dependence; adaptive radiation; evolutionary dead ends; confirmation bias; macroevolutionary regimes; fixation and selection; Self-as-an-End; lock-in profile; remainder enrichment; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "固、脆弱与辐射：大灭绝动力学的结构性理论",
+    "description": "五次大灭绝共享一个共同的宏演化结构，而现有框架——无论是灾变论还是渐进论——都未能将其统一。本文提出：决定灭绝脆弱性的主要因素不是环境扰动的性质（变冷、变热、缺氧、酸化），而是一个谱系在危机开始前所积累的演化锁死程度——路径依赖、选择性确认偏误和能量精简的深度。",
+    "abstract": "五次大灭绝共享一个共同的宏演化结构，而现有框架——无论是灾变论还是渐进论——都未能将其统一。本文提出：决定灭绝脆弱性的主要因素不是环境扰动的性质（变冷、变热、缺氧、酸化），而是一个谱系在危机开始前所积累的演化锁死程度——路径依赖、选择性确认偏误和能量精简的深度。基于\"固与选\"框架（Qin 2025），本文论证：繁殖律（世代轨迹通过基因组路径依赖的方向性固化）通过自我强化的正反馈循环逐步封闭复制的自由度。大灭绝是对这个循环的暴力打断，选择性地清除锁死最深的谱系，同时为保留了更大适应灵活性的谱系——那些拥有更丰富演化余项的谱系——重新打开复制空间。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-25",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/fixation-radiation.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/fixation-radiation.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "生物学·演化",
+      "url": "https://self-as-an-end.net/zh/#sec-biology",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "mass extinction",
+      "selectivity",
+      "path dependence",
+      "adaptive radiation",
+      "evolutionary dead ends",
+      "confirmation bias",
+      "macroevolutionary regimes",
+      "fixation and selection",
+      "Self-as-an-End",
+      "lock-in profile",
+      "remainder enrichment",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "生物学·演化",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "mass extinction"
+      },
+      {
+        "@type": "Thing",
+        "name": "selectivity"
+      },
+      {
+        "@type": "Thing",
+        "name": "path dependence"
+      },
+      {
+        "@type": "Thing",
+        "name": "adaptive radiation"
+      },
+      {
+        "@type": "Thing",
+        "name": "evolutionary dead ends"
+      },
+      {
+        "@type": "Thing",
+        "name": "confirmation bias"
+      },
+      {
+        "@type": "Thing",
+        "name": "macroevolutionary regimes"
+      },
+      {
+        "@type": "Thing",
+        "name": "fixation and selection"
+      },
+      {
+        "@type": "Thing",
+        "name": "lock-in profile"
+      },
+      {
+        "@type": "Thing",
+        "name": "remainder enrichment"
+      }
+    ],
+    "alternativeHeadline": "Fixation, Fragility, and Radiation: A Structural Theory of Mass Extinction Dynamics",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19225113"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19225114"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19225113",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/19225114/files/Fixation%2C%20Fragility%2C%20and%20Radiation.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "9. 生物哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-9"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "固、脆弱与辐射：大灭绝动力学的结构性理论",
+        "item": "https://self-as-an-end.net/zh/papers/fixation-radiation.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/fixation-radiation.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">9. 生物哲学 &nbsp;·&nbsp; 生物学·演化</div>
+      <h1>固、脆弱与辐射：大灭绝动力学的结构性理论</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Fixation, Fragility, and Radiation: A Structural Theory of Mass Extinction Dynamics</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19225113" target="_blank" rel="noopener">10.5281/zenodo.19225113</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/fixation-radiation.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="meta">
+    <strong>作者：</strong>秦汉 (Han Qin) &nbsp;|&nbsp;
+    <strong>ORCID：</strong> <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" style="color:#888">0009-0009-9583-0018</a> &nbsp;|&nbsp;
+    <strong>系列：</strong>以自我为目的理论 · 固与选（应用篇）&nbsp;|&nbsp;
+    <strong>DOI：</strong> <a href="https://doi.org/10.5281/zenodo.19225113" target="_blank" style="color:#555">10.5281/zenodo.19225113</a>
+  </div>
+
+  <div class="writing-statement">写作声明：本文与 Claude（Anthropic）协作起草，所有智识决定、框架设计及最终编辑判断均由作者完成。</div>
+
+  <div class="abstract">
+    <div class="label">摘要</div>
+    <p>五次大灭绝共享一个共同的宏演化结构，而现有框架——无论是灾变论还是渐进论——都未能将其统一。本文提出：决定灭绝脆弱性的主要因素不是环境扰动的性质（变冷、变热、缺氧、酸化），而是一个谱系在危机开始前所积累的演化锁死程度——路径依赖、选择性确认偏误和能量精简的深度。基于"固与选"框架（Qin 2025），本文论证：繁殖律（世代轨迹通过基因组路径依赖的方向性固化）通过自我强化的正反馈循环逐步封闭复制的自由度。大灭绝是对这个循环的暴力打断，选择性地清除锁死最深的谱系，同时为保留了更大适应灵活性的谱系——那些拥有更丰富演化余项的谱系——重新打开复制空间。</p>
+    <p>本文提出三个核心主张：（1）五次大灭绝中都有记录的灾前环境恶化，在结构上从属于预先存在的锁死深度——正是锁死深度决定了脆弱性，不论扰动方向如何；（2）五次大灭绝的选择性模式被统一的不是共享的杀伤机制，而是一个共享的结构性原则：锁死越浅，存活率越高；（3）灭绝后辐射中观察到的方向性不反映目的论驱动力，而是一个结构性后果：余项更丰富的谱系既更可能存活，也更可能辐射进入新的功能空间。具体的终端触发器被重新定位为交互伙伴，它决定了预先存在的锁死图谱中哪些轴被激活，而非结果的根本原因。</p>
+    <div class="keywords"><strong>关键词：</strong>大灭绝，选择性，路径依赖，适应辐射，演化死胡同，确认偏误，宏演化体制</div>
+  </div>
+<a href="fixed-selected-1.html">一——因果律封闭区分</a>
+    <a href="fixed-selected-2.html">二——繁殖律封闭复制</a>
+    <a href="fixed-selected-3.html">三——预测律封闭选择</a>
+    <a href="fixed-selected-4.html">四——双向不疑封闭自意识</a>
+    <a href="fixation-radiation.html" class="current">应用篇——固、脆弱与辐射（古生物学）</a>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-biology">9. 生物哲学</a><span aria-hidden="true">›</span>
+    <span>生物学·演化</span><span aria-hidden="true">·</span>
+    <a href="/papers/fixation-radiation.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="fixed-selected-4.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>固与选（四）——双向不疑封闭自意识</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="aging.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>衰老：凿构循环的运行代价</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《固、脆弱与辐射：大灭绝动力学的结构性理论》 (Fixation, Fragility, and Radiation: A Structural Theory of Mass Extinction Dynamics). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19225113</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19225113" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/fixation-radiation.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/fixation-radiation.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

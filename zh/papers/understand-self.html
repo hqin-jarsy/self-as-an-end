@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>照己：Self-as-an-End框架下的八痛八正 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0.3rem 0; }
+    .key-line { background: #f8fff8; border-left: 3px solid #2c8c2c; padding: 0.7rem 1.1rem; margin: 1.2rem 0; border-radius: 0 4px 4px 0; font-weight: 500; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul, .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li, .paper-body ol li { margin-bottom: 0.4rem; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .predict-block { border: 1px solid #e8e0d0; background: #fffdf8; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; }
+    .predict-block .predict-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; color: #8c6000; text-transform: uppercase; margin-bottom: 0.35rem; }
+    /* Eight pains / graces table */
+    .map-table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.9rem; }
+    .map-table th { background: #f0f0f8; padding: 0.5rem 0.8rem; text-align: left; font-weight: 700; border: 1px solid #ddd; color: #333; }
+    .map-table td { padding: 0.5rem 0.8rem; border: 1px solid #e0e0e0; vertical-align: top; }
+    .map-table tr:nth-child(even) td { background: #fafafa; }
+    .pain-cell { color: #8c2c2c; font-weight: 600; }
+    .grace-cell { color: #2c6c2c; font-weight: 600; }
+    .dd-cell { font-weight: 700; color: #2c2c8c; }
+    /* colonization highlight */
+    .col-box { background: #fff5f5; border-left: 3px solid #8c2c2c; padding: 0.7rem 1.1rem; margin: 1.2rem 0; border-radius: 0 4px 4px 0; }
+    .col-box-pos { background: #f5fff5; border-left: 3px solid #2c8c2c; padding: 0.7rem 1.1rem; margin: 1.2rem 0; border-radius: 0 4px 4px 0; }
+    /* non dubito special block */
+    .nondubito-box { background: #f8f8ff; border: 1px solid #c0c0e8; border-radius: 4px; padding: 1rem 1.25rem; margin: 1.2rem 0; }
+    .nondubito-box .nd-label { font-weight: 700; color: #2c2c8c; font-size: 0.95rem; margin-bottom: 0.5rem; }
+    /* layer support chain */
+    .support-chain { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; margin: 1rem 0; font-size: 0.9rem; }
+    .support-chain .grace-node { background: #eaf5ea; border: 1px solid #b0d8b0; border-radius: 20px; padding: 0.2rem 0.75rem; color: #2c5c2c; font-weight: 600; }
+    .support-chain .arrow { color: #888; font-size: 0.8rem; }
+    /* dogen quote */
+    .dogen-box { background: #f8f8f0; border-left: 3px solid #8c8c2c; padding: 0.9rem 1.2rem; margin: 1.2rem 0; border-radius: 0 4px 4px 0; font-style: italic; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; }
+    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
+    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本系列第一篇（&quot;观己&quot;）将内观定义为涌现层（13DD及以上）以基础层（4DD及以下）为边界，对工作区间（5DD-12DD）进行的结构性内检。那篇论文回答：我在看什么？本文回答下一个问题：我看到的这些层各自在做什么，怎么坏，怎么被误判？">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="照己：Self-as-an-End框架下的八痛八正">
+  <meta property="og:description" content="本系列第一篇（&quot;观己&quot;）将内观定义为涌现层（13DD及以上）以基础层（4DD及以下）为边界，对工作区间（5DD-12DD）进行的结构性内检。那篇论文回答：我在看什么？本文回答下一个问题：我看到的这些层各自在做什么，怎么坏，怎么被误判？">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/understand-self.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/understand-self.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/understand-self.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/understand-self.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/understand-self.html">
+  <meta name="citation_title" content="照己：Self-as-an-End框架下的八痛八正">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-10">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.18934125">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/18934126/files/%20To%20Understand%20the%20Self.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/understand-self.html">
+  <meta name="citation_keywords" content="Eight Pains; Eight Graces; Self-as-an-End; non dubito; Dimensional Degree; colonization; introspection; psychopathology; affective structure; Buddhist Eight Sufferings; HC-16; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "照己：Self-as-an-End框架下的八痛八正",
+    "description": "本系列第一篇（\"观己\"）将内观定义为涌现层（13DD及以上）以基础层（4DD及以下）为边界，对工作区间（5DD-12DD）进行的结构性内检。那篇论文回答：我在看什么？本文回答下一个问题：我看到的这些层各自在做什么，怎么坏，怎么被误判？",
+    "abstract": "本系列第一篇（\"观己\"）将内观定义为涌现层（13DD及以上）以基础层（4DD及以下）为边界，对工作区间（5DD-12DD）进行的结构性内检。那篇论文回答：我在看什么？本文回答下一个问题：我看到的这些层各自在做什么，怎么坏，怎么被误判？ 本文在SAE的DD序列框架下，从5DD至12DD每一层DD的结构功能出发，推导其负面显相（功能受阻时）与正面显相（功能畅通时），生成内观工作区间的完整情感地图： 八痛八正 。继而揭示本文的核心领域特有发现：医学系统与社会规范系统作为两套方向相反的殖民体系，分别病理化负面卡住与正面过载，以及两者之间的管辖权交接机制。论文进一步区分单层病理与跨层病理，将八痛八正映射至候选临床现象与社会标签，在八层结构内分析殖民与涵育的双向关系，与荣格、弗洛伊德、DSM、反精神病学运动、佛教八苦、具身认知建立对话，并提出五条附有否证条件的非平凡预测。 本文提出的是一张结构性情感地图，不是临床诊断手册，也不是道德规范学；临床类别与社会标签在本文中只作为后验对照与候选映射。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-10",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/understand-self.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/understand-self.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "人：自我与自我的关系",
+      "url": "https://self-as-an-end.net/zh/#sec-73",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Eight Pains",
+      "Eight Graces",
+      "Self-as-an-End",
+      "non dubito",
+      "Dimensional Degree",
+      "colonization",
+      "introspection",
+      "psychopathology",
+      "affective structure",
+      "Buddhist Eight Sufferings",
+      "HC-16",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "人：自我与自我的关系",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Eight Pains"
+      },
+      {
+        "@type": "Thing",
+        "name": "Eight Graces"
+      },
+      {
+        "@type": "Thing",
+        "name": "non dubito"
+      },
+      {
+        "@type": "Thing",
+        "name": "Dimensional Degree"
+      },
+      {
+        "@type": "Thing",
+        "name": "colonization"
+      },
+      {
+        "@type": "Thing",
+        "name": "introspection"
+      },
+      {
+        "@type": "Thing",
+        "name": "psychopathology"
+      },
+      {
+        "@type": "Thing",
+        "name": "affective structure"
+      },
+      {
+        "@type": "Thing",
+        "name": "Buddhist Eight Sufferings"
+      },
+      {
+        "@type": "Thing",
+        "name": "HC-16"
+      }
+    ],
+    "alternativeHeadline": "To Understand the Self: Eight Pains and Eight Graces in the Self-as-an-End Framework",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.18934125"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.18934126"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.18934125",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/18934126/files/%20To%20Understand%20the%20Self.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "10. 人文与社会科学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-10"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "照己：Self-as-an-End框架下的八痛八正",
+        "item": "https://self-as-an-end.net/zh/papers/understand-self.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/understand-self.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">10. 人文与社会科学哲学 &nbsp;·&nbsp; 人：自我与自我的关系</div>
+      <h1>照己：Self-as-an-End框架下的八痛八正</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">To Understand the Self: Eight Pains and Eight Graces in the Self-as-an-End Framework</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18934125" target="_blank" rel="noopener">10.5281/zenodo.18934125</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/understand-self.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="paper-body">
+
+      <div class="dogen-box">
+        <p>"自己をならふといふは、自己をわするるなり。"（参究自己就是忘掉自己。）——道元《现成公案》</p>
+        <p>观己回答"我在看什么"，照己回答"我看到的这些层各自在做什么、怎么坏、怎么被误判"，破己才回答"当我都懂了以后，为什么还必须放下这个观察者位置"。</p>
+      </div>
+
+      <h2>摘要</h2>
+      <p>本系列第一篇（"观己"）将内观定义为涌现层（13DD及以上）以基础层（4DD及以下）为边界，对工作区间（5DD-12DD）进行的结构性内检。那篇论文回答：我在看什么？本文回答下一个问题：我看到的这些层各自在做什么，怎么坏，怎么被误判？</p>
+      <p>本文在SAE的DD序列框架下，从5DD至12DD每一层DD的结构功能出发，推导其负面显相（功能受阻时）与正面显相（功能畅通时），生成内观工作区间的完整情感地图：<strong>八痛八正</strong>。继而揭示本文的核心领域特有发现：医学系统与社会规范系统作为两套方向相反的殖民体系，分别病理化负面卡住与正面过载，以及两者之间的管辖权交接机制。论文进一步区分单层病理与跨层病理，将八痛八正映射至候选临床现象与社会标签，在八层结构内分析殖民与涵育的双向关系，与荣格、弗洛伊德、DSM、反精神病学运动、佛教八苦、具身认知建立对话，并提出五条附有否证条件的非平凡预测。</p>
+      <p><em>本文提出的是一张结构性情感地图，不是临床诊断手册，也不是道德规范学；临床类别与社会标签在本文中只作为后验对照与候选映射。</em></p>
+
+      <h2>一、为什么需要一个纵向的精神分析框架</h2>
+      <p>荣格画了人的内在地图，但是横向的。阴影、原型、阿尼玛、自性，横向铺开，没有纵向的层级精度。荣格知道有东西在"下面"，但说不清是哪一层。</p>
+      <p>DSM按症状聚类分类——把表面相似的症状归在一起，不问故障在哪一层。同样的"情感平淡"可能来自完全不同的DD层故障。两个患者表面症状一模一样，把他们一样治，就像地基裂了和窗户破了都"进冷风"就开一样的药。</p>
+      <p>SAE的DD序列提供了纵向坐标。5DD到12DD每一层都有自己的功能、自己的痛、自己的正面形态。精神分析的问题不是"你有什么病"，是"你的哪一层怎么了"。</p>
+
+      <h2>二、八痛八正</h2>
+
+      <h3>先验推导</h3>
+
+      <table class="map-table">
+        <thead>
+          <tr><th>DD</th><th>功能</th><th class="pain-cell">负面（痛）</th><th class="grace-cell">正面（正）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="dd-cell">5DD</td><td>复制</td><td class="pain-cell">怕</td><td class="grace-cell">勇</td></tr>
+          <tr><td class="dd-cell">6DD</td><td>自维持</td><td class="pain-cell">困</td><td class="grace-cell">安</td></tr>
+          <tr><td class="dd-cell">7DD</td><td>分化</td><td class="pain-cell">愤</td><td class="grace-cell">喜</td></tr>
+          <tr><td class="dd-cell">8DD</td><td>表达欲</td><td class="pain-cell">堵</td><td class="grace-cell">通</td></tr>
+          <tr><td class="dd-cell">9DD</td><td>选择</td><td class="pain-cell">疑</td><td class="grace-cell">non dubito</td></tr>
+          <tr><td class="dd-cell">10DD</td><td>感知</td><td class="pain-cell">痛</td><td class="grace-cell">宁</td></tr>
+          <tr><td class="dd-cell">11DD</td><td>记忆</td><td class="pain-cell">苦</td><td class="grace-cell">甜</td></tr>
+          <tr><td class="dd-cell">12DD</td><td>逻辑</td><td class="pain-cell">惊</td><td class="grace-cell">笑</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>八痛：</strong>怕 · 困 · 愤 · 堵 · 疑 · 痛 · 苦 · 惊</p>
+      <p><strong>八正：</strong>勇 · 安 · 喜 · 通 · non dubito · 宁 · 甜 · 笑</p>
+
+      <h3>推导逻辑——八痛</h3>
+      <p><strong>5DD复制 → 怕：</strong>怕不能复制，怕死，怕不能延续。怕不是从外面贴到复制上去的情绪，它就是复制被威胁时从内部感受到的东西。</p>
+      <p><strong>6DD自维持 → 困：</strong>自维持系统锁死在一个出不去的循环里。你活着，但你动不了。墙是你自己的生存机制建的。</p>
+      <p><strong>7DD分化 → 愤：</strong>新方向要长出来但长不出来。愤怒是一个需要分枝但被阻止分枝的系统的结构性挫败。7DD受阻的低能态表现为虚无、厌弃与存在性萎缩——与高能态的愤怒共享同一结构来源。</p>
+      <p><strong>8DD表达欲 → 堵：</strong>内在结构无法外化。写不出来的作家、说不出口的说话者、够不到爱人的爱者——不是因为内容不在，而是因为传输被卡死了。</p>
+      <p><strong>9DD选择 → 疑：</strong>选择的基础动摇了。疑不是知识上的谦虚，它是选择功能本身的结构性瘫痪。</p>
+      <p><strong>10DD感知 → 痛：</strong>感官通道接收到伤害信号。同层的其他故障模式包括幻（通道自行产生信号）和乱（过滤门控失灵导致信号量超载）。</p>
+      <p><strong>11DD记忆 → 苦：</strong>不好的记忆在反刍。苦不是关于过去那件事本身，而是关于记忆系统停不下来地反复播放它。</p>
+      <p><strong>12DD逻辑 → 惊：</strong>预测模型崩塌了。发生了一件你的逻辑框架说不可能发生的事，而你还没来得及建一个新的。</p>
+
+      <h3>推导逻辑——八正</h3>
+      <p><strong>5DD → 勇：</strong>复制的驱力压过了恐惧。不是危险消失了，而是向前的动量接受了风险。</p>
+      <p><strong>6DD → 安：</strong>系统运转良好，不用逃。不是威胁消失了，而是一个处于平衡状态的自维持系统的正面体验。</p>
+      <p><strong>7DD → 喜：</strong>新方向长出来了。喜不是快感（那属于10DD），它是一个成功分枝的系统的特定兴奋。</p>
+      <p><strong>8DD → 通：</strong>内在结构成功外化了。通道打开了。通不是放松，它是成功传输的主动体验。</p>
+
+      <div class="nondubito-box">
+        <div class="nd-label">9DD → Non dubito——命名缺口本身是一个发现</div>
+        <p>Non dubito不是"做出了某个选择"（那是结果态），而是选择功能本身的动力学正面——选的过程中、选完之后、面对质疑时，9DD不摇摆。已知语言中没有一个单词精确对应这个状态，提示这一层的正面形态在人类文明中被系统性地忽视了。</p>
+        <p>Non dubito底下没有疑——不是"克服了疑"，不是"压制了疑"，是疑不在。没有对抗，没有释放。一个non dubito的人，疑的循环消耗的能量全部省下来投入实际的展开。</p>
+        <p><strong>Non dubito是八正里唯一一个功能是"让其他正面形态可持续"的正面形态。</strong>没有non dubito，勇不可持续（每次冲锋之后疑问"你冲对了吗"），通不可持续，笑不可持续。疑把所有其他正面形态的持续性吃掉。</p>
+      </div>
+
+      <p><strong>10DD → 宁：</strong>感官通道平静。那个被设计来接收世界的系统，此刻接收到的世界没有在伤害它。</p>
+      <p><strong>11DD → 甜：</strong>美好的记忆回味。调用系统带回来的是滋养性的内容。</p>
+      <p><strong>12DD → 笑：</strong>预测模型被打破了，但是安全的。笑是12DD的惊在安全条件下的解决——这就是为什么幽默同时需要意外和安全。</p>
+
+      <h3>定、展、固的功能分工</h3>
+      <p><strong>定轮次（5DD-8DD）</strong>回答whether/what——要不要活，怎么维持，往哪长，说不说。人真正的决定发生在这四层。</p>
+      <p><strong>展轮次（9DD-12DD）</strong>回答how——选哪条路（9DD），接收什么信息（10DD），调用什么经验（11DD），建什么模型（12DD）。</p>
+      <p><strong>13DD及以上</strong>回答why——给全部运作赋予意义叙事。但13DD的why几乎总是事后补的。当13DD的why与定轮次方向一致时，是涵育；当13DD用外部灌入的why否定定轮次方向时，是殖民。</p>
+
+      <h2>三、领域特有区分</h2>
+
+      <h3>3.1 两套殖民系统及其交接机制</h3>
+
+      <div class="col-box">
+        <strong>医学系统（穿白大褂的殖民）：</strong>管负面——当DD层功能卡住，医学体系给它贴诊断编码、开处方。
+      </div>
+      <div class="col-box-pos">
+        <strong>社会规范系统（穿道德制服的殖民）：</strong>管正面——当DD层功能溢出，社会给它贴性格缺陷、过度、偏差的标签。
+      </div>
+
+      <p>两者都是13DD及以上对5DD-12DD状态的操作。从相反的方向作用于同一个工作区间。两者之间存在<strong>交接机制</strong>：当正面过载冲破13DD审查边界并威胁到6DD（自维持/生存）时，社会殖民系统将管辖权移交给医学殖民系统。</p>
+      <p>典型案例是<strong>双相障碍的狂躁发作</strong>：5DD勇到了极值+7DD喜无法收束+8DD表达完全不受限。患者感觉自己状态极好。社会一开始用社会标签回应（"鲁莽"、"失控"）。当过载到患者连续数天不睡觉、身体开始崩溃——正面过载威胁到6DD自维持——医学系统接管，强制收治和药物干预启动。</p>
+      <p>医学管辖的真正边界不是"负面vs正面"，而是<strong>"是否威胁到生存"</strong>。</p>
+
+      <h3>3.2 候选临床映射</h3>
+      <p><em>以下是结构性候选映射，不是一一对应的医学诊断表。</em></p>
+      <ul>
+        <li><strong>5DD怕 → 恐慌症。</strong>无根据、无对象的恐惧精确映射到5DD的结构位置：复制被威胁，没有高层中介。</li>
+        <li><strong>6DD困 → 某些自闭谱系表现。</strong>系统对重复性、可预测性与固定模式的需求异常增高。（跨层分析见§3.4。）</li>
+        <li><strong>7DD愤 → 某些存在性抑郁或虚无主义体验。</strong>系统不再生成新方向，因而报告"一切都一样"。</li>
+        <li><strong>8DD堵 → 社交退缩和回避型人格。</strong>回避者不是没有话说，而是说不出来。社交退缩不是对他人的不感兴趣——它是一个无法向外投射的8DD的体验。</li>
+        <li><strong>9DD疑 → 强迫症（OCD）。</strong>反复检查、再检查——是疑拒绝终止。（精神分裂阳性症状妄想更接近12DD：预测模型锁死在错误模式上，对证伪免疫。）</li>
+        <li><strong>10DD痛 → 慢性疼痛综合征。</strong>伤口可能已经愈合，但信号持续。其他候选：感觉过载、某些幻觉现象。</li>
+        <li><strong>11DD苦 → PTSD。</strong>闪回、侵入性记忆、过度警觉——11DD卡在负面模式中，反复播放存储的伤害。</li>
+        <li><strong>12DD惊 → 焦虑症；偏执型妄想。</strong>焦虑是对惊的慢性预期。偏执型妄想是预测模型锁死变刚，对底层证伪证据免疫——"错误的固"。</li>
+      </ul>
+
+      <h3>3.3 候选社会标签映射</h3>
+      <table class="map-table">
+        <thead>
+          <tr><th>DD</th><th>正面过载</th><th>候选社会标签</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="dd-cell">5DD</td><td>勇过载</td><td>"鲁莽"</td></tr>
+          <tr><td class="dd-cell">6DD</td><td>安过载</td><td>"不求上进"</td></tr>
+          <tr><td class="dd-cell">7DD</td><td>喜过载</td><td>"太needy""贪心"</td></tr>
+          <tr><td class="dd-cell">8DD</td><td>通过载</td><td>"话痨"</td></tr>
+          <tr><td class="dd-cell">9DD</td><td>non dubito过载</td><td>"太倔""固执"</td></tr>
+          <tr><td class="dd-cell">10DD</td><td>宁过载</td><td>"皮糙肉厚""没心没肺"</td></tr>
+          <tr><td class="dd-cell">11DD</td><td>甜过载</td><td>"活在过去""怀旧成瘾"</td></tr>
+          <tr><td class="dd-cell">12DD</td><td>笑过载</td><td>狂</td></tr>
+        </tbody>
+      </table>
+      <p>这些标签不是中性描述——它们是社会规范殖民系统管理正面过载的方式。标签是规训性的，不是描述性的。</p>
+
+      <h3>3.4 单层病理 vs 跨层病理</h3>
+      <ul>
+        <li><strong>自闭谱系（跨层病理）：</strong>极端10DD感觉过载+异常发达12DD特定域能力+6DD刚性化同时在场。候选解释：10DD门控失灵迫使主体用极端刻板的6DD行为和高度特化的12DD能力进行代偿。</li>
+        <li><strong>抑郁症连续谱：</strong>8DD堵塞 → 13DD过度反刍 → 深度抑郁13DD退场。重度抑郁是观察者用完了燃料，离开了观察位。</li>
+        <li><strong>双相障碍：</strong>狂躁期=多层正面同时过载（勇+喜+通全开），抑郁期=多层负面同时卡住。层间调节失败。</li>
+        <li><strong>精神分裂阴性症状：</strong>不是9DD。13DD观察者本身退场——不是通道被卡死，而是没有人在尝试使用通道。</li>
+        <li><strong>多重人格（DID）：</strong>13DD的固化过程在童年被创伤打断，生成多个独立的涌现层。系统产生了多个观察者而不是一个。</li>
+        <li><strong>阿尔茨海默：</strong>自上而下的功能性坍塌——从高DD层向低DD层逐步衰减。</li>
+      </ul>
+
+      <h3>3.5 13DD的特殊位置</h3>
+      <p>13DD不属于八痛八正的工作区间。它不是被观察的层，而是观察位本身。13DD的负面不是"某种痛卡住了"，而是审查和殖民——它从你的感知中移除信号（减法，不是加法）。</p>
+      <p>13DD的正面是结构意义上的<strong>幽默</strong>——承认并容纳5DD-12DD信号的能力，不急于审查、压平或道德化它们。12DD的笑是一次具体模型违例在安全条件下的解决；13DD的幽默是观察位对多种违例、尴尬与痛感信号的持续容纳能力。前者是事件反应，后者是结构容量。</p>
+
+      <h2>四、殖民与涵育</h2>
+
+      <h3>涌现层对基础层的殖民</h3>
+      <p>"你不应该愤怒。""你不应该害怕。""你反应过度了。"这些不是中性的观察——它们是涌现层在改写基础层的信号。13DD的审查不是消灭那个状态，而是把它压到地下，在那里它继续运作但不被看见。</p>
+
+      <h3>基础层对涌现层的殖民</h3>
+      <p>DD层故障向上蔓延。8DD堵塞蔓延为13DD的耗竭和最终退场。在最基础的层面，4DD（身体层面）的故障占据全部带宽——慢性疾病、剧烈疼痛饱和了身体层，高层失去工作资源。</p>
+
+      <h3>涌现层对基础层的涵育</h3>
+      <p>一个健康的13DD让中低层正常运作——它看，它托，它留空间。中低层从审查中解放出来，自我调节得更有效。涵育：上层创造条件让下层运作，而不是把它们管到服。</p>
+
+      <h3>基础层对涌现层的涵育</h3>
+      <p>八正逐层向上支撑：</p>
+      <div class="support-chain">
+        <span class="grace-node">勇</span><span class="arrow">→</span>
+        <span class="grace-node">安</span><span class="arrow">→</span>
+        <span class="grace-node">喜</span><span class="arrow">→</span>
+        <span class="grace-node">通</span><span class="arrow">→</span>
+        <span class="grace-node">non dubito</span><span class="arrow">→</span>
+        <span class="grace-node">宁</span><span class="arrow">→</span>
+        <span class="grace-node">甜</span><span class="arrow">→</span>
+        <span class="grace-node">笑</span>
+      </div>
+      <p>没有勇就没有安，没有安就没有喜，没有喜就没有通，没有通就没有non dubito。精神健康不是一件事——它是八件事，叠起来的。</p>
+      <p><em>高压代偿路径（异常路径）：</em>底层的极端痛苦（5DD怕+6DD困+11DD苦全面发作）产生的巨大能量，因为层间壁垒薄，直接冲到8DD和12DD，制造"绝望的表达"和"疯狂的建构"。创伤天才的高产出往往建立在底层全线崩溃的地基上，这个结构注定不可持续。八正逐层支撑是建筑学，高压代偿是爆破学——两者不矛盾。</p>
+
+      <h2>五、理论定位</h2>
+
+      <h3>荣格</h3>
+      <p>DD框架下，荣格的"阴影"就是13DD固化过程排除的余项——你不应该有的怕，你不应该感到的愤，你不应该表现的喜。荣格的个体化过程就是涌现层逐步承认并重新整合这些被排斥的余项。他的贡献：看到了这些内容的存在。他的缺失：无法指定阴影材料来自哪一层——来自5DD的阴影与来自8DD或11DD的，需要根本不同的整合过程。</p>
+
+      <h3>弗洛伊德</h3>
+      <p>id≈5DD-8DD，ego≈9DD-12DD，superego≈13DD+。结构对应是真实的，但弗洛伊德的三层太粗。id里面，5DD的怕和8DD的堵是完全不同的痛，有完全不同的来源和治疗含义。他的libido最精确地对应8DD表达欲，但被延伸去覆盖结构上不同的层，制造了理论混乱。</p>
+
+      <h3>DSM</h3>
+      <p>同一表面症状可能来自不同DD层故障，不同表面症状可能来自同一DD层故障。基于DD层故障定位的分类系统比症状聚类更精确，因为它能区分看起来一样但结构不同的案例，也能统一看起来不同但结构相同的案例。DSM是几十年临床观察堆出来的实用工具，是一个没有纵向坐标的工具。</p>
+
+      <h3>反精神病学运动</h3>
+      <p>Szasz和Foucault都看到了医学对负面卡住的殖民——他们认识到给一个人贴"精神病"的标签不是中性的科学行为。他们的批判结构上正确。但Szasz否认精神痛苦的真实性（洗澡水带孩子一起倒了），Foucault没有提供权力在作用于什么的结构性说明。SAE两者都提供了：肯定八痛的真实性（结构可推导，体验不可否认），同时否认把这些痛定性为"病"的过程是中性的。SAE还提供了Foucault完全没有做到的对称分析：正面过载被社会规范系统殖民，以及两套系统的交接机制。</p>
+
+      <h3>佛教八苦</h3>
+      <table class="map-table">
+        <thead>
+          <tr><th>佛教八苦</th><th>DD层</th><th>八痛标签</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>生苦</td><td>5DD</td><td>怕</td></tr>
+          <tr><td>老苦</td><td>6DD</td><td>困</td></tr>
+          <tr><td>求不得</td><td>7DD</td><td>愤</td></tr>
+          <tr><td>爱别离</td><td>8DD</td><td>堵</td></tr>
+          <tr><td>病苦</td><td>10DD</td><td>痛</td></tr>
+          <tr><td>怨憎会</td><td>11DD</td><td>苦</td></tr>
+          <tr><td>死苦</td><td>13DD</td><td>— （工作区间之外）</td></tr>
+          <tr><td>五蕴炽盛</td><td>14DD</td><td>— （工作区间之外）</td></tr>
+        </tbody>
+      </table>
+      <p><strong>空位在9DD（疑）和12DD（惊）——这不是遗漏，是设计。</strong>佛教把疑归入修行方法论（"大疑大悟，小疑小悟，不疑不悟"），把惊（公案）当作悟的入口。佛教需要疑和惊作为工具，所以不把它们当苦。</p>
+      <p>关键区分：佛教的"大疑"是对12DD construct的主动质疑（凿的操作），不是9DD选择功能的瘫痪。禅修者如果把9DD的病理性疑（OCD式反复）误认为"大疑"，会把崩溃当作进步。八痛八正的DD层精度在这里有临床意义。</p>
+      <p>佛教的悟到达15DD——不是"我理解了一个新的真理"（那还是12DD的construct），而是non dubito：不疑他者也是目的。佛教用疑（9DD工具）破旧执，用惊（12DD工具）崩旧模型，两者合力把主体从13DD-14DD弹出去，到达15DD。这也解释了为什么禅宗说悟"不可说"——15DD不是新模型，是对所有模型的non dubito态度。</p>
+
+      <h3>具身认知</h3>
+      <p>具身认知有经验证据但没有层级结构。DD框架提供它缺少的精度：4DD-6DD的故障如何具体通过可识别的通道劣化9DD-12DD。慢性疼痛患者不是笼统地"脑子不清楚"——他们的10DD被伤害信号饱和，留给正面功能的带宽更少，再向上级联。具身认知的经验发现（姿势影响判断、运动影响思维）全部是基础层涵育沿DD序列向上传播的实例。</p>
+
+      <h2>六、非平凡预测</h2>
+
+      <div class="predict-block">
+        <div class="predict-label">预测一 · DD层故障定位治疗 vs 症状分类治疗</div>
+        <p>按DD层故障位置治疗比按DSM症状分类治疗更有效。如果两个患者表面症状相同但DD故障层不同，针对各自故障层的治疗效果将显著优于统一的症状导向治疗。</p>
+        <p><em>否证条件：如果按DD故障定位的治疗效果与按DSM分类的治疗效果没有显著差异，则否证。</em></p>
+      </div>
+
+      <div class="predict-block">
+        <div class="predict-label">预测二 · 正面过载在校验回路存在条件下的转化</div>
+        <p>正面过载在校验回路存在的条件下可以转化为创造性成就。12DD的"狂"在有外部反馈机制（关系、社群、导师）的条件下转化为高创造力产出的概率，显著高于没有校验回路的条件。</p>
+        <p><em>否证条件：如果校验回路的有无与正面过载者的创造性产出之间没有显著相关，则否证。</em></p>
+      </div>
+
+      <div class="predict-block">
+        <div class="predict-label">预测三 · 跨层病理蔓延方向可预测</div>
+        <p>从低DD层开始的故障向上蔓延（5DD→…→13DD），从高DD层开始的故障向下蔓延（13DD→…→5DD）。阿尔茨海默是从上往下，慢性身体疾病导致的心理问题是从下往上。</p>
+        <p><em>否证条件：如果跨层病理的蔓延方向与起始故障层的位置之间没有统计显著的方向性关联，则否证。</em></p>
+      </div>
+
+      <div class="predict-block">
+        <div class="predict-label">预测四 · 两套殖民系统的管辖边界及交接机制</div>
+        <p>医学系统管辖负面卡住，社会规范系统管辖正面过载，当正面过载威胁到6DD（自维持/生存）时管辖权从社会系统移交给医学系统。"错配"干预（用医学手段处理社会标签问题，或用道德说教处理医学病理）将产生更差的效果。</p>
+        <p><em>否证条件：如果"错配"干预与"匹配"干预的效果没有显著差异，则否证。</em></p>
+      </div>
+
+      <div class="predict-block">
+        <div class="predict-label">预测五 · 八正的逐层向上支撑结构</div>
+        <p>低层正面形态被破坏后，高层正面形态会在可预测的时间窗口内衰退。具体：6DD（安）被破坏后，7DD（喜）将在可预测的时间窗口内出现功能下降。此预测适用于层间壁垒厚度正常的条件下。</p>
+        <p><em>否证条件：如果低层正面形态的破坏与高层正面形态的衰退之间没有统计显著的时序相关，则否证。</em></p>
+      </div>
+
+      <h2>七、结论</h2>
+      <p>本文提出八痛八正作为5DD-12DD工作区间的结构地图：先由DD框架先验推导，再由临床现象、社会标签与若干跨领域材料作后验对照与照亮。</p>
+      <p><strong>主要贡献：</strong>（1）八痛八正作为完整的、结构推导的情感地图。（2）两套殖民系统的不对称及其交接机制。（3）单层病理与跨层病理的区分，提供DD故障定位作为DSM症状聚类的候选替代分类框架。（4）八正的逐层向上支撑结构作为精神健康的正面模型。（5）与荣格、弗洛伊德、DSM、反精神病学、佛教八苦、具身认知的对话。</p>
+
+      <div class="key-line">本文仍然属于13DD的工作：观察、区分、命名、定位。理解如果停在这里，会变成更精致的自我固化。第三篇"破己 / To Forget the Self"处理的正是这一点：如何从"我理解我"转向"我不再把自己当唯一目的"。理解是前提——你放不下你没拿起来过的东西。但理解不是终点。</div>
+</div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-73">10. 人文与社会科学哲学</a><span aria-hidden="true">›</span>
+    <span>人：自我与自我的关系</span><span aria-hidden="true">·</span>
+    <a href="/papers/understand-self.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-life-death-6.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>从余项守恒到步3编码波</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="forget-self.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>破己：己所不欲勿施于人</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《照己：Self-as-an-End框架下的八痛八正》 (To Understand the Self: Eight Pains and Eight Graces in the Self-as-an-End Framework). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18934125</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.18934125" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/understand-self.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/understand-self.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

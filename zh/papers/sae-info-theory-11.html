@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 信息论 XI：7D 信息处理与现象性接入 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        tags: 'none'
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文阐明 SAE 大维度序列 7D 层 (含 9DD 与 10DD) 的信息处理机制。按 SAE 方法论 V2 §1.2 权威 D 与 DD 对应表, 7D 由 9DD 选择与 10DD 感知联合构成。9DD 是种群层面的自然选择, 信息承载实体是种群基因池, 8DD 繁殖产生的变异池经环境差分留存进入物种基因频率轨迹。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="SAE 信息论 XI：7D 信息处理与现象性接入">
+  <meta property="og:description" content="本文阐明 SAE 大维度序列 7D 层 (含 9DD 与 10DD) 的信息处理机制。按 SAE 方法论 V2 §1.2 权威 D 与 DD 对应表, 7D 由 9DD 选择与 10DD 感知联合构成。9DD 是种群层面的自然选择, 信息承载实体是种群基因池, 8DD 繁殖产生的变异池经环境差分留存进入物种基因频率轨迹。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-info-theory-11.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-info-theory-11.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-info-theory-11.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-info-theory-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-info-theory-11.html">
+  <meta name="citation_title" content="SAE 信息论 XI：7D 信息处理与现象性接入">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-05-24">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.20369231">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/20369232/files/SAE%20Information%20Theory%20XI-%207D%20Information%20Processing%20and%20Phenomenal%20Admission.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-info-theory-11.html">
+  <meta name="citation_keywords" content="consciousness; phenomenology; qualia; natural selection; perception; information theory; phenomenal admission; aboutness; Self-as-an-End; SAE framework; 9DD; 10DD; selection-lock; admission-lock; lock-class family; hard problem of consciousness; Chalmers; panpsychism firewall; via negativa; Popperian falsifiability; single photon detection; nociception; interoception; Lenski LTEE; Darwin finches; Hoffman interface theory; Merleau-Ponty embodied perception; Husserl specious present; Shannon; Bennett-Landauer; dissipative structure; cross-paper coherence; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SAE 信息论 XI：7D 信息处理与现象性接入",
+    "description": "本文阐明 SAE 大维度序列 7D 层 (含 9DD 与 10DD) 的信息处理机制。按 SAE 方法论 V2 §1.2 权威 D 与 DD 对应表, 7D 由 9DD 选择与 10DD 感知联合构成。9DD 是种群层面的自然选择, 信息承载实体是种群基因池, 8DD 繁殖产生的变异池经环境差分留存进入物种基因频率轨迹。",
+    "abstract": "本文阐明 SAE 大维度序列 7D 层 (含 9DD 与 10DD) 的信息处理机制。按 SAE 方法论 V2 §1.2 权威 D 与 DD 对应表, 7D 由 9DD 选择与 10DD 感知联合构成。9DD 是种群层面的自然选择, 信息承载实体是种群基因池, 8DD 繁殖产生的变异池经环境差分留存进入物种基因频率轨迹。10DD 是个体感知, 生命体通过感官接口接入外部与内部刺激, 在该事件中 aboutness 涌现, 信息一面与现象一面共在同一。7D 以下各层不构成任何 qualia, 狭义与广义都无。 本文中心立场在 10DD 处具体阐明。感知不是处理, 而是现象性接入。10DD 信息与狭义 qualia 在同一接入事件处共在同一, 两者不构成因果先后, 不构成映射, 不构成表征, 不构成 reader-object 关系。本文不解决意识难问题, 而是在 10DD 接入事件处拒绝信息处理与现象性体验可分离的预设。难问题在 10DD 处不被解决, 而是被重新框定。 本文采纳硬先验立场, 配以可证伪 stance。狭义 qualia 严格在 10DD 架构起点 (硬上界)。9DD 自然选择不排除有广义 phenomenal-adjacent 特征 (中间不对称, 不正面承诺有也不正面承诺无, 倾向于不排除其可能性, 此为 SAE 意识起源边界立场的具体形式)。6D 及以下层 (含 5DD 复制, 6DD 自维持, 7DD 分化, 8DD 繁殖) 无任何 qualia, 狭义与广义都无 (硬下界)。本文不主张这些立场不可证伪, 欢迎反证。 本文阐明 7D 层两个具体通用机制。9DD selection-lock 是环境对种群变异池的架构性差分留存, 在跨代时间尺度上完成种群层面的信息留存。10DD admission-lock 是个体感官架构对单一离散刺激事件的 within-moment 拓扑截留, 在该事件中信息一面与现象一面共在同一。两者与 P10 cross-lock (6D 跨代繁殖编织) 在 SAE D 层通用机制序列内并立, 因果链几何各自不同。 本文经验锚点采用配对与三重组合。9DD 配对锚点为 Lenski 长期演化实验 (LTEE, 含 Blount 等 (2008) 阐明的 Cit+ innovation 作为历史偶然性与差分留存的具体实例) 与 Grants Galápagos finch beak evolution (Boag 与 Grant 1981 的 drought selection 与 Grant 与 Grant 2002 的 30 年长期研究)。10DD 三重锚点覆盖三个架构维度: single-photon-level admission (Hecht 等 (1942) 的 few-photon 阈值与 Tinsley 等 (2016) 的 above-chance 单光子检测), nociception (Sherrington (1906) 与 Basbaum 等 (2009), 含特化 nociceptors 与分子转导机制), interoception (Craig (2002) 与 Critchley 与 Harrison (2013))。Blindsight 作为 10DD 内部皮层与皮层下 sub-architectural 通路差异的边界 case, 不构成主要锚点, 其神经通路仍有争议。 本文不处理记忆与时间连续性 (留 P12), 不处理自意识与意图 (留 P13), 不处理非生物 qualia (留 SAE AI 系列), 不展开 Helmholtz, Marr, Friston, Clark 等 8D 以上推断与预测框架。6DD chemotaxis 与 phototropism 等自维持层趋性反应 在本文中作为 10DD 接入架构的前现象前体, 不承担现象性或 phenomenal-adjacent 状态。本文是 SAE 处理意识难问题的第一步, 在 10DD 处拒绝可分离预设。后续 P12, P13, 与 SAE AI 系列累加难问题其他维度。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-05-24",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-info-theory-11.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-info-theory-11.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "信息论系列",
+      "url": "https://self-as-an-end.net/zh/#sec-info-theory",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "consciousness",
+      "phenomenology",
+      "qualia",
+      "natural selection",
+      "perception",
+      "information theory",
+      "phenomenal admission",
+      "aboutness",
+      "Self-as-an-End",
+      "SAE framework",
+      "9DD",
+      "10DD",
+      "selection-lock",
+      "admission-lock",
+      "lock-class family",
+      "hard problem of consciousness",
+      "Chalmers",
+      "panpsychism firewall",
+      "via negativa",
+      "Popperian falsifiability",
+      "single photon detection",
+      "nociception",
+      "interoception",
+      "Lenski LTEE",
+      "Darwin finches",
+      "Hoffman interface theory",
+      "Merleau-Ponty embodied perception",
+      "Husserl specious present",
+      "Shannon",
+      "Bennett-Landauer",
+      "dissipative structure",
+      "cross-paper coherence",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "信息论系列",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "consciousness"
+      },
+      {
+        "@type": "Thing",
+        "name": "phenomenology"
+      },
+      {
+        "@type": "Thing",
+        "name": "qualia"
+      },
+      {
+        "@type": "Thing",
+        "name": "natural selection"
+      },
+      {
+        "@type": "Thing",
+        "name": "perception"
+      },
+      {
+        "@type": "Thing",
+        "name": "information theory"
+      },
+      {
+        "@type": "Thing",
+        "name": "phenomenal admission"
+      },
+      {
+        "@type": "Thing",
+        "name": "aboutness"
+      },
+      {
+        "@type": "Thing",
+        "name": "SAE framework"
+      },
+      {
+        "@type": "Thing",
+        "name": "9DD"
+      },
+      {
+        "@type": "Thing",
+        "name": "10DD"
+      },
+      {
+        "@type": "Thing",
+        "name": "selection-lock"
+      },
+      {
+        "@type": "Thing",
+        "name": "admission-lock"
+      },
+      {
+        "@type": "Thing",
+        "name": "lock-class family"
+      },
+      {
+        "@type": "Thing",
+        "name": "hard problem of consciousness"
+      },
+      {
+        "@type": "Thing",
+        "name": "Chalmers"
+      }
+    ],
+    "alternativeHeadline": "SAE Information Theory XI: 7D Information Processing and Phenomenal Admission",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.20369231"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.20369232"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.20369231",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/20369232/files/SAE%20Information%20Theory%20XI-%207D%20Information%20Processing%20and%20Phenomenal%20Admission.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "7. 物理哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-7"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "SAE 信息论 XI：7D 信息处理与现象性接入",
+        "item": "https://self-as-an-end.net/zh/papers/sae-info-theory-11.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-info-theory-11.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">7. 物理哲学 &nbsp;·&nbsp; 信息论系列</div>
+      <h1>SAE 信息论 XI：7D 信息处理与现象性接入</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">SAE Information Theory XI: 7D Information Processing and Phenomenal Admission</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.20369231" target="_blank" rel="noopener">10.5281/zenodo.20369231</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-info-theory-11.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>本文阐明 SAE 大维度序列 7D 层 (含 9DD 与 10DD) 的信息处理机制。按 SAE 方法论 V2 §1.2 权威 D 与 DD 对应表, 7D 由 9DD 选择与 10DD 感知联合构成。9DD 是种群层面的自然选择, 信息承载实体是种群基因池, 8DD 繁殖产生的变异池经环境差分留存进入物种基因频率轨迹。10DD 是个体感知, 生命体通过感官接口接入外部与内部刺激, 在该事件中 aboutness 涌现, 信息一面与现象一面共在同一。7D 以下各层不构成任何 qualia, 狭义与广义都无。</p>
+<p>本文中心立场在 10DD 处具体阐明。感知不是处理, 而是现象性接入。10DD 信息与狭义 qualia 在同一接入事件处共在同一, 两者不构成因果先后, 不构成映射, 不构成表征, 不构成 reader-object 关系。本文不解决意识难问题, 而是在 10DD 接入事件处拒绝信息处理与现象性体验可分离的预设。难问题在 10DD 处不被解决, 而是被重新框定。</p>
+<p>本文采纳硬先验立场, 配以可证伪 stance。狭义 qualia 严格在 10DD 架构起点 (硬上界)。9DD 自然选择不排除有广义 phenomenal-adjacent 特征 (中间不对称, 不正面承诺有也不正面承诺无, 倾向于不排除其可能性, 此为 SAE 意识起源边界立场的具体形式)。6D 及以下层 (含 5DD 复制, 6DD 自维持, 7DD 分化, 8DD 繁殖) 无任何 qualia, 狭义与广义都无 (硬下界)。本文不主张这些立场不可证伪, 欢迎反证。</p>
+<p>本文阐明 7D 层两个具体通用机制。9DD selection-lock 是环境对种群变异池的架构性差分留存, 在跨代时间尺度上完成种群层面的信息留存。10DD admission-lock 是个体感官架构对单一离散刺激事件的 within-moment 拓扑截留, 在该事件中信息一面与现象一面共在同一。两者与 P10 cross-lock (6D 跨代繁殖编织) 在 SAE D 层通用机制序列内并立, 因果链几何各自不同。</p>
+<p>本文经验锚点采用配对与三重组合。9DD 配对锚点为 Lenski 长期演化实验 (LTEE, 含 Blount 等 (2008) 阐明的 Cit+ innovation 作为历史偶然性与差分留存的具体实例) 与 Grants Galápagos finch beak evolution (Boag 与 Grant 1981 的 drought selection 与 Grant 与 Grant 2002 的 30 年长期研究)。10DD 三重锚点覆盖三个架构维度: single-photon-level admission (Hecht 等 (1942) 的 few-photon 阈值与 Tinsley 等 (2016) 的 above-chance 单光子检测), nociception (Sherrington (1906) 与 Basbaum 等 (2009), 含特化 nociceptors 与分子转导机制), interoception (Craig (2002) 与 Critchley 与 Harrison (2013))。Blindsight 作为 10DD 内部皮层与皮层下 sub-architectural 通路差异的边界 case, 不构成主要锚点, 其神经通路仍有争议。</p>
+<p>本文不处理记忆与时间连续性 (留 P12), 不处理自意识与意图 (留 P13), 不处理非生物 qualia (留 SAE AI 系列), 不展开 Helmholtz, Marr, Friston, Clark 等 8D 以上推断与预测框架。6DD chemotaxis 与 phototropism 等自维持层趋性反应 在本文中作为 10DD 接入架构的前现象前体, 不承担现象性或 phenomenal-adjacent 状态。本文是 SAE 处理意识难问题的第一步, 在 10DD 处拒绝可分离预设。后续 P12, P13, 与 SAE AI 系列累加难问题其他维度。</p>
+<p><strong>关键词</strong>: 自然选择 (9DD); 感知 (10DD); 现象性接入; selection-lock; admission-lock; cross-lock; 不对称不排除立场; 因果链几何; 狭义 qualia 架构起点; phenomenal-adjacent; SAE 意识起源边界; 硬先验与可证伪; Lenski LTEE; Cit+ innovation; Grants finch; drought selection; single-photon-level admission; nociception; interoception; blindsight; 难问题重新框定。</p>
+      <div class="keywords"><strong>关键词：</strong></div>
+    </div>
+    <div class="paper-body"><h2>摘要</h2>
+<p>本文阐明 SAE 大维度序列 7D 层 (含 9DD 与 10DD) 的信息处理机制。按 SAE 方法论 V2 §1.2 权威 D 与 DD 对应表, 7D 由 9DD 选择与 10DD 感知联合构成。9DD 是种群层面的自然选择, 信息承载实体是种群基因池, 8DD 繁殖产生的变异池经环境差分留存进入物种基因频率轨迹。10DD 是个体感知, 生命体通过感官接口接入外部与内部刺激, 在该事件中 aboutness 涌现, 信息一面与现象一面共在同一。7D 以下各层不构成任何 qualia, 狭义与广义都无。</p>
+<p>本文中心立场在 10DD 处具体阐明。感知不是处理, 而是现象性接入。10DD 信息与狭义 qualia 在同一接入事件处共在同一, 两者不构成因果先后, 不构成映射, 不构成表征, 不构成 reader-object 关系。本文不解决意识难问题, 而是在 10DD 接入事件处拒绝信息处理与现象性体验可分离的预设。难问题在 10DD 处不被解决, 而是被重新框定。</p>
+<p>本文采纳硬先验立场, 配以可证伪 stance。狭义 qualia 严格在 10DD 架构起点 (硬上界)。9DD 自然选择不排除有广义 phenomenal-adjacent 特征 (中间不对称, 不正面承诺有也不正面承诺无, 倾向于不排除其可能性, 此为 SAE 意识起源边界立场的具体形式)。6D 及以下层 (含 5DD 复制, 6DD 自维持, 7DD 分化, 8DD 繁殖) 无任何 qualia, 狭义与广义都无 (硬下界)。本文不主张这些立场不可证伪, 欢迎反证。</p>
+<p>本文阐明 7D 层两个具体通用机制。9DD selection-lock 是环境对种群变异池的架构性差分留存, 在跨代时间尺度上完成种群层面的信息留存。10DD admission-lock 是个体感官架构对单一离散刺激事件的 within-moment 拓扑截留, 在该事件中信息一面与现象一面共在同一。两者与 P10 cross-lock (6D 跨代繁殖编织) 在 SAE D 层通用机制序列内并立, 因果链几何各自不同。</p>
+<p>本文经验锚点采用配对与三重组合。9DD 配对锚点为 Lenski 长期演化实验 (LTEE, 含 Blount 等 (2008) 阐明的 Cit+ innovation 作为历史偶然性与差分留存的具体实例) 与 Grants Galápagos finch beak evolution (Boag 与 Grant 1981 的 drought selection 与 Grant 与 Grant 2002 的 30 年长期研究)。10DD 三重锚点覆盖三个架构维度: single-photon-level admission (Hecht 等 (1942) 的 few-photon 阈值与 Tinsley 等 (2016) 的 above-chance 单光子检测), nociception (Sherrington (1906) 与 Basbaum 等 (2009), 含特化 nociceptors 与分子转导机制), interoception (Craig (2002) 与 Critchley 与 Harrison (2013))。Blindsight 作为 10DD 内部皮层与皮层下 sub-architectural 通路差异的边界 case, 不构成主要锚点, 其神经通路仍有争议。</p>
+<p>本文不处理记忆与时间连续性 (留 P12), 不处理自意识与意图 (留 P13), 不处理非生物 qualia (留 SAE AI 系列), 不展开 Helmholtz, Marr, Friston, Clark 等 8D 以上推断与预测框架。6DD chemotaxis 与 phototropism 等自维持层趋性反应 在本文中作为 10DD 接入架构的前现象前体, 不承担现象性或 phenomenal-adjacent 状态。本文是 SAE 处理意识难问题的第一步, 在 10DD 处拒绝可分离预设。后续 P12, P13, 与 SAE AI 系列累加难问题其他维度。</p>
+<p><strong>关键词</strong>: 自然选择 (9DD); 感知 (10DD); 现象性接入; selection-lock; admission-lock; cross-lock; 不对称不排除立场; 因果链几何; 狭义 qualia 架构起点; phenomenal-adjacent; SAE 意识起源边界; 硬先验与可证伪; Lenski LTEE; Cit+ innovation; Grants finch; drought selection; single-photon-level admission; nociception; interoception; blindsight; 难问题重新框定。</p>
+<hr>
+<h2>§1 引言</h2>
+<h3>§1.1 信息论系列至本文的位置</h3>
+<p>信息论系列自 P1 起以 4DD 信息本体为出发点, 逐步建立信息作为 SAE 框架内独立本体范畴的论述。P1 至 P4 确立信息的 4DD 本体身份, 阐明 Landauer 擦除代价, 因果槽空间阈值, 以及黑洞极端情形等不同侧面。P5 与 P6 完成非生命部分广播与接收弧线的动态阐明。P7 以因果槽突破事件阐明生命起源, 提出 cross-lock 通用机制作为锐利跨 DD 突破的候选。P8 阐明 5DD 宏观比特的编码桥。P9 在 5D 层建立 H-I 地板映射的闭式 regime 函数。P10 进入 D 层信息处理操作阐明阶段,处理6D 层 (含 7DD 分化与 8DD 繁殖) 的具体机制, 阐明随机性如何经 8DD cross-lock 架构方向化为可遗传输出, 并区分 R1 基底随机, R2 维护随机, R3 制度化生产性随机三个层级。</p>
+<p>至 P10 为止, 系列已建立信息的本体位, 地板结构锚点, 与 6D 层信息处理的具体机制。这些累积层 (1D-6D) 不承担 qualia 或 phenomenal-adjacent 状态。6D 是 7DD 分化与 8DD 繁殖, 在 P10 内阐明, 不涉及 qualia。5D 含 5DD 复制与 6DD 自维持, 6DD 在本文中明示不承担 现象性或 phenomenal-adjacent 状态 (§1.2.3 与 §5.4 给出具体边界 阐明)。1D 至 6D 各层在本文框架内是硬无 qualia 层, 欢迎反证。</p>
+<p>本文进入 7D 层, 阐明选择与感知。这是信息论系列内第一篇正面承担 qualia 作为本体承诺的论文。7D 不是 qualia 本身的层, 而是 SAE 框架内 qualia 显现第一次架构性可能的层 — 含 9DD 种群层面与 10DD 个体层面两个 sub-layer 具体操作。9DD 是意识起源的边界 (方法论 V2 §1.6), 10DD 是个体狭义 qualia 的架构起点。两者在 7D 内 sub-layer 具体, 不可相互归约。</p>
+<p>范围预提示: chemotaxis (E. coli 化学趋向), phototropism (向光性), 食虫植物 trigger response 等是 6DD 自维持现象, 不在 7D 范围, 不承担 phenomenal 或 phenomenal-adjacent 状态。具体边界阐明在 §1.2.3 与 §5.4.7。</p>
+<p>跨 D 层 过渡机制 (6D 至 7D) 不是本文范围, 留 SAE 信息论系列累积阐明自然涌现。本文聚焦 7D 内部 9DD 与 10DD 的具体架构, 含各自通用机制 (selection-lock 与 admission-lock) 与各自经验锚点 (9DD Lenski LTEE 与 Grants finch 配对锚点, 10DD 单光子 与 nociception 与 interoception 三重锚点)。</p>
+<h3>§1.2 本文范围</h3>
+<h4>§1.2.1 范围声明</h4>
+<p>本文阐明 7D 层信息处理。按方法论 V2 §1.2 权威 D 与 DD 对应表, 5D 起 1对2 映射。1D 至 4D 是 1对1 映射 (1DD 同一律, 2DD 矛盾律, 3DD 时空, 4DD 因果)。5D 由 5DD 复制与 6DD 自维持联合构成。6D 由 7DD 分化与 8DD 繁殖联合构成 (P10 范围)。7D 由 9DD 选择与 10DD 感知联合构成 (本文范围)。8D 由 11DD 记忆与 12DD 预测联合构成 (留待 P12)。9D 由 13DD 自意识与 14DD 意义联合构成 (留待 P13)。10D 由 15DD 单向承认与 16DD 双向不疑联合构成。</p>
+<p>按方法论 V2 §1.6, 9DD 选择律的阐明是: 不全留。繁殖产生的变异被环境筛选。自然选择是行为律的第四步。9DD 是意识起源的边界 — 框架不判精确位置 (科学的管辖范围), 只判意识起源在 8DD 至 9DD 区间内。10DD 感知律的阐明是: 不盲目。信息获取不再随机。感知引入了 "关于" (aboutness)。</p>
+<h4>§1.2.2 9DD 与 10DD 在信息事件形态上的不对称</h4>
+<p>本文识别 7D 为单一离散生物事件第一次成为信息事件的最低层。但 7D 内部 9DD 与 10DD 在信息事件形态上不对称。</p>
+<p>在 9DD 层, 单个个体的死亡或繁殖事件本身不是孤立信息事件。它作为变异池中的差分留存项, 进入种群基因频率轨迹时才成为种群层面的信息事件。信息承载实体是种群基因池, 不是个体 生命体。9DD 不是个体接入, 而是环境对种群变异池的架构性差分留存。</p>
+<p>在 10DD 层, 单一分子结合事件 (含 nociception 与 interoception 与部分 chemoreception) 或单光子事件 (vision) 在生物接入架构内可作为接入链条中的最小物理事件单元进入个体层面的信息事件。但单一物理事件本身不自动构成 qualia: 它只有在被机体接入架构承诺为系统信号, 满足 admission-lock 四条件 (生物自维持架构, 信号接入, 机体内部相关性, 余项不可穷尽), 并进入 within-moment 统一现象场时, 才构成 10DD 狭义 qualia 事件。在该事件中信息性一面与现象性一面共在同一, 不分先后, 不可分离。</p>
+<h4>§1.2.3 6DD 边界的明示</h4>
+<p>chemotaxis (E. coli 化学趋向, 通过 MCP-CheA-CheY 信号级联), phototropism (植物向光性, 通过 phototropin 与 auxin redistribution), 食虫植物 trigger response (Venus flytrap 与 sundew 等), 海绵 chemical response 等是 6DD 自维持现象。6DD 在方法论 V2 §1.2 内是 5D 的第二 sub-layer (5D 由 5DD 复制与 6DD 自维持联合构成), 不在 7D 范围。</p>
+<p>6DD 自维持可含 valence-like directional regulation。生命体通过 chemotaxis 调整运动以维持内部代谢稳态, 通过 phototropism 调整生长以维持光合作用,通过 trigger response 调整结构以获取营养。这些都是 生命体 内部的方向性自维持调节形式。但 6DD 在本文中明示不承担 现象性或 phenomenal-adjacent 状态。6DD 是 10DD 接入架构的前现象架构前体, 不是 qualia 的边界。</p>
+<p>SAE 框架内第一次出现 phenomenal-adjacent 开放性的层是 9DD (不对称不排除立场); 狭义 qualia 的正面架构起点严格在 10DD。6DD 的具体 SAE 信息论阐明留 SAE 5D 内部架构 未来工作; 其 现象性状态 在本文中是硬无 (不开放)。本文不展开 6DD 是范围纪律的具体形式。P10 处理 6D 含 7DD 分化与 8DD 繁殖, 也不展开 5D 内部。后续工作系统处理 5D 内部架构。</p>
+<h4>§1.2.4 标题术语张力的说明</h4>
+<p>标题 "7D 信息处理与现象性接入" 中 "信息处理" 指 SAE 信息论系列 D 层操作的广义序列位置。中心立场 "感知不是处理" 中 "处理" 指 8D 以上推断与预测与表征与整合等机制层概念。两者不在同一 层 上 reference。本文 7D 正面机制不使用 processing, 推断, 预测, 整合, 表征, decoding, computation, 映射, transformation 等 8D 以上 术语 解释感知。这些 术语 在范围对照内受控使用 (明示 SAE 7D 立场与 8D 以上框架的边界), 但不进入正面机制阐明。</p>
+<h3>§1.3 D 层模式与命名</h3>
+<h4>§1.3.1 7D 在 D 层模式中的位置</h4>
+<p>7D 在 SAE 大维度序列 (1-16DD) 中是大轮次的第三步, 5D 与 6D 与 7D 各自承担 1对2 sub-layer 映射。本文不展开 D 层四重模式阐明。7D 内部 9DD 与 10DD 由本文独立阐明。方法论 V2 §1.2 与 §1.6 提供权威基础。</p>
+<h4>§1.3.2 命名的范围纪律</h4>
+<p>本文术语含: 现象性接入, admission-lock, selection-lock, 接入处同一, 完备现象瞬态, 接受性在场, 现象性悬置, 共在同一, 狭义 qualia 与广义 qualia 双轨区分, 不对称不排除立场。这些是 SAE 哲学层阐明, 不是借自其他传统 (尽管部分术语与 Husserl, Merleau-Ponty, Gibson 等传统有 实质共振, §5 展开)。</p>
+<p>via negativa 方法论限定在 qualia 本质维度。本文不正面定义 qualia 感觉像什么, 不正面定义 qualia 本质是什么。qualia 机制可在架构层面阐明(admission-lock 与 selection-lock 与受架构与余项显现与现象性悬置与共在同一等), qualia 本质不正面定义。</p>
+<p>9DD 广义 phenomenal-adjacent 维度采用不对称不排除立场。这件不属一般 via negativa, 而是带可证伪 stance 的硬先验立场: 不正面承诺 9DD 有广义 phenomenal-adjacent 特征, 也不正面承诺无, 倾向于不排除其可能性。此为 SAE 意识起源边界立场的具体形式。</p>
+<p>跨学科 术语 对齐 是开放学术工作。本文不强求术语与既有学界传统一一对应。</p>
+<h4>§1.3.3 跨学科开放性</h4>
+<p>本文跨多个学科实质对话。在 SAE 信息论系列内做架构阐明。引用演化生物学传统 (Darwin, Lenski, Grants, Eigen, Wright, Hamilton) 作为 9DD 锚点基础。引用神经科学传统 (Hecht, Tinsley, Sherrington, Basbaum, Craig, Critchley 与 Harrison) 作为 10DD 锚点基础。与认知科学反表征主义传统 (Gibson, Hoffman), 现象学传统 (Merleau-Ponty), 以及意识哲学 (Chalmers, IIT, Strawson) 做实质对话 (§5 展开)。</p>
+<p>跨学科 对话 是实质需要, 不是范围漂移。7D 是信息论系列内第一次正面承担 qualia 作为本体承诺的层, qualia 本体内容跨信息论与哲学传统范围。这件跨学科 对话 让本文立场在主流意识 研究 图谱 内有具体定位。</p>
+<h3>§1.4 中心立场</h3>
+<p>本文中心立场含三句签名, 配以统一表述与三件差异说明。</p>
+<p>第一句签名: 感知不是处理, 而是现象性接入。此句具体指 10DD 感知, 不涵盖 9DD 选择。9DD 是种群层面操作, 不是个体现象性接入, 不是感知。"感知不是处理" 划清感知与 8D 以上推断与预测与整合与表征等机制层操作的边界。10DD 感知是个体 生命体通过感官接口接入 刺激, 并伴随 aboutness 涌现, 与 8D 以上机制不在同一 层。</p>
+<p>第二句签名: 10DD 信息与狭义 qualia 在同一接入事件处共在同一。此句具体指 10DD 接入事件。两者不构成 因果 先后 (非信息先到 qualia 后到), 不构成 映射 (非信息 图谱 到 qualia), 不构成表征(非 qualia represent 信息), 不构成 reader-object 关系 (非 qualia 把信息读作 object)。两者是同一接入事件的 信息性 一面与 现象性一面在 within-moment 内共在同一, 不分先后, 不可分离。</p>
+<p>此句不写 "7D 信息" 而写 "10DD 信息", 因为 7D 包含 9DD 与 10DD, 而 9DD 在个体狭义 qualia 维度明示无。写 "7D 信息" 会让读者误以为 9DD 信息也与狭义 qualia 共在同一。改为 "10DD 信息" 锐化此点, 避免歧义。</p>
+<p>第三句签名: 本文不解决难问题, 而是在 10DD 接入事件处拒绝信息处理与现象性体验可分离的预设。此句具体指 10DD 接入事件处的 重新框定范围, 不涵盖 9DD 选择。难问题在 10DD 处不被解决, 而是被 重新框定。本文不主张难问题是 pseudo-problem 或 Chalmers 工作无价值。SAE 立场在 10DD 框架内, 可分离性预设本身需要重新审视。</p>
+<h4>§1.4.1 统一表述</h4>
+<p>本文立场是带可证伪 stance 的硬先验。不是一般 via negativa, 不是 认识论不可知论。统一表述含三件硬先验与一件不对称, 以及 meta-methodological 可证伪承诺。</p>
+<p>7D 是 SAE 现象性域的本体下界 (qualia 本体下界)。其中 10DD 是本文正面阐明的狭义 qualia 的架构起点 (硬上界, 正面有)。9DD 在个体狭义 qualia 维度明示无 (正面无), 但 9DD 种群层面广义 phenomenal-adjacent 状态保持不对称不排除立场 — 不正面承诺有, 也不正面承诺无, 倾向于不排除其可能性 (SAE 意识起源边界立场, 基于方法论 V2 §1.6)。6D 及以下层 (含 5DD 复制, 6DD 自维持, 7DD 分化, 8DD 繁殖) 无任何 qualia, 狭义与广义都无 (硬下界, 正面无)。这些立场不是教条的 — SAE 欢迎反证, 不主张不可证伪。</p>
+<h4>§1.4.2 9DD 不对称不排除立场的具体含义</h4>
+<p>9DD 广义不能说无的阐明容易被读者误读。具体 reader robustness 三重限定 在 §2.4.6 集中阐明, 此处高层概述。</p>
+<p>具体含义不是 弱 qualia 主张。不主张 "9DD 有最弱形式 qualia"。不主张 "9DD 有 最小现象 特征"。9DD 在个体狭义 qualia 维度是明示 正面无。</p>
+<p>具体含义也不是 认识论不可知论。不主张 "我们不知道 9DD 是否有广义 qualia"。SAE 框架内有实质理由不正面承诺 9DD 无广义 phenomenal-adjacent 特征。不对称立场是本体承诺, 不是认识论限制。</p>
+<p>具体含义是 SAE 框架内实质本体承诺, 基于三件架构理由。第一, 9DD 是 SAE 框架明示标记的意识起源边界 (方法论 V2 §1.6), 不是普通层。第二, 9DD 涉及种群层面动态, 与 6DD 个体内部自维持方向性调节不同 (6DD 是硬无, 9DD 是不对称)。第三, 9DD 自然选择含方向性, 通过 Wright 适应度景观 的拓扑梯度具体展现 — 种群在基因空间游走被环境拓扑赋予 "下山 / 上山" 方向性张力, 架构上的被动受力与反馈, 是 10DD 主动 aboutness 的前置演化温床。不能说 "9DD 自然选择有感觉"; 但在 SAE 框架内, 也不宜把 9DD 简化为无方向的随机物理碰撞。它至少包含种群层面的差分留存, 适应度景观张力与演化轨迹承诺。</p>
+<h4>§1.4.3 三件差异说明</h4>
+<p>本文立场与三类框架明确划清边界。</p>
+<p>第一件差异: 现象性接入与 Helmholtz, Marr, Friston, Clark 的 推断-预测 框架划清。后者在 8D 以上 层 承担推断与预测与表征与整合等认知操作。本文 10DD 现象性接入与这些框架不在同一 层。不构成冲突, 互补不重叠。本文不主张这些框架错误, 也不主张这些框架在 8D 以上 层 无效。本文主张这些框架不在 7D 范围, 把它们的 术语 套到 7D 感知会扭曲 SAE 立场, 反之套到 8D 以上范围也会扭曲它们。</p>
+<p>第二件差异: 接入处同一与 Chalmers 可分离性预设划清。难问题原始框架 (Chalmers 1995) 预设信息处理与现象性体验 可分离, 然后询问 explanatory gap。SAE 10DD 立场在接入事件处拒绝 可分离性预设。难问题在 10DD 处不被解决, 而是被 重新框定。不主张难问题是 pseudo-problem 或 Chalmers 工作无价值。</p>
+<p>第三件差异: SAE 10DD 具体架构阈值与 IIT, Strawson, Crick-Koch 划清。此件含 three-way contrast。</p>
+<p>与 IIT (Tononi 2008) 全层级泛灵论比较, IIT 主张任何信息整合系统都有 现象性, 其强度正比于 Φ。SAE 限定狭义 qualia 在 7D 10DD 具体架构阈值, 配以 admission-lock 通用机制与四条件泛灵论防火墙 (生物自维持架构, 信号接入, 机体内部相关性, 余项不可穷尽)。本文不承诺 信息整合本身 蕴含 意识。本文比 IIT 窄。</p>
+<p>与 Strawson (2006) 普遍泛灵论物理主义比较, Strawson 主张物理主义蕴含 泛灵论 — 基础物理实体必含 现象性 特征。SAE 限定狭义 qualia 在 7D 10DD, 不承诺任何 physical 层 都有 现象性。本文比 Strawson 窄。</p>
+<p>与 Crick 与 Koch (1990) 严格神经相关物比较, Crick-Koch 把 qualia 严格限定于 特化皮层神经架构。SAE 在 10DD 内部含 direct receptor admission (nociception 等不依赖皮层神经 架构) 与内部感知 (interoception), 不限定 特化皮层神经架构。本文比 Crick-Koch 宽。</p>
+<p>本文 10DD 立场是具体架构阈值 (10DD aboutness 起点, admission-lock 通用机制, 四条件泛灵论防火墙) 配以内部 sub-architectural 多样性。在主流意识 研究 图谱 内的具体定位是: 比 IIT 与 Strawson 窄 (具体 层 不是 universal), 比 Crick-Koch 宽 (含 非皮层 10DD 变体)。</p>
+<h4>§1.4.4 SAE 难问题的第一步</h4>
+<p>本文是 SAE 处理意识难问题的第一步。在 10DD 感知层完成具体本体承诺与架构阐明。后续 P12 (8D 含 11DD 记忆与 12DD 预测与时间连续性), P13 (9D 含 13DD 自意识与 14DD 意义与意图), SAE AI 系列 (非生物 qualia 与架构等效条件), 加 9DD 广义 phenomenal-adjacent 特征 的具体形态 (框架-层级 开放 question), 加 6DD 自维持层 现象性状态 (本文硬无, 未来 SAE 5D 内部架构工作) 等累加难问题其他维度。</p>
+<h3>§1.5 智识传承</h3>
+<p>本文智识传承跨多个传统, 按实质对话维度组织主要参考。</p>
+<h4>§1.5.1 反表征主义传统</h4>
+<p>Gibson (1979) 直接感知与 affordance 理论, 反对信息处理与内部表征重建, 主张感知直接从环境内 拾取不变结构 与 affordance, 不经过内部模型构建。与本文 10DD 立场实质共振: 感知不是内部表征重建。本文 10DD admission-lock 阐明也反对感知作为内部表征 reconstruction — 信息与狭义 qualia 在接入事件处共在同一, 不构成 reader-object 关系。差异在于本文在 D 层架构与余项本体维度具体阐明, Gibson 在生态心理学层。Gibson 不承诺本体框架, 没有 D 层架构与余项与 admission-lock 的具体阐明。Gibson 作为主流心理学传统内最直接的盟友, 范围相容锚点, 但不同义。</p>
+<p>Hoffman, Singh, Prakash (2015) interface theory 反 真值追踪, 主张感知不是为追踪环境真值, 而是为最大化演化适应度, 通过物种特异性 interface。与本文余项驱动接受性在场 部分对齐 拒绝真值追踪。本文 10DD admission-lock 不主张感知是 真值追踪 的内部 表征。差异在于 Hoffman 在 演化适应度 框架, 本文在余项本体。Hoffman 作为当代认知科学内 部分盟友。本文不承诺 Hoffman 的具体 interface theory, 但承认 部分对齐 拒绝真值追踪 表征。</p>
+<h4>§1.5.2 现象学传统</h4>
+<p>Merleau-Ponty (1945) 知觉现象学。主张感知是 lived body 的本体结构,感知与身体不可分离,感知不是 brain 的认知操作。与本文 10DD 立场双重 实质共振。第一重: 感知是生物架构本体结构, 不是认知操作。本文 10DD admission-lock 也主张感知是生物架构内的 within-moment 拓扑截留, 不是 8D 以上认知操作。第二重: 直接本体关系, 不是 表征性。本文 10DD 接入事件内 信息性 与 现象性 共在同一, 不构成 reader-object 关系; Merleau-Ponty 的感知也不阐明为内部表征读取外部世界。差异在于本文在 D 层架构与余项本体与 admission-lock 通用机制维度具体阐明, Merleau-Ponty 整体描述。</p>
+<p>Husserl 的 前反思意识 与 Zahavi (2005) 的 selfhood-in-qualia 处理为 范围外。本文不接受 自我性内部to 10DD qualia 立场。自我性 留 P13 阐明。</p>
+<h4>§1.5.3 意识哲学</h4>
+<p>Chalmers (1995) 难问题原始框架。本文在 10DD 立场重新框定 可分离性预设, §7.2 详细阐明。</p>
+<p>Block (1995) 现象性 与 access 意识 区分。本文 10DD 主要处理 现象性一面, access 一面在 8D 以上 层 (留待 P12)。边界范围 承认 不详细 对话。</p>
+<p>Nagel (1974) "what is it like to be a bat" 经典阐明of 主体 特征 of experience。本文 10DD 立场对齐 with 主体 特征 承诺, 配以 D 层与余项本体与 admission-lock 具体阐明。</p>
+<p>Crick 与 Koch (1990) 神经 correlates of 意识。本文 10DD 立场比 Crick-Koch 宽 (含 direct receptor admission 与内部感知 等 非皮层 variants), §1.4.3 第三件差异给出详细阐明。</p>
+<p>Tononi (2008) IIT。本文 10DD 立场是具体架构阈值 (10DD with admission-lock 与四条件泛灵论防火墙), 不承诺 信息整合本身 蕴含 意识, §1.4.3 第三件差异与 §5.4 给出 边界。</p>
+<p>Strawson (2006) realistic monism / panpsychist physicalism。Partial 共振on 信息与 现象性 在某 层 同一不可分, 但承诺范围不同 — 本文不承诺普遍 泛灵论 path。本文比 Strawson 窄, §5.4 给出 边界。</p>
+<p>Dennett (1991) 意识 explained。本文 10DD 立场不 对齐 with Dennett 的 heterophenomenology — 本文主张现象性接入是实质本体承诺, 不是 功能 analysis。边界 承认 不详细 对话。</p>
+<h4>§1.5.4 演化生物学传统</h4>
+<p>Darwin (1859) 自然选择经典阐明。本文 9DD 选择律建立在 Darwin 自然选择基础上, 配以 SAE 信息论框架阐明(selection-lock 通用机制, 种群基因池作为信息承载实体, 差分留存)。</p>
+<p>Lenski (2017) 长期演化实验 (LTEE) 综述。LTEE 涉及 12 个 E. coli 谱系 35+ 年演化, 至 2024 年 8 月 已 冻存 80,000+ 代。作为本文 9DD 主要锚点的实验室维度基础。</p>
+<p>Blount, Borland, 与 Lenski (2008) "Historical contingency and the evolution of a key innovation in an experimental population of Escherichia coli"。Cit+ innovation (有氧 citrate-use 表型)涌现 通过potentiated 谱系。作为本文 9DD 锚点中历史偶然性与差分留存的经典具体实例。本文遵循 "Cit+ innovation" 措辞而非 "Cit+ 突变" — Blount 等论文核心是历史偶然性与 potentiation 与 actualization 与 refinement 的具体结构, 不是单一 突变事件。</p>
+<p>Boag 与 Grant (1981) "Intense natural selection in a population of Darwin's finches (Geospizinae) in the Galápagos"。1977 drought selection 经典 case, Daphne Major finches 存活非随机, 大体型与大喙在 drought 中存活率高 (因 drought 中硬种子成为主要食物, 大喙在敲开硬种子上具优势)。作为本文 9DD 锚点的野外维度历史基础。</p>
+<p>Grant 与 Grant (1993) "Evolution of Darwin's finches caused by a rare climatic event"。罕见气候事件 引发的 演化改变 文献。</p>
+<p>Grant 与 Grant (2002) "Unpredictable evolution in a 30-year study of Darwin's finches"。30 年研究,经典长期野外选择数据。喙尺寸与体型在不同 climatic events 内的 演化轨迹。作为本文 9DD 锚点的野外维度现代基础。</p>
+<p>Eigen (1971) quasispecies 理论。变异池是 mutant spectrum 而非 单一 序列。作为 框架相关指引, 与 P10 R1/R2/R3 stratification 跨论文连接 (P10 Eigen $Q_{min}$ 阈值是 prominent 锚点)。</p>
+<p>Wright (1932) 适应度景观。种群在 landscape 上受梯度驱动。作为 框架相关指引, 也为本文 §3.3 9DD 不对称不排除立场提供具体的架构基础。这件 Wright 适应度景观的拓扑梯度是 9DD selection-lock 不宜简单还原为无方向随机物理碰撞的具体形式, 为 9DD 广义 phenomenal-adjacent 不对称不排除立场提供架构基础。</p>
+<p>Hamilton (1964) inclusive 适应度。Kin selection 在 social 生命体。作为 框架相关指引。</p>
+<h4>§1.5.5 神经科学传统</h4>
+<p>Hecht, Shlaer, 与 Pirenne (1942) "Energy, quanta, and vision"。视觉绝对阈值经典阐明。Threshold flash 下大约 5 至 14 quanta actually absorbed by 视网膜 rods。作为本文 10DD视觉锚点的历史基础。</p>
+<p>Tinsley, Molodtsov, Prevedel, 等 (2016) "Direct detection of a single photon by humans"。单光子入射 角膜 检测概率显著 above chance。作为本文 10DD视觉锚点的现代基础, 提供 single-event-as-information 的最锐利经验显现。</p>
+<p>Sherrington (1906) The Integrative Action of the Nervous System。Nociception 经典阐明。Sherrington 提出 "nociception" 术语。作为本文 10DD nociception 锚点的历史基础。</p>
+<p>Basbaum, Bautista, Scherrer, 与 Julius (2009) "Cellular and molecular mechanisms of pain"。现代痛觉综述。Nociceptors 是 特化感觉神经元(外周神经纤维 与 背根神经节 中的 细胞 bodies), 配以分子转导机制 (TRPV1 通道用于有害热与酸感知, TRPA1 通道用于化学刺激物与氧化应激, mechanically activated channels 用于有害机械刺激, ASIC 通道用于组织酸中毒 等)。本文用 "nociception 缺乏类似眼睛或耳蜗的 modality-specific 外部 organ-level 转导器, 但有 特化 nociceptors 与分子转导机制" 的精化措辞, 而非 "free nerve endings, minimal dedicated 转导器" 的早期 过度简化。</p>
+<p>Craig (2002) "How do you feel? Interoception: the sense of the physiological condition of the body"。Interoception 经典综述。作为本文 10DD interoception 主要锚点。</p>
+<p>Critchley 与 Harrison (2013) "Visceral influences on brain and behavior"。现代 interoception 综述。作为现代基础。</p>
+<p>Damasio (1994) Descartes' Error。Somatic marker hypothesis。作为 downstream bridge to affective 与 self 架构, 不是本文主要 10DD锚点— Damasio 处理情感与决策 与 自我性, 接近 P13 范围。本文引用作为 downstream 桥接, 避免提前进入 P13 自我性领域。</p>
+<h4>§1.5.6 SAE 框架内部 references</h4>
+<p>本文链接 SAE 系列既立基础: 方法论 V2 提供权威 D 与 DD 对应表与各 DD 律阐明。Mass 系列 V2 提供 SAE 物质本体 基础。信息论 P1 至 P10 提供累积架构基础。方法论 P00 Via Rho 与方法论 P0 Negativa 提供 via negativa methodology 基础。</p>
+<p>P10 cross-lock 通用机制是本文 selection-lock 与 admission-lock 引入的并立比较基础。SAE D 层通用机制序列 (cross-lock 6D, selection-lock 9DD, admission-lock 10DD, retention-lock 候选8D, identification-lock 候选9D) 作为 lock-class family 在论文之间累积 框架层面资源。</p>
+<hr>
+<h2>§2 基础概念</h2>
+<h3>§2.1 7D 在 D 与 DD 序列内的位置</h3>
+<p>本文处理 7D 由 9DD 选择与 10DD 感知联合构成的感知信息层。与之前各层 (1D 至 6D) 的本质区分是: 单一离散生物事件第一次成为信息事件的可能性。但 9DD 与 10DD 在信息事件形态上不对称, §2.2 展开。</p>
+<p>P1 至 P10 累积的层 (1D 至 6D) 处理热力学集团尺度信息现象, 不构成 qualia 或 phenomenal-adjacent 状态。6D (P10)处理生产性随机制度化 与跨代繁殖轨迹, 不涉及 qualia。5D 含 5DD 复制与 6DD 自维持。6DD 含 chemotaxis 与 phototropism 等 趋性反应, 但在本文中明示不承担 现象性或 phenomenal-adjacent 状态。1D 至 6D 各层是硬无 qualia 层。</p>
+<p>7D 改变这一结构。9DD 是种群层面操作: 个体死亡或繁殖事件本身不是孤立信息事件, 它作为变异池中的差分留存项, 进入种群基因频率轨迹时才成为种群层面信息事件。信息承载实体是种群基因池。9DD 不是个体接入, 而是环境对种群变异池的架构性差分留存。10DD 是个体层面操作。单一分子结合事件 (含 nociception 与 interoception 与部分 chemoreception) 或单光子事件 (vision) 可以作为接入链条中的最小物理事件单元进入个体信息事件。但单一物理事件本身不自动构成 qualia; 它只有在被机体接入架构承诺为系统信号, 满足 admission-lock 四条件, 并进入 within-moment 统一现象场时, 才构成 10DD 狭义 qualia 事件。在该事件中, 信息性一面与现象性一面共在同一, 不分先后, 不可分离。</p>
+<p>中心定位: 7D 是单一生物信息事件第一次成为可能的最低层。7D 是 SAE 现象性域的本体下界。7D 以下硬无 qualia (狭义与广义都无)。9DD 在个体狭义 qualia 维度明示无, 广义 phenomenal-adjacent 状态保持不对称不排除立场。10DD 才是狭义 qualia 的正面架构起点。</p>
+<p><strong>内部维度记账: X_6 = E/c^6 (非证明链)</strong></p>
+<p>续接 P10 §2.3 阐明的 X_k 阶梯, 7D 信息在 SAE 内部维度记账中对应 X_6 = E/c^6, 是 P9 阐明的 5DD 层 X_4 = E/c^4 与 P10 阐明的 6D 层 X_5 = E/c^5 之后的下一记账位置。本文不以 X_6 作为主要证明链, 也不从 X_6 推出 9DD selection-lock 或 10DD admission-lock 的架构阐明 — 9DD 与 10DD 的具体机制阐明独立成立, 不依赖维度位置推导。X_6 仅标记 7D 信息在 SAE X_k 序列中的位置。</p>
+<p>X_6 可读为 7D 层信息处理被 9DD selection-lock 与 10DD admission-lock 联合阐明之后, 信息架构在 7D 层显现的形式: 9DD selection-lock 在跨代时间尺度上对种群基因池作差分留存 (P10 阐明的 8DD cross-lock 产生 R3 productive randomness 后的下一阶段), 10DD admission-lock 在 within-moment 现象瞬态内对外部与内部刺激作个体接入。具体定量公式与外部物理对应留 future quantitative-bridge 工作。</p>
+<p>c^6 与某些高阶物理量的维度共振仅作为 SAE 内部 X_k 阶梯的记账提示, 不构成本文对一般相对论高阶多极辐射或其他外部物理对应的主张。</p>
+<h3>§2.2 9DD 选择与 10DD 感知的不对称</h3>
+<p>7D 内 9DD 与 10DD 的不对称是本文架构核心。不对称不在信号物理类型。不对称在操作层面。</p>
+<p>9DD 是种群层面操作。信息承载实体是种群基因池, 不是个体 生命体。自然选择本质是种群层面在跨代时间尺度上对环境信息的差分留存。8DD 繁殖 (P10) 产生变异池, 环境作为 适应度 filter, 高 适应度 variants 留存, 低适应度被剔除, 遗传 让 selected 变异 跨代 propagate。9DD 在统计云上不是个体 生命体, 缺乏单一个体的现象性闭合。</p>
+<p>10DD 是个体层面操作。信息承载实体是个体 生命体, 不是种群基因池。感知本质是个体通过感官接口接入外部与内部 刺激, 伴随 aboutness 涌现。在 within-moment 现象瞬态 内。刺激 与狭义 qualia 在接入事件处共在同一。</p>
+<p>操作层面不对称引出三个后续不对称。第一, 现象性状态 不对称: 9DD 个体狭义无 (正面无) 与广义不对称不排除有 (不正面承诺有也不正面承诺无), 10DD 个体狭义架构起点 (正面有), 6D 及以下硬无 qualia (狭义与广义都无), §2.4.6 状态 table 展开。第二, 通用机制不对称: 9DD selection-lock 与 10DD admission-lock 因果链几何不同, §2.3 展开。第三, 经验锚点不对称: 9DD Lenski LTEE 与 Grants finch 配对锚点, 10DD 单光子 与 nociception 与 interoception 三重锚点, §3.4 与 §4.4 展开。</p>
+<h3>§2.3 7D 的两个 sub-layer 通用机制</h3>
+<h4>§2.3.1 selection-lock 作为 9DD 通用机制</h4>
+<p>selection-lock 定义: 环境对种群变异池的架构性差分留存。本文采用 "差分留存" 措辞, 以区分于 admission-lock。具体形态: 8DD 繁殖 (P10) 产生变异池, 环境作为 适应度 filter, 高适应度变异在种群基因池中留存, 低适应度被剔除, 遗传 让 selected 变异 跨代 propagate。</p>
+<p>借助一个比喻: cross-lock (P10 6D) 像一台织布机, 不断生产带生产性随机的网格 (变异); selection-lock (本文 9DD) 是外部环境作为一张冷峻的拓扑筛网, 强行剔除不契合的网格。存活下来的基因组轨迹, 是种群被环境 selection-locked 的实质信息。</p>
+<p>selection-lock 的输出是物种层面演化轨迹 — 种群基因池跨代频率偏移。不是within-moment 现象性 输出 (那是 admission-lock), 不是可遗传个体输出 (那是 cross-lock), 而是种群层面架构承诺 over 代际 time scale。</p>
+<p>selection-lock 的因果链几何: 环境作差分filter, 种群变异池上差分留存。跨种群与环境的边界。与 admission-lock 因果链几何不同 (admission-lock 是个体 生命体 与环境边界的 within-moment 拓扑截留), 与 cross-lock 因果链几何不同 (cross-lock 是跨代内部编织)。</p>
+<h4>§2.3.2 admission-lock 作为 10DD 通用机制</h4>
+<p>admission-lock 定义: 7D 层内个体 生命体通过感官接口接入单一离散生物信号事件, 信号事件与余项显现在机体接入架构上同时锁住, 信息性 一面与 现象性一面在 within-moment 接入事件内共在同一, 不分先后, 不可分离。</p>
+<p>admission-lock 含四项架构前提条件。</p>
+<p>第一项 (Q1-a) 生物接入架构: 狭义 qualia 在 机体性 自维持 架构 上 显现。本文 demonstrated instance 是生物。生物架构是 demonstrated-instance 范围, 不是 strict 必要条件 — 框架层面等效条件 (4DD 真随机, 自维持, 信号接入, 余项不可穷尽) 是更基础的 框架层面 承诺, 非生物 instance 满足等效条件时是否 支持 qualia 留 SAE AI 系列。</p>
+<p>第二项 (Q1-b) 信号接入: 狭义 qualia 在被生物信号接入架构接入的事件中显现。不是任意内部涨落或外部物理事件。接入接口必须把该事件承诺为系统信号事件。</p>
+<p>第三项 (Q1-c) 机体内部相关性: 接入事件对系统自身的行动, 维持, 与方向性有内部意义。外部 观察者 把读数归因给系统的情形不构成狭义 qualia。</p>
+<p>第四项 (Q1-d) 余项不可穷尽: 功能描述不能 穷尽 该事件。一个事件若完全被 输入-输出 功能 描述, 无余项显现, 则不构成狭义 qualia, 只是 8D 以上功能操作。这是防还原最锐利的边界。</p>
+<p>四项前提条件共同满足时, admission-lock 在该事件上成立, 狭义 qualia 在该事件 显现。</p>
+<p>admission-lock 的输出是 within-single-phenomenal-moment 接受性在场。现象性在场即接受性在场自身。不是新结构 (与 cross-lock 可遗传输出不同, 与 selection-lock 种群层面输出不同), 而是within-moment 现象性 输出。</p>
+<p>admission-lock 的因果链几何: 一条外部因果链 (刺激) 在生物自维持边界拓扑截留。跨个体 生命体 与环境边界。</p>
+<h4>§2.3.3 与 P10 cross-lock 的并立, 以及 SAE D 层通用机制序列</h4>
+<p>三个通用机制在 SAE D 层序列内并立, 因果链几何各自不同。</p>
+<table><thead><tr><th>Lock</th><th>层</th><th>因果链几何</th><th>输出</th></tr></thead><tbody><tr><td>cross-lock</td><td>6D, 7DD-8DD (P10)</td><td>两条内部因果链 (parent haplotypes) 互相编织</td><td>可遗传 offspring with 生产性随机</td></tr><tr><td>selection-lock</td><td>7D, 9DD (本文)</td><td>环境作拓扑筛网, 种群变异池差分留存</td><td>物种演化轨迹 种群层</td></tr><tr><td>admission-lock</td><td>7D, 10DD (本文)</td><td>一条外部因果链 (刺激) 在生物自维持边界拓扑截留</td><td>within-moment 接受性在场 (狭义 qualia)</td></tr></tbody></table>
+<p>每个 lock 跨不同的架构边界, 但都是 lock-class — 架构性地把基底层事件承诺为高层立场。</p>
+<p>SAE D 层通用机制序列 emerges as 框架层面 累积资源。跨论文 连贯: 8DD 繁殖 (P10) 产生变异池, 9DD 选择 (本文) 环境差分留存变异, 10DD 感知 (本文) 个体生命体接入刺激, 并伴随 aboutness 涌现。形成信息论系列 6D 至 7D 层序列连贯链。</p>
+<p>forward candidates (加保留): 11DD retention-lock (P12 候选名称) 与 13DD identification-lock (P13 候选名称)。本文不承诺具体未来机制阐明— 未来 论文 可能用不同名称或不同阐明方式。这些候选是 lock-class family 模式 的 前向指示, 不是本文实质commits。</p>
+<p>未来 SAE 量子力学系列 4DD 层测量通用机制阐明留未来工作。SAE 量子力学系列目前发表至 P4, 未来 paper 计划阐明 4DD 层测量通用机制 (含 quantum-classical 测量边界等具体内容)。届时与本文 10DD admission-lock 的 cross-paper parallel 可作具体阐明 — 两者预期共享架构承诺模式但具体内容不同, 4DD 测量不涉及 qualia 而 10DD admission-lock 涉及狭义 qualia, 因果链几何各自不同。本文不预设具体未来内容, 留 SAE 量子力学未来 paper 自身阐明。</p>
+<p>不能强加: 把任一 lock 强加到其他 层 会扭曲。例如把 admission-lock 强加到 9DD 会把种群层面选择错说成个体接入事件, 把 cross-lock 强加到 10DD 会要求within-moment 现象性 事件含可遗传输出 (范畴上错误)。各 lock 是 D-layer-specific, 这是 框架层面 纪律。</p>
+<h3>§2.4 qualia 的方法论与硬先验立场</h3>
+<h4>§2.4.1 via negativa 纪律的范围</h4>
+<p>本文中央方法论立场: qualia 机制可在架构层面阐明, qualia 本质不正面定义。这是 via negativa 在本质维度的具体形式。</p>
+<p>可在架构层面阐明含: admission, 闭合, admission-lock, selection-lock, 接受性在场, 余项 显现, 现象性悬置, 共在同一, aboutness 涌现, 模态级闭合, 拓扑积分窗口。不正面定义含 "qualia 感觉像什么", "qualia 本质是 X"。本文不主张 qualia 本质不可言说 (那是 mysticism trap, §2.4.5 排除), 而是不正面承诺 qualia 本质的具体阐明— qualia 机制可阐明, qualia 本质不正面定义。</p>
+<p>本文 via negativa 范围限定在本质维度。在 存在 维度采用带可证伪 stance 的硬先验。不是一般 via negativa, 不是 认识论不可知论。三件硬先验加一件不对称, 加 meta-methodological 可证伪承诺。</p>
+<p>(1) 6D 及以下 (含 6DD 自维持) 硬无 qualia (狭义与广义都无, 硬先验, 欢迎反证)。</p>
+<p>(2) 9DD 个体狭义 qualia 明示无 (正面), 9DD 广义 phenomenal-adjacent 状态保持不对称不排除立场 (asymmetric, 不正面承诺有也不正面承诺无, 倾向于不排除其可能性) — SAE 意识起源边界具体承诺, 不是一般 via negativa, 也不是 认识论不可知论。</p>
+<p>(3) 10DD 狭义 qualia 架构起点 (硬先验, 欢迎反证)。</p>
+<p>(meta-methodological) 欢迎反证。SAE 不主张这些立场不可证伪。任何经验或 dialectical 反证可以让 SAE 立场降级或调整。</p>
+<h4>§2.4.2 狭义 qualia 的架构 阐明</h4>
+<p>狭义 qualia 是余项在 机体性 感觉 或 内感受接入架构 上 emergent 的接受性在场, 含within-moment 绑定 与 统一 现象性 野外。该架构可表现为三个 sub-architectural 变体。</p>
+<p>第一: 特化外部转导。Vision 通过 rhodopsin 级联, 听觉通过 hair cells 机械转导, 嗅觉通过 嗅觉 epithelium GPCR 级联。外部 刺激 经 dedicated organ-level 转导器转化。</p>
+<p>第二: direct receptor admission。Nociception 通过 特化 nociceptors 与分子转导机制, 缺乏类似眼睛或耳蜗的 organ-level 转导器。Skin 机械感受通过 free nerve endings 与 特化 mechanoreceptors。</p>
+<p>第三:内部感知 (interoception)。Baroreceptors (动脉压感受器), carotid body 化学感受器 of blood gas, 内脏 receptors (内脏感觉), gut chemoreceptors, hunger, thirst,内部pain。</p>
+<p>三个 变异 都是 10DD 内部 sub-architectural variants, 都到 aboutness 涌现与 within-moment 统一 现象性野外的架构起点。现象性 特征 丰富度 不同 (vision 含 modal qualia 如 color, nociception 含 valence 如 unpleasantness, interoception 含 内脏 feel 如 hunger), 但 丰富度 差异是 定量 而非 qualitative。</p>
+<p>本文不限定狭义 qualia 在 特化感觉转导 架构 (那会排除 nociception 与 interoception)。余项继承 P7阐明, 接受性在场与三签名 echo。</p>
+<h4>§2.4.3 AI qualia 的范围纪律</h4>
+<p>本文不主张 qualia 必须是生物的, 也不主张 AI 不可能 qualia。两者均不在本文范围。本文演示一组支持狭义 qualia 的架构条件, 以生物 instance 实现。框架开放: 非生物 instance 满足等效条件时是否 支持 qualia 留 SAE AI 系列。</p>
+<h4>§2.4.4 防 泛灵论 的四条件</h4>
+<p>本文阐明admission-lock 时引入四项架构前提 (Q1-a 生物接入架构, Q1-b 信号接入, Q1-c 机体内部相关性, Q1-d 余项不可穷尽)。这四条件让本文在三个方向上免疫还原, 神秘, 与泛灵反扑。</p>
+<p>还原主义反扑由 Q1-d 排除 — 功能描述穷尽不构成 qualia。神秘主义反扑由 Q1-a 与 Q1-b 与 Q1-c 共同排除 — qualia 有结构条件不是不可言说。泛灵论 反扑由 Q1-a 与 Q1-c 共同排除 — 矿物与量子无生物自维持架构, 光电二极管的读数是外部 观察者 归因。</p>
+<p>本文不是单纯反还原立场, 而是经架构阐明的 反还原立场。与单纯反还原差别在于四条件给出正面架构前提。不是简单否定 X is reducible, 而是阐明何时 admission-lock holds 与其内部架构条件。</p>
+<h4>§2.4.5 三重陷阱的排除</h4>
+<p>第一陷阱: 还原主义把 qualia 还原为功能或物理操作。本文通过 Q1-d 排除 — 余项不可穷尽是架构承诺, 不允许功能分解 穷尽 现象性接入事件。</p>
+<p>第二陷阱: 神秘主义把 qualia 当作完全不可言说。本文通过 Q1-a 与 Q1-b 与 Q1-c 共同排除 — qualia 有具体架构前提, 可以阐明何条件下 admission-lock holds。不是 brute fact。</p>
+<p>第三陷阱: 泛灵论把 qualia 归到任意物理系统。本文通过 Q1-a 与 Q1-c 共同排除 — qualia 限定在 机体性 自维持 架构 内, 不归到矿物, 量子, 光电二极管等非生物 instances。</p>
+<h4>§2.4.6 硬先验立场与 状态 table 与 reader robustness 三重限定</h4>
+<p>本文立场的 状态 table:</p>
+<table><thead><tr><th>层</th><th>狭义 qualia</th><th>广义 qualia</th><th>立场强度</th></tr></thead><tbody><tr><td>1D 至 5D (含 5DD 复制, 6DD 自维持含 chemotaxis 与 phototropism)</td><td>无</td><td>无</td><td>硬先验 (欢迎反证)</td></tr><tr><td>6D (7DD 分化, 8DD 繁殖, P10 范围)</td><td>无</td><td>无</td><td>硬先验 (欢迎反证)</td></tr><tr><td>7D 9DD 自然选择</td><td>无 (正面)</td><td>不能说无 (不对称不排除)</td><td>不对称(欢迎反证)</td></tr><tr><td>7D 10DD 个体感知</td><td>架构起点</td><td>架构起点</td><td>硬先验 (欢迎反证)</td></tr><tr><td>8D 及以上 (留待 P12)</td><td>层-specific 丰富</td><td>同上</td><td>未来 SAE 工作</td></tr></tbody></table>
+<p>三件正面先验配以可证伪 stance:</p>
+<p>(1) 硬上界: 狭义 qualia 严格在 10DD 架构起点 (正面有)。</p>
+<p>(2) 中间不对称: 9DD 自然选择不排除有广义 phenomenal-adjacent 特征 (不对称, 不正面承诺有也不正面承诺无, 倾向于不排除其可能性)。</p>
+<p>(3) 硬下界: 6D 及以下 (含 6DD 自维持) 无任何 qualia (狭义与广义都无, 正面无)。</p>
+<p>可证伪 stance (meta-methodological): 本文立场不是教条的。SAE 欢迎经验或 dialectical 反证。这件立场不主张不可证伪, 与 Popperian 可证伪 stance 对齐。</p>
+<p>9DD 广义不能说无的阐明容易被读者误读。集中三重限定 显式阐明。</p>
+<p>第一限定: 9DD 不能说无不是 弱 qualia 主张。不是 "9DD 有最弱形式 qualia"。不是 "9DD 有 最小现象 特征"。9DD 在个体狭义 qualia 维度是明示 正面无 (因为 9DD 是种群层面操作, 缺乏单一个体的现象性闭合)。</p>
+<p>第二限定: 9DD 不能说无不是 认识论不可知论。不是 "我们不知道 9DD 是否有广义 qualia"。SAE 框架内有实质理由不正面承诺 9DD 无广义 phenomenal-adjacent 特征。不对称立场是本体承诺, 不是认识论限制。</p>
+<p>第三限定: 9DD 不能说无是 SAE 框架内实质本体承诺, 基于三件架构理由。第一, 9DD 是 SAE 框架明示标记的意识起源边界 (方法论 V2 §1.6), 不是普通层。第二, 9DD 涉及种群层面动态, 与 6DD 个体内部自维持方向性调节不同 (6DD 是硬无, 9DD 是不对称)。第三, 9DD 自然选择含方向性, 通过 Wright 适应度景观 的拓扑梯度阐明— 种群在基因空间游走被环境拓扑赋予 "下山 / 上山" 方向性张力, 架构上的被动受力与反馈, 是 10DD 主动 aboutness 的前置演化温床。不能说 "9DD 自然选择有感觉", 但不宜简单还原为 "9DD 自然选择只是随机物理碰撞"。</p>
+<p>与 可选立场对照。与 Strawson (2006) 普遍 泛灵论 比较, 本文限定狭义 qualia 在 7D 10DD 具体架构阈值, 不承诺任何 physical 层 都有 现象性, 不构成普遍 泛灵论, 本文比 Strawson 窄。与 IIT (Tononi 2008) 全层级泛灵论比较, 本文限定狭义 qualia 在具体架构阈值 (10DD with admission-lock 与 aboutness 与四条件), 不承诺 信息整合本身 蕴含 意识, 本文比 IIT 窄。与 Crick 与 Koch (1990) 严格神经相关物比较, 本文在 10DD 内部含 direct receptor admission (nociception 等不依赖皮层神经 架构) 与内部感知 (interoception), 不限定 特化皮层神经架构, 本文比 Crick-Koch 宽。与一般对称 via negativa (不承诺有也不承诺无 在所有开放层上) 比较, 本文 9DD 立场不对称 — 不承诺有但倾向于不排除其可能性, 不是一般对称 open。反映 9DD 在 SAE 框架内的具体架构 状态 (意识起源边界)。6DD 是硬无, 与 9DD 不对称形成具体contrast (不是 6DD 与 9DD 都是一般open)。</p>
+<p>9DD 在个体狭义 qualia 维度是正面无 (硬先验), 在广义 phenomenal-adjacent 维度保持不对称不排除立场 — 不正面承诺有, 也不正面承诺无, 倾向于不排除其可能性。这是 SAE 意识起源边界立场的具体形式, 而非一般 via negativa 或认识论不可知论, 也不是 hedged 弱 qualia 主张。</p>
+<h3>§2.5 本文主要论断的认识论位置</h3>
+<h4>§2.5.1 认识论位置协议</h4>
+<p>本文论断按四级 状态 实验室els 分类。T1 是 SAE 框架既定 axioms 或方法论 V2 既定阐明, 不在本文内推导, 本文引用作为基础。T2 是本文实质框架 承诺, 在本文内阐明, 不从 T3 经验锚点推导。T3 是经验锚点 基础, 把 T2 架构阐明在 观察到的 现象 内 ground, 不构成 T2 推导基础。T4 是范围纪律 (范围外承认), 不是本文 实质立场。</p>
+<h4>§2.5.2 本文主要论断 状态图谱</h4>
+<table><thead><tr><th>论断</th><th>位置</th></tr></thead><tbody><tr><td>7D 由 9DD 与 10DD 联合构成 (方法论 V2 §1.2)</td><td>T1</td></tr><tr><td>9DD 是自然选择, 种群层面 (方法论 V2 §1.6)</td><td>T1</td></tr><tr><td>10DD 是感知,个体aboutness (方法论 V2 §1.6)</td><td>T1</td></tr><tr><td>7D 是 SAE 现象性域的本体下界</td><td>T2</td></tr><tr><td>6D 及以下硬无 qualia (狭义与广义都无)</td><td>T2 (硬先验, 欢迎反证)</td></tr><tr><td>10DD 是个体狭义 qualia 架构起点</td><td>T2 (硬先验, 欢迎反证)</td></tr><tr><td>9DD 个体狭义 qualia 无 (正面)</td><td>T2</td></tr><tr><td>9DD 广义 phenomenal-adjacent 不对称不排除立场</td><td>T2 (SAE 意识起源边界具体承诺)</td></tr><tr><td>感知不是处理, 而是现象性接入 (10DD 具体而言)</td><td>T2</td></tr><tr><td>10DD 信息与狭义 qualia 在同一接入事件处共在同一</td><td>T2</td></tr><tr><td>难问题在 10DD 处不被解决而是被 重新框定</td><td>T2</td></tr><tr><td>admission-lock 是 10DD 通用机制</td><td>T2</td></tr><tr><td>selection-lock 是 9DD 通用机制 (差分留存)</td><td>T2</td></tr><tr><td>cross-lock 与 selection-lock 与 admission-lock 因果链几何区分</td><td>T2</td></tr><tr><td>Lenski LTEE 含 Cit+ innovation 作为 9DD 主要锚点</td><td>T3 (基础, 不是推导)</td></tr><tr><td>Grants finch 作为 9DD 配对次要锚点 (Boag 与 Grant 1981 <em>Science</em>; Grant 与 Grant 1993, 2002)</td><td>T3 (基础, 不是推导)</td></tr><tr><td>single-photon-level admission(Hecht 1942 few-photon 阈值 与 Tinsley 2016 above-chance 单光子检测) 作为 10DD 主要锚点</td><td>T3</td></tr><tr><td>Nociception (含 特化 nociceptors 与分子转导, 缺乏 organ-level 转导器) 作为 10DD 第二锚点</td><td>T3</td></tr><tr><td>Interoception (Craig 2002 与 Critchley 与 Harrison 2013) 作为 10DD 第三锚点</td><td>T3</td></tr><tr><td>Blindsight 作为 10DD 内部皮层与皮层下 sub-architectural 变体破坏</td><td>T3-illustrative + T4 (通路有争议, 不构成推导基础)</td></tr><tr><td>6DD chemotaxis 与 phototropism 范围外, 硬无 现象性状态</td><td>T2 + T4</td></tr><tr><td>记忆留 P12, self 留 P13, 时间连续性留 P12, AI qualia 留 SAE AI 系列</td><td>T4</td></tr><tr><td>8D 以上框架 (Friston 等) prune</td><td>T4</td></tr><tr><td>IIT 不在本文范围, Strawson 部分共振不承诺</td><td>T4</td></tr><tr><td>未来 SAE 量子力学 4DD 测量 parallel (留未来 SAE QM 系列)</td><td>T4</td></tr></tbody></table>
+<h4>§2.5.3 可证伪 stance 的具体示例</h4>
+<p>本文立场不主张不可证伪。三类可证伪测试明示阐明。</p>
+<p>第一类: 若出现一个按 SAE DD 映射应被定位为 10DD 以下的生命体案例, 但它同时显示出独立于 8D 以上推断与预测机制的信号接入, 机体内部相关性, 余项不可穷尽, 以及 aboutness-like 现象场证据, 则 10DD 作为狭义 qualia 架构起点的硬先验需要降级或重划边界。</p>
+<p>第二类: 若 10DD 感知全部能被 8D 以上推断与预测与表征与整合等机制无余项穷尽解释, 这件会削弱 "现象性接入不是处理" 的中心 thesis, 本文感知与 processing 的边界划清会失效。</p>
+<p>第三类: 若 9DD 选择的方向性, 种群层面差分留存, 适应度景观 拓扑张力被证明完全不能支撑任何 phenomenal-adjacent 读法 (如证明种群层面动态严格 informational-only, 无架构连接到 10DD aboutness 涌现), 9DD 广义 phenomenal-adjacent 不对称不排除立场需要降级到硬无, 与 6DD 等 更低层 同 状态。</p>
+<p>本文不承诺具体经验可证伪 测试, 但承认立场— SAE 立场欢迎反证, 任何经验或 dialectical 反证可以让本文立场降级或调整。</p>
+<h4>§2.5.4 认识论位置的阅读关键</h4>
+<p>T2框架承诺不从 T3 经验锚点推导。T3 经验锚点是 T2 架构阐明在 观察到的 现象 内的 基础, 不是框架承诺的推导基础。例如, Lenski LTEE 是 9DD selection-lock 架构阐明在 观察到的实验室演化 内的 基础, 不是证明 9DD 有 现象性 特征 的推导基础。单一-光子视觉是 10DD admission-lock 架构阐明在 观察到的感知内的 基础, 不是证明 admission-lock 通用的推导基础。</p>
+<p>T4 范围纪律不是本文 实质立场。例如 "记忆留 P12" 不是本文实质主张, 而是范围纪律 (本文不展开 跨时刻 记忆, 留 P12 处理)。</p>
+<p>物理常数注: 本文在量化讨论 (如 §6 能量代价) 内 implicit 使用 SI 单位制, 含 ℏ 与 $k_B$ 与其他 SI 标准约定。</p>
+<hr>
+<h2>§3 9DD 自然选择</h2>
+<h3>§3.1 9DD 的信息处理: Darwin trinity 与差分留存</h3>
+<p>9DD 是种群层面自然选择。Darwin trinity: variation, selection, inheritance。8DD 繁殖 (P10) 产生变异池, 这是 P10 cross-lock 通用机制的具体输出 — 两条 parent haplotypes 互相编织产生 生产性随机 与带变异的可遗传 offspring。在 P10 阐明内, 8DD 繁殖输出的是带变异池的跨代繁殖轨迹。</p>
+<p>9DD 自然选择是该变异池经环境差分留存。本文采用 "差分留存" 措辞, 以区分于 admission-lock。高适应度变异在种群基因池中留存, 低适应度被剔除。遗传让被选择的变异跨代传播 (回到 8DD 繁殖)。变异与选择与遗传形成代际循环。</p>
+<p>信息处理操作: 9DD 的信息承载实体不是个体 生命体, 而是种群基因池。环境变动是输入, 物种通过差分繁殖给出的代际基因频率偏移是输出。自然选择本质是种群层面在跨代时间尺度上对环境信息的差分留存。9DD 是差分留存, 不是个体接入。在 9DD 层, 单个个体的死亡或繁殖事件本身不是孤立信息事件; 它作为变异池中的差分留存项, 进入种群基因频率轨迹时才成为种群层面的信息事件。这一 framing 避免把 9DD 误读为 "个体死亡是单一信息事件", 而是阐明单一事件只在种群层面差分留存内成为信息事件。</p>
+<p>跨论文连贯与 P10 关系: P10 处理 6D 等于 7DD 分化与 8DD 繁殖, 阐明 cross-lock 通用机制与 生产性随机制度化 与 R1/R2/R3 三层随机性。本文 9DD 选择接受 P10 8DD 繁殖产生的变异池作为输入, 形成信息论系列 6D 至 7D 层序列连贯链: 8DD 繁殖 (P10) 产生变异池, 9DD 选择 (本文) 环境差分留存变异, 10DD 感知 (本文) 个体生命体接入刺激, 并伴随 aboutness 涌现。</p>
+<h3>§3.2 selection-lock 作为 9DD 通用机制</h3>
+<p>selection-lock 的输出是物种层面演化轨迹, 不是within-moment 现象性 输出 (那是 admission-lock), 不是可遗传个体输出 (那是 cross-lock)。</p>
+<p>selection-lock 与 admission-lock 与 cross-lock 在 SAE D 层通用机制序列内并立, 因果链几何各自不同, §2.3.3 给出 table。</p>
+<p>selection-lock 不是 admission-lock。把 admission-lock 强加到 9DD 会扭曲 — admission-lock 描述个体 生命体 与环境边界的 刺激 截留, 不适用于种群层面差分留存。</p>
+<h3>§3.3 9DD 的 现象性 status: 不对称不排除立场</h3>
+<p>9DD 狭义 qualia 维度明示无 (正面 承诺, 硬先验)。理由: 9DD 是种群层面操作, 信息承载实体是种群基因池, 在统计云上不是个体 生命体。缺乏单一个体的现象性闭合 — 9DD 选择处理物种层面演化轨迹, 不是within-moment 现象性 接入。9DD 选择与个体狭义 qualia 不在同一架构 层。个体狭义 qualia 架构起点严格在 10DD。</p>
+<p>9DD 广义 phenomenal-adjacent 状态保持不对称不排除立场。框架-层级 完整阐明含 reader robustness 三重限定 与 可选立场对照集中在 §2.4.6。此节聚焦在 Wright 适应度景观 拓扑梯度的具体架构基础, 与 §7.3 前向问题。</p>
+<p>Wright (1932) 适应度景观 提供 9DD 不对称立场的具体架构基础。种群在基因空间游走被环境拓扑赋予方向性张力。这不是随机布朗运动。适应度景观上的 "下山 / 上山" 梯度 是环境通过种群层面动态施加的方向性。架构上的被动受力与反馈, 是 9DD 不能简单还原为 "随机物理碰撞" 的具体形式。</p>
+<p>这件方向性不是个体内部 valence 评估 (那是 6DD 自维持的 生命体 内部方向性调节, 在本文中明示不承担 phenomenal-adjacent 状态)。而是种群层面的环境适应度方向性。是否在架构上构成 minimal phenomenal-adjacent 特征, 是实质框架层面开放。SAE 不正面承诺, 也不正面排除, 倾向于不排除其可能性。</p>
+<p>框架相关指引 (本文不推导具体selection 理论, 维持 via negativa 本质纪律):</p>
+<p>Eigen (1971) quasispecies 理论: 变异池不是 单一 最优 序列, 而是 spectrum of mutants 分布在 适应度 peak 周围。与 P10 R1/R2/R3 stratification 跨论文连接。9DD selection-lock 在 quasispecies 框架内阐明为环境选择 quasispecies 整体, 不是 单一 序列。</p>
+<p>Wright (1932) 适应度景观: 每个 变异 对应 适应度景观 上的一点, selection 是 landscape 梯度 驱动种群向 local peak。9DD selection-lock 阐明为 landscape 上 环境ally selected region 的架构承诺。</p>
+<p>Hamilton (1964) inclusive 适应度: selection 不仅作用于个体 生命体, 也作用于 相关 kin。selection-lock 在 social 生命体 处理时含 inclusive 适应度阐明。</p>
+<p>三个 框架 提供 框架层面 pointers, 本文不承诺任一 理论 作为推导。维持 via negativa 本质纪律 (essence 维度不正面定义 qualia, 也不正面推导具体selection 理论)。</p>
+<h3>§3.4 9DD 经验锚点: Lenski LTEE 与 Grants finch 配对</h3>
+<h4>§3.4.1 主要锚点: Lenski LTEE</h4>
+<p>Lenski 长期演化实验 (LTEE) 是 9DD 主要锚点。E. coli 12 谱系 35+ 年演化, 至 2024 年 8 月 已 冻存 80,000+ 代。Lenski (2017) <em>American Naturalist</em> 综述提供权威阐明。</p>
+<p>Lenski LTEE 作为锐利 9DD 锚点的原因: 极度受控试管环境内, 长期选择轨迹可重复追踪。变异与选择与差分留存进入种群基因池, 在 LTEE 内 demonstrated 如物理实验般干净。LTEE 展示变异的生产性随机, Cit+ innovation 展示历史偶然性与差分留存的具体架构形式。</p>
+<p>需明示 T3 状态: LTEE 是 9DD selection-lock 架构阐明在观察到的实验室演化数据内的 基础, 不是框架承诺的推导基础, 也不是证明 9DD 有 phenomenal-adjacent 特征的证据。</p>
+<h4>§3.4.2 Cit+ innovation (Blount 等 2008)</h4>
+<p>Blount, Borland, 与 Lenski (2008) <em>PNAS</em> "Historical contingency and the evolution of a key innovation in an experimental population of Escherichia coli"。具体 阐明: 历史偶然的有氧 citrate-use innovation 通过一个 potentiated 谱系涌现。</p>
+<p>Blount 等论文核心是历史偶然性与 potentiation 与 actualization 与 refinement 的具体结构。Cit+ 表型 是 单一谱系 (Ara-3) 在 多代 potentiation 之后涌现的 有氧 citrate-use 能力, 不是单一 突变事件, 而是 谱系特异性历史轨迹与环境承诺。</p>
+<p>Cit+ innovation 完整诠释 selection-lock 的信息处理特征: 单一谱系 的历史偶然性 与环境的差分留存。Cit+ 表型 在环境 (M9 培养基, citrate 可被有氧利用) 内被架构性地承诺到 Ara-3 谱系 的演化轨迹, 其他谱系 剔除了这一 innovation。这是环境对变异池的 selection-lock 的具体锐利 instance。</p>
+<h4>§3.4.3 配对次要锚点: Grants Galápagos finch beak evolution</h4>
+<p>Grants Galápagos finch beak evolution 是 9DD 配对次要锚点。经典 Darwin 自然选择在野外种群的长期记录。Peter 与 Rosemary Grant 在 Daphne Major 40+ 年研究。</p>
+<p>主要 references:</p>
+<p>Boag 与 Grant (1981) <em>Science</em> "Intense natural selection in a population of Darwin's finches (Geospizinae) in the Galápagos"。1977 drought selection 经典 case。Daphne Major finches 存活非随机, 大体型与大喙在 drought 中存活率高 (因 drought 让硬种子成为主要食物, 大喙在敲开硬种子上具优势)。</p>
+<p>Grant 与 Grant (1993) <em>Proceedings of the Royal Society B</em> "Evolution of Darwin's finches caused by a rare climatic event"。罕见气候事件 引发的 演化改变。1982-1983 El Niño 事件 与 1985 drought 导致小种子丰度变化与 finch 喙尺寸偏移。</p>
+<p>Grant 与 Grant (2002) <em>Science</em> "Unpredictable evolution in a 30-year study of Darwin's finches"。30 年研究,经典长期野外选择数据。喙尺寸与体型在不同 climatic events 内的 演化轨迹。</p>
+<p>Grants finch beak evolution 展示 selection-lock 的冷峻拓扑筛网 在野外。在环境 (drought, El Niño 等 climatic events) 内, finch 种群的变异池 (喙尺寸 variation) 经差分存活与繁殖被架构性承诺。与 Lenski LTEE 实验室锚点形成配对锚点 (实验室 与 野外,现代与经典,受控与野外)。</p>
+<h4>§3.4.4 配对锚点的设计模式</h4>
+<p>Lenski LTEE 与 Grants finch 形成 9DD 配对锚点, 类比 10DD Tinsley 2016 与 Hecht 1942 配对 (modern 与 历史) 的同样模式: 每件锚点 pair 含受控实验室锚点与野外锚点,现代data 与经典foundation。</p>
+<p>LTEE 展示变异 的生产性随机 (E. coli 12 谱系 在 sterile lab medium 内长期演化, 突变与漂移与选择在受控条件下显式), Cit+ innovation 展示历史偶然性与差分留存的具体锐利 instance。Grants 展示 selection-lock 的冷峻拓扑筛网 (在野外内 drought 与 climatic 事件 导致 finch 种群变异池经差分存活与繁殖被架构性承诺)。</p>
+<h4>§3.4.5 T3 状态 的强调</h4>
+<p>Lenski LTEE 与 Grants finch 是 T3 经验基础, 不是 T2框架承诺推导。这件 状态 强调重要 — 防止把 LTEE 与 Grants finch 误读为 "证明 9DD 有 现象性 特征" 的推导基础。</p>
+<p>Lenski LTEE 是 9DD selection-lock 架构阐明在 观察到的实验室演化 数据内的 基础, 不是证明 selection-lock 通用, 也不是证明 9DD 有广义 phenomenal-adjacent 特征。9DD 不对称不排除立场是 §2.4.6 框架层面 T2 承诺, 基于架构基础 (Wright 适应度景观 拓扑张力等), 不基于 LTEE 经验数据。</p>
+<p>Grants finch 是 selection-lock 在 观察到的野外现象 (野外 长期演化 数据) 内的 基础, 同样不是推导基础。维持 via negativa 本质纪律与 T2/T3 分级。</p>
+<h3>§3.5 9DD 是意识起源边界, 但不 onset 个体 qualia</h3>
+<p>9DD 作为意识起源的 "拓扑温床" 与 "相变准备区"。9DD 在群体层面进行漫长冷峻的信息过滤。Wright 适应度景观的拓扑在 代际时间尺度 上对物种基因池累积承诺。筛选出的基因组架构最终 "组装" 出能在 10DD 承载个体 aboutness 的精密感官接口。视网膜架构,皮层视觉通路, nociceptor 与分子转导机制, interoceptive 受体等都是 9DD selection 在 演化时间尺度 上架构性承诺的输出。</p>
+<p>9DD 自身没有光 (无个体 qualia)。9DD 是种群层面操作, 不是个体现象性接入。但 9DD 是一切 10DD 现象性在场得以被 "凿" 出来的架构前提。</p>
+<p>个体狭义 qualia 架构起点严格在 10DD, 不在 9DD。reader robustness 防误读: "意识起源边界" 措辞仅表 SAE 框架明示标记的架构状态, 不蕴含 9DD 已有 最小现象 特征。9DD 在个体狭义 qualia 维度是明示 正面无。9DD 广义 phenomenal-adjacent 不对称不排除立场的具体含义在 §2.4.6 给出完整阐明。</p>
+<p>这种从 9DD 到 10DD 的过渡, 在本体论上是一次深邃的维数坍缩。9DD 的信息承载实体是种群基因池 (高维统计云), 10DD 的信息承载实体是个体的物理边界。9DD 在种群统计云中漫长累积的拓扑张力, 通过生殖与发育的物理收敛, 最终坍缩并硬化为 10DD 个体在物理空间中的自维持边界。正是这种跨越统计层与个体物理层的硬化, 为 admission-lock 打造了能够截留刺激的绝对刚性架构。</p>
+<p>前向问题 (转 §7.3 open problem): 9DD 群体层面漫长累积的环境信息 (适应度与 selection 轨迹与 selection-lock 承诺), 是如何在拓扑结构上瞬间转化为 10DD 个体面对刺激那一刻的现象性在场 (aboutness)? 9DD selection-lock 是否在缓慢 "雕刻" 那个最终能够在 10DD 执行 admission-lock 的物理硬件边界? 涉及 7DD, 8DD, 9DD, 10DD 跨 sub-layer cascading dynamics, 是未来 SAE 跨论文工作的具体 follow-up direction。本文不承诺具体过渡机制, 留未来工作。</p>
+<hr>
+<h2>§4 10DD 个体感知</h2>
+<h3>§4.1 10DD 的信息处理: aboutness 涌现</h3>
+<p>10DD 是个体 生命体 的 non-random 信息acquisition 带 aboutness。按方法论 V2 §1.6: 不盲目。信息获取不再随机。感知引入了 "关于" (aboutness)。aboutness 是 SAE 框架内 10DD 独有的本体承诺 —个体生命体 perceiving "about" something (内部状态或外部 刺激)。</p>
+<p>个体 生命体通过感官接口接入外部与内部 刺激。单一离散信号事件与余项显现在机体接入架构上同时锁住。信息性 一面与 现象性一面在 within-moment 接入事件内共在同一。这是 admission-lock 的具体形式 (§2.3.2 阐明)。</p>
+<p>aboutness 涌现即狭义 qualia 涌现。10DD 接入事件处 信息性 与 现象性 共在同一, 不构成 读者 与 object 关系, 不构成 因果 先后, 不构成 映射, 不构成 表征。这是中央 thesis 第二句签名的具体阐明(10DD-specific 范围): 10DD 信息与狭义 qualia 在同一接入事件处共在同一。</p>
+<h3>§4.2 10DD 内部架构 variations: 三个 sub-dimension</h3>
+<p>10DD 感知内部含三个 distinct 架构 variations。关键区分: 三个 变异 都到达狭义 qualia 架构起点 (都踏入 10DD 门槛, 都完成从 0 到 1 的接入处同一)。现象性 特征 丰富度 不同, 但 丰富度 差异是 定量 而非 qualitative。</p>
+<h4>§4.2.1 特化外部转导</h4>
+<p>外部 刺激 经 dedicated organ-level 转导器转化为电化学信号。Vision: rhodopsin 级联。光子, rhodopsin 构象变化, G 蛋白激活, cGMP-PDE, 离子 channel gating, 膜 potential。Dedicated 光感受器细胞 (rods 与 cones) 与 organ-level 视网膜结构。Hearing: hair cells 机械转导。声振动, stereocilia 偏转, tip link 张力, 离子 channel gating。Dedicated hair cells 与 organ-level cochlea 结构。Olfaction: 嗅觉 epithelium GPCR 级联。嗅觉分子, 嗅觉 receptor (GPCR), G 蛋白激活, cAMP, 离子 channel。Dedicated 嗅觉 receptor 神经元与 organ-level 嗅觉 epithelium。</p>
+<p>共同特征: dedicated 转导器 装置 把非电化学 刺激 转化为细胞层级电化学信号。架构规格 含 特化细胞类型, organ-level 结构, 多步转导级联。</p>
+<p>Olfaction 与视觉同类 (均为 特化外部GPCR / protein 级联 for 外部刺激 with organ-level 转导器)。本文选视觉作为 10DD 特化外部主要锚点 (而非 olfaction), 因为 single-photon-level admission 是更锐利的 single-event-as-information 锚点(Tinsley 2016 单光子检测 above chance)。Olfaction 作为次要 例示 例子。</p>
+<h4>§4.2.2 direct receptor admission</h4>
+<p>外部与内部 刺激 经 特化 但 less elaborate 受体接入。</p>
+<p>Nociception: 特化痛觉受体 (Basbaum 等 2009) 与分子转导机制 (TRPV1 通道用于有害热与酸感知, TRPA1 通道用于化学刺激物与氧化应激, mechanically activated channels 用于有害机械刺激, ASIC 通道用于组织酸中毒 等)。没有 vision-style 或 hearing-style organ-level 转导器 装置 (像眼睛或耳蜗), 但有 特化感觉神经元与分子 级联。</p>
+<p>Skin mechanoreception: free nerve endings 与 特化 机械感受器 (Pacinian corpuscles, Merkel cells, Meissner corpuscles, Ruffini endings)。触觉接入架构内部含 multiple 特化 variants。</p>
+<p>部分 chemoreception: 直接 化学感受器 without GPCR 级联 (如部分 味觉 receptors)。</p>
+<p>共同特征: 受体直接接入 刺激 (含 noxious, mechanical, 部分 chemical), 缺乏 vision-style 或 hearing-style organ-level dedicated 转导器, 但仍有 特化感觉神经元与分子转导机制。</p>
+<p>重要 阐明: 本文不主张 direct receptor admission 是 "无 dedicated 转导器"。本文措辞是 "缺乏类似眼睛或耳蜗的 modality-specific 外部 organ-level 转导器 apparatus, 但有 特化痛觉受体与分子转导机制"。这件措辞调软是必要的, 否则会被生理学审稿人认为过度简化。</p>
+<p>与 9DD 的区分仍是个体层面操作 (不是种群层面)。在 10DD 感知层内。</p>
+<h4>§4.2.3内部感知 (interoception)</h4>
+<p>内部身体状态经 特化内部受体接入。Baroreceptors (动脉压感受器): 主动脉弓与颈动脉窦 baroreceptors 检测血压。Carotid body 化学感受器 of blood gas: O2, CO2, pH 检测。Visceral receptors (内脏感觉): 胃, 肠, 肺, 心脏等的 机械感受器 与 chemoreceptors。Gut chemoreceptors: 肠道感知 nutrients, 微生物组, 炎症标记物。Hunger, thirst,内部pain:通过 下丘脑 与 内脏通路的内部稳态监测。</p>
+<p>共同特征: 刺激 来源是个体自身的内部身体状态,不是外部环境。架构规格 含 特化内部受体, 内脏 通路, 岛叶整合。</p>
+<h4>§4.2.4 Olfaction 与 interoception 的架构区分</h4>
+<p>Olfaction 与 interoception 不同类。Olfaction 是外部化学感知: 嗅觉 epithelium 在鼻腔内,通过 GPCR 级联 检测外部 空气中气味分子, 刺激 来源是外部环境, 与视觉同类 (特化外部GPCR / protein 级联 for 外部刺激)。Interoception 是内部身体状态感知: 内脏 receptors 在 身体内部, 检测内部生理状态,刺激 来源是个体自身内部身体状态,与视觉与 嗅觉 都不同类 (内部感知维度)。</p>
+<p>本文选择 interoception 而非 嗅觉 作为 10DD 第三锚点。理由: interoception 给内部感知 维度明示覆盖, 让 10DD 锚点覆盖 特化外部(vision), direct receptor admission (nociception),内部感知 (interoception) 三个 distinct 架构维度。Olfaction 与视觉同类 (特化外部), 替换为 interoception 让锚点跨更广架构宽度。</p>
+<h4>§4.2.5 Richness 差异是 quantitative, 不构成 9DD 与 10DD 边界</h4>
+<p>三个 变异 都到 10DD 狭义 qualia 架构起点, 都过 aboutness 门槛。现象性 特征 丰富度 不同: Vision 含 modal qualia 如 color, shape, motion, depth, 特化外部转导 级联 与 organ-level 视网膜结构与 complex 皮层视觉通路架构性支持高丰富度 modal qualia。Nociception 含 valence qualia 如 unpleasantness, sharp pain, dull pain, direct receptor admission 与 特化 分子转导架构性支持 valence-laden 10DD instance。Interoception 含 内脏 qualia 如 hunger, thirst, nausea, heart-pounding feel,内部感知 与 内脏通路架构性支持 visceral-laden 10DD instance。</p>
+<p>Richness 差异是 定量 (depth 与 resolution 与 modal complexity 不同), 不是 定性 (都是 10DD aboutness 的架构 variants)。</p>
+<h3>§4.3 完备现象瞬态与 specious present 拓扑积分窗口</h3>
+<p>10DD admission-lock 的 现象性一面: 完备现象瞬态 — within-single-phenomenal-moment 的 统一 现象性 野外。多个接入事件经模态级闭合形成单一现象场, 不分裂为孤立点状, 不依赖跨时刻累积。</p>
+<p>模态级闭合 (modality-level 闭合) 是架构层操作, 不是 8D 以上推断或 整合。视网膜 lateral connections 与早期视觉通路 lateral inhibition 与皮层V1, V2, V4 早期处理与 cochlea tonotopic 组织与 cochlear nucleus 与 inferior colliculus 早期听觉处理等架构规格 在 within-moment 模态级闭合中 instantiate。</p>
+<p>Specious present 延展:within-moment 不等于数学瞬时点 — 现象瞬态 自身有 内禀延展(大约 100 至 300 ms 量级, Husserl 与 William James 经典阐明)。</p>
+<p>具体 阐明: 100 至 300 ms 不是 10DD 接入动作本身的物理耗时, 而是该架构在完成模态级闭合时所必须支付的最小拓扑积分窗口 (minimum 拓扑整合 window)。不是 P12 跨时刻记忆 (跨时刻 留存), 而是让单一信号从离散物理触发转化为统一现象场所必需的 "结构性宽容度" (结构性宽容度)。</p>
+<p>这件阐明区分within-moment specious present 与 跨时刻 留存。P12 retention-lock 候选处理 跨时刻 留存, 不在本文范围。本文 10DD admission-lock 的 within-moment 现象瞬态 含 内禀延展(拓扑积分窗口), 但不构成跨时刻承诺。</p>
+<p>与 Husserl specious present 的区分: Husserl 阐明含留存与 protention (跨时刻时间结构)。本文 within-single-phenomenal-moment 仅within-moment 架构闭合不含跨时刻承诺。Husserl 跨时刻时间结构留 P12 处理。</p>
+<h3>§4.4 10DD 经验锚点: 三重锚点</h3>
+<h4>§4.4.1 主要锚点: single-photon-level admission</h4>
+<p>single-photon-level admission 是 10DD 主要锚点。措辞精化: 不写 "single photon triggers complete conscious perception" (会 过度主张)。写 "few-photon 阈值 regime + above-chance 单光子检测"。</p>
+<p>历史锚点: Hecht, Shlaer, 与 Pirenne (1942) <em>Journal of General Physiology</em> "Energy, quanta, and vision"。视觉绝对阈值经典阐明。Threshold flash 下估计大约 5 至 14 quanta actually absorbed by 视网膜 rods。不是简单 "5 至 7 photons trigger perception" (这是常见 过度简化)。</p>
+<p>现代锚点: Tinsley, Molodtsov, Prevedel, 等 (2016) <em>Nature Communications</em> "Direct detection of a single photon by humans"。人类能以显著高于偶然的概率检测入射角膜的单光子。锐利的 single-event-as-information 经验显现。</p>
+<p>single-photon-level admission 是 10DD single-event-as-information 的最锐利经验显现, 不是主张单个光子必然触发完整 conscious perception。实际感知事件仍需满足 admission-lock 四条件与 aboutness 涌现。</p>
+<p>single-photon-level vision 作为最锐利 10DD 锚点的原因: 单一离散生物事件满足 §2.1 7D single-event-as-information (in 10DD 个体形式)。接入架构是 特化外部感觉转导 (rhodopsin 级联) 满足 §4.2.1 特化外部。接入后在 within-single-phenomenal-moment 可被报告为 conscious perception 满足 §4.3 完备现象瞬态。</p>
+<h4>§4.4.2 第二锚点: Nociception</h4>
+<p>Nociception 是 10DD 第二锚点。措辞精化: nociception 缺乏类似眼睛或耳蜗的 modality-specific 外部 organ-level 转导器 apparatus, 但有 特化痛觉受体与分子转导机制。不写 "free nerve endings, minimal dedicated 转导器" (这会过度简化)。</p>
+<p>历史锚点: Sherrington (1906) <em>The Integrative Action of the Nervous System</em>。Nociception 经典阐明。Sherrington 创立 "nociception" 术语。</p>
+<p>现代锚点: Basbaum, Bautista, Scherrer, 与 Julius (2009) <em>Cell</em> "Cellular and molecular mechanisms of pain"。现代痛觉综述。痛觉受体是 特化感觉神经元 (周围神经纤维与背根神经节中的 细胞 bodies), 配以分子转导机制 (TRPV1 通道用于有害热与酸感知, TRPA1 通道用于化学刺激物与氧化应激, mechanically activated channels 用于有害机械刺激, ASIC 通道用于组织酸中毒 等)。</p>
+<p>direct receptor admission 风格的 10DD instance。与视觉与听觉 organ-level 转导器 装置 不同, nociception 缺这件 organ-level apparatus。但有 特化痛觉受体细胞与分子转导 级联。架构规格较 less elaborate 但仍是架构性的。</p>
+<p>Nociception 与痛觉 qualia 的保险句: 本文不主张每一次 nociceptor firing 都已经是痛感 qualia。痛觉在本文中作为 direct receptor admission 架构 的锚点。狭义 qualia 只在该事件进入 10DD 机体现象场时成立 — 即满足 admission-lock 四条件 (生物自维持架构, 信号接入, 机体内部相关性, 余项不可穷尽) 与 aboutness 涌现与 within-moment 统一 现象瞬态。</p>
+<p>简单 nociceptor firing 无 aboutness admission 不构成痛觉 qualia。例如脊髓反射涉及 nociceptor firing 但不必涉及 皮层痛觉 qualia。类似地, 术中麻醉内 nociceptor firing 可能发生, 但 conscious 痛觉 qualia 不显现 (因整体皮层现象性架构 被抑制)。这件保险句防止把本文误读为主张 "all nociceptor firing equals pain qualia"。</p>
+<h4>§4.4.3 第三锚点: Interoception</h4>
+<p>Interoception 是 10DD 第三锚点。内感受作为内部感知维度的 10DD instance。</p>
+<p>主要参考: Craig (2002) <em>Nature Reviews Neuroscience</em> "How do you feel? Interoception: the sense of the physiological condition of the body"。Interoception 经典综述。阐明 interoception 是 the sense of the physiological condition of the body, 与 exteroception (外部感觉) 与 proprioception (位置与运动感觉) 区分。Critchley 与 Harrison (2013) <em>Neuron</em> "Visceral influences on brain and behavior"。现代 interoception 综述。阐明 内脏 通路, 岛叶皮层, interoception-emotion, interoception-cognition 等架构规格。</p>
+<p>Damasio (1994) <em>Descartes' Error</em> somatic marker hypothesis 作为 downstream bridge to affective 与 self 架构, 不是本文主要 10DD 锚点。Damasio 处理情感与决策 与 自我性, 接近 P13 范围。本文引用作为 downstream 桥接, 不作为主要经验锚点, 避免提前进入 P13 自我性领域。</p>
+<p>内部感知给 10DD 第三架构维度明示覆盖。刺激 来源是个体自身内部身体状态。架构规格 含 特化内部受体, 内脏 通路, 岛叶整合。</p>
+<h4>§4.4.4 三重锚点覆盖架构宽度</h4>
+<p>三重锚点覆盖 特化外部(vision), direct receptor admission (nociception),内部感知 (interoception) 三个 distinct 架构维度。让 10DD 锚点覆盖完整架构宽度。</p>
+<p>视觉代表架构最顶级的 特化 转导, 痛觉代表生存意志最底层的 aboutness 涌现, 内感受补足内部感知维度。三重锚点一高一低一内, 锁住 10DD 内部 sub-architectural span。</p>
+<p>每个锚点都是 T3 基础, 不是 T2 推导基础 (T3 状态 强调, 维持 via negativa 本质纪律与 §2.5 状态图谱 一致)。</p>
+<h3>§4.5 Blindsight 作为 10DD 内部 sub-architectural 变体破坏</h3>
+<h4>§4.5.1 临床现象</h4>
+<p>Blindsight 临床现象: V1 (初级视觉皮层) 损伤患者。在 强迫选择任务中, 患者对 contralesional 视觉野外 刺激 的 辨别 performance significantly above-chance (能 detect 与 localize 与 distinguish 刺激)。但 patients 言语 报告 无 conscious 视觉感知 — 不 "看到" 刺激。Weiskrantz (1986) <em>Blindsight: A Case Study and Implications</em>经典临床 与 experimental 记录。</p>
+<h4>§4.5.2 10DD 内部 sub-architectural 变体 的 重新框定</h4>
+<p>Blindsight 是 10DD 内部皮层与皮层下 sub-architectural 变体破坏。不是 9DD 与 10DD 的边界 case。</p>
+<p>两条架构通路都在 10DD 感知层内。Cortical 10DD route: retina, LGN, V1, extrastriate 皮层, 统一 conscious vision; V1 损伤时受损。Sub-cortical 10DD route: retina, 上丘, pulvinar, extrastriate 皮层 (绕过 V1); 保留 刺激驱动辨别 但缺 unified within-moment 绑定。</p>
+<p>两条 routes 都在 10DD 感知层。是 alternative sub-architectural 通路, 不构成 9DD 与 10DD 的区分。</p>
+<p>具体类比: V1 损伤只是打坏了最新的那套显示器, 但古老的备用显示器 (上丘通路) 仍在进行低分辨率的 10DD 接入。</p>
+<p>但需要架构上的精化。皮层下通路作为 10DD 的备用变体, 虽然完成了信号的接入 (admission), 但在架构上未能实现全局的模态级闭合 — 这正是 V1 完整患者所拥有而 blindsight 患者所缺失的具体架构内容。因此 blindsight 不是 10DD 内部完备的 sub-architectural 变体, 而是拓扑破缺的 10DD 状态: 它截留了关于性 (aboutness 的某种残余形式), 但未能将其缝合为完备现象瞬态。这正是 blindsight 作为边界 case 的本体论实质, 也是它能作为 10DD 内部 sub-architectural variation 压力测试而非主要锚点的根据。</p>
+<h4>§4.5.3 可证伪预测</h4>
+<p>若 V1 损伤患者也无皮层下刺激驱动辨别, 10DD 内部 sub-architectural 多样性 受质疑。若 V1 损伤患者保留 统一 conscious 视觉 (full 现象性绑定), 本文 10DD 皮层与皮层下区分受质疑。</p>
+<h4>§4.5.4 T3-illustrative 状态与通路争议的 限定声明</h4>
+<p>Blindsight 作为 例示边界 case (T3-illustrative)。不构成 10DD 架构立场的推导基础。§2.5 状态图谱 内 blindsight 分类为 T3-illustrative 与 T4-范围纪律 双重。主要 T3 经验锚点是 §4.4 single-photon-level admission 与 nociception 与 interoception。Blindsight 是压力测试, 不是锚点。</p>
+<p>通路争议 限定声明: Blindsight 具体神经通路仍有争议。文献含支持 上丘 与 pulvinar 通路的研究 (Tamietto 与 Morrone 2016 等), 也含 geniculo-extrastriate 通路 的研究 (Schmid 等 2010 等), 另有观点认为 blindsight 可能是 degraded conscious 视觉而非完全 unconscious 视觉 (Phillips 2021 等)。本文不承诺具体临床通路机制。本文使用 blindsight 仅作为 10DD sub-architectural 变体 的压力测试, 不作为 admission-lock 或 9DD 与 10DD 边界的推导基础。</p>
+<h3>§4.6 架构完整性与解剖功能链</h3>
+<p>读者反扑路径压力测试: V1 损伤导致 10DD 视觉狭义 qualia 缺失, 是否说明 V1 在做 higher-order 整合或 processing? 该反扑试图把 10DD 重新读为 8D 以上 processing chain 的一部分。</p>
+<p>本文 重新框定 立场: V1 损伤的本体读法不是 "V1 这一处理步骤失效", 而是 "10DD 视觉模态的皮层sub-architectural 通路架构完整性丧失"。架构完整性与功能整合是两个不同的本体范畴。</p>
+<p>战场定位: 在架构完整性层, 不在解剖功能链层。Processing-chain 读法 假定 层 是序列功能步骤 (输入, V1 处理, 整合, 意识)。架构完整性 读法 把 7D 与 8D 以上阐明为不同本体 层, 各自承担各自架构承诺 (10DD admission-lock 在 within-moment 内 起点 狭义 qualia; 8D 以上推断与预测在跨时刻层处理认知操作)。</p>
+<p>此节与中心立场第一句签名 (感知不是处理, 而是现象性接入) 直接呼应。V1 损伤的 SAE 解读不是 "V1 缺失 让视觉 processing chain 断裂", 而是 "V1 缺失 让皮层10DD sub-architectural 通路不完整"。两件不同本体 层。</p>
+<hr>
+<h2>§5 范围与边界</h2>
+<h3>§5.1 Gibson 生态感知的 对齐</h3>
+<p>Gibson (1979) <em>The Ecological Approach to Visual Perception</em> 直接感知与 affordance 理论。Gibson 反对信息处理与内部表征重建, 主张感知直接从环境内 拾取不变结构 与 affordance, 不经过内部模型构建。</p>
+<p>与本文 10DD 立场实质共振: 感知不是内部表征重建。本文 10DD admission-lock 阐明也反对感知作为内部表征reconstruction — 信息与狭义 qualia 在接入事件处共在同一, 不构成 reader-object 关系。</p>
+<p>差异在于本文在 D 层架构与余项本体维度具体阐明, Gibson 在生态心理学层。Gibson 直接感知与 affordance 可读为 现象性接入的特定 instance, 但 Gibson 本人不承诺本体框架 (没有 D 层架构与余项与 admission-lock 的具体 阐明)。</p>
+<p>Gibson 作为主流心理学传统内最直接的盟友, 范围相容锚点, 但不同义。本文不推导 Gibson 框架, 也不主张 Gibson 错。这件 实质共振是范围对齐 形式。</p>
+<h3>§5.2 Hoffman interface theory 部分对齐</h3>
+<p>Hoffman, Singh, Prakash (2015) interface theory of perception。反对 真值追踪立场— 主张感知不 演化为 track 环境 truth, 而是 为最大化演化适应度 通过物种特异性 interface。</p>
+<p>与本文余项驱动接受性在场 部分对齐 拒绝真值追踪。本文 10DD admission-lock 不主张感知是 真值追踪 的内部 表征。接入事件处 信息性 与 现象性 共在同一, 不构成 truth-correspondence。</p>
+<p>差异在于 Hoffman 在 演化适应度框架(类似 9DD selection-lock 维度), 本文在余项本体 (admission-lock 通用机制)。解释机制本体框架不同。Hoffman 作为当代认知科学内 部分盟友。本文不承诺 Hoffman 的具体 interface theory, 但承认 部分对齐 拒绝真值追踪 表征。</p>
+<h3>§5.3 8D 以上框架 的 prune</h3>
+<p>Helmholtz (1867) 无意识推断, Marr (1982) computational vision, Friston (2010) free-energy principle, Andy Clark (2016) predictive processing。这些框架在 8D 以上 层 承担推断与预测与表征与 整合。</p>
+<p>与本文 7D 现象性接入不在同一 层, 不构成冲突。本文阐明是互补而非重叠。本文不主张这些框架错误, 也不主张这些框架在 8D 以上 层 无效。本文主张这些框架不在 7D 范围。</p>
+<p>Prune to 8D and above 是范围纪律 的具体形式。7D 正面机制阐明不引入推断与预测与整合与表征与 decoding 与 computation 与 映射 与 transformation 等 8D 以上 术语。这些 术语 在范围对照内受控使用, 明示本文立场与这些框架的边界, 但不进入正面机制阐明。</p>
+<p>把这些框架套到 7D 会扭曲 SAE 立场— 例如把 admission-lock 重新读为 unconscious 推断会让 admission-lock 失去within-moment 现象性一面。反之套到 8D 以上范围也会扭曲这些框架 — 例如把 Friston free-energy principle 限定到within-moment 感知会让 free-energy 失去跨时刻 Bayesian updating 维度。</p>
+<p>本文范围限定到 7D 与其内部 sub-layer 具体操作 (9DD 选择与 10DD 感知)。8D 以上框架 不在本文范围, 但不构成本文立场的反驳基础。</p>
+<h3>§5.4 不在范围</h3>
+<h4>§5.4.1 IIT</h4>
+<p>Tononi (2008) IIT 主张 意识对应于整合信息 (Φ)。任何信息整合系统都有 意识, 其强度正比于 Φ。这是 全层级泛灵论 的具体形式。</p>
+<p>本文 10DD 立场与 IIT 不相容 全层级泛灵论。本文限定狭义 qualia 在 7D 10DD 具体架构阈值 (admission-lock 与 aboutness 涌现与四条件泛灵论防火墙), 不承诺 信息整合本身 蕴含 意识。</p>
+<p>具体不相容点: IIT 的 Φ 是 information 整合度量, 本文 admission-lock 是带具体前提的架构承诺 (生物自维持架构等)。两个不同架构框架。IIT 的 全层级适用性与本文 D 层具体性 (10DD 具体阈值) 不同。IIT 不区分 9DD 种群与 10DD 个体, 本文明示区分。</p>
+<p>本文不展开 IIT 对话。本文不承诺 IIT 错, 但本文不在 IIT 框架内展开。</p>
+<h4>§5.4.2 Husserl 前反思意识与 Zahavi selfhood-in-qualia</h4>
+<p>Husserl 现象学传统的 前反思意识 与 内时间意识 与 retention-protention 时间结构。</p>
+<p>Zahavi (2005) <em>主体性 and 自我性</em> 主张 selfhood internal to qualia — 任何 conscious experience 都含 minimal 自我性 (mineness, for-me-ness)。</p>
+<p>本文 10DD 立场不接受 selfhood internal to qualia。本文阐明 10DD 狭义 qualia 起点不含 自我性。自我性 留 P13 阐明(9D 13DD 自意识)。</p>
+<p>具体不相容点: 本文 10DD 是个体生命体感知, 带 aboutness, 但不必含 自我性。aboutness 涌现是 "perception about something", 不必含 "perception about something for-me"。自我性 结构 (mineness 与 for-me-ness 与 自我归因) 留 P13 13DD 自意识阐明。</p>
+<p>本文不展开 Husserl 与 Zahavi 对话。内时间意识 部分留 P12 (跨时刻留存与 protention)。自我性 部分留 P13。</p>
+<h4>§5.4.3 Chalmers 原始框架</h4>
+<p>Chalmers (1995) "Facing up to the problem of consciousness" 经典阐明难问题。预设信息处理与现象性体验 可分离性, 然后询问 explanatory gap — 为什么物理过程给出 现象性体验? 难问题 与 easy problems 区分 (cognitive functions 如 attention, discrimination,整合等是 easy problems 都可 功能 解释; 现象性体验 是 硬 problem, 不接入功能 解释)。</p>
+<p>Chalmers 框架 内 可分离性预设: 信息处理与现象性体验是 可分离 两件事。信息处理内部可以阐明, 现象性体验是加在信息处理上的额外 mystery。</p>
+<p>本文 10DD 立场具体 重新框定 Chalmers 框架 接入事件。在 10DD 接入事件处, 可分离性预设不成立。详 §7.2 具体阐明。</p>
+<p>本文不主张难问题是 pseudo-problem 或 Chalmers 工作无价值。SAE 立场在 10DD 框架内 重新框定 可分离性预设本身。</p>
+<h4>§5.4.4 Strawson 2006</h4>
+<p>Strawson (2006) "Realistic monism: why physicalism entails panpsychism" <em>Journal of Consciousness Studies</em>。主张物理主义蕴含 泛灵论 — 基础物理实体必含 现象性 特征。</p>
+<p>Partial 共振with 本文 on "信息与 现象性 在某 层 同一不可分"。本文 10DD admission-lock 阐明信息性 与 现象性 在接入事件处共在同一。与 Strawson 承诺 phenomenal-physical 不可分性在某种 abstract 层级 有共振。</p>
+<p>但承诺范围不同。Strawson 普遍泛灵论物理主义 主张基础物理实体必含 现象性。本文限定狭义 qualia 在 7D 10DD 具体架构阈值, 不承诺基础物理层都有 现象性。本文比 Strawson 窄。</p>
+<p>Footnote-level 边界。本文不展开 Strawson 对话, 承认 部分共振与承诺范围不同。</p>
+<h4>§5.4.5 未来 SAE 量子力学系列 4DD 测量</h4>
+<p>SAE 量子力学系列目前发表至 P4, 未来 paper 大纲计划阐明 4DD 层测量通用机制 (含 quantum-classical 测量边界等具体内容)。本文不预设未来 paper 的具体阐明, 仅作前向 cross-paper parallel 标记。</p>
+<p>未来 SAE 量子力学 4DD 测量通用机制阐明发表后, 与本文 10DD admission-lock 的 cross-paper parallel 可作具体阐明。预期 parallel 结构: 两者均把 SAE 框架内基底层事件承诺为高层立场, 共享架构承诺模式, 但 4DD 测量不涉及 qualia (是 quantum-classical 测量边界的通用机制) 而 10DD admission-lock 涉及狭义 qualia (是个体现象性接入的通用机制), 因果链几何各自不同。具体 cross-paper articulation 留 SAE 量子力学未来 paper 处理。</p>
+<p>本文不与未来 SAE 量子力学 paper 相互推导, 仅前向标记可能的 D 层通用机制 cross-paper parallel。SAE 框架内 D 层通用机制各自 D-layer-specific。</p>
+<h4>§5.4.6 William James pure experience</h4>
+<p>William James (1904) "Does 意识 exist?" pure experience 阐明。Footnote-level 哲学共振with 本文 10DD admission-lock 在 "意识 不是 substance 而是 process / event" 维度。</p>
+<p>本文不展开 James 对话。承认 哲学共振。</p>
+<h4>§5.4.7 6DD chemotaxis 与 phototropism 的边界</h4>
+<p>6DD 自维持层 valence-like 方向性调节, 含 chemotaxis (E. coli 化学趋向, 通过 MCP-CheA-CheY 信号级联), phototropism (植物向光性, 通过 phototropin 与 auxin redistribution), 食虫植物 trigger response (Venus flytrap 与 sundew 等), 海绵 chemical response 等 趋性反应, 是 5D 内 sub-architectural 情形。不在本文 7D 范围。</p>
+<p>6DD 自维持可含 valence-like 方向性调节, 但在本文中明示不承担 现象性或 phenomenal-adjacent 状态。它是 10DD 接入架构的前现象架构前体, 不是 qualia 的边界。</p>
+<p>具体 阐明: 6DD 自维持层 (含 chemotaxis 与 phototropism 与食虫植物 trigger response 与海绵 chemical response 等 趋性反应) 可含 valence-like 方向性调节。生命体通过 chemotaxis 调整运动以维持内部代谢稳态, 通过 phototropism 调整生长以维持光合作用。但在本文中明示不承担 现象性或 phenomenal-adjacent 状态。6DD 是 10DD 接入架构的前现象架构前体。SAE 中首次出现 phenomenal-adjacent 开放性的层是 9DD (不对称不排除立场); 狭义 qualia 的正面起点 严格在 10DD。6DD 架构留 SAE 5D 内部架构 未来工作; 其 现象性状态 在本文中明示硬无 (不开放)。</p>
+<h3>§5.5 Merleau-Ponty 实质对话</h3>
+<p>Merleau-Ponty (1945) <em>Phénoménologie de la perception</em>。知觉现象学经典。主张感知是 lived body 的本体结构,感知与 body 不可分,感知不是 brain 的认知操作。</p>
+<p>本文 10DD 立场与 Merleau-Ponty 双重 实质共振。第一 共振: 感知是生物架构本体结构, 不是认知操作。本文 10DD admission-lock 也主张感知是生物架构内 within-moment 拓扑截留, 不是 8D 以上认知操作。第二 共振: 直接本体关系, 不是 表征性。本文 10DD 接入事件内 信息性 与 现象性 共在同一, 不构成 reader-object 关系。Merleau-Ponty 感知也不阐明为内部表征读取外部世界。</p>
+<p>差异: 本文在 D 层架构与余项本体与 admission-lock 通用机制维度具体阐明。Merleau-Ponty 整体描述 lived body 与感知不可分。本文在 Merleau-Ponty 立场基础上加架构 具体性。</p>
+<p>Merleau-Ponty 是主流现象学传统内最直接对话伙伴。本文实质对话 (不仅边界citation) 因为 Merleau-Ponty 阐明与本文 10DD 在多维度 实质共振。</p>
+<hr>
+<h2>§6 现象性悬置的能量代价</h2>
+<h3>§6.1 与 P2 Landauer 的架构方向对照</h3>
+<p>P2 Landauer (4DD 与 5DD 信息擦除): 能量投入服务于信息状态归零, 方向是能量投入到信息归零。经典 Landauer 原理: 擦除一比特信息耗散至少 $k_B T \ln 2$ 能量为热。SAE 信息论 P2 阐明 Landauer principle 在 SAE 框架内的具体架构形式。</p>
+<p>本文 10DD admission-lock 内能量代价方向对照 (10DD 层具体, 不延展到 9DD selection-lock): 能量投入服务于余项显现在生物接入架构上维持接受性在场, 不立即耗散。方向是能量投入到现象性持续持有。</p>
+<p>不冲突, 互补。在 SAE 框架内构成方向对照下的互补阐明。本文不修订 P2 Landauer 阐明, 而是阐明10DD admission-lock 的具体能量代价方向与 P2 Landauer 信息擦除 方向形成互补 pair。</p>
+<h3>§6.2 现象性悬置作为 10DD 接入的代谢前提</h3>
+<p>10DD admission-lock 内具体能量形式含光感受器暗电流的代谢维持 (光感受器细胞 rods 与 cones 在暗适应状态下持续代谢 离子泵活动, 维持 hyperpolarized 膜电位以准备接收光子 刺激, 这件代谢代价在 刺激 缺失时仍持续, 是 admission-lock 的架构前提); 神经元静息电位 离子泵活动 (Na/K ATPase 持续维持 离子梯度, 让神经元准备 firing 响应, 不投入则离子梯度耗散); 神经元同步代谢代价 (皮层神经元在 within-moment 现象瞬态 内的同步 gamma 振荡 与其他同步模式 需要持续代谢投入); hair cells endolymph 离子梯度 (内耳 hair cells 维持 endolymph 离子组成 即高 K+ 需要持续代谢投入, 让 hair cells 准备 机械转导响应)。</p>
+<p>10DD 接入架构是 受代谢维持的远离平衡生物结构 (Prigogine 耗散结构理论的具体应用)。现象性悬置 (现象性悬置与持有) 在热噪声与代谢弛豫背景中 (退相干, 热噪声, 与代谢弛豫)。能量的投入不是为了 "制造" qualia, 而是为了在热力学弛豫背景上强行撑开一个局部的, 极短的 "拓扑无风区" (topological calm region, 此为架构比喻), 让余项得以显现。投入失败则余项立即耗散为代谢热, 不构成接受性在场, 不构成狭义 qualia 显现。</p>
+<p>范围纪律 (§5.3 align): 能量投入是 admission-lock 的架构前提, 不构成还原基础。在 SAE 框架内, 能量代价是狭义 qualia 显现的促成条件。能量投入不直接导致 qualia (本文不主张 现象性一面还原到 能量消耗), 而是 admission-lock 的物理前提。</p>
+<p>详尽量化桥接留 未来生物物理学与 SAE 工作。本文不推导 X_6 公式 (量化阐明见 SAE Mass Series 与 信息论 量化论文)。本文阐明能量代价方向 (能量投入到 现象性持续持有) 与架构前提 framing, 不展开具体量化关系。</p>
+<h3>§6.3 与 Shannon 框架的关系</h3>
+<p>Shannon (1948) 信道编码理论建立了 source-channel-receiver 三项结构上的完整 transmission-recovery 理论。Shannon source entropy H(X) = -Σ P(x) log P(x) 量化任何 random source 的信息率, 供给标准的信息度量 (log base 依单位选择而定; base 2 给出 bits, base e 给出 nats)。在 transmission-recovery scope 内, Shannon 框架完整正确, 不需要本文修订。</p>
+<p>9DD selection-lock 与 Shannon 的兼容关系: 9DD 跨代差分留存产生的种群基因频率轨迹可作为 statistical source 处理, Shannon source entropy 完全有能力 quantify 该 source 的信息率。这与 P10 §5 阐明的 8DD cross-lock 与 Shannon 框架的关系 parallel — Shannon 框架处理 9DD 输出的方式是把它当作 given statistical primitive, 不阐明 selection-lock 这件 source-generative 机制本身。Shannon 框架并非错误也非不完整, 而是其完整性范围限于 transmission-recovery, 不延展到 source-generative 机制的本体论阐明。9DD selection-lock 的具体阐明 (环境对变异池作架构性差分留存, P10 cross-lock 产生的 R3 在跨代时间尺度上经环境拓扑过滤) 在 SAE 框架内承担, 不在 Shannon 框架范围内。</p>
+<p>10DD admission-lock 与 Shannon 框架的非穷尽关系 (scope non-overlap): 与 9DD 不同, 10DD 现象性接入事件不能被 Shannon 框架中的 signal/noise 区分所穷尽。一个已被接入的事件, 后续可以在 8D 以上认知操作中被分类为 signal, noise, uncertainty, error 或 ambiguity; 但这些分类是 post-admission 认知操作, 不是 admission-lock 本身。Shannon 框架处理 transmission-recovery 范围内的 signal/noise 与编码问题; SAE 10DD admission-lock 处理的是接入事件何以成为 phenomenal-with-aboutness 的本体论条件。二者是 scope non-overlap, 不是互相否定。这与本节末尾阐明的 Shannon 与 SAE 7D 互补不冲突立场一致。</p>
+<p>总体 scope 关系: Shannon 框架 transmission-recovery scope 与 SAE 7D admission / selection 本体论阐明 scope 互补不冲突, 共同构成信息现象的更完整阐明。</p>
+<h3>§6.4 三框架 multi-stage 全景</h3>
+<p>本文 7D 阐明与 Shannon 框架和 Bennett-Landauer 信息热力学放在一起, 信息现象的操作有 multi-stage 互补阐明 — 与 P10 §6.2 在 6D 层阐明的 multi-stage 全景 parallel, 本文在 7D 层延展至现象性接入维度。</p>
+<p>第一阶段 (信息生成): 由 8DD cross-lock 与 9DD selection-lock 联合阐明。P10 阐明 8DD cross-lock 把 R1 真随机机构性收纳为 R3 productive randomness; 本文 §3 阐明 9DD selection-lock 在跨代时间尺度上对该 R3 产生的变异池作环境差分留存, 进一步精化为跨代信息生成。</p>
+<p>第二阶段 (信息传输与持久): Shannon (1948) 信道编码理论在 transmission-recovery scope 内阐明信号通过 channel 的操作; SAE 系列 P9 在 H-I 地板映射内阐明 5DD 宏比特的物理持久地板, 闭式 regime 函数 N_floor(T) = E_P / (2π k_B T) 给出持久下界。两者联合阐明信息生成之后的传输与持久。</p>
+<p>第三阶段 (信息现象性接入): 本文 §4 阐明 10DD admission-lock 的现象性接入。该阶段是 Shannon 框架 transmission-recovery scope 外, 也是 Bennett-Landauer 信息擦除 scope 外的第三方向: 信息一面与现象一面在 within-moment 接入事件处共在同一。10DD admission-lock 不可被 Shannon signal/noise 区分穷尽 (§6.3 阐明), 也不可被 Bennett-Landauer 信息确定性维持或归零 框架穷尽 (§6.1 阐明) — 是 SAE 框架阐明的独立信息操作阶段。</p>
+<p>第四阶段 (信息擦除): Bennett (1973, 1982) 与 Landauer (1961) 信息热力学阐明信息状态归零操作及其热力学代价。Landauer 极限 k_B T ln 2 给出擦除每比特的最低能量耗散。SAE 信息论 P2 阐明 Landauer principle 在 SAE 框架内的具体架构形式。</p>
+<p>四个阶段构成 SAE 框架与传统信息论框架的 multi-stage 互补全景:</p>
+<ul>
+<li>第一阶段 (8DD + 9DD): SAE 框架内 source-generative 机制</li>
+<li>第二阶段 (Shannon + P9): 传统 transmission-recovery scope 加 SAE 5D 持久地板</li>
+<li>第三阶段 (10DD): SAE 框架阐明的独立 admission-with-aboutness 阶段, 在 Shannon 与 Bennett-Landauer 两 scope 之外</li>
+<li>第四阶段 (Bennett-Landauer): 传统 information erasure thermodynamics</li>
+</ul>
+<p>四个阶段在不同 scope 与不同方向上共同构成信息现象的多层互补阐明。</p>
+<p>需要说明: 四个阶段是否穷尽全部信息操作类型在本文范围外。比较, 计算, 推断, 预测等操作可能涉及 8D 以上架构, 具体阐明属于后续 D 层信息论 paper 范围。本文记录四阶段全景作为 7D 工作在更广信息论 panorama 内的位置定位, 不主张四阶段是完整穷尽。</p>
+<hr>
+<h2>§7 方法论与开放问题</h2>
+<h3>§7.1 via negativa 纪律与硬先验立场</h3>
+<p>本文方法论立场: qualia 机制可在架构层面阐明, qualia 本质不正面定义。这是 via negativa 在本质维度的具体形式。可在架构层面阐明含 admission, 闭合, admission-lock, selection-lock, 接受性在场, 余项 显现, 现象性悬置, 共在同一, aboutness 涌现, 模态级闭合, 拓扑积分窗口。不正面定义含 "qualia 感觉像什么", "qualia 本质是 X", "qualia 是 substance Y", "qualia 还原为 process Z", "qualia 是 信息 W"。本文不主张 qualia 本质不可言说 (那是 mysticism trap, §2.4.5 排除), 而是不正面承诺 qualia 本质的具体阐明。</p>
+<p>本文在 存在 维度阐明带可证伪 stance 的硬先验。不是一般 via negativa。三件硬先验加一件不对称: (1) 6D 及以下 (含 6DD 自维持) 硬无 qualia (狭义与广义都无, 硬先验); (2) 9DD 个体狭义 qualia 明示无 (正面), 9DD 广义 phenomenal-adjacent 状态保持不对称不排除立场 (asymmetric, 不正面承诺有也不正面承诺无, 倾向于不排除其可能性) — SAE 意识起源边界具体承诺; (3) 10DD 狭义 qualia 架构起点 (硬先验)。Meta-methodological: 欢迎反证 (Popperian 可证伪 stance)。SAE 不主张这些立场不可证伪。</p>
+<p>写作纪律。正面机制阐明不使用 processing, 推断, 预测, 整合, 表征, decoding, computation, 映射, transformation 等 8D 以上 术语 解释感知。这些 术语 在范围对照内受控使用 (§5.3 prune to 8D and above), 但不进入正面机制阐明。9DD 不使用 "admission" — 改用 "差分留存" 避免与 admission-lock 混淆。不把 qualia 物化为 读者, 不把 10DD 信息物化为 object。接入事件内 信息性 与 现象性 共在同一, 不构成 reader-object 关系。不使用 "asymmetric via negativa" — 改用 "不对称不排除立场" 或 "9DD 广义 phenomenal-adjacent 的不对称悬置"。维持 via negativa 限定在本质维度, 存在 维度用正面先验与不对称不排除与可证伪 stance 的 术语。</p>
+<h3>§7.2 难问题的 重新框定</h3>
+<p>Chalmers (1995) 难问题原始框架 预设信息处理与现象性体验 可分离, 然后询问 explanatory gap — 为什么物理过程给出 现象性体验? 难问题 (现象性体验) 与 easy problems (认知功能如 attention, discrimination, integration) 区分。Chalmers 框架 内 可分离性预设: 信息处理与现象性体验是 可分离 两件事; 信息处理内部可以阐明, 现象性体验是加在信息处理上的额外 mystery。</p>
+<p>本文 10DD 立场具体 重新框定 Chalmers 框架 接入事件。在 10DD 接入事件处, 可分离性预设不成立。10DD 信息与狭义 qualia 在同一接入事件处共在同一, 不构成信息处理先与现象性体验后 (可分离性 蕴含 序列 或 层级结构)。两者是同一接入事件的 信息性 一面与 现象性一面在 within-moment 内共在同一, 不分先后, 不可分离。</p>
+<p>这件 重新框定 不主张 Chalmers 框架 内 可分离性预设在所有 层 不成立, 只主张 具体 at 10DD 接入事件, 可分离性预设不成立。8D 以上推断与预测与整合与表征等认知操作与 现象性体验 之间的 关系 是跨时刻跨层问题, 不在 10DD 接入事件单一 层 内。本文不展开 8D 以上跨层对话。</p>
+<p>SAE 重新框定 不解决难问题。不主张 explanatory gap 被填补。不主张 现象性体验 被 功能 account 解释。重新框定 立场: 在 10DD 框架内, 可分离性预设本身需要重新审视。难问题之所以 hard, 是因为 可分离性预设让信息处理与现象性体验之间出现 explanatory gap。本文 10DD 拒绝可分离性预设让该 gap 在 10DD 接入事件处 dissolve。不是 gap 被填补, 而是 gap 在 10DD framing 内不形成。</p>
+<p>本文不主张难问题是 pseudo-problem。Chalmers 工作是实质的。本文主张 具体 at 10DD 接入事件, 可分离性预设需要 重新框定。其他 层 (8D 以上认知操作与 现象性体验 的跨层关系) 的具体阐明仍是实质开放 problem, 留 未来 SAE 工作。</p>
+<p>本文是 SAE 处理意识难问题的第一步, 在 10DD 感知层完成具体本体承诺与架构阐明。SAE 系列内难问题完整阐明含 多层累积: 本文处理 10DD 接入事件 与 admission-lock 通用机制与四条件泛灵论防火墙与难问题在 10DD 处的 重新框定; P12 处理跨时刻留存与 protention 与预测与时间连续性; P13 处理自我性涌现与 自我归因 与意图与意义; SAE AI 系列处理非生物 qualia 可能性 (满足等效条件时是否 支持 qualia)。9DD 框架层面 开放 question (广义 phenomenal-adjacent 特征): 种群层面是否承担 phenomenal-adjacent 架构 特征, 本文不承诺, 留 未来 SAE 工作。6DD 自维持层 现象性状态 (5D 内部架构): 本文中硬无, 未来 SAE 5D 内部架构工作系统处理。本文是第一步, 不是全部。</p>
+<h3>§7.3 开放问题</h3>
+<h4>§7.3.1 前向至未来 SAE 工作</h4>
+<p>(一) 跨时刻时间连续性架构 (P12 11DD retention-lock 候选)。本文 9DD 与 10DD within-moment, 不跨时刻。P12 处理跨时刻留存与 protention 与 specious present 时间结构。Husserl 内时间意识 与 William James specious present 与 Bergson durée 等传统的实质对话 留 P12。</p>
+<p>(二) 自意识 与意图本体架构 (P13 13DD 与 14DD)。本文 10DD 狭义 qualia 不含 self (自我)。自我性涌现与 mineness 与 for-me-ness 与 自我归因 与意图与意义 留 P13 阐明。Zahavi selfhood-in-qualia 与 Husserl 前反思意识 等实质对话 留 P13。</p>
+<p>(三) 非生物 qualia 可能性 (SAE AI 系列)。框架开放性。本文 demonstrated instance 是生物。非生物 instance 满足等效条件 (4DD 真随机, 自维持, 信号接入, 余项不可穷尽) 时是否 支持 qualia 留 SAE AI 系列处理。</p>
+<h4>§7.3.2 框架-层级 扩展</h4>
+<p>(四) 9DD 广义 phenomenal-adjacent 特征 的具体形态 (本文不对称不排除立场下 框架层面开放)。Pointers: Eigen quasispecies, Wright 适应度景观 (拓扑梯度), Hamilton inclusive 适应度。本文不承诺 具体阐明, 留 未来 SAE 工作。这件 开放 不是开放 forever — SAE 系列后续工作可能提供更锐利的框架让该 question 更架构清晰。</p>
+<p>(五) SAE D 层通用机制序列作为 框架层面 累积资源扩展。cross-lock (6D) 与 selection-lock (7D 9DD) 与 admission-lock (7D 10DD) 与 retention-lock 候选(8D) 与 identification-lock 候选(9D) 跨论文累积 lock-class family。SAE 信息论系列 累积的 架构资源。P12 与 P13 与 未来 论文 继承 框架层面资源。</p>
+<p>(六) 欢迎反证立场的具体形式。三件硬先验 (6D 及以下硬无, 10DD 硬 起点, 9DD 不对称) 在经验或 辩证维度的具体可证伪测试, §2.5.3 给出三类示例。本文不承诺具体可证伪 测试, 但承认立场— SAE 立场欢迎反证。</p>
+<h4>§7.3.3 跨论文 连贯</h4>
+<p>(七) 跨论文连贯与未来 SAE 量子力学系列 4DD 测量。SAE 量子力学系列目前发表至 P4, 未来 paper 大纲计划阐明 4DD 层测量通用机制。本文 10DD admission-lock 与 future 4DD 测量预期共享架构承诺模式但具体内容不同 (4DD 测量不涉及 qualia, 10DD admission-lock 涉及狭义 qualia, 因果链几何各自不同)。具体跨论文 articulation 留 SAE 量子力学未来 paper 处理。</p>
+<p>(八) 9DD 演化累积如何架构性组装 10DD 个体 aboutness admission 架构。9DD selection-lock 是否在缓慢 "雕刻" 10DD 执行 admission-lock 的物理硬件边界? 涉及 7DD, 8DD, 9DD, 10DD 跨 sub-layer cascading dynamics, 是未来 SAE 跨论文工作的具体 follow-up direction。</p>
+<h4>§7.3.4 范围外承认</h4>
+<p>(九) 6DD 自维持层信息架构 (5D 内部架构)。本文中 6DD 的现象性状态为 hard no, 除非 §2.5.3 类型反证否则不重开。6DD 信息架构与自维持机制 (含 5DD 复制与 6DD 自维持等 sub-layer 具体阐明, 加可能的 5D-specific 通用机制候选等) 留未来 SAE 信息论系列工作系统处理。</p>
+<p>(十) 现象性悬置量化桥接 —接入能量学与代谢代价的具体量化关系, 加光感受器暗电流代谢与神经元同步代价与 hair cells endolymph maintenance 等具体量化阐明。未来生物物理学与 SAE 工作。</p>
+<p>(十一) Blindsight 通路具体临床机制 — 通路仍有争议 (上丘 与 pulvinar 通路 vs geniculo-extrastriate 通路 vs degraded conscious 视觉 interpretations)。本文不承诺具体临床机制, 留 专门临床与神经科学工作。</p>
+<h3>§7.4 认识论位置的回顾</h3>
+<p>T2框架承诺含三件硬先验与一件不对称 (硬先验立场), §2.5.2 状态图谱 给出完整阐明。这些 T2 承诺是本文 实质立场, 由 §2.4 与 §3.3 与 §4.1 与各章节阐明, 不从 T3 经验锚点推导。</p>
+<p>T3 经验锚点 (配对与三重与 illustrative): 9DD 配对锚点 (Lenski LTEE 与 Grants finch), 10DD 三重锚点 (single-photon-level admission 与 nociception 与 interoception), blindsight (T3-illustrative 与 T4 双重)。T3 是 T2 架构阐明在 观察到的 现象 内的 基础, 不是 T2 推导基础。</p>
+<p>T4 范围纪律: 6DD chemotaxis 与 phototropism (硬无, 本文 范围外), 记忆 (P12), 自我性 (P13), 时间连续性 (P12), AI qualia (SAE AI), 8D 以上框架, IIT, Strawson 部分共振, 未来 SAE 量子力学 4DD 测量 parallel。</p>
+<p>阅读关键: T2 不从 T3 推导, T3 是 基础 不是推导基础, T4 不是 实质立场。</p>
+<h3>§7.5 中心立场的结尾</h3>
+<p>7D 是 SAE 现象性域的本体下界。其中 10DD 是本文正面阐明的狭义 qualia 的架构起点。9DD 的广义 现象性状态 在 SAE 意识起源边界立场下保持不对称不排除立场, 即个体狭义无而种群层面广义不能说无 (不正面承诺有也不正面承诺无, 倾向于不排除其可能性)。6D 及以下含 5DD 复制与 6DD 自维持与 7DD 分化与 8DD 繁殖, 无任何 qualia, 狭义与广义都无。欢迎反证。</p>
+<p>通用机制: admission-lock 10DD-specific, selection-lock 9DD-specific, 与 P10 cross-lock 在 SAE D 层序列内并立, 因果链几何各自不同。lock-class family 跨论文累积 框架层面资源。forward candidates 含 P12 retention-lock 与 P13 identification-lock (加保留: 本文不承诺具体未来机制 阐明)。</p>
+<p>四条件泛灵论防火墙: 生物自维持架构, 信号接入, 机体内部相关性, 余项不可穷尽。经验锚点配对 (9DD Lenski LTEE 与 Grants finch) 与三重 (10DD single-photon-level admission 与 nociception 与 interoception)。Blindsight 10DD 内部边界 case (T3-illustrative 与 T4 双重, 通路仍有争议)。</p>
+<p>三句签名: 感知不是处理, 而是现象性接入。10DD 信息与狭义 qualia 在同一接入事件处共在同一。本文不解决难问题, 而是在 10DD 接入事件处拒绝信息处理与现象性体验可分离的预设。</p>
+<p>本文是 SAE 处理意识难问题的第一步, 在 10DD 处完成具体本体承诺与架构阐明。SAE D 层通用机制序列 lock-class family 跨 P10, P11, P12, P13 累积框架层面资源。P12 (8D 11DD 记忆与 12DD 预测与时间连续性), P13 (9D 13DD 自意识与 14DD 意义), SAE AI 系列, 跨 sub-layer 过渡机制, 加 9DD 广义 qualia 立场 (不对称不排除立场下 框架层面开放), 加 6DD 自维持层 (6DD 信息架构与自维持机制留未来 SAE 5D 工作系统处理, 其现象性状态在本文中为 hard no, 除非 §2.5.3 类型反证否则不重开) 等未来工作。本文在 10DD 完成第一步具体承诺与架构阐明。后续 SAE 系列累加难问题其他维度。</p>
+<hr>
+<h2>致谢</h2>
+<p>感谢陈则思 (Zesi Chen) 长期的智识合作与思想碰撞, 这是 SAE 框架持续发展的基础。</p>
+<p>本文起草过程使用 four-AI 协同方法论。各 AI 在协作中承担相异角色, 依《论语》先进篇命名: 子路 (Claude) 承担物理 accuracy 与架构 coherence 审查与 stress test, 公西华 (ChatGPT) 承担语言 register 与 claim discipline 实质阐明与 sign-off 把关, 子夏 (Gemini) 承担 pattern recognition 与 extension 视角, 子贡 (Grok) 承担 outline-level review 与 reader robustness 审查。具体起草, 概念阐明, 论断验证与 sign-off 决定由作者承担。four-AI 协同方法论的具体协作细节由 SAE 方法论系列阐明。</p>
+<hr>
+<h2>参考文献</h2>
+<h3>SAE 系列内部</h3>
+<p>[1] 秦汉 (2026). <em>SAE 方法论 V2: D 与 DD 权威映射</em>. Zenodo. DOI: 10.5281/zenodo.18842449</p>
+<p>[2] 秦汉 (2026). <em>SAE Mass Series 收敛 V2</em>. Zenodo. DOI: 10.5281/zenodo.19510868</p>
+<p>[3] 秦汉 (2026). <em>SAE 信息论 I: 4DD 信息本体</em>. Zenodo. DOI: 10.5281/zenodo.19740019</p>
+<p>[4] 秦汉 (2026). <em>SAE 信息论 II: Landauer 推导</em>. Zenodo. DOI: 10.5281/zenodo.19780314</p>
+<p>[5] 秦汉 (2026). <em>SAE 信息论 III: 因果槽</em>. Zenodo. DOI: 10.5281/zenodo.19797456</p>
+<p>[6] 秦汉 (2026). <em>SAE 信息论 IV: 黑洞信息通过因果谱</em>. Zenodo. DOI: 10.5281/zenodo.19880111</p>
+<p>[7] 秦汉 (2026). <em>SAE 信息论 V: 非生命部分广播弧线</em>. Zenodo. DOI: 10.5281/zenodo.19968503</p>
+<p>[8] 秦汉 (2026). <em>SAE 信息论 VI: 接收与动态阐明</em>. Zenodo. DOI: 10.5281/zenodo.20066644</p>
+<p>[9] 秦汉 (2026). <em>SAE 信息论 VII: 生命火花与 cross-lock 通用机制</em>. Zenodo. DOI: 10.5281/zenodo.20105883</p>
+<p>[10] 秦汉 (2026). <em>SAE 信息论 VIII: M_bridge 编码桥</em>. Zenodo. DOI: 10.5281/zenodo.20149210</p>
+<p>[11] 秦汉 (2026). <em>SAE 信息论 IX: H-I 地板映射与 5DD 宏观比特</em>. Zenodo. DOI: 10.5281/zenodo.20225439</p>
+<p>[12] 秦汉 (2026). <em>SAE 信息论 X: 6D 信息处理与生产性随机</em>. Zenodo. DOI: 10.5281/zenodo.20298530</p>
+<p>[13] 秦汉 (2026). <em>SAE 方法论 P00: 余之道 (Via Rho)</em>. Zenodo. DOI: 10.5281/zenodo.19657439</p>
+<h3>演化生物学</h3>
+<p>[14] Darwin, C. (1859). <em>On the Origin of Species</em>. John Murray.</p>
+<p>[15] Lenski, R.E. (2017). Convergence and divergence in a long-term experiment with bacteria. <em>American Naturalist</em>, 190(S1), S57-S68.</p>
+<p>[16] Blount, Z.D., Borland, C.Z., & Lenski, R.E. (2008). Historical contingency and the evolution of a key innovation in an experimental population of <em>Escherichia coli</em>. <em>Proceedings of the National Academy of Sciences</em>, 105(23), 7899-7906.</p>
+<p>[17] Boag, P.T., & Grant, P.R. (1981). Intense natural selection in a population of Darwin's finches (Geospizinae) in the Galápagos. <em>Science</em>, 214(4516), 82-85.</p>
+<p>[18] Grant, B.R., & Grant, P.R. (1993). Evolution of Darwin's finches caused by a rare climatic event. <em>Proceedings of the Royal Society B</em>, 251(1331), 111-117.</p>
+<p>[19] Grant, P.R., & Grant, B.R. (2002). Unpredictable evolution in a 30-year study of Darwin's finches. <em>Science</em>, 296(5568), 707-711.</p>
+<p>[20] Grant, P.R., & Grant, B.R. (2014). <em>40 Years of Evolution: Darwin's Finches on Daphne Major Island</em>. Princeton University Press.</p>
+<p>[21] Eigen, M. (1971). Selforganization of matter and the evolution of biological macromolecules. <em>Naturwissenschaften</em>, 58(10), 465-523.</p>
+<p>[22] Wright, S. (1932). The roles of mutation, inbreeding, crossbreeding, and selection in evolution. <em>Proceedings of the Sixth International Congress of Genetics</em>, 1, 356-366.</p>
+<p>[23] Hamilton, W.D. (1964). The genetical evolution of social behaviour I, II. <em>Journal of Theoretical Biology</em>, 7(1), 1-52.</p>
+<h3>神经科学</h3>
+<p>[24] Hecht, S., Shlaer, S., & Pirenne, M.H. (1942). Energy, quanta, and vision. <em>Journal of General Physiology</em>, 25(6), 819-840.</p>
+<p>[25] Tinsley, J.N., Molodtsov, M.I., Prevedel, R., Wartmann, D., Espigulé-Pons, J., Lauwers, M., & Vaziri, A. (2016). Direct detection of a single photon by humans. <em>Nature Communications</em>, 7, 12172.</p>
+<p>[26] Sherrington, C.S. (1906). <em>The Integrative Action of the Nervous System</em>. Yale University Press.</p>
+<p>[27] Basbaum, A.I., Bautista, D.M., Scherrer, G., & Julius, D. (2009). Cellular and molecular mechanisms of pain. <em>Cell</em>, 139(2), 267-284.</p>
+<p>[28] Craig, A.D. (2002). How do you feel? Interoception: the sense of the physiological condition of the body. <em>Nature Reviews Neuroscience</em>, 3(8), 655-666.</p>
+<p>[29] Critchley, H.D., & Harrison, N.A. (2013). Visceral influences on brain and behavior. <em>Neuron</em>, 77(4), 624-638.</p>
+<p>[30] Damasio, A.R. (1994). <em>Descartes' Error: Emotion, Reason, and the Human Brain</em>. Putnam.</p>
+<p>[31] Weiskrantz, L. (1986). <em>Blindsight: A Case Study and Implications</em>. Oxford University Press.</p>
+<p>[32] Tamietto, M., & Morrone, M.C. (2016). Visual plasticity: blindsight bridges anatomy and function in the visual system. <em>Current Biology</em>, 26(2), R70-R73.</p>
+<p>[33] Schmid, M.C., Mrowka, S.W., Turchi, J., Saunders, R.C., Wilke, M., Peters, A.J., Ye, F.Q., & Leopold, D.A. (2010). Blindsight depends on the lateral geniculate nucleus. <em>Nature</em>, 466(7304), 373-377.</p>
+<p>[34] Phillips, I. (2021). Blindsight is qualitatively degraded conscious vision. <em>Psychological Review</em>, 128(3), 558-584.</p>
+<h3>现象学, 意识哲学, 认知科学</h3>
+<p>[35] Gibson, J.J. (1979). <em>The Ecological Approach to Visual Perception</em>. Houghton Mifflin.</p>
+<p>[36] Hoffman, D.D., Singh, M., & Prakash, C. (2015). The interface theory of perception. <em>Psychonomic Bulletin & Review</em>, 22(6), 1480-1506.</p>
+<p>[37] Merleau-Ponty, M. (1945). <em>Phénoménologie de la perception</em>. Gallimard.</p>
+<p>[38] Zahavi, D. (2005). <em>Subjectivity and Selfhood: Investigating the First-Person Perspective</em>. MIT Press.</p>
+<p>[39] Chalmers, D.J. (1995). Facing up to the problem of consciousness. <em>Journal of Consciousness Studies</em>, 2(3), 200-219.</p>
+<p>[40] Block, N. (1995). On a confusion about a function of consciousness. <em>Behavioral and Brain Sciences</em>, 18(2), 227-247.</p>
+<p>[41] Nagel, T. (1974). What is it like to be a bat? <em>Philosophical Review</em>, 83(4), 435-450.</p>
+<p>[42] Crick, F., & Koch, C. (1990). Towards a neurobiological theory of consciousness. <em>Seminars in the Neurosciences</em>, 2, 263-275.</p>
+<p>[43] Dennett, D.C. (1991). <em>Consciousness Explained</em>. Little, Brown and Company.</p>
+<p>[44] Tononi, G. (2008). Consciousness as integrated information: a provisional manifesto. <em>Biological Bulletin</em>, 215(3), 216-242.</p>
+<p>[45] Strawson, G. (2006). Realistic monism: why physicalism entails panpsychism. <em>Journal of Consciousness Studies</em>, 13(10-11), 3-31.</p>
+<p>[46] James, W. (1904). Does 'consciousness' exist? <em>Journal of Philosophy, Psychology and Scientific Methods</em>, 1(18), 477-491.</p>
+<p>[47] Helmholtz, H. von (1867). <em>Handbuch der physiologischen Optik</em>. Voss.</p>
+<p>[48] Marr, D. (1982). <em>Vision: A Computational Investigation into the Human Representation and Processing of Visual Information</em>. W.H. Freeman.</p>
+<p>[49] Friston, K. (2010). The free-energy principle: a unified brain theory? <em>Nature Reviews Neuroscience</em>, 11(2), 127-138.</p>
+<p>[50] Clark, A. (2016). <em>Surfing Uncertainty: Prediction, Action, and the Embodied Mind</em>. Oxford University Press.</p>
+<p>[51] Prigogine, I., & Stengers, I. (1984). <em>Order Out of Chaos: Man's New Dialogue with Nature</em>. Bantam Books.</p>
+<p><strong>信息论 与 信息热力学</strong></p>
+<p>[52] Shannon, C.E. (1948). A mathematical theory of communication. <em>Bell System Technical Journal</em>, 27(3), 379-423.</p>
+<p>[53] Bennett, C.H. (1973). Logical reversibility of computation. <em>IBM Journal of Research and Development</em>, 17(6), 525-532.</p>
+<p>[54] Bennett, C.H. (1982). The thermodynamics of computation — a review. <em>International Journal of Theoretical Physics</em>, 21(12), 905-940.</p>
+<p>[55] Landauer, R. (1961). Irreversibility and heat generation in the computing process. <em>IBM Journal of Research and Development</em>, 5(3), 183-191.</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-info-theory">7. 物理哲学</a><span aria-hidden="true">›</span>
+    <span>信息论系列</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-info-theory-11.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-info-theory-10.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>SAE 信息论 X：6D 信息处理与生产性随机</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-info-theory-12.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>SAE 信息论 XII：11DD 记忆与 12DD 预测——8D 信息架构</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《SAE 信息论 XI：7D 信息处理与现象性接入》 (SAE Information Theory XI: 7D Information Processing and Phenomenal Admission). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.20369231</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.20369231" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-info-theory-11.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-info-theory-11.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

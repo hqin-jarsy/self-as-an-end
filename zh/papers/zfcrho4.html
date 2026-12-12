@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ρ-算术的项模型草案 — 数学基础（ZFCρ 系列） — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .math-formula { font-family: 'Courier New', Courier, monospace; font-size: 0.92rem; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; line-height: 1.7; }
+    .appendix-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: #2c2c8c; text-transform: uppercase; margin-top: 2.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ol li { margin-bottom: 0.3rem; }
+    .struct-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+    .struct-table th, .struct-table td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
+    .struct-table th { background: #f0f0f0; font-weight: 600; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .key-line { background: #f8f8ff; border-left: 3px solid #888; padding: 0.7rem 1rem; margin: 1.2rem 0; font-style: italic; border-radius: 0 4px 4px 0; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
+    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
+    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="ZFCρ前三篇完成了诊断：余项存在（Paper 1），余项有定量身份（Paper 2），余项守恒（Paper 3）。本文从诊断转向建设的第一步：给出ρ-算术的项模型草案。 普通算术（Peano算术，下称PA）的对象是自然数，运算只输出结果，丢弃过程。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="ρ-算术的项模型草案 — 数学基础（ZFCρ 系列）">
+  <meta property="og:description" content="ZFCρ前三篇完成了诊断：余项存在（Paper 1），余项有定量身份（Paper 2），余项守恒（Paper 3）。本文从诊断转向建设的第一步：给出ρ-算术的项模型草案。 普通算术（Peano算术，下称PA）的对象是自然数，运算只输出结果，丢弃过程。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho4.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho4.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho4.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho4.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho4.html">
+  <meta name="citation_title" content="ρ-算术的项模型草案">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-10">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.18930810">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho4.html">
+  <meta name="citation_keywords" content="ρ-arithmetic; history terms; term model; free term algebra; operative history; extensionalization; two-level equality; ρ-conservation; foundations of mathematics; philosophy of mathematics; Peano arithmetic; set theory; ZFC; primes; Goldbach conjecture; twin primes; structural induction; compression preorder; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "ρ-算术的项模型草案",
+    "description": "ZFCρ前三篇完成了诊断：余项存在（Paper 1），余项有定量身份（Paper 2），余项守恒（Paper 3）。本文从诊断转向建设的第一步：给出ρ-算术的项模型草案。 普通算术（Peano算术，下称PA）的对象是自然数，运算只输出结果，丢弃过程。",
+    "abstract": "ZFCρ前三篇完成了诊断：余项存在（Paper 1），余项有定量身份（Paper 2），余项守恒（Paper 3）。本文从诊断转向建设的第一步：给出ρ-算术的项模型草案。 普通算术（Peano算术，下称PA）的对象是自然数，运算只输出结果，丢弃过程。ρ-算术的对象是历史项（history term）——编码了从零到当前值的完整生成路径的形式项。运算不只输出新值，还输出新的历史项，旧历史被合并吸收进新项的内部结构。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-10",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho4.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho4.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ρ-arithmetic",
+      "history terms",
+      "term model",
+      "free term algebra",
+      "operative history",
+      "extensionalization",
+      "two-level equality",
+      "ρ-conservation",
+      "foundations of mathematics",
+      "philosophy of mathematics",
+      "Peano arithmetic",
+      "set theory",
+      "ZFC",
+      "primes",
+      "Goldbach conjecture",
+      "twin primes",
+      "structural induction",
+      "compression preorder",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ρ-arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "history terms"
+      },
+      {
+        "@type": "Thing",
+        "name": "term model"
+      },
+      {
+        "@type": "Thing",
+        "name": "free term algebra"
+      },
+      {
+        "@type": "Thing",
+        "name": "operative history"
+      },
+      {
+        "@type": "Thing",
+        "name": "extensionalization"
+      },
+      {
+        "@type": "Thing",
+        "name": "two-level equality"
+      },
+      {
+        "@type": "Thing",
+        "name": "ρ-conservation"
+      },
+      {
+        "@type": "Thing",
+        "name": "foundations of mathematics"
+      },
+      {
+        "@type": "Thing",
+        "name": "philosophy of mathematics"
+      },
+      {
+        "@type": "Thing",
+        "name": "Peano arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "set theory"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFC"
+      },
+      {
+        "@type": "Thing",
+        "name": "primes"
+      },
+      {
+        "@type": "Thing",
+        "name": "Goldbach conjecture"
+      },
+      {
+        "@type": "Thing",
+        "name": "twin primes"
+      }
+    ],
+    "alternativeHeadline": "A Draft Term Model for ρ-Arithmetic: First Steps toward a History-Preserving Arithmetic Framework",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.18930810"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.18930811"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.18930810",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ρ-算术的项模型草案",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho4.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho4.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>ρ-算术的项模型草案</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">A Draft Term Model for ρ-Arithmetic: First Steps toward a History-Preserving Arithmetic Framework</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18930810" target="_blank" rel="noopener">10.5281/zenodo.18930810</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho4.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p>ZFCρ前三篇完成了诊断：余项存在（Paper 1），余项有定量身份（Paper 2），余项守恒（Paper 3）。本文从诊断转向建设的第一步：给出ρ-算术的项模型草案。</p>
+    <p>普通算术（Peano算术，下称PA）的对象是自然数，运算只输出结果，丢弃过程。ρ-算术的对象是历史项（history term）——编码了从零到当前值的完整生成路径的形式项。运算不只输出新值，还输出新的历史项，旧历史被合并吸收进新项的内部结构。</p>
+    <p>本文定义：(1) 历史项的递归文法；(2) 求值函数 val(h) = n；(3) 两层等式——历史等式（h₁ = h₂ 当且仅当项同构）和外延等式（h₁ ≡_E h₂ 当且仅当 val(h₁) = val(h₂)）；(4) ρ-加法和ρ-乘法的合并语义；(5) ρ守恒作为运算的内建约束。</p>
+    <p>本文不在框架内证明任何数论定理。它的目标是让ρ-算术成为一个可被独立检验的形式对象——别人可以接着算的数学对象。</p>
+  </div>
+
+  <div class="paper-body">
+
+  <h2>1. 引言</h2>
+
+  <h3>1.1 从诊断到建设</h3>
+
+  <p>ZFCρ系列的前三篇论文完成了一条诊断链：Paper 1确立余项不可消除（ρ命题），Paper 2给出余项的定量身份（π作为L₁→L₂跃迁的第一个完整样例，欧拉公式作为"行为绑定余项"的结构恒等式），Paper 3提出ρ守恒原理（余项在任何外延化中既不被创造也不被消灭）。</p>
+
+  <p>三篇论文反复使用同一个核心概念：外延化丢弃操作历史。但"操作历史"在前三篇中始终是非形式的——它是一个直觉概念，用来说明ZFC的外延性在结构上遗漏了什么，但它本身没有被形式化。</p>
+
+  <p>本文的工作是把"操作历史"变成形式对象。具体来说，本文给出一套递归文法，使得"一个数是怎么来的"成为可以被写下来、被比较、被运算的项结构。</p>
+
+  <h2>2. 历史项：递归文法</h2>
+
+  <h3>2.1 项文法</h3>
+
+  <p>历史项 h 由以下文法递归生成：</p>
+
+  <div class="math-formula">h ::= 0 | succ(h) | add(h₁, h₂) | mul(h₁, h₂)</div>
+
+  <p>四种构造器的含义：</p>
+
+  <p><strong>0</strong>（零）。原始常元。不携带任何子结构，是所有历史项的终极叶节点。</p>
+
+  <p><strong>succ(h)</strong>（后继）。从历史项 h 向前走一步。对应PA中的后继函数 S(n)=n+1，但保留了"这一步是从哪里来的"——h作为子项被完整保留。</p>
+
+  <p><strong>add(h₁, h₂)</strong>（加法）。从两个历史项 h₁ 和 h₂ 通过加法合并得来的新项。h₁ 和 h₂ 作为子项被保留在新项内部。</p>
+
+  <p><strong>mul(h₁, h₂)</strong>（乘法）。从两个历史项 h₁ 和 h₂ 通过乘法合并得来的新项。h₁ 和 h₂ 作为子项被保留在新项内部。</p>
+
+  <h3>2.2 求值函数 val</h3>
+
+  <p>递归定义 val: h → N：</p>
+
+  <div class="math-formula">val(0) = 0
+val(succ(h)) = val(h) + 1
+val(add(h₁, h₂)) = val(h₁) + val(h₂)
+val(mul(h₁, h₂)) = val(h₁) × val(h₂)</div>
+
+  <p>val 是从历史项到自然数的遗忘投影——它丢弃全部操作历史，只保留外延值。</p>
+
+  <h3>2.3 两层等式</h3>
+
+  <p><strong>历史等式 =：</strong> h₁ = h₂ 当且仅当 h₁ 和 h₂ 是同构的项——相同的递归结构，相同的构造器序列，相同的子项。</p>
+
+  <p><strong>外延等式 ≡_E：</strong> h₁ ≡_E h₂ 当且仅当 val(h₁) = val(h₂)。</p>
+
+  <p><strong>核心例子。</strong> 设 h_a = succ(succ(succ(0)))，h_b = add(succ(0), succ(succ(0)))。则 val(h_a) = val(h_b) = 3，所以 h_a ≡_E h_b。但 h_a ≠ h_b——前者是三步后继的线性链，后者是1和2的加法合并，项结构不同。</p>
+
+  <p><strong>两层等式之间的差距就是ρ。</strong> PA只有一层等式（外延等式）。ρ-算术多出的历史等式层保留了PA丢弃的操作历史。两层之间的差距——同一个外延值有多少种不同的历史项——恰好就是外延化丢弃的ρ的结构化表现。</p>
+
+  <h2>3. ρ-加法</h2>
+
+  <h3>3.1 定义</h3>
+
+  <p>对历史项 h₁ 和 h₂，ρ-加法定义为：</p>
+
+  <div class="math-formula">h₁ ⊕ h₂ = add(h₁, h₂)</div>
+
+  <p>输出是一个新的历史项 add(h₁, h₂)。h₁ 和 h₂ 作为子项被保留在新项的内部结构中——它们被合并进了新项，不再作为独立的顶层对象存在。</p>
+
+  <h3>3.2 与PA加法的关系</h3>
+
+  <div class="math-formula">val(h₁ ⊕ h₂) = val(h₁) + val(h₂)</div>
+
+  <h3>3.3 代数律在两层等式下的行为</h3>
+
+  <p><strong>交换律：</strong>外延层成立：h₁ ⊕ h₂ ≡_E h₂ ⊕ h₁。历史层不成立：add(h₁, h₂) ≠ add(h₂, h₁)。</p>
+
+  <p><strong>结合律：</strong>外延层成立：(h₁ ⊕ h₂) ⊕ h₃ ≡_E h₁ ⊕ (h₂ ⊕ h₃)。历史层不成立：add(add(h₁, h₂), h₃) ≠ add(h₁, add(h₂, h₃))。</p>
+
+  <p><strong>这不是缺陷，是核心特征。</strong> PA的交换律、结合律是外延等式 ≡_E 下的性质——它们在ρ-算术中仍然成立，只是成立的层级是外延层而非历史层。历史层不满足这些律，恰恰是因为它保留了PA丢弃的操作信息。</p>
+
+  <h2>4. ρ-乘法</h2>
+
+  <h3>4.1 定义</h3>
+
+  <div class="math-formula">h₁ ⊗ h₂ = mul(h₁, h₂)</div>
+
+  <h3>4.2 与PA乘法的关系</h3>
+
+  <div class="math-formula">val(h₁ ⊗ h₂) = val(h₁) × val(h₂)</div>
+
+  <h3>4.3 为什么不展开为迭代加法</h3>
+
+  <p>一种替代定义是把 h₁ ⊗ h₂ 展开为 h₁ ⊕ h₁ ⊕ ... ⊕ h₁（val(h₂) 次）。这种展开有两个问题：</p>
+
+  <p>第一，它丢弃了 h₂ 的历史——只用了 val(h₂) 来决定重复次数，h₂ 的内部结构消失了。这违反了ρ-算术"不丢历史"的基本承诺。</p>
+
+  <p>第二，嵌套加法会导致历史项的指数级膨胀。</p>
+
+  <p>mul(h₁, h₂) 的定义避免了这两个问题：h₁ 和 h₂ 都被完整保留为子项，项的大小只增长一层（加一个 mul 根节点）。</p>
+
+  <h2>5. 素数在项模型中的刻画</h2>
+
+  <h3>5.1 根节点为乘法的历史项</h3>
+
+  <p>对自然数 n，定义 Hist_mul(n) 为 Hist(n) 中以 mul(h₁, h₂) 为根节点（且 val(h₁) > 1，val(h₂) > 1）的历史项的子集。</p>
+
+  <h3>5.2 素数的项模型刻画</h3>
+
+  <p>n > 1 是素数，当且仅当 Hist_mul(n) = ∅。</p>
+
+  <p>即：不存在任何以非平凡 mul 为根节点的历史项可以直接求值为 n。换言之，n 不能作为两个大于1的值的乘法合并的直接结果被生成。</p>
+
+  <p><strong>诚实承认。</strong> 这在逻辑形式上仍然是否定性的——通过排除所有非平凡乘法根来刻画。它是PA中素数定义（不存在非平凡因子）在ρ-算术语言中的忠实翻译，不是一个独立的新定义。但它把否定性条件从"不存在因子"翻译成了"Hist空间中缺乏某种类型的根节点项"——这是一种结构签名，可能为将来构造正面刻画提供出发点。</p>
+
+  <h2>6. ρ守恒在项模型中的表现</h2>
+
+  <p>Paper 3的ρ守恒原理在项模型中的具体表现是：</p>
+
+  <div class="math-formula">ρ(op(h₁, h₂)) = ρ(h₁) + ρ(h₂) + ρ(op)</div>
+
+  <p>其中 ρ(h) 是历史项 h 的操作复杂度度量，ρ(op) 是运算本身的操作代价。</p>
+
+  <h2>7. 走向完备公理系统的路线图</h2>
+
+  <p>ρ-算术要达到ZFC级别的基础完备性，需要经过四个层级的形式化：</p>
+
+  <p><strong>M1 语法层（本文）：</strong> 定义历史项的递归文法、求值函数val、两层等式（= 和 ≡_E）、ρ-加法和ρ-乘法的合并语义。提供基本对象和核心构造。</p>
+
+  <p><strong>M2 公理模式（下一步）：</strong> 列出ρ-算术的完整公理清单，使之成为一个自足的形式系统。需要：历史项生成公理、结构归纳公理、ρ守恒公理、外延投影公理。</p>
+
+  <p><strong>M3 模型论（未来工作）：</strong> 构造ρ-算术的标准模型，证明其语义一致性。需要建立Hist(n)的结构理论：大小的增长率、生成函数、渐近分布。</p>
+
+  <p><strong>M4 相对一致性（未来工作）：</strong> 证明 Con(PA)⟹Con(ρ-算术的外延投影片段)，或更强的 Con(ZFC)⟹Con(ZFCρ)。</p>
+
+  <h2>8. 结论</h2>
+
+  <p>Paper 1命名了余项。Paper 2给出了余项的面貌。Paper 3确立了余项的定律。Paper 4给出了一个尊重余项的算术项模型的草案。</p>
+
+  <p>这个草案定义了历史项的文法、求值函数、两层等式、和合并语义的加法与乘法。它让ρ-算术成为一个可以被写下来、被检查、被计算的形式对象，而不仅仅是一个哲学主张。</p>
+
+  <p>草案没有证明任何数论定理。它没有宣称解决哥德巴赫或孪生素数。它甚至没有宣称自己比PA更强。它没有给出ρ的完整定量定义。</p>
+
+  <p>它做的事情是：把"数不只是一个值，还是一段历史"这个直觉，变成了一个有精确文法的形式系统的起点。</p>
+
+  <p>在这个起点上能走多远，留给数学家。</p>
+</div><!-- end lang-zh -->
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho4.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho3.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>ρ守恒：余项沿层级链的不灭定律</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho5.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>生成公理与结构归纳：ρ-算术的证明工具</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《ρ-算术的项模型草案》 (A Draft Term Model for ρ-Arithmetic: First Steps toward a History-Preserving Arithmetic Framework). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18930810</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.18930810" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho4.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho4.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

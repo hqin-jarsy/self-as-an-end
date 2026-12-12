@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE Foundation v2：物理量阶梯系统性重述与签名纪律 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        tags: 'none'
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="版本说明 (Version note): 本文是 SAE Foundation paper 的 v2 实质重定 , 不是 v1 (10.5281/zenodo.19361950) 的小修。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="SAE Foundation v2：物理量阶梯系统性重述与签名纪律">
+  <meta property="og:description" content="版本说明 (Version note): 本文是 SAE Foundation paper 的 v2 实质重定 , 不是 v1 (10.5281/zenodo.19361950) 的小修。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-physics-foundation.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-physics-foundation.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-physics-foundation.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-physics-foundation.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-physics-foundation.html">
+  <meta name="citation_title" content="SAE Foundation v2：物理量阶梯系统性重述与签名纪律">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-01">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19361950">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/20322460/files/SAE%20Foundation%20v2-%20Systematic%20Restatement%20of%20the%20Physical-Quantity%20Ladder%20and%20Signature%20Discipline.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-physics-foundation.html">
+  <meta name="citation_keywords" content="Self-as-an-End; SAE; remainder; closure equation; closure functional; layer transition; event horizon; Schwarzschild; Boltzmann; black hole; speed of light; dualization; physical dimensions; chisel-construct cycle; DD hierarchy; entropy; conversion coefficient; identificatory conjecture; bookend structure">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SAE Foundation v2：物理量阶梯系统性重述与签名纪律",
+    "description": "版本说明 (Version note): 本文是 SAE Foundation paper 的 v2 实质重定 , 不是 v1 (10.5281/zenodo.19361950) 的小修。",
+    "abstract": "版本说明 (Version note): 本文是 SAE Foundation paper 的 v2 实质重定 , 不是 v1 (10.5281/zenodo.19361950) 的小修。v1 阐述 L₃→L₄ 闭合方程余项一 = ct (运动学余项), 余项二 = G_N (动力学余项); v1 §3.2 阐述闭合方程 Φ(r;M) = rc² - 2 G_N M = 0。本文 v2 重新组织: c 阐述为 L₂↔L₃ 空间化转换签名 (后续层出现是已建立度规的延伸), G_N 阐述为 L₃↔L₄ 响应签名 (不是转换签名也不是余项), I (4DD 因果负载, I = E/c³) 阐述为 L₄ 余项, Schwarzschild 公式 r_s c = 2 G_N I (等价 r_s c² = 2 G_N M) 作 L₃↔L₄ 闭合典范实例 (v1 公式数值维持, 余项识别与签名类型重新分层)。v1 维持发表状态作 SAE 系列既立参考, 本文 v2 在框架层做实质重定但不否定 v1 具体公式。详 §1.5 与本文 §11.4 跨论文对齐。 本文承接 SAE 物理系列既立工作 (Foundation paper v1, 10.5281/zenodo.19361950; Mass series convergence, 10.5281/zenodo.19510868; Relativity P4, 10.5281/zenodo.20079718; QM P1-P3 系列; 信息 P7 生命的火种, 10.5281/zenodo.20105883) 与 QM P3 写作过程中显现的物理阶梯遗留问题, 给出 SAE 物理量阶梯 (physical-quantity ladder) 的系统性重述与 签名纪律 (signature discipline)。 物理量阶梯 L₀-L₅ 完整阐述如下: L₀ (存在的前量化状态), L₁ (能量标识), L₂ (位置-动量辛共轭, 通过 ℏ 完成辛结构化), L₃ (体积绑定后的质量, 通过 c 完成空间化), L₄ (因果读出活性区段, 通过 G_N 完成响应), L₅ (不可逆性, 通过 k_B 完成集合闭合)。四个签名按类型分层: ℏ, c, k_B 是 转换签名 (conversion signatures, 跨维同型换算), G_N 是 响应签名 (response signature, 耦合强度而非换算系数)。本文签名纪律在框架层级统一覆盖两类。 本文确立物理量阶梯闭合的 裸读出形式与不变形式双重阐述 普适 pattern, 含跨层不变性类型差异 (L₂ 表象不变性, L₃ 洛伦兹不变性, L₄ 微分同胚不变性, L₅ 系综层级统计不变性), 阐述 c 跨多层量纲承载与 ℏ 单层独属签名之间的调和, 区分算符层级闭合与标量层级闭合在数学/物理阶梯上的原生形式差异。 本文认识论立场: SAE 是 一种 框架, 不主张唯一正确; 物理量阶梯不是物理本体的唯一可能阶梯。已识别的具体平行阶梯包括 电磁交互阶梯 (原生切入是振幅与频率, 跟物理量阶梯平行但实质不同类型, 系统化处理留未来工作)。ℏ, c, G_N, k_B 数值是宇宙层级边界条件不可推导, 但包含它们的无量纲比值仍是潜在 SAE 目标。 本文 不 承担: 精细结构常数 α 推导, G_N 数值推导, 完整热力学第二定律, 完整量子力学 formalism, 5DD 完整本体 (生命/萌芽留生命系列), 多阶梯系统化 (含电磁交互阶梯)。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-01",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-physics-foundation.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-physics-foundation.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "物理",
+      "url": "https://self-as-an-end.net/zh/#sec-physics",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Self-as-an-End",
+      "SAE",
+      "remainder",
+      "closure equation",
+      "closure functional",
+      "layer transition",
+      "event horizon",
+      "Schwarzschild",
+      "Boltzmann",
+      "black hole",
+      "speed of light",
+      "dualization",
+      "physical dimensions",
+      "chisel-construct cycle",
+      "DD hierarchy",
+      "entropy",
+      "conversion coefficient",
+      "identificatory conjecture",
+      "bookend structure"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "物理",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "remainder"
+      },
+      {
+        "@type": "Thing",
+        "name": "closure equation"
+      },
+      {
+        "@type": "Thing",
+        "name": "closure functional"
+      },
+      {
+        "@type": "Thing",
+        "name": "layer transition"
+      },
+      {
+        "@type": "Thing",
+        "name": "event horizon"
+      },
+      {
+        "@type": "Thing",
+        "name": "Schwarzschild"
+      },
+      {
+        "@type": "Thing",
+        "name": "Boltzmann"
+      },
+      {
+        "@type": "Thing",
+        "name": "black hole"
+      },
+      {
+        "@type": "Thing",
+        "name": "speed of light"
+      },
+      {
+        "@type": "Thing",
+        "name": "dualization"
+      },
+      {
+        "@type": "Thing",
+        "name": "physical dimensions"
+      },
+      {
+        "@type": "Thing",
+        "name": "chisel-construct cycle"
+      },
+      {
+        "@type": "Thing",
+        "name": "DD hierarchy"
+      },
+      {
+        "@type": "Thing",
+        "name": "entropy"
+      },
+      {
+        "@type": "Thing",
+        "name": "conversion coefficient"
+      },
+      {
+        "@type": "Thing",
+        "name": "identificatory conjecture"
+      }
+    ],
+    "alternativeHeadline": "SAE Foundation v2: Systematic Restatement of the Physical-Quantity Ladder and Signature Discipline",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19361950"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.20322460"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19361950",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "2",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/20322460/files/SAE%20Foundation%20v2-%20Systematic%20Restatement%20of%20the%20Physical-Quantity%20Ladder%20and%20Signature%20Discipline.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "7. 物理哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-7"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "SAE Foundation v2：物理量阶梯系统性重述与签名纪律",
+        "item": "https://self-as-an-end.net/zh/papers/sae-physics-foundation.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-physics-foundation.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">7. 物理哲学 &nbsp;·&nbsp; 物理</div>
+      <h1>SAE Foundation v2：物理量阶梯系统性重述与签名纪律</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">SAE Foundation v2: Systematic Restatement of the Physical-Quantity Ladder and Signature Discipline</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19361950" target="_blank" rel="noopener">10.5281/zenodo.19361950</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-physics-foundation.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>版本说明 (Version note): 本文是 SAE Foundation paper 的 v2 实质重定, 不是 v1 (10.5281/zenodo.19361950) 的小修。v1 阐述 L₃→L₄ 闭合方程余项一 = ct (运动学余项), 余项二 = G_N (动力学余项); v1 §3.2 阐述闭合方程 Φ(r;M) = rc² - 2 G_N M = 0。本文 v2 重新组织: c 阐述为 L₂↔L₃ 空间化转换签名 (后续层出现是已建立度规的延伸), G_N 阐述为 L₃↔L₄ 响应签名 (不是转换签名也不是余项), I (4DD 因果负载, I = E/c³) 阐述为 L₄ 余项, Schwarzschild 公式 r_s c = 2 G_N I (等价 r_s c² = 2 G_N M) 作 L₃↔L₄ 闭合典范实例 (v1 公式数值维持, 余项识别与签名类型重新分层)。v1 维持发表状态作 SAE 系列既立参考, 本文 v2 在框架层做实质重定但不否定 v1 具体公式。详 §1.5 与本文 §11.4 跨论文对齐。</p>
+<p>本文承接 SAE 物理系列既立工作 (Foundation paper v1, 10.5281/zenodo.19361950; Mass series convergence, 10.5281/zenodo.19510868; Relativity P4, 10.5281/zenodo.20079718; QM P1-P3 系列; 信息 P7 生命的火种, 10.5281/zenodo.20105883) 与 QM P3 写作过程中显现的物理阶梯遗留问题, 给出 SAE 物理量阶梯 (physical-quantity ladder) 的系统性重述与 签名纪律 (signature discipline)。</p>
+<p>物理量阶梯 L₀-L₅ 完整阐述如下: L₀ (存在的前量化状态), L₁ (能量标识), L₂ (位置-动量辛共轭, 通过 ℏ 完成辛结构化), L₃ (体积绑定后的质量, 通过 c 完成空间化), L₄ (因果读出活性区段, 通过 G_N 完成响应), L₅ (不可逆性, 通过 k_B 完成集合闭合)。四个签名按类型分层: ℏ, c, k_B 是 转换签名 (conversion signatures, 跨维同型换算), G_N 是 响应签名 (response signature, 耦合强度而非换算系数)。本文签名纪律在框架层级统一覆盖两类。</p>
+<p>本文确立物理量阶梯闭合的 裸读出形式与不变形式双重阐述 普适 pattern, 含跨层不变性类型差异 (L₂ 表象不变性, L₃ 洛伦兹不变性, L₄ 微分同胚不变性, L₅ 系综层级统计不变性), 阐述 c 跨多层量纲承载与 ℏ 单层独属签名之间的调和, 区分算符层级闭合与标量层级闭合在数学/物理阶梯上的原生形式差异。</p>
+<p>本文认识论立场: SAE 是 <em>一种</em> 框架, 不主张唯一正确; 物理量阶梯不是物理本体的唯一可能阶梯。已识别的具体平行阶梯包括 电磁交互阶梯 (原生切入是振幅与频率, 跟物理量阶梯平行但实质不同类型, 系统化处理留未来工作)。ℏ, c, G_N, k_B 数值是宇宙层级边界条件不可推导, 但包含它们的无量纲比值仍是潜在 SAE 目标。</p>
+<p>本文 不 承担: 精细结构常数 α 推导, G_N 数值推导, 完整热力学第二定律, 完整量子力学 formalism, 5DD 完整本体 (生命/萌芽留生命系列), 多阶梯系统化 (含电磁交互阶梯)。</p>
+      <div class="keywords"><strong>关键词：</strong>SAE物理基础, 物理量阶梯, 签名纪律, DD框架, ρ-OR, ρ-AND, 凿构循环, 系统性重述, SAE物理系列</div>
+    </div>
+    <div class="paper-body">
+<h2>摘要</h2>
+<p><strong>版本说明</strong> (Version note): 本文是 SAE Foundation paper 的 <strong>v2 实质重定</strong>, 不是 v1 (10.5281/zenodo.19361950) 的小修。v1 阐述 L₃→L₄ 闭合方程余项一 = ct (运动学余项), 余项二 = G_N (动力学余项); v1 §3.2 阐述闭合方程 Φ(r;M) = rc² - 2 G_N M = 0。本文 v2 重新组织: c 阐述为 L₂↔L₃ 空间化转换签名 (后续层出现是已建立度规的延伸), G_N 阐述为 L₃↔L₄ 响应签名 (不是转换签名也不是余项), I (4DD 因果负载, I = E/c³) 阐述为 L₄ 余项, Schwarzschild 公式 r_s c = 2 G_N I (等价 r_s c² = 2 G_N M) 作 L₃↔L₄ 闭合典范实例 (v1 公式数值维持, 余项识别与签名类型重新分层)。v1 维持发表状态作 SAE 系列既立参考, 本文 v2 在框架层做实质重定但不否定 v1 具体公式。详 §1.5 与本文 §11.4 跨论文对齐。</p>
+<p>本文承接 SAE 物理系列既立工作 (Foundation paper v1, 10.5281/zenodo.19361950; Mass series convergence, 10.5281/zenodo.19510868; Relativity P4, 10.5281/zenodo.20079718; QM P1-P3 系列; 信息 P7 生命的火种, 10.5281/zenodo.20105883) 与 QM P3 写作过程中显现的物理阶梯遗留问题, 给出 SAE <strong>物理量阶梯</strong> (physical-quantity ladder) 的系统性重述与 <strong>签名纪律</strong> (signature discipline)。</p>
+<p>物理量阶梯 L₀-L₅ 完整阐述如下: L₀ (存在的前量化状态), L₁ (能量标识), L₂ (位置-动量辛共轭, 通过 ℏ 完成辛结构化), L₃ (体积绑定后的质量, 通过 c 完成空间化), L₄ (因果读出活性区段, 通过 G_N 完成响应), L₅ (不可逆性, 通过 k_B 完成集合闭合)。四个签名按类型分层: ℏ, c, k_B 是 <strong>转换签名</strong> (conversion signatures, 跨维同型换算), G_N 是 <strong>响应签名</strong> (response signature, 耦合强度而非换算系数)。本文签名纪律在框架层级统一覆盖两类。</p>
+<p>本文确立物理量阶梯闭合的 <strong>裸读出形式与不变形式双重阐述</strong> 普适 pattern, 含跨层不变性类型差异 (L₂ 表象不变性, L₃ 洛伦兹不变性, L₄ 微分同胚不变性, L₅ 系综层级统计不变性), 阐述 c 跨多层量纲承载与 ℏ 单层独属签名之间的调和, 区分算符层级闭合与标量层级闭合在数学/物理阶梯上的原生形式差异。</p>
+<p>本文认识论立场: SAE 是 <em>一种</em> 框架, 不主张唯一正确; 物理量阶梯不是物理本体的唯一可能阶梯。已识别的具体平行阶梯包括 <strong>电磁交互阶梯</strong> (原生切入是振幅与频率, 跟物理量阶梯平行但实质不同类型, 系统化处理留未来工作)。ℏ, c, G_N, k_B 数值是宇宙层级边界条件不可推导, 但包含它们的无量纲比值仍是潜在 SAE 目标。</p>
+<p>本文 <strong>不</strong> 承担: 精细结构常数 α 推导, G_N 数值推导, 完整热力学第二定律, 完整量子力学 formalism, 5DD 完整本体 (生命/萌芽留生命系列), 多阶梯系统化 (含电磁交互阶梯)。</p>
+<hr>
+<h2>主张分层 (Claim Table)</h2>
+<p>下表 enumerate 本文具体主张的类型与状态, 让读者快速 audit 本文承担与不承担:</p>
+<table>
+<thead><tr>
+<th>主张内容</th>
+<th>类型</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr>
+<td>E = mc², E² - p²c² = m²c⁴</td>
+<td>继承标准物理</td>
+<td>标准物理学结果</td>
+</tr>
+<tr>
+<td>[x̂, p̂] = iℏ 作 L₂ 不变形式</td>
+<td>继承标准物理 + SAE 本体读法</td>
+<td>标准公式, 框架读法</td>
+</tr>
+<tr>
+<td>S_act = ℏθ 作 L₂ 裸读出</td>
+<td>SAE 框架阐述 (T2)</td>
+<td>框架阐述</td>
+</tr>
+<tr>
+<td>r_s c = 2 G_N I 作 L₃↔L₄ 裸读出 representative</td>
+<td>继承 GR 公式 + SAE 余项 阐述</td>
+<td>框架 representative 选择</td>
+</tr>
+<tr>
+<td>爱因斯坦场方程 ℛ_μν - (1/2) g_μν ℛ = (8π G_N / c⁴) T_μν 作 L₄ 不变形式</td>
+<td>继承 GR 公式 + SAE 本体读法</td>
+<td>框架阐述</td>
+</tr>
+<tr>
+<td>S = k_B ln W 作 L₅ 裸读出 (microcanonical / 平衡 context)</td>
+<td>继承统计力学</td>
+<td>平衡 context, 一般 S = -k_B Σ p_i ln p_i</td>
+</tr>
+<tr>
+<td>涨落定理作 L₅ 不变形式候选</td>
+<td>候选 representative</td>
+<td>不锁定, 候选族</td>
+</tr>
+<tr>
+<td>G_N 作响应签名 (不是转换签名)</td>
+<td>SAE 框架主张 (T2)</td>
+<td>框架阐述</td>
+</tr>
+<tr>
+<td>I = E/c³ 作因果负载 (不是因果信息量)</td>
+<td>SAE 框架主张 (T2)</td>
+<td>框架阐述</td>
+</tr>
+<tr>
+<td>α 推导</td>
+<td>范围外</td>
+<td>显式不主张</td>
+</tr>
+<tr>
+<td>G_N 数值推导</td>
+<td>范围外</td>
+<td>显式不主张</td>
+</tr>
+<tr>
+<td>5DD 完整本体</td>
+<td>future 工作</td>
+<td>显式不主张, 留生命系列</td>
+</tr>
+<tr>
+<td>电磁交互阶梯系统化</td>
+<td>future 工作</td>
+<td>显式承认留未来工作</td>
+</tr>
+<tr>
+<td>跨层签名独立性 (ℏ, c, G_N, k_B 是否真独立)</td>
+<td>T3 程序性</td>
+<td>不承诺, 留 v3 候选</td>
+</tr>
+</tbody></table>
+<p>T1 = 标准物理结果继承; T2 = SAE 框架层承诺; T3 = 程序性表达, 不承诺。详细状态分层见 §11.1。</p>
+<p>此 claim table 让读者在阅读 substantive 阐述前快速了解本文承担与不承担, 避免误读本文宣称解决物理学开放问题或提供新实验预测。</p>
+<hr>
+<h2>§1 系谱、范围与认识论立场</h2>
+<h3>§1.1 既往痕迹与本文 motivation</h3>
+<p>Foundation paper v1 (2026, 10.5281/zenodo.19361950) 确立 SAE 框架核心: DD breakthrough 序列、数学阶梯 L₀-L₂、转换签名 e 与 Ω_U、c 作为普适时空签名、c 数值不可推导论证 (v1 §7.4)。但 Foundation v1 在处理宏观物理时借用数学阶梯的 L₁ 与 L₂, 物理系列独立的 L 序列未显式阐述。</p>
+<p>QM P3 写作过程中, 物理系列独立 L 序列作为必要架构承诺浮出水面。P3 §1.1 给出工作基线, P3 §1.5 标记实质重定范围留待本文系统接管, P3 §9.4 列出若干遗留问题由本文处理:</p>
+<p>第一, 物理量阶梯的独立阐述;</p>
+<p>第二, L₃→L₄ 闭合方程余项识别的重新组织;</p>
+<p>第三, c 与 ℏ 适用范围不对称的系统阐述;</p>
+<p>第四, 跨层签名独立性的程序性表达 (T3 候选);</p>
+<p>第五, L₀→L₁ act 与 L₅ entropy 的完整阐述;</p>
+<p>第六, 物理量阶梯与已识别的其他可能平行阶梯 (如电磁交互阶梯) 的关系定位。</p>
+<p>本文系统处理上述遗留问题。</p>
+<h3>§1.2 数学与物理的关系: 费曼引用作系谱锚</h3>
+<p>本文以 Feynman 在 <em>The Character of Physical Law</em> (1965) 第 2 讲 "The Relation of Mathematics to Physics" 中的基本立场为系谱锚: 数学与物理紧密互助, 但二者并不等同。Feynman 在该讲中阐述数学不是物理学的语言, 而是物理学借以表达的工具; 数学的结构与物理的本体不同, 两者通过深刻的对应关系互相支援, 但不是同一对象。</p>
+<p>本文在 SAE 框架内具体落实费曼这一立场。</p>
+<p>数学阶梯与物理量阶梯是 <em>平行阶梯</em>, 结构同型 (各自 L₀→L₁ 都是单余项非闭合, 各自 L₁→L₂ 都是对偶化闭合), 内容独立 (数学处理纯抽象区分与抽象代数结构, 物理处理具体物理实例化与可观测物理量)。两阶梯通过 <strong>跨阶梯本体对应</strong> 互相帮助, 例如代数余项 i 作为闭合结构的普适特征, 在数学 L₁→L₂ 闭合 e^(iπ)+1=0 与物理 L₁↔L₂ 闭合 [x̂, p̂] = iℏ 中各自原生出现 (详 §2.2)。</p>
+<p>跨阶梯关系不是 "物理借用数学符号"。本文在 §2 与后续章节内, 对所有跨阶梯出现的元素都采用 "本体对应" 而非 "借用" 的阐述方式: 同型闭合结构的普适特征在两阶梯各自原生显现, 而非从一边搬运到另一边。</p>
+<h3>§1.3 命名: 物理量阶梯, 不是 "the physical ladder"</h3>
+<p>本文采用 <strong>物理量阶梯</strong> (physical-quantity ladder) 命名, 不用 <em>the physical ladder</em> 这一带普适含义的命名。理由如下: SAE 这条 L₀-L₅ 阐述的是物理量序列 (E, p, m, I, S), 不主张是物理本体的全部唯一阶梯。</p>
+<p><strong>已识别的具体平行阶梯</strong> (本文不展开但显式承认):</p>
+<p>第一, <strong>运动学 / 物理量阶梯</strong>: (E, p, m, I, S), 即本文重点阐述的对象。</p>
+<p>第二, <strong>电磁交互阶梯</strong>: 原生切入是 <em>振幅与频率</em> (而非能量量级标量)。这条阶梯跟物理量阶梯平行, 但实质不同类型。具体而言, ν (frequency) 在物理量阶梯内是衍生读出 (通过 ℏ 与 E 关联, E = ℏω 是 L₂ 闭合的动力学显现, 详 §3.3 与 QM P3 §4), 但在电磁交互阶梯内可能是原生余项。电磁交互阶梯的系统化处理留未来工作处理 (electromagnetism series 或类似 specific series)。</p>
+<p>第三, <strong>其他可能平行阶梯</strong>:</p>
+<ul>
+<li>其他交互阶梯: 弱、强、引力、热力学不可逆性各自的原生阶梯</li>
+<li>测量阶梯: 标识、加性状态、束缚物体、闭合事件、退相干</li>
+<li>宇宙学阶梯: 能量、物质、时空、信息、熵 / 生命</li>
+</ul>
+<p>多阶梯的系统化留未来工作处理 (潜在 Foundation v3 候选)。本文范围仅限物理量阶梯。</p>
+<h3>§1.4 认识论立场: SAE 是一种框架, 不主张唯一正确</h3>
+<p>本文显式阐述 SAE 框架的认识论性质。</p>
+<p><strong>第一</strong>, SAE 是 <em>一种</em> 形而上学框架阐述物理本体, 不主张是 <em>唯一</em> 或 <em>最根本</em> 的框架。其他可能起点 (例如 L₀→L₁ act 取作用量 S 或频率 ν 而非能量 E) 在原则上可走出平行内部自洽的框架。电磁交互阶梯 (§1.3) 就是 <em>已识别的具体备选阶梯</em>, 取振幅与频率作原生切入, 跟物理量阶梯平行存在。</p>
+<p><strong>第二</strong>, SAE 不承担论证 "为什么 SAE 而不是其他备选"。SAE 走能量标识起点, 是 SAE 框架的起点选择, 不是先验必然。物理量阶梯的具体形态 (L₀-L₅ 序列、各层 act 与余项识别、签名分配) 是 SAE 框架内的特定选择, 其他框架可能给出实质不同的阐述。</p>
+<p><strong>第三</strong>, SAE 与其他形而上学路径 (Whitehead 过程哲学、Bohmian 力学、structural realism 等) 并行, 不竞争 "唯一正确" 地位。SAE 的实质贡献是 <em>给出一种自洽的阐述</em>, 不是 <em>证明 SAE 是真理</em>。</p>
+<p>此立场与 SAE 既立的认识论纪律同型: α 推导不在本文阐述范围 (本文 §8.4); QM P3 §2.7 现有文献处理光谱中 SAE 不主张是 ℏ 本体唯一正确读法; 跨层签名作宇宙层级边界条件不推数值 (本文 §8.2)。</p>
+<p>此认识论立场不是谦逊的客套话, 而是 SAE 框架的结构性承诺。它保护 SAE 免于陷入 "宣称解决所有物理基础问题" 的不可承担姿态, 也保护读者免于误读 SAE 是一种形而上学主张的唯一正确版本。</p>
+<h3>§1.5 与 Foundation v1 的实质重定范围</h3>
+<p>本节显式 walk through Foundation v1 与本文之间在物理量阶梯处理上的实质差异, 让跨论文透明度对读者清晰。此 walk-through 协议与 SAE Math P3 v2 §9.1 的实质重定范围阐述协议同型。</p>
+<p><strong>Foundation v1 既立内容</strong> (维持发表状态):</p>
+<ul>
+<li>v1 §3.4 阐述 L₃→L₄ 闭合方程余项一 = ct (运动学余项), 余项二 = G_N (动力学余项)</li>
+<li>v1 §3.2 阐述闭合方程 Φ(r;M) = rc² - 2 G_N M = 0</li>
+<li>v1 §7.4 阐述 c 数值不可推导论证</li>
+</ul>
+<p><strong>本文在 SAE 框架层面的实质重定范围</strong>:</p>
+<p>第一, <strong>L₃↔L₄ 闭合余项识别重新组织</strong>。v1 把 ct 与 G_N 作为 L₃→L₄ 两余项。本文将 I (因果负载, 4DD, I = E/c³) 单独阐述为 L₄ 余项, G_N 重新阐述为响应签名 (不是转换签名, 也不是余项)。闭合方程 r_s c² = 2 G_N M 作为典范实例维持 (本文 §3.5)。</p>
+<p>第二, <strong>G_N 的签名类型重新分层</strong>。v1 隐含将 G_N 作换算类型余项处理。本文显式将 G_N 阐述为响应签名 (本文 §4.2), 与转换签名 (ℏ, c, k_B) 在本体性质上不同类型。此分层让 G_N 的耦合强度特征 (控制质能对时空曲率响应强度) 不被错误归类为换算框架。</p>
+<p>第三, <strong>c 的适用范围重新定位</strong>。v1 阐述 c 作为 L₃→L₄ context 内的换算系数。本文阐述 c 作为 L₂↔L₃ 空间化转换签名, 后续层 (L₄, L₅) 内 c 出现是 <em>已建立时空度规</em> 的延伸使用, 不是每层重新签名 (本文 §5.2-§5.3)。</p>
+<p>第四, <strong>数学阶梯与物理阶梯关系重新阐述</strong>。v1 借用数学阶梯 L₁ 与 L₂ 处理宏观物理 (混合框架)。本文显式独立物理量阶梯, 数学阶梯与物理量阶梯是平行阶梯, 各自内部独立 (本文 §2)。</p>
+<p>Foundation v1 维持发表状态作为 SAE 系列既立参考。本文在框架层面做以上实质重定范围, 但 v1 内的具体公式 (闭合方程、c 不可推导论证、P1/P2 统一、首尾呼应结构等) 维持。后续 SAE 论文 (QM P3 及之后) 引用 Foundation 框架时, 应继承本文 (v2) 的物理量阶梯阐述, 而 v1 的特定公式维持发表状态。</p>
+<p>读者透明地了解到本文与 Foundation v1 之间存在实质架构变化, 不是隐式重写。此跨论文重定范围协议确保 SAE 系列内部一致性的透明可追溯。</p>
+<hr>
+<h2>§2 数学阶梯与物理量阶梯</h2>
+<h3>§2.1 平行阶梯结构同型, 内容不同一</h3>
+<p>数学阶梯与物理量阶梯结构同型, 内容独立, 对照如下:</p>
+<table>
+<thead><tr>
+<th></th>
+<th>数学阶梯</th>
+<th>物理量阶梯</th>
+</tr></thead><tbody>
+<tr>
+<td>L₀</td>
+<td>抽象有/无区分</td>
+<td>存在的前量化状态</td>
+</tr>
+<tr>
+<td>L₀→L₁</td>
+<td>单余项非闭合 (余项 = 2)</td>
+<td>单余项非闭合 (余项 = E, 能量标识)</td>
+</tr>
+<tr>
+<td>L₁→L₂</td>
+<td>对偶化闭合 (e^(iπ)+1=0, 余项 i 与 π, 签名 e)</td>
+<td>对偶化闭合 ([x̂, p̂] = iℏ, 余项 x̂ 与 p̂, 签名 ℏ)</td>
+</tr>
+<tr>
+<td>L₂→L₃</td>
+<td>对角化 (签名 Ω_U)</td>
+<td>空间化 (E = mc², 签名 c)</td>
+</tr>
+<tr>
+<td>L₃→L₄</td>
+<td>(待 future 阐述)</td>
+<td>因果化 (Schwarzschild, 签名 G_N)</td>
+</tr>
+<tr>
+<td>L₄→L₅</td>
+<td>(待 future 阐述)</td>
+<td>不可逆化 (S = k_B ln W, 签名 k_B)</td>
+</tr>
+</tbody></table>
+<p>两阶梯各自 L₀→L₁ 都是单余项非闭合 (无闭合方程), 各自 L₁→L₂ 都是对偶化闭合 (有闭合方程含配对余项)。结构同型由 SAE 框架的 act + 余项 + 签名 + 闭合 这一普适 pattern 强制。</p>
+<p><strong>结构同型不等于内容同一</strong>: 物理量阶梯不是数学阶梯的 <em>应用实例</em>, 而是 <strong>平行实例化</strong>。数学阶梯处理纯抽象区分与抽象代数结构 (数域闭合、指数映射等); 物理量阶梯处理物理实例化与可观测物理量 (能量、位置-动量共轭、质能等价等)。同型闭合结构在两阶梯各自原生出现, 各自原生余项类型不同 (数学余项是标量, 物理余项在 L₁↔L₂ 是算符, 在 L₂↔L₃ 是 4-矢量, 在 L₃↔L₄ 是张量, 详 §7 与 §6.5)。</p>
+<p>此区分对后续阐述至关重要: 本文在 §2.2-§2.3 阐述跨阶梯关系时, 维持两阶梯各自独立的本体地位, 不让读者误读物理量阶梯是数学阶梯的隐喻或推广。</p>
+<h3>§2.2 跨阶梯本体对应: i 作为典范案例</h3>
+<p>数学阶梯 L₁→L₂ 的代数余项 i 在物理量阶梯 L₁↔L₂ 闭合 [x̂, p̂] = iℏ 中显现。这一现象不应阐述为 "物理阶梯借用数学符号 i"。</p>
+<p>本文采纳 <strong>跨阶梯本体对应</strong> 阐述: 数学阶梯与物理量阶梯虽然平行独立, 但共享某些普适的本体元素。i 作为闭合结构的普适特征, 在两阶梯各自原生出现:</p>
+<p>第一, 数学阶梯 L₁→L₂ 闭合 e^(iπ)+1=0 中 i 作为代数余项原生显现;</p>
+<p>第二, 物理量阶梯 L₁↔L₂ 闭合 [x̂, p̂] = iℏ 中 i 作为对易子的代数反转因子原生显现; 在波函数 ψ ∈ ℂ、薛定谔方程 iℏ ∂_t ψ = H ψ、相位核 e^(iS/ℏ) 中持续显现。</p>
+<p>i 不是 <em>从</em> 数学阶梯转移 <em>到</em> 物理量阶梯, 而是 <em>作为闭合结构的普适特征在两阶梯各自原生显现</em>。当物理系统在 ρ-OR 域内被强制进行跨层读出 (L₁ 位置与 L₂ 动量), 系统为了维持因果槽的拓扑闭合, 在 SAE 工作阐述层级上显现此代数反转因子。</p>
+<p>跨阶梯本体对应的更精细机制 (例如普适闭合结构在何种本体论基础上要求 i 必然显现, 是否还有其他普适特征同样跨阶梯出现) 留未来工作处理 (潜在 Foundation v3 候选)。本文采纳本体对应作为工作阐述, 不深入论证其精细机制。</p>
+<p>跨阶梯本体对应的具体实例在物理量阶梯阐述中显式标注:</p>
+<ul>
+<li>物理 L₂ 闭合 [x̂, p̂] = iℏ 中 i</li>
+<li>物理 L₂ 薛定谔方程 iℏ ∂_t ψ = H ψ 中 i</li>
+<li>物理 L₂ 相位核 e^(iS/ℏ) 中 i</li>
+<li>波函数 ψ ∈ ℂ 中复数结构</li>
+</ul>
+<p>所有这些实例都不是 "物理借用数学 i", 而是 i 作为闭合结构普适特征在物理量阶梯原生显现。</p>
+<h3>§2.3 跨阶梯本体对应纪律</h3>
+<p>本文确立跨阶梯本体对应纪律: 物理量阶梯阐述中出现的所有数学阶梯元素 (i, π, e 等), 都显式标注其作为跨阶梯本体对应的具体实例, 不留隐含假设。后续论文, 尤其 QM P3 及 P4-P10, 将沿用此纪律。</p>
+<p>此纪律的实质效果: 让读者透明地了解每一个跨阶梯出现的元素的本体地位, 不让物理阐述中出现的数学元素被误读为 "临时引入的数学工具", 也不让数学阐述被误读为物理阐述的预设基础。两阶梯各自独立, 跨阶梯出现的元素是普适特征的双阶梯原生显现。</p>
+<p>数学阶梯与物理量阶梯之间是否存在其他跨阶梯本体对应案例 (例如 π 在物理量阶梯内的对应、e 在物理量阶梯内的对应、数学 L₂→L₃ 签名 Ω_U 与物理 L₂↔L₃ 签名 c 之间是否构成同型对应, 等等), 是实质开放议题, 留未来工作处理。本文仅显式处理 i 这一典范案例, 其他跨阶梯本体对应案例的系统识别留 Foundation v3 候选。</p>
+<hr>
+<h2>§3 物理量阶梯 L₀-L₅ 完整阐述</h2>
+<h3>§3.1 物理 L₀: 存在的前量化状态</h3>
+<p><strong>Act 命名</strong>: 前量化 (pre-quantification)</p>
+<p>L₀ 是 <em>存在的前量化状态</em>。它不是 "不存在", 而是 "存在但尚未被量级量化"。</p>
+<p>L₀ 与数学 L₀ (抽象有/无区分) 结构同型: 都是单一区分起点, 都是阶梯起始位置, 都不携带量级信息。但两者基底不同: 数学 L₀ 在抽象代数层, 物理 L₀ 在物理实例化层。数学 L₀ 是 "/0/ 与非 /0/ 的纯抽象区分", 物理 L₀ 是 "存在与非存在的物理实例化区分"。</p>
+<p>L₀ 自身不包含任何动力学、几何、时间结构。它是阶梯的本体起点, 不是物理过程的实际起点 (物理过程的实际起点需要 L₀→L₁ act 把存在量化为可标识的量级)。</p>
+<h3>§3.2 物理 L₀→L₁: 能量标识强制读出</h3>
+<p><strong>Act 命名</strong>: 能量标识强制读出 (energy-label forced readout on pre-quantified existence)</p>
+<p><strong>余项</strong>: E (1DD 能量标识 / 强度读出)</p>
+<p><strong>闭合</strong>: 无 (单余项非闭合, 与数学 L₀→L₁ 单余项非闭合同型)</p>
+<p>L₀→L₁ act 是对存在的强度强制量化。当存在被确立后, 它必然被读出一个标量量级, 这一标量量级就是 1DD 能量标识。E 作为 SAE 物理量阶梯的第一余项, 是后续所有物理量 (p, m, I, S) 的共同载体。</p>
+<p><strong>E 与物理学传统诺特能量 (Noether energy) 的实质区分</strong>:</p>
+<blockquote>
+<p>L₀→L₁ 的 E 是存在强度的能量标识, 不是诺特意义上的成熟能量。</p>
+</blockquote>
+<p>此区分对本文阐述至关重要, 必须显式守住。</p>
+<p>物理学传统诺特能量是时间平移对称性下的守恒积分量, 它的成立依赖一个先决结构: <em>存在某个活跃的因果时间维度, 沿此时间维度的平移对称性产生守恒律</em>。SAE 框架内, <em>因果时间作为活跃读出通道</em> 在 L₃↔L₄ 才被引入 (本文 §3.5 与 §9 详述)。因此在 L₀→L₁ 阶段, 既不存在因果时间流形, 也不存在基于时间平移对称性的诺特守恒量。</p>
+<p>SAE 的 L₁ 余项 E 是 ρ-OR 域多容并存系统上强制读出的标量量级 — 它是 <em>静态的 1DD 拓扑标识</em>, 不是动力学守恒积分量。具体而言:</p>
+<p>第一, SAE E 是 <em>存在强度的量级载体</em>: 它读出 "这个存在有多少强度", 不预设这一强度沿任何演化维度守恒。</p>
+<p>第二, SAE E 是 <em>物理量阶梯起点的本体身份</em>: 物理量阶梯所有后续余项 (p, m, I, S) 都从 E 通过跨层签名延伸而来。</p>
+<p>第三, 诺特能量是 SAE 物理量阶梯中 <em>L₁ E + L₄ 活跃因果时间</em> 共同显现的衍生身份, 不是 L₁ E 本身的身份。</p>
+<p>物理学读者读到本文 L₁ E 时, 可能会本能地把它等同于动力学诺特能量。本文显式区分: SAE E 在 L₁ 是量级载体 (静态拓扑标识), 诺特能量是 L₁ E 与 L₄ 活跃时间共同活跃后的成熟显现。两者不是同一对象, 也不是同一概念层级。</p>
+<p><strong>为什么不是作用量 S 或频率 ν 作 L₁ 余项</strong>:</p>
+<p>SAE 选能量标识作 L₁ 余项, 是 SAE 框架的起点选择 (本文 §1.4 认识论立场), 不是先验必然。其他起点选择的 SAE-类似框架, 取作用量 S 或频率 ν 作 L₁ 余项, 在原则上可以走出平行的内部自洽框架。</p>
+<p>具体而言, 电磁交互阶梯 (§1.3) 取振幅与频率作原生切入, 是已识别的具体备选阶梯。在电磁交互阶梯内, ν (频率) 可能是原生余项。但在物理量阶梯内, ν 是衍生读出, 通过 ℏ 与 E 关联 (E = ℏω 是 L₂ 闭合的动力学显现, 详 §3.3)。两个阶梯平行存在, 各有原生的余项类型。</p>
+<p>本文物理量阶梯不需要承担 "为什么不是 ν 起点" 的论证, 因为这是 SAE 框架的起点选择。SAE 选能量标识路径, 走出物理量阶梯; 备选 SAE-类似框架可能走出其他阶梯。本文阐述物理量阶梯的内部自洽, 不论证 "SAE 物理量阶梯是唯一正确的物理阶梯"。</p>
+<p><strong>强制读出的本体论基础</strong>:</p>
+<p>L₀→L₁ act 命名为 "强制读出"。Reader 自然追问: 在 L₀ 这个最原始的状态, 没有外部观察者, 没有外部仪器, 是什么力量 "强制" 了这次读出?</p>
+<p>SAE 框架对此追问的回答不诉诸认识论 (例如 "我们人类需要测量它"), 必须诉诸本体论。具体: 强制读出来自 SAE 框架更深层的本体论结构, 因果链如下:</p>
+<p>第一层 (最表层): <strong>强制读出来自余项不得不发展</strong>。SAE 方法论凿构循环 V2 (10.5281/zenodo.18842449) 阐述五个 cross-section: 凿、构、余项、桥、物自体。其中余项是否定的结构性不彻底标记 — 每次否定运作都不彻底, 不是因为否定不够好, 是因为不彻底性是否定的结构性特征 (余项守恒)。桥是余项迫使的下一次否定: 余项积累到临界点, 否定被迫再次运作。L₀→L₁ 在本文物理量阶梯内是 L₀ (存在前量化) 余项迫使涌现 L₁ E (能量标识) 的具体物理实例。"强制" = 余项的结构性不彻底迫使否定继续运作, 不是外部诉求。</p>
+<p>第二层 (更深): <strong>余项不得不发展自身的源头是 "非" (negativa)</strong>。SAE 方法论 Paper 0 非・Negativa (10.5281/zenodo.19544619) 给 SAE 框架公理化重述: "非" 是 SAE 框架的唯一公理, 其他全部是定理。具体, 余项 ρ 是 "非非" 的产物 — "非非不是 ρ", 在否定中 ρ 生成了。<strong>余项守恒不是第二条公理, 是 "非" 追问自身时产生的副产品</strong>。"非" 每运作一次都不彻底 (因为非非不是 "彻底"), 不彻底性就是 ρ, ρ 驱动了下一次运作。这是方向性的来源 — 不需要从外面借入时间或因果, "非" 自身的不彻底性就足以驱动从 0DD 到 16DD 的展开 (含物理量阶梯 L₀→L₁→L₂→...→L₅)。</p>
+<p>第三层 (终点 / 公理承诺): <strong>"非" 来自公理, 源动力本身不可知</strong>。SAE 框架承诺 "非" 作唯一公理, 不主张知道 "非" 的源动力。sae-negativa paper §8 阐述: "本文最大的余项不是 '说多了', 是 '非从哪来'。这个余项比框架里所有其他余项都特殊。其他余项都指出了下一步否定的方向, 但 '非从哪来' 这个余项没有方向 — 不是方向未知, 是结构上不可能有方向, 因为任何方向都已经是 '非' 展开之后才有的东西。" 因此 "非" 只能信, 不能知 (知需要因果 4DD, 因果是 "非" 的产物, 不能用产物给来源指路)。</p>
+<p>完整本体论 chain:</p>
+<blockquote>
+<p>强制读出 ← 余项不得不发展 ← 非 ← 公理 (源动力不可知)</p>
+</blockquote>
+<p>L₀→L₁ 强制读出在 SAE 框架内获得无可辩驳的本体论基础, 不依赖外部观察者诉求, 也不假装知道 "非" 的源动力。这是 SAE 认识论立场 (§1.4 "SAE 是一种框架, 不主张唯一正确") 在物理量阶梯起点处的具体实现: 框架的根本动力学是公理承诺, 不是推导。</p>
+<h3>§3.3 物理 L₁↔L₂: 辛结构化 (symplectification)</h3>
+<p><strong>Act 命名</strong>: 辛结构化 (symplectification, 不是 "平移 / 对偶化")</p>
+<p><strong>余项</strong>: x̂ (1DD 标识读出) 与 p̂ (2DD 加性生成元读出)</p>
+<p><strong>闭合 (裸读出形式)</strong>: S_act = ℏθ (action-phase readout), 其中 θ 是无量纲相位 / 循环计数, S_act 是作用 (action) 量级</p>
+<p><strong>闭合 (不变形式 / 算符形式)</strong>: [x̂, p̂] = iℏ (算符对易子, 辛不变性)</p>
+<p><strong>L₂ 签名在时间通道上的动力学显现</strong>: E = ℏω (在 L₄ 活跃因果时间通道建立后, 由 E = ∂S/∂t, ω = ∂θ/∂t 显现)</p>
+<p><strong>签名</strong>: ℏ (作用签名, 共轭结构的最小作用面积单位)</p>
+<p>L₁↔L₂ 的核心不是 "空间平移" 本身, 而是 <em>标识读出与加性生成元之间形成可逆共轭结构</em>。x̂ 是 1DD 位置标识的算符读出, p̂ 是 2DD 加性平移的生成元读出, 两者通过 ℏ 完成辛共轭闭合。ℏ 是这个共轭结构的最小作用面积单位。</p>
+<p>此命名锚定在哈密顿/辛传统。辛共轭是 [x̂, p̂] = iℏ 的本体身份, 不是平移操作的某个具体显现。早期 SAE 文献中将此 act 称为 "平移 / 对偶化" 是较粗表述, 本文升级为辛结构化让其本体身份准确显现。</p>
+<p><strong>L₂ 裸读出形式 S_act = ℏθ 的本体身份</strong>:</p>
+<p>L₂ 闭合的真正裸读出形式是 <strong>S_act = ℏθ</strong>, 其中 θ 是无量纲相位 / 循环计数 (cycle counting), S_act 是作用量级。这个裸读出形式只涉及 L₂ 本体维度 (action) 与 ℏ 签名, 不预设 L₄ 活跃因果时间, 是 L₂ 闭合的原生最小读出。</p>
+<p>具体: ℏ 作为作用签名, 把无量纲相位 θ 换算为有量纲作用 S_act。这是 ℏ 在 L₂ 辛共轭闭合上的最小直接显现, 不需要因果时间作为前提。</p>
+<p><strong>早期 SAE 文献 (含本文 v1 outline 阶段) 把 E = ℏω 作 L₂ 裸读出形式是层级误配</strong>:</p>
+<p>在 L₀→L₁→L₂ 序列内, L₄ 活跃因果时间尚未引入 (因果时间作为活跃读出通道在 L₃↔L₄ 才被引入, 详 §3.5 与 §9)。E = ℏω 中的 ω 是单位时间内的循环数, 预设了活跃时间通道作为外部参考。如果在 L₂ 裸读出形式内直接使用 E = ℏω, 就在 L₁↔L₂ 阶段偷用了 L₄ 才引入的活跃时间, 违反 SAE 物理量阶梯逐层 阐述 纪律。</p>
+<p>因此 E = ℏω 不是 L₂ 闭合的纯裸读出, 而是 <strong>L₂ 签名在时间通道上的动力学显现</strong> — 在 L₄ 活跃因果时间通道建立后, 由 E = ∂S_act/∂t, ω = ∂θ/∂t 显现。两者关系:</p>
+<p>第一, L₂ 闭合本身在 L₁↔L₂ 阶段内已显现 (S_act = ℏθ 作真正裸读出);</p>
+<p>第二, L₂ 签名的多通道显现需要后续层引入。E = ℏω 是 L₂ 签名在 L₄ 活跃时间通道上的具体显现, 不是 L₂ 闭合的原生形式;</p>
+<p>第三, [x̂, p̂] = iℏ 作为 L₂ 不变形式 (算符层级辛不变性) 维持原生身份, 不预设活跃时间。</p>
+<p>此精细区分让 ℏ 在多个读出通道上的显现 (S_act = ℏθ 作 L₂ 裸读出, E = ℏω 作时间通道显现, [x̂, p̂] = iℏ 作不变形式) 在 SAE 物理量阶梯逐层 阐述内清晰区分, 不偷用更高层资源。</p>
+<p><strong>[x̂, p̂] = iℏ 中 i 的跨阶梯本体对应</strong>:</p>
+<p>[x̂, p̂] = iℏ 中的 i 不是 "物理借用数学符号"。i 作为闭合结构的普适特征, 在数学 L₁→L₂ 闭合 e^(iπ)+1=0 与物理 L₁↔L₂ 闭合 [x̂, p̂] = iℏ 中各自原生显现 (本文 §2.2 跨阶梯本体对应)。</p>
+<p>在 SAE 工作阐述中, i 被解释为该闭合结构的原生代数余项 — 当 ρ-OR 域内 cell-aggregate 被进行跨层读出 (x̂ 作为 1DD 位置标识读出, p̂ 作为 2DD 加性生成元读出), 系统为了维持因果槽的拓扑闭合, 在 SAE 工作阐述层级上显现 i 这一代数反转因子。其更深机制 (例如普适闭合结构在何种本体论基础上要求 i 必然显现) 留未来工作处理 (Foundation v3 候选)。</p>
+<p><strong>QM P3 继承此阐述</strong>: QM P3 §3 详细阐述 ℏ 在物理 L₁↔L₂ 层的具体显现, 包括 [x̂, p̂] = iℏ、U(a) = e^(-iap̂/ℏ)、Δx · Δp ≥ ℏ/2。本文 Foundation v2 作为 SAE 框架基础, 给出 ℏ 作为 L₂ 辛共轭闭合签名的本体身份 (裸读出 S_act = ℏθ + 不变形式 [x̂, p̂] = iℏ + 多通道显现 E = ℏω); QM P3 在此基础上展开 ℏ 的具体显现细节。QM P3 §4 阐述 E = ℏω 的多层读出性质, 与本文 §3.3 L₂ 签名时间通道显现 阐述跨论文对齐。</p>
+<p><strong>辛结构化与数学 L₁→L₂ 指数映射的 act type 对应</strong>:</p>
+<p>物理 L₁↔L₂ 辛结构化与数学 L₁→L₂ 指数映射在 act type 上呈现跨阶梯对应。具体, 物理 L₁↔L₂ 闭合通过平移生成元指数化在 cell-aggregate 共轭状态空间上显现, 例如 U(a) = e^(-iap̂/ℏ) 是 p̂ 的指数映射 (QM P3 §3 详细阐述)。数学 L₁→L₂ 闭合 e^(iπ)+1=0 通过指数函数把 π 与 i 闭合, 也是指数映射的具体实例。</p>
+<p>两阶梯的 act type 都涉及指数映射, 作用对象不同 (数学 act 作用于纯数, 物理 act 作用于 cell-aggregate 状态空间上的向量), 但 <em>act operation structure</em> 同型 (都是 exponential map 形式)。这件跨阶梯 act type 对应是另一件跨阶梯本体对应实例 (与 §2.2 i 跨阶梯对应一起, 两者都是 closure structure 的 universal feature 在两阶梯各自原生显现): i 是闭合代数余项的 universal feature, exponential map 是 act operation 的 universal feature。</p>
+<p>跨阶梯 act type 对应不否定 §2.1 阐述 的 "结构同型不等于内容同一" — math act 与 physical act 在 act operation structure 上同型, 在 act content (作用对象、基底类型) 上不同。两件 阐述同时成立: operation structure 同型 + content 不同一。</p>
+<h3>§3.4 物理 L₂↔L₃: 体积绑定后的空间化</h3>
+<p><strong>Act 命名</strong>: 空间化 (spatialization), 更精确 = 体积绑定 (volumetric binding)</p>
+<p><strong>余项</strong>: m (3DD 空间质量, 静止系中 m = E/c²)</p>
+<p><strong>闭合 (裸读出形式)</strong>: E = mc² (静止通道质能等价)</p>
+<p><strong>闭合 (不变形式)</strong>: E² - p²c² = m²c⁴ (洛伦兹不变的 4-动量恒等式)</p>
+<p><strong>签名</strong>: c (空间化转换签名)</p>
+<p>L₂↔L₃ act 不只是 "添加空间维度", 而是 <em>使存在能够绑定为承载体积的对象</em>:</p>
+<blockquote>
+<p>质量 = 能量在体积绑定成为可能之后的状态。</p>
+</blockquote>
+<p>3D 是体积绑定的最小外部性维度 (本文 §10 详细阐述空间为何 3 维的论证)。质量在 3D 空间中作为承载体积的对象显现, 具有内部、外部、表面、体积、旋转轴、手性、局域绑定几何。这些属性都是 L₂ (加性动量) 在 L₃ (空间质量) 上完成绑定之后的涌现特征。</p>
+<p>此 act 命名把 L₂→L₃ 接到 <em>绑定</em> 上, 不是接到 <em>几何维度</em> 本身。1D 与 2D 不能承载真正的体积绑定 (2D 围成面积但不能提供稳定的内/外含体积嵌入), 3D 第一次允许此绑定。具体的 3D 论证见 §10。</p>
+<p>c 作为 L₂↔L₃ 转换签名, 在 E = mc² 中作为空间化的换算系数显现 — 把能量通道转换为空间质量读出。c 数值不可推导 (Foundation v1 §7.4 已论证, 本文 §8.2 继承), 是宇宙层级边界条件。c 在后续层 (L₄, L₅) 内的出现是已建立的时空度规的延伸使用 (本文 §5), 不是每层重新签名。</p>
+<p><strong>关于 m 的具体身份</strong>: 本文 §3.4 阐述 的 m 是 <em>静止质量 / 不变质量</em> (rest mass / invariant mass)。对无质量通道 (massless channel), E = pc 是已建立时空度规下的无质量极限, 不属于体积绑定后的 L₃ 质量读出。光子等无质量粒子的 E = pc 关系是 L₂↔L₃ 已建立时空度规在无质量极限的具体显现, 不需要 m 作 L₃ 余项。具体而言, 静止质量 m 是 <em>能在 3D 空间内承载体积绑定的对象的最小标识</em>; 无质量通道没有静止 frame, 不形成体积绑定, 其能量-动量关系直接遵循 E = pc (光锥关系)。</p>
+<h3>§3.5 物理 L₃↔L₄: 因果读出活性 (因果化)</h3>
+<p><strong>Act 命名</strong>: 因果化 (causalization)</p>
+<p><strong>余项</strong>: I (4DD 因果负载, I = E/c³ = M/c, 量纲 ML⁻¹T = MTL⁻¹)</p>
+<p><strong>闭合 (裸读出形式)</strong>: Schwarzschild (史瓦西) 半径 r_s c = 2G_N I (或等价形式 r_s c² = 2G_N M)</p>
+<p><strong>闭合 (不变形式)</strong>: 爱因斯坦场方程 ℛ_μν - (1/2) g_μν ℛ = (8π G_N / c⁴) T_μν</p>
+<p><strong>签名</strong>: G_N (Newton 引力常数, 响应签名, 不是转换签名, 详 §4)</p>
+<p>L₃↔L₄ act 是 <em>引入因果连接</em>。L₃ 是质量-绑定基底在没有可外读因果时间时的区段, L₄ 是该基底被因果化后能被外部世界线读成时间演化的区段。区分不是 "区域内 vs 外", 而是 <em>因果读出活性</em> 是否活跃 (本文 §9 详细阐述)。</p>
+<p><strong>符号约定</strong>: 本文用 G_N 表示 Newton 引力常数 (避免与 Einstein tensor 符号冲突)。Einstein tensor 在本文阐述 中显式展开为 ℛ_μν - (1/2) g_μν ℛ (Ricci 张量与 Ricci 标量), 不用 G_μν 缩写。</p>
+<p><strong>I 作 4DD 余项的本体身份: 因果负载 (causal load), 不是因果信息容量</strong>:</p>
+<p>I = E/c³ 的量纲是 MTL⁻¹ (mass × time / length), 不是无量纲 bit 数, 不是熵, 不是 Bekenstein 信息形式 (典型 Bekenstein bound 涉及 ER/ℏc, 黑洞熵涉及 Ac³/(G_Nℏ))。本文阐述 I 作为 <strong>因果负载</strong> (causal load) 或等价的因果惯量 (causal inertia), 不作 "因果信息容量"。</p>
+<p>因果负载 阐述: I 是已建立时空度规下能量在 4DD 因果连接上的最小负载, 反映质能源项产生因果连接的强度。Schwarzschild 闭合 r_s c = 2G_N I 显式让 I 参与闭合方程, 表明 I 是 L₃↔L₄ 闭合的原生余项, 不是 后加 dimensional bookkeeping。</p>
+<p><strong>真正的因果信息容量界需要进一步组合签名</strong>:</p>
+<p>L₄ 因果读出活性涉及的具体 "信息容量" 概念 (例如 Bekenstein 界 ER/ℏc, 黑洞熵 Ac³/(G_Nℏ k_B)) 不是 I 本身, 而是 <em>I 与几何尺度、其他签名 (ℏ, G_N, k_B) 共同组合后形成的派生读出</em>, 跨 L₄/L₅ 边界 (黑洞热力学涉及 entropy 在因果视界上的显现)。本文阐述:</p>
+<p>第一, I 作 L₃↔L₄ 闭合原生余项 (因果负载), 量纲 MTL⁻¹, 不预设无量纲 bit 概念;</p>
+<p>第二, 真正的因果信息容量界 (Bekenstein, 黑洞熵, etc.) 属于 L₄↔L₅ 或跨签名组合, 不是 I 本身;</p>
+<p>第三, 关于 ℏ, c, G_N, k_B 组合在 Hawking-Bekenstein 公式 S_BH = k_B A c³/(4 G_N ℏ) 中是否暗示更深统一, 留未来工作处理 (本文 §8.5 + §11.3 #2 open question)。</p>
+<p><strong>I 的统一身份阐述 (跨非 Schwarzschild 实例)</strong>:</p>
+<p>I 作为 4DD 因果负载余项, 在不同 L₃↔L₄ 实例内具有统一身份: <strong>因果连接强度的最小载体</strong>。</p>
+<p>具体不同实例内的具体显现:</p>
+<p>第一, <strong>Schwarzschild 视界</strong>: I 是黑洞视界外质能源项的 4DD 因果负载, 与视界几何 r_s 通过 G_N 闭合 (r_s c = 2G_N I);</p>
+<p>第二, <strong>人工视界</strong> (Unruh / 昂鲁): I 是加速观察者视界的因果负载, 通过加速度尺度与因果读出活性闭合;</p>
+<p>第三, <strong>极速 v → c 塌缩</strong>: I 是高速世界线的因果负载, 反映 4DD 因果连接在 v → c 极限下的塌缩 (Relativity P2 已阐述, 人工视界与极速塌缩同型, 详 Relativity P2)。</p>
+<p>多个实例共享统一 I 身份 (因果负载), 不同物理 setup 内显现不同的具体量级。这一统一身份让 I 不只是实例依赖的抽象概念, 而是跨实例一致的 4DD 本体身份。</p>
+<p><strong>爱因斯坦场方程 c⁴ 的本体身份</strong>:</p>
+<p>爱因斯坦场方程右边的 c⁴ 不是 L₄ 转换本身的产物, 而是 <em>把 L₃ 已经完成空间化的 T_μν (能动量张量, 含能量密度、动量流等) 转换成能与 L₄ 纯几何曲率 (ℛ_μν - (1/2) g_μν ℛ) 对话的度规单位</em>。c⁴ 在此是已建立度规的延伸使用 (本文 §5.2 详细阐述 c 的此双重角色), 不是 L₃↔L₄ 闭合的真正转换签名。</p>
+<p>G_N 才是 L₃↔L₄ 闭合的唯一主动响应签名。它控制 T_μν (质能应力) 引起几何曲率响应的强度。G_N 不是把 T_μν 与几何曲率之间的 <em>换算</em>, 而是 <em>响应耦合强度</em>。此特征让 G_N 在签名类型上区别于转换签名 (ℏ, c, k_B), 详 §4.2。</p>
+<p>c⁴ 的出现是 L₂↔L₃ 已建立的时空度规在 L₃↔L₄ context 内的延伸使用, 不是 L₄ 转换的产物。这一精细区分让读者不误读为 "c 与 G_N 都是 L₃↔L₄ 转换签名" — 实际上只有 G_N 是 L₃↔L₄ 签名, c⁴ 是已建立度规的延伸。</p>
+<h3>§3.6 物理 L₄↔L₅: 不可逆化</h3>
+<p><strong>Act 命名</strong> (primary): 不可逆化 (irreversibilization)</p>
+<p><strong>Act 命名 alternative readings</strong> (强调 act 的不同方面, 在适当 context 下可作 alternative 阐述):</p>
+<ul>
+<li>集合闭合 (ensemble closure, 强调集合层级闭合方面)</li>
+<li>多重态到熵的读出 (multiplicity-to-entropy readout, 强调多重态读出方面)</li>
+</ul>
+<p>本文采纳 "不可逆化" 作 primary 命名, 与 §3.7 总览表一致。后续 SAE 论文 引用 L₄↔L₅ act 时应优先使用 "不可逆化", 在需要强调特定方面时使用 alternative readings。</p>
+<p><strong>余项</strong>: S (entropy, 5DD 不可逆性的物理量阶梯投影)</p>
+<p><strong>闭合 (裸读出形式)</strong>: S = k_B ln W (玻尔兹曼公式, 多重态到熵的读出, 在 microcanonical / 平衡情境下原生显现; 一般统计熵显现为 S = -k_B Σ_i p_i ln p_i 或量子 von Neumann 熵)</p>
+<p><strong>闭合 (不变形式, 候选族)</strong>:</p>
+<p>第一, 热力学微分形式: dS = δQ_rev / T</p>
+<p>第二, 第二定律不等式: dS_tot ≥ 0</p>
+<p>第三, 涨落定理: P(ΔS) / P(-ΔS) = e^(ΔS / k_B), 其中 ΔS 是 <em>total entropy production</em> (系统熵 + 环境熵之和的变化)</p>
+<p><strong>关于涨落定理的 domain caveat</strong>:</p>
+<p>涨落定理 P(ΔS)/P(-ΔS) = e^(ΔS/k_B) 不是无条件普适恒等式, 而是在特定动力学假设 (例如 Markov 动力学、局域细致平衡、稳态或有限时间过程) 下成立的一类涨落定理 (Crooks fluctuation theorem 与相关 Jarzynski 等量身份是其具体实例)。本文阐述 涨落定理族作 L₅ 不变形式 representative candidate, 不主张 L₅ 已经找到最终唯一不变形式。</p>
+<p>涨落定理族是当前最有结构含量的候选之一, 因为它把不可逆方向性写成概率比的不变关系, 并让 k_B 直接进入指数归一化位置 (与 e^(iS/ℏ) 相位演化、玻尔兹曼权重 e^(-E/k_B T) 在指数结构上同型)。但具体哪个候选 (热力学微分、第二定律不等式、涨落定理) 是 L₅ 不变形式的真正根本形式, 还是另有更深的 candidate, 是实质开放议题 (本文 §11.3 #4)。</p>
+<p><strong>L₅ 不变形式作为候选族</strong>:</p>
+<p>L₅ 不变形式与 L₂-L₄ 不变形式不同: 它不是已锁定的唯一不变形式, 而是当前最强候选族。三个候选 (热力学微分、第二定律不等式、涨落定理) 共同构成 L₅ 不变形式候选搜索空间, 各自捕获 5DD 不可逆性的不同方面 (热平衡微分结构、不可逆方向性、微观涨落统计身份)。</p>
+<p>哪一个候选是最根本的, 还是另有更深的不变形式, 是实质开放议题, 留未来工作处理 (本文 §11.3 #4)。本文采纳候选族阐述, 不预先承诺唯一锁定。</p>
+<p><strong>签名</strong>: k_B (转换签名, 能量 ↔ 温度)</p>
+<p>k_B 是转换签名, 类型上与 ℏ, c 同 (本文 §4.1)。它把能量与温度尺度互相换算, 是 L₄↔L₅ 不可逆化 act 的最小尺度单位。</p>
+<p><strong>S 是 5DD 物理投影, 不是 5DD 完整本体</strong>:</p>
+<blockquote>
+<p>S 是 5DD 不可逆性的物理量阶梯投影, 不是 5DD 完整本体。</p>
+</blockquote>
+<p>此区分对 SAE 跨论文一致性至关重要, 必须显式守住。</p>
+<p>5DD 在 SAE 系列内是更深的本体维度, 涉及不可逆性、信息持续、生命萌芽、5DD bit persistence floor 等多重实质内容。信息 P7 (生命的火种, 10.5281/zenodo.20105883) 已阐述 5DD 作为余项展开第三本体原始概念, 给出 5DD bit persistence floor 与生命起源的关联。生命系列将进一步系统阐述 5DD 的完整本体。</p>
+<p>本文物理量阶梯 L₅ 仅阐述 entropy 这一 5DD 物理投影, 不主张是 5DD 全部本体。具体而言:</p>
+<p>第一, S = k_B ln W 阐述 entropy 作为多重态读出的关系, 这是 5DD 在物理量阶梯内的具体显现;</p>
+<p>第二, 5DD 完整本体 (含生命/萌芽) 留生命系列与信息 P7 系统处理, 本文不展开;</p>
+<p>第三, 物理量阶梯 L₅ 与信息 P7 的 5DD 阐述是 <em>投影与本体</em> 的关系: 物理量阶梯把 5DD 投影为 entropy, 信息系列把 5DD 阐述为更完整的本体 (bit persistence, 生命萌芽等)。两条阐述平行互补, 不冲突。</p>
+<p>后续 SAE 系列引用 L₅ 时应明确: 物理量阶梯 L₅ = entropy (S, k_B); 完整 5DD 本体 = entropy + bit persistence + 生命萌芽 + 其他可能 5DD 内容, 留生命系列与信息系列。两者引用时应分别标注, 避免读者误读物理量阶梯 L₅ 是 5DD 全部内容。</p>
+<h3>§3.7 物理量阶梯整体总览</h3>
+<table>
+<thead><tr>
+<th>层</th>
+<th>Act</th>
+<th>余项</th>
+<th>裸读出形式</th>
+<th>不变形式</th>
+<th>签名</th>
+<th>签名类型</th>
+</tr></thead><tbody>
+<tr>
+<td>L₀</td>
+<td>前量化</td>
+<td>(存在前量化)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L₀→L₁</td>
+<td>能量标识强制读出</td>
+<td>E (1DD 标识)</td>
+<td>(单余项非闭合)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L₁↔L₂</td>
+<td>辛结构化</td>
+<td>x̂, p̂</td>
+<td>S_act = ℏθ (action-phase 裸读出)</td>
+<td>[x̂, p̂] = iℏ</td>
+<td>ℏ</td>
+<td>转换</td>
+</tr>
+<tr>
+<td>L₂↔L₃</td>
+<td>空间化 (体积绑定)</td>
+<td>m (3DD, rest mass)</td>
+<td>E = mc²</td>
+<td>E² - p²c² = m²c⁴</td>
+<td>c</td>
+<td>转换</td>
+</tr>
+<tr>
+<td>L₃↔L₄</td>
+<td>因果化</td>
+<td>I (4DD 因果负载, I = E/c³)</td>
+<td>r_s c = 2 G_N I (等价 r_s c² = 2 G_N M)</td>
+<td>爱因斯坦场方程 ℛ_μν - (1/2) g_μν ℛ = (8π G_N / c⁴) T_μν</td>
+<td>G_N</td>
+<td><strong>响应</strong></td>
+</tr>
+<tr>
+<td>L₄↔L₅</td>
+<td>不可逆化</td>
+<td>S (5DD entropy 投影)</td>
+<td>S = k_B ln W</td>
+<td>涨落定理 P(ΔS)/P(-ΔS) = e^(ΔS/k_B) (候选族)</td>
+<td>k_B</td>
+<td>转换</td>
+</tr>
+</tbody></table>
+<p><strong>L₂ 签名的多通道显现</strong> (与 L₂ 裸读出形式区分, 详 §3.3): E = ℏω 是 L₂ 签名在 L₄ 活跃因果时间通道上的显现, 由 E = ∂S_act/∂t, ω = ∂θ/∂t 显现, 不是 L₂ 闭合的原生裸读出。</p>
+<p>总览总结物理量阶梯六个本体层、五个跃迁、四个签名 (ℏ, c, G_N, k_B) 的完整阐述。每层 act 命名、余项识别、闭合方程的裸读出与不变形式、签名类型分层都已显式标注。</p>
+<p>签名类型分层显示: 在四个签名中, ℏ, c, k_B 都是转换类型 (跨维同型换算), 只有 G_N 是响应类型 (耦合强度而非换算)。L₅ 不变形式标候选族, 与 L₂-L₄ 的完成度区分。</p>
+<hr>
+<h2>§4 签名纪律: 签名类型分层</h2>
+<h3>§4.0 签名纪律总框架</h3>
+<p>本文 <strong>签名纪律</strong> 包含两类签名:</p>
+<p>第一, <strong>转换签名</strong> (conversion signatures): ℏ, c, k_B (跨维同型换算系数)</p>
+<p>第二, <strong>响应签名</strong> (response signature): G_N (耦合强度而非换算系数)</p>
+<p>早期 SAE 文献中将所有签名笼统称为 "换算系数" 是较粗表述。Foundation v2 在此做类型细分, 显式区分转换与响应两类。</p>
+<p>此分层不是修辞美化, 而是架构级修正。它让 G_N (响应签名) 与 ℏ, c, k_B (转换签名) 在框架标题下统一覆盖, 不让 G_N 被误读为转换类型。后续 SAE 论文 引用签名时, 应明确签名类型 (转换或响应), 避免类型混用。</p>
+<h3>§4.1 转换签名: ℏ, c, k_B</h3>
+<p>这三个签名是 <strong>转换签名</strong>: 在闭合方程中作为 <em>直接换算系数</em> 出现, 把两个同维系统的具体物理量直接接起来。</p>
+<p>第一, <strong>ℏ</strong>: 作用 ↔ 相位 / 生成元</p>
+<p>在活跃时间通道建立后, E = ℏω 把能量读出为角频率; 在 L₂ 原生层面, ℏ 的最小裸读出是 S_act = ℏθ (action-phase readout, 详 §3.3)。[x̂, p̂] = iℏ 把位置-动量共轭直接换算。ℏ 的物理量纲是作用 (能量 × 时间), 它把作用单位与相位 / 生成元单位之间换算。</p>
+<p>第二, <strong>c</strong>: 空间 ↔ 时间 / 能量 ↔ 质量</p>
+<p>E = mc² 把质量直接换算为能量, ct 把空间维度直接换算为时间维度的对应长度。c 的物理量纲是速度 (长度 / 时间), 它把空间单位与时间单位之间换算, 同时在质能之间换算 (通过 c²)。</p>
+<p>第三, <strong>k_B</strong>: 能量 ↔ 温度 / 熵 ↔ 多重态对数</p>
+<p>玻尔兹曼权重 e^(-E/k_B T) 把能量直接换算为温度尺度, S = k_B ln W 把熵直接换算为多重态对数。k_B 的物理量纲是能量 / 温度, 它把热单位与能量单位之间换算。</p>
+<p>三个转换签名共同的核心特征: <em>把不同单位语法下表达的同一物理本体在不同维度之间换算</em>。它们是 "一元" (monadic) 操作 — 在同一物理量的不同读出之间换算, 不涉及两个不同实体之间的耦合。</p>
+<h3>§4.2 响应签名: G_N</h3>
+<p>G_N <strong>不是转换签名</strong>, 而是 <strong>响应签名</strong>。它控制质能对几何 / 闭合的 <em>响应强度</em>, 不是把两个同维系统直接换算。</p>
+<p><strong>证据</strong>:</p>
+<p>第一, <strong>爱因斯坦场方程</strong> ℛ_μν - (1/2) g_μν ℛ = (8π G_N / c⁴) T_μν</p>
+<p>G_N 控制 T_μν (质能分布) 引起几何曲率 (ℛ_μν - (1/2) g_μν ℛ) 响应的强度。T_μν 与几何曲率张量是 <em>两个不同物理本体</em> (一个是质能分布, 一个是时空几何), G_N 是它们之间的耦合强度系数, 不是它们之间的 <em>换算</em>。如果 G_N 是转换, 则 T_μν 与几何曲率张量应是同一物理本体在不同单位下的表达 — 但质能与时空曲率显然不是同一本体。</p>
+<p>第二, <strong>Schwarzschild 半径</strong> r_s = 2 G_N M/c²</p>
+<p>G_N 控制质量 M 产生视界 r_s 的响应强度。M 与 r_s 是 <em>两个不同物理本体</em> (一个是质量标量, 一个是空间尺度), G_N 控制它们之间的响应耦合。</p>
+<p>第三, <strong>牛顿引力</strong> F = G_N m M / r²</p>
+<p>G_N 控制两个质量之间的引力响应强度。两个质量之间的引力 F 不是两个质量的 <em>换算</em>, 而是它们之间的 <em>动力学响应</em>。</p>
+<p>G_N 的物理类型是 <em>耦合强度</em> / <em>响应系数</em>, 不是 <em>换算系数</em>。</p>
+<p><strong>关于量纲换算的 caveat</strong> (回应物理学读者可能反驳):</p>
+<p>从纯量纲分析或自然单位角度, G_N 当然可以参与单位换算 — 例如 Einstein 方程 (8π G_N / c⁴) 因子在量纲上是 把 stress-energy 密度换算为曲率尺度的比例因子。本文所谓 G_N "不是转换签名" 不是否认 G_N 的量纲换算功能, 而是说在 SAE 物理量阶梯的本体角色中, G_N 的 primary role 是响应耦合 (response coupling), 而不是一元换算 (monadic conversion)。</p>
+<p>具体, 转换 / 响应区分不是普通量纲分析分类, 而是 SAE 中 act 类型的本体分类。G_N 可在单位制中被用于换算, 但其物理角色不是同一对象的两种读出之间的换算, 而是质能源项与几何响应之间的耦合强度。任何同一对象的多 readout 表达 (例如 mass 与 energy 通过 c² 换算) 是一元的; 任何不同对象之间的耦合 (例如 mass-energy 与 spacetime curvature 通过 G_N 耦合) 是二元的。SAE 本体角色分类不依赖单位制约定, 是 act 性质的内在区分。</p>
+<p><strong>一元换算与二元耦合区分</strong>:</p>
+<p>转换签名是 <strong>一元</strong> (monadic) — 把同一物理本体在不同单位 / 读出语法之间换算:</p>
+<ul>
+<li>ℏ: 同一作用本体在作用单位与相位单位之间</li>
+<li>c: 同一时空本体在空间单位与时间单位之间, 或同一质能本体在质量单位与能量单位之间</li>
+<li>k_B: 同一统计本体在能量单位与温度单位之间</li>
+</ul>
+<p>响应签名是 <strong>二元</strong> (dyadic) — 控制两个不同物理本体之间的耦合强度:</p>
+<ul>
+<li>G_N: T_μν (质能分布) 与几何曲率张量 (ℛ_μν - (1/2) g_μν ℛ) 之间, 或质量 M 与视界 r_s 之间, 或两个质量之间的引力响应</li>
+</ul>
+<p>一元换算与二元耦合是实质不同类型的 act, 签名类型也因此不同。</p>
+<h3>§4.3 签名类型分层的本体论意义</h3>
+<p>签名类型分层不是修辞, 是物理量阶梯不同 act 性质的反映。</p>
+<p>物理量阶梯四个跃迁的 act 性质:</p>
+<p>第一, <strong>L₁↔L₂ 辛结构化</strong>: 共轭换算 → 转换签名 ℏ</p>
+<p>L₂ 闭合是位置与动量之间的 <em>换算</em> (通过辛共轭结构), 同一物理本体 (作用-相位共轭) 在不同读出下的表达。</p>
+<p>第二, <strong>L₂↔L₃ 空间化</strong>: 空间换算 → 转换签名 c</p>
+<p>L₃ 闭合是质量与能量之间的 <em>换算</em> (通过空间维度结构), 同一物理本体 (质能) 在不同单位下的表达。</p>
+<p>第三, <strong>L₃↔L₄ 因果化</strong>: 不是 <em>换算</em> 而是 <em>响应</em> → 响应签名 G_N</p>
+<p>L₄ 闭合不是把 A 量换算为 B 量, 而是质能引起时空曲率的 <em>响应</em>。这是不同物理本体之间的二元耦合, 不是同一本体的一元换算。</p>
+<p>第四, <strong>L₄↔L₅ 不可逆化</strong>: 热力换算 → 转换签名 k_B</p>
+<p>L₅ 闭合是能量与温度之间的 <em>换算</em> (通过热力学结构), 同一物理本体 (热状态) 在不同单位下的表达。</p>
+<p>L₄ 与其他三个跃迁的 act 性质实质不同。换算与响应是实质不同类型的 act, 签名类型也因此分层。</p>
+<h3>§4.4 此分层对 SAE 系列的蕴含</h3>
+<p>后续 SAE 论文 引用签名时应明确签名类型:</p>
+<p>第一, 引用 ℏ, c, k_B 时, 称 "转换签名";</p>
+<p>第二, 引用 G_N 时, 称 "响应签名";</p>
+<p>第三, 框架级讨论可用 "签名" 或 "签名纪律" 覆盖两类。</p>
+<p>混用 "换算" 描述 G_N 会让物理学读者困惑, 也让 SAE 内部阐述不精确。本文的签名纪律为 SAE 物理系列后续论文 提供统一的引用规范。</p>
+<hr>
+<h2>§5 c 跨多层承载与 ℏ 单层独属的调和</h2>
+<h3>§5.1 表观不对称</h3>
+<p>QM P3 §1.2 指出此表观不对称: ℏ 是 L₂ 独属签名, 但 Mass series convergence (10.5281/zenodo.19510868) 的 E/c^k 序列 (E, p = E/c, m = E/c², I = E/c³) 中 c 跨多层出现, 看似 c 是 "跨每层普适签名" 而 ℏ 是 "单层独属签名", 两者适用范围不对称。</p>
+<p>此表观不对称在 QM P3 §1.2 被显式标记为遗留问题, 由本文 Foundation v2 系统处理。</p>
+<p>本节给出此不对称的调和方案: c 在 E/c^k 序列中的多次出现不是 c 作为转换签名跨每层重新签名, 而是 c 在 L₂↔L₃ 完成空间化后, 作为已建立的度规被后续层承载延伸。</p>
+<h3>§5.2 调和: c 是 L₃ 转换签名, 后续层为已建立度规的延伸</h3>
+<p>c 在 E/c^k 序列中的重复出现, 是因为所有后续物理通道都被 3DD 空间化后的时空单位系统读出。c 是 <em>已经建立的度规</em>, 不是每一层都重新产生一次的转换签名。</p>
+<p>具体而言:</p>
+<p>第一, 在 L₂↔L₃, c 是真正的转换签名。能量通道通过 c 获得空间质量读出 (E = mc²), c 是空间化 act 的换算系数。这是 c 唯一一次作为转换签名出现。</p>
+<p>第二, 在 m = E/c², I = E/c³ 这类表达中, 后续层继续使用 <em>已经建立的时空换算度规</em>, c 被跨层承载作量纲语法。这些层的主动签名不是 c, 而是各自的层级签名: L₃↔L₄ 为响应签名 (G_N), L₄↔L₅ 为转换签名 (k_B); c 只是已建立时空语法中的量纲延伸。</p>
+<p>第三, 一旦时空度规在 L₃ 建立, 所有后续通道读出都可以用 c 表达, 不是每个 DD 跃迁都由 c 重新签名。</p>
+<p><strong>c 在不同实例中的具体角色</strong>:</p>
+<p>下表列出 c 在 SAE 物理系列具体物理表达中的角色 (转换签名 或 已建立度规的延伸):</p>
+<table>
+<thead><tr>
+<th>c 出现位置</th>
+<th>本文阐述</th>
+</tr></thead><tbody>
+<tr>
+<td>E = mc² (L₃ 闭合裸读出)</td>
+<td>c 作 L₂↔L₃ 转换签名</td>
+</tr>
+<tr>
+<td>E² - p²c² = m²c⁴ (L₃ 闭合不变形式)</td>
+<td>c 作 L₂↔L₃ 转换签名</td>
+</tr>
+<tr>
+<td>光子关系 E = pc (无质量极限)</td>
+<td>c 作已建立度规的延伸 (L₂↔L₃ 已建立的时空语法)</td>
+</tr>
+<tr>
+<td>康普顿波长 λ_C = ℏ/(mc)</td>
+<td>c 作已建立度规的延伸</td>
+</tr>
+<tr>
+<td>Schwarzschild r_s = 2 G_N M/c² (L₄ context)</td>
+<td>c 作已建立度规的延伸, G_N 是 L₃↔L₄ 响应签名</td>
+</tr>
+<tr>
+<td>爱因斯坦场方程 ℛ_μν - (1/2) g_μν ℛ = (8π G_N / c⁴) T_μν (L₄ context)</td>
+<td>c⁴ 作已建立度规的延伸 (把 L₃ 完成空间化的 T_μν 转换成与 L₄ 几何曲率对话的单位), G_N 是 L₃↔L₄ 响应签名。注: QM P3 将继承本文关于 c⁴ 量纲承载的阐述</td>
+</tr>
+<tr>
+<td>洛伦兹因子 γ = 1/√(1-v²/c²)</td>
+<td>c 作已建立度规的延伸 (4DD 时空度规结构)</td>
+</tr>
+<tr>
+<td>Mass Convergence E/c^k 序列 (k = 1, 2, 3)</td>
+<td>c 作已建立度规的延伸, 跨层量纲记账</td>
+</tr>
+<tr>
+<td>黑洞热力学 S_BH = k_B A c³ / (4 G_N ℏ)</td>
+<td>c 作已建立度规的延伸, 此处涉及四签名共同出现</td>
+</tr>
+</tbody></table>
+<p>此 table 让 c 的双重角色在具体物理表达中清晰区分: 只有 L₃ 闭合 (E = mc² 与 E² - p²c² = m²c⁴) 内的 c 是转换签名, 其他实例内 c 都是已建立度规的延伸。</p>
+<p>后续 SAE 论文 引用包含 c 的物理表达时, 应明确 c 的角色: 是作为 L₂↔L₃ 转换签名, 还是作为已建立度规的延伸。混用会让 c 的本体身份模糊。</p>
+<h3>§5.3 c 的两种角色显式区分</h3>
+<p>本文显式区分 c 的两种角色, 避免与转换签名混淆:</p>
+<p>第一, <strong>c 作转换签名</strong>: L₂↔L₃ 空间化的转换签名。这是 c 唯一一次作为转换签名出现, 对应 L₃ 闭合方程 E = mc² 与 E² - p²c² = m²c⁴。</p>
+<p>第二, <strong>c 作已建立度规的延伸</strong>: 后续层 (L₄, L₅) 内 c 出现是已建立时空度规的承载延伸, 不是转换签名。具体实例包括 Schwarzschild 公式、爱因斯坦场方程、洛伦兹因子、Mass Convergence E/c^k 序列等 (§5.2 表)。</p>
+<p>两个角色在 SAE 物理量阶梯内严格区分: L₃ 闭合本身的 c 是转换签名, 其他情境内的 c 都是已建立度规的延伸。</p>
+<h3>§5.4 ℏ 不跨层承载的理由</h3>
+<p>ℏ 在 L₂ 后不向 L₃, L₄, L₅ 跨层承载。Schwarzschild 公式、玻尔兹曼公式都不含 ℏ; 爱因斯坦场方程也不含 ℏ。这与 c 跨多层出现的现象形成对比。</p>
+<p>理由: 作用维度只在 L₂ 辛结构化内根本。L₂ 闭合是辛共轭闭合, 作用是其本体维度; ℏ 是辛共轭结构的最小作用面积单位。L₃ (空间质量)、L₄ (因果负载)、L₅ (entropy) 的本体维度都不是作用 — 它们各自有自己的本体维度 (质量、信息、熵), 不需要作用作为量纲语法。</p>
+<p>ℏ 在 ρ-OR 域内 (L₁ 到 L₃) 的显现延伸 (QM P3 §1.1 阐述) 是 <em>动力学显现</em>, 不是 <em>跨层签名承载</em>。具体而言, ρ-OR 域是 SAE QM 框架内的特定范围 (QM P1 阐述), 涉及量子叠加状态的多容并存; 在此范围内 ℏ 通过 ρ-OR 动力学 (薛定谔演化、[x̂, p̂] = iℏ、e^(iS/ℏ)) 持续显现, 但这些动力学都在 L₂ 闭合的辛共轭结构内, 不是 L₃, L₄, L₅ 的跨层签名。</p>
+<p>ρ-OR 域的边界 (L₃↔L₄ 跃迁, 测量塌缩) 不再是 ℏ 主导的动力学, 而是 G_N 主导的因果化。在 ρ-OR 域之外, ℏ 不再活跃。</p>
+<h3>§5.5 适用范围不对称的消解</h3>
+<p>接 §5.2-§5.4 阐述, ℏ 与 c 的适用范围不对称消解 — 两者都是单层独属转换签名:</p>
+<p>第一, ℏ 是 L₁↔L₂ 转换签名;</p>
+<p>第二, c 是 L₂↔L₃ 转换签名;</p>
+<p>第三, c 在后续层的多次出现是量纲承载, 不是转换签名;</p>
+<p>第四, ℏ 在 ρ-OR 域内的延伸是动力学显现, 也不是跨层签名承载。</p>
+<p>两者适用范围实际上对称 — 都是单层独属, 都不跨层重新签名。差异仅在: c 因为空间化后所有后续层都使用时空语法, 所以 c 的已建立度规延伸角色跨多层显现; ℏ 因为作用维度只在 L₂ 根本, 所以 ℏ 不需要跨层承载。</p>
+<p>此适用范围对称在 v2 outline 阐述, P3 §1.2 显现的遗留问题在本文 §5 系统解决。后续 SAE 论文 (P4-P10, Mass Convergence 等) 引用 c 与 ℏ 时, 应明确两者各自的转换签名身份与已建立度规延伸或动力学显现的角色区分。</p>
+<hr>
+<hr>
+<h2>§6 裸读出形式与不变形式双重阐述</h2>
+<h3>§6.1 普适闭合 pattern</h3>
+<p>本文确立 SAE 物理量阶梯闭合的普适 pattern: <strong>每个物理闭合都同时有裸读出形式与不变形式两种原生表达</strong>。</p>
+<table>
+<thead><tr>
+<th>层</th>
+<th>裸读出形式</th>
+<th>不变形式 / 算符形式</th>
+</tr></thead><tbody>
+<tr>
+<td>L₂</td>
+<td>S_act = ℏθ (action-phase 裸读出)</td>
+<td>[x̂, p̂] = iℏ</td>
+</tr>
+<tr>
+<td>L₃</td>
+<td>E = mc²</td>
+<td>E² - p²c² = m²c⁴</td>
+</tr>
+<tr>
+<td>L₄</td>
+<td>r_s c = 2 G_N I (等价 r_s c² = 2 G_N M)</td>
+<td>爱因斯坦场方程 ℛ_μν - (1/2) g_μν ℛ = (8π G_N / c⁴) T_μν</td>
+</tr>
+<tr>
+<td>L₅</td>
+<td>S = k_B ln W</td>
+<td>涨落定理 P(ΔS)/P(-ΔS) = e^(ΔS/k_B) (候选族)</td>
+</tr>
+</tbody></table>
+<p><strong>承诺强度分层</strong>:</p>
+<p>L₅ 行的不变形式与 L₂-L₄ 不同: 它不是已锁定的唯一不变形式, 而是当前最强候选族。dS = δQ_rev/T (可逆微分)、dS_tot ≥ 0 (不可逆不等式)、P(ΔS)/P(-ΔS) = e^(ΔS/k_B) (涨落定理) 共同构成 L₅ 不变形式搜索空间。具体承诺强度对应:</p>
+<table>
+<thead><tr>
+<th>层</th>
+<th>裸读出 / 不变形式状态</th>
+</tr></thead><tbody>
+<tr>
+<td>L₂</td>
+<td>标准 QM 条件形式 (以局部正则坐标中的 canonical pair 为代表; 更一般的 L₂ 不变形式可由辛形式 / 泊松结构及其量子化承载) + SAE 本体读法</td>
+</tr>
+<tr>
+<td>L₃</td>
+<td>标准狭义相对论质能-动量不变量 + SAE 本体读法</td>
+</tr>
+<tr>
+<td>L₄</td>
+<td>标准广义相对论场方程 + SAE 本体读法 (T2 框架承诺)</td>
+</tr>
+<tr>
+<td>L₅</td>
+<td>候选族, 尚未锁定唯一不变形式</td>
+</tr>
+</tbody></table>
+<p>此承诺强度分层让 L₅ 不被误读为已锁定与 L₂-L₄ 同等完成度。</p>
+<h3>§6.2 两种形式的本体论意义</h3>
+<p><strong>裸读出形式</strong>:</p>
+<ul>
+<li>单通道, 最小读出, 通常为标量公式</li>
+<li>告诉读者这个跃迁的签名如何完成局部闭合: 在转换签名处表现为换算, 在响应签名处表现为耦合响应</li>
+<li>是闭合在无背景孤立系统下的标量结算关系</li>
+<li>隐喻表达: "桥的局部名字"</li>
+</ul>
+<p><strong>不变形式</strong>:</p>
+<ul>
+<li>把该读出放进完整可变换结构中, 说明它在不同表象 / 参考系 / 分解下保持什么不变</li>
+<li>是闭合在被嵌入到宏观连续流形时, 维持裸读出形式绝对性的协变结构</li>
+<li>隐喻表达: "桥在整个装置网络中的守恒身份"</li>
+</ul>
+<p>两形式不是同一闭合的冗余表达, 而是 <em>两个层级的本体论承诺</em>:</p>
+<p>第一, 裸读出形式: 量纲基础 (签名携带量纲换算);</p>
+<p>第二, 不变形式: 对称性基础 (签名携带不变群作用)。</p>
+<h3>§6.3 数学阶梯同型</h3>
+<p>数学阶梯也有同型双重阐述, 但原生形式不同:</p>
+<p>第一, 数学 L₂ 闭合裸读出形式: e^(iπ) + 1 = 0 (标量恒等式)</p>
+<p>第二, 数学 L₂ 闭合不变形式: e^(ix) = cos x + i sin x (复平面几何流形上的旋转协变结构) / Cauchy-Riemann 方程 / 谱定理等</p>
+<p>数学阶梯的不变形式是 "局部构造恒等式 + 全局不变性 / 普适性质", 物理量阶梯的不变形式是 "单通道读出公式 + 协变 / 守恒 / 涨落形式"。两阶梯的双重阐述结构同型, 但原生表达类型不同, 反映数学与物理基底差异 (详 §7)。</p>
+<h3>§6.4 双重阐述作 Foundation v2 骨架</h3>
+<p>双重阐述 pattern 不仅是一项 <em>观察</em>, 而是物理量阶梯闭合的 <em>普适性质</em>。本文确立: 任何 SAE 物理阶梯闭合都应有裸读出形式 + 不变形式双重阐述。Foundation v2 内此 pattern 作骨架, 后续论文 引用闭合时都明确两种形式。</p>
+<p><strong>普适性的限定</strong>:</p>
+<blockquote>
+<p>双重阐述 pattern 在 <em>物理量阶梯阐述范围内</em> 是普适性质 (universal within the physical-quantity ladder 阐述), 不要提前扩成所有可能物理阶梯的普适定理。</p>
+</blockquote>
+<p>具体而言:</p>
+<p>第一, 本文确立的双重阐述普适性, 限定在物理量阶梯 (L₀-L₅, 即本文阐述对象) 的闭合上;</p>
+<p>第二, 其他平行阶梯 (电磁交互阶梯、测量阶梯、宇宙学阶梯等, 见 §1.3) 是否同样满足双重阐述 pattern, 是实质开放议题, 留未来工作处理 (潜在 Foundation v3 候选);</p>
+<p>第三, 此限定保护本文不被误读为 "宣称所有可能的物理阶梯 (不限本文阐述的物理量阶梯) 都必然有双重阐述", 也避免提前绑死多阶梯系统化的未来工作。</p>
+<h3>§6.5 跨层不变性类型差异</h3>
+<p>不变形式在不同层承载不同具体不变性类型, 不是 monolithic 概念:</p>
+<ul>
+<li><strong>L₂</strong>: 表象不变性 (算符恒等式在所有希尔伯特空间基底下不变)</li>
+<li><strong>L₃</strong>: 洛伦兹不变性 (4-矢量恒等式在所有惯性系下不变, 标量不变量是其简化形式)</li>
+<li><strong>L₄</strong>: 微分同胚不变性 (张量恒等式在所有坐标系下不变)</li>
+<li><strong>L₅</strong>: 系综层级统计不变性 (统计恒等式在不同微观实现下保持, 候选族)</li>
+</ul>
+<p>双重阐述 pattern (裸读出 + 不变) 在闭合层普适, 但具体不变性类型层依赖。</p>
+<p>此层依赖不变性类型反映闭合基底性质 (见 §7 算符与标量闭合基底区分):</p>
+<ul>
+<li>L₂ cell-aggregate 共轭基底 (其数学极限表象为希尔伯特空间) → 表象不变性原生</li>
+<li>L₃ 闵可夫斯基 4-矢量基底 → 洛伦兹不变性原生</li>
+<li>L₄ 时空流形基底 → 微分同胚不变性原生</li>
+<li>L₅ 统计系综基底 → 系综层级不变性原生</li>
+</ul>
+<p><strong>跨层指数结构同型的实质观察</strong> (潜在 Foundation v3 候选):</p>
+<p>L₅ 涨落定理 P(ΔS)/P(-ΔS) = e^(ΔS/k_B), L₂ 相位演化 e^(iS/ℏ), 玻尔兹曼权重 e^(-E/k_B T) — 三个不变形式都是 <em>签名在指数中的位置</em>。具体而言:</p>
+<ul>
+<li>L₂ 相位演化: 签名 ℏ 在分母, 与作用 S 共同进入虚指数</li>
+<li>L₅ 玻尔兹曼权重: 签名 k_B 在分母, 与能量 E 共同进入实指数</li>
+<li>L₅ 涨落定理: 签名 k_B 在分母, 与熵 ΔS 共同进入实指数</li>
+</ul>
+<p>三个不变形式在指数结构上同型 (签名作为指数中的归一化系数, 与对应物理量共同进入指数函数)。这件实质同型暗示物理量阶梯不变形式可能存在更深的指数结构普适性质, 跨层不变性类型差异之外还有此跨层指数结构同型。</p>
+<p>此观察是实质开放议题, 留未来工作处理 (本文 §11.3 #10)。本文承认此实质同型, 但本文不承诺它的更深本体意义。</p>
+<hr>
+<h2>§7 算符层级闭合与标量层级闭合</h2>
+<h3>§7.1 类型差异实质真实</h3>
+<p>数学 L₂ 闭合 (e^(iπ) + 1 = 0) 是 <em>标量恒等式</em> (在纯数层成立); 物理 L₂ 闭合 ([x̂, p̂] = iℏ) 是 <em>算符恒等式</em> (在希尔伯特空间算符层成立)。类型差异不只是 "同一闭合在不同阶梯的不同表达", 而是实质上不同闭合类型。</p>
+<h3>§7.2 基底差异阐述</h3>
+<p><strong>关键阐述</strong> (含 QM P2 cross-paper coherence fix):</p>
+<blockquote>
+<p>标量与算符差异不是削弱同型, 而是说明物理量阶梯的 L₂ 闭合已经多了一层状态依赖; 数学 L₂ 关闭的是数域, 物理 L₂ 关闭的是 cell-aggregate 共轭状态空间中的共轭读出。</p>
+</blockquote>
+<p>具体:</p>
+<p>第一, 数学阶梯 L₂ 闭合处理 <em>数域自身的闭合</em> — 实数域不够, 复数域出现, i 与 π 通过指数映射完成标量闭合。基底 = 纯数层。</p>
+<p>第二, 物理量阶梯 L₂ 闭合处理 <em>读出与生成元之间的共轭</em> — x̂ 是标识读出, p̂ 是加性平移生成元。基底 = <strong>cell-aggregate 共轭状态空间</strong> (cells 聚合体上的离散赋值, 其数学极限表象为希尔伯特空间)。闭合必须作用在可变状态上, 原生形式是算符 / 辛形式。</p>
+<p><strong>关于 cell-aggregate 共轭状态空间与希尔伯特空间的关系</strong> (cross-paper align QM P2):</p>
+<p>SAE 既立 阐述 (QM P2 §5.1, §6.5) 把 ψ 的本体钉在 <em>cells 集合上 cell-by-cell 的离散复值赋值</em> (cell-aggregate 离散赋值), 而非连续希尔伯特空间本身。希尔伯特空间在 SAE 框架内是 <em>cell-aggregate 离散赋值 completion 之后的数学极限表象</em> (mathematical representation), 不是原生物理基底。</p>
+<p>本文 Foundation v2 在此 cross-paper align: 物理 L₂ 闭合的原生基底是 cell-aggregate 共轭状态空间 (离散 cell 本体), 希尔伯特空间作为数学极限表象出现。后续 SAE 论文 引用 L₂ 基底时, 应明确 cell-aggregate 离散赋值是原生本体, 希尔伯特空间是其数学表象, 避免让连续希尔伯特空间作为原生物理本体偷渡进 SAE 框架地基。</p>
+<p>物理 L₂ 闭合比数学 L₂ 闭合多一层 <em>状态依赖</em>: 物理系统有 cell-aggregate 状态空间, 闭合在 cell-aggregate 状态空间上显现; 数学闭合在数域自身显现, 不涉及状态空间。</p>
+<h3>§7.3 此阐述的蕴含</h3>
+<p>此阐述解释为什么 ℏ 不是数学 e 或 π 的复制, 而是算符层级作用签名:</p>
+<ul>
+<li>数学 e 是标量层级闭合签名</li>
+<li>数学 π 是标量层级闭合余项</li>
+<li>物理 ℏ 是算符层级闭合签名 (在量子状态空间上显现)</li>
+</ul>
+<p>跨阶梯本体对应 (i 从数学 L₂ 到物理 L₂) 在基底层发生 — i 作为代数余项在两阶梯各自原生。</p>
+<h3>§7.4 后续层的类型 pattern</h3>
+<p>L₃, L₄, L₅ 闭合的类型跟 L₂ 同型, 都涉及基底层 (cell-aggregate 共轭状态空间、流形、系综), 比数学阶梯标量闭合多一层结构依赖:</p>
+<ul>
+<li>L₂ 不变形式 [x̂, p̂] = iℏ 是算符恒等式, 在 cell-aggregate 共轭状态空间上显现 (其数学极限表象为希尔伯特空间)</li>
+<li>L₃ 不变形式 E² - p²c² = m²c⁴ 是 4-矢量不变量, 在闵可夫斯基流形上显现</li>
+<li>L₄ 不变形式爱因斯坦场方程是张量恒等式, 在时空流形上显现</li>
+<li>L₅ 候选涨落定理是概率比恒等式, 在统计系综上显现</li>
+</ul>
+<p>物理量阶梯的所有闭合都涉及基底层 (cell-aggregate 共轭状态空间、流形、系综), 不同基底类型共同特征是 <em>非纯数闭合</em>, 比数学阶梯标量闭合多一层结构依赖 (跟 §6.5 跨层不变性类型差异深度对齐)。</p>
+<hr>
+<h2>§8 认识论立场</h2>
+<h3>§8.1 SAE 是一种框架, 不主张唯一正确</h3>
+<p>(§1.4 已阐述, 此节实质展开)</p>
+<p>SAE 物理量阶梯阐述是 SAE 框架内的一条路径, 不主张是物理本体的 <em>唯一正确</em> 阐述。</p>
+<p>具体例子:</p>
+<p>第一, L₀→L₁ act 取能量标识是 SAE 选择, 取作用量 S 或频率 ν 在原则上可以走出平行的内部自洽框架;</p>
+<p>第二, 电磁交互阶梯 (§1.3) 取振幅与频率作原生切入, 是已识别的具体备选阶梯, 跟物理量阶梯平行存在;</p>
+<p>第三, 物理量阶梯不是唯一可能阶梯, 其他候选阶梯 (其他交互、测量、宇宙学等) 在 §1.3 显式承认;</p>
+<p>第四, 物理学其他形而上学框架 (Whitehead 过程哲学、Bohmian 力学、structural realism 等) 与 SAE 并行, 不竞争唯一正确地位。</p>
+<p>此立场不是谦逊的客套话, 而是 SAE 框架的结构性承诺。物理学历史上, 多个形而上学框架并行存在 (经典力学 vs 量子力学 vs 相对论各自给出不同物理本体阐述, 工具主义 vs 实在论 vs 结构实在论各自给出不同认识论立场); SAE 与这些框架并行, 不主张取代它们。</p>
+<p>SAE 的实质贡献是 <em>给出一种自洽的阐述</em>, 让物理本体的某些性质 (跨层签名身份、双重阐述 pattern、跨层不变性类型差异等) 获得 SAE 框架内的具体阐述。这些阐述是否实质真实, 由 SAE 框架内部一致性、与已知物理学的兼容性、未来实验观察的可证伪检验共同决定, 不由 SAE 单方面主张。</p>
+<h3>§8.2 签名常数是宇宙层级边界条件</h3>
+<p>ℏ, c, G_N, k_B 数值不可从 SAE 内部推导, 是宇宙层级边界条件。论证结构同 Foundation v1 §7.4 对 c 数值不可推导的论证 (依赖独立尺度的不可获得性)。</p>
+<p>QM P3 §8.2 已论证 ℏ 数值不可推导, 与 c 同型。本文 §8.2 将此论证推广至 G_N, k_B:</p>
+<p>第一, <strong>G_N 数值不可推导</strong>: G_N 控制质能对时空的响应强度, 从 SAE 内部结构无法推出具体耦合强度数值。SAE 框架阐述 G_N 作为响应签名的本体身份 (§4.2), 不阐述具体数值。</p>
+<p>第二, <strong>k_B 数值不可推导</strong>: k_B 控制能量与温度之间的换算, 从 SAE 内部结构无法推出具体换算系数数值。SAE 框架阐述 k_B 作为转换签名的本体身份, 不阐述具体数值。</p>
+<p>四个签名都是宇宙层级给定, SAE 框架阐述它们的 <em>身份与类型</em> (签名纪律, 见 §4), 不阐述它们的 <em>数值</em>。</p>
+<p><strong>关于数值精度脚注</strong>: 2019 年国际单位制 (SI) 修订后, h, e, k, N_A 的数值由定义固定, 例如 h = 6.62607015 × 10⁻³⁴ J·s 是 BIPM (国际计量局) 第 9 版 SI Brochure (https://www.bipm.org/en/publications/si-brochure) 给出的定义值, 不再是测量结果。这一定义调整不改变本文论证: SAE 框架的论点不是 "实验测到 ℏ 数值一致", 而是 "标准物理学的公式系统在多个结构位置使用同一作用尺度, SAE 给这一同一性以本体论解释"。即使在 2019 SI 修订之前 ℏ 仍是带不确定度的实验测量量的时代, 此论点同样成立。SI 修订只改变 ℏ 数值在计量学层面的状态, 不改变 SAE 阐述的对象。</p>
+<h3>§8.3 有量纲常数与无量纲比值区分</h3>
+<p><strong>关键阐述</strong>:</p>
+<blockquote>
+<p>有量纲常数的数值不可推导, 不等于包含它们的无量纲比值不可推导。</p>
+</blockquote>
+<p>具体:</p>
+<p>第一, ℏ, c, G_N, k_B 数值依赖单位选择, 不可从 SAE 内部推出具体数值;</p>
+<p>第二, 但包含 ℏ, c, G_N, k_B, e (基本电荷), ε₀ (真空介电常数) 等的 <em>无量纲比值</em> (α, 普朗克比, 质量比, Λ-Planck 比等) 是 SAE 潜在可阐述的目标。</p>
+<p>本文确立 SAE 认识论原则: <strong>签名常数是边界条件; 无量纲结构比值是潜在 SAE 目标</strong>。</p>
+<p>α 推导不在本文阐述范围 (作为物理学的 百年级开放问题, 见 §8.4), 但本文不阐述 α 不等于 SAE 框架不能处理任何无量纲比值。未来工作可能显现某些无量纲比值的 SAE 可推导路径, 不与本文立场冲突。</p>
+<h3>§8.4 α 推导不在本文阐述范围</h3>
+<p>精细结构常数 α = e²/(4πε₀ℏc) 的推导是物理学百年级开放问题。本文显式立场: α 推导不是 Foundation v2 工作, 也不是当前任何 SAE 论文 的工作。未来若有相关进展, 单独论文处理。</p>
+<p><strong>α 与电磁交互阶梯的关系</strong> (与 §1.3 + §1.4 + §11.3 #5 形成一致 picture):</p>
+<p>α 涉及电磁交互阶梯 (§1.3 已识别但留未来工作) 的独有签名 e (基本电荷) 与 ε₀ (真空介电常数), 不只是物理量阶梯普适签名 (ℏ, c, G_N, k_B)。具体而言:</p>
+<p>第一, α = e²/(4πε₀ℏc) 中 e 与 ε₀ 是电磁交互阶梯的独有签名, 跨阶梯 (物理量阶梯 + 电磁交互阶梯) 组合;</p>
+<p>第二, α 推导需要电磁交互阶梯系统化处理之后才有可能 substantive 路径 — 本文物理量阶梯单独不足以推 α;</p>
+<p>第三, 本文不阐述 α 推导不是说 SAE 框架不能处理任何无量纲比值, 而是 α 具体上跨多阶梯, 单一物理量阶梯阐述不足以推 α。未来电磁交互阶梯系统化处理 (潜在 electromagnetism series) 与物理量阶梯整合后, α 推导可能开启实质路径。</p>
+<p>此立场与 §8.3 无量纲比值是潜在 SAE 目标兼容: α 是 <em>特别困难</em> 的无量纲比值 (跨多阶梯), 不能因为 α 难就否定其他无量纲比值的 SAE 潜在可处理性。</p>
+<p>物理学历史上, 多位最优秀的物理学家 (包括 Feynman, Dirac, Eddington 等) 尝试过推导 α, 都未达到决定性结论。SAE 不主张能够解决这一历史性开放问题。但 SAE 框架的存在不需要 α 推导, 因为 α 不在物理量阶梯的核心阐述对象内 (α 涉及电磁交互阶梯的独有签名, §1.3 已承认)。</p>
+<h3>§8.5 跨层签名独立性 (T3 立场)</h3>
+<p>本文显式承认存在以下实质 concern: ℏ, c, G_N, k_B 真独立吗? Hawking-Bekenstein 公式 S_BH = k_B A c³ / (4 G_N ℏ) 在单一公式中共同组合四个签名; 若四者真独立, 此公式的统一组合形式是宇宙巧合。</p>
+<p>本文 T3 立场:</p>
+<p>第一, 四签名各自数值 <em>不可从 SAE 内部推导</em> (§8.2 已论证);</p>
+<p>第二, <em>是否真独立</em> 是实质开放议题, 本文不承诺;</p>
+<p>第三, Hawking-Bekenstein 公式 <em>组合</em> 四签名 不必然 <em>暗示</em> 共同起源 (一个组合公式不是推导);</p>
+<p>第四, 是否存在某个高维普适签名投影成四个层签名, 留未来工作 探索。</p>
+<p><strong>前向指引</strong>:</p>
+<p>Hawking-Bekenstein 公式是否暗示四个签名存在更深统一 (例如高维普适签名投影), 是 Foundation v3 的候选开放议题。本文不承诺统一, 也不否认。后续工作若识别出某个具体的高维签名 candidate, 可在那一时点 阐述 与 ℏ, c, G_N, k_B 之间的关系。</p>
+<p>本文不关闭此议题, 只承认它真实存在, 作为 v3 候选开放议题。</p>
+<hr>
+<h2>§9 L₃ 强场 / L₄ 弱场: 因果读出活性区分</h2>
+<h3>§9.1 升级: 从区域标签到因果读出活性</h3>
+<p>QM P3 工作基线: L₃ = 绝对强场区段 (黑洞内, 时间不活跃), L₄ = 弱场区段 (地球这种, 时间活跃)。此基线直观但太接近区域标签。</p>
+<p>本文升级为更精细阐述:</p>
+<blockquote>
+<p>L₃ 是质量-绑定基底在没有可外读因果时间时的区段; L₄ 是该基底被因果化后, 能被外部世界线读成时间演化的区段。</p>
+</blockquote>
+<p>区分不是 "区域内 vs 外", 而是 <strong>因果读出活性</strong> 是否活跃:</p>
+<ul>
+<li>L₃: 因果时间不是活跃读出通道, 世界线次序不能被外部装置统一校准</li>
+<li>L₄: 因果时间是活跃读出通道, 世界线次序能被外部装置统一校准</li>
+</ul>
+<h3>§9.2 与 GR Schwarzschild 内部解的衔接</h3>
+<p>GR 事实: Schwarzschild 视界内, 径向坐标 r 变为类时, t 变为类空。这正是 §9.1 阐述的具体 GR 实例:</p>
+<ul>
+<li>内部: r 是类时不可避免方向, 外部意义上的静态时间不再是可用演化参数 → L₃ 区段</li>
+<li>外部: t 是活跃演化方向, 世界线可被外部 apparatus 校准 → L₄ 区段</li>
+</ul>
+<p>Relativity P5 已阐述 Schwarzschild 视界处的基底 / apparatus 区分、R_t^sub → 0、N_active 变化、内部 3DD 活跃 + 4DD 不活跃的铁律 (详 Relativity P5 §3, §4)。Foundation v2 继承此阐述作为 L₃/L₄ 区段区分的 GR 具体实例。</p>
+<h3>§9.3 Schwarzschild 视界是典范实例, 不是定义</h3>
+<p><strong>关键阐述</strong>:</p>
+<blockquote>
+<p>黑洞视界是 L₃↔L₄ 转换的最干净几何实例; 它不是该转换的定义本身。</p>
+</blockquote>
+<p>L₃↔L₄ 跃迁的其他可能实例:</p>
+<p>第一, <strong>闭合边界</strong> (任何因果关闭的边界);</p>
+<p>第二, <strong>人工视界</strong> (Unruh / 昂鲁视界, 加速观察者的视界);</p>
+<p>第三, <strong>极速 v → c 引起的因果槽塌缩</strong> (Relativity P2 已阐述, 人工视界与极速塌缩同型)。</p>
+<p>L₃/L₄ 是 <em>因果读出活性</em> 的区段区分, 黑洞视界是其典范几何实例但不是唯一可能实例。</p>
+<h3>§9.4 此升级对 P3 继承的蕴含</h3>
+<p>QM P3 §5.1 阐述薛定谔演化在 ρ-OR 域内 (L₁ 到 L₃), 不涉及 L₃→L₄ 闭合跃迁 (后者是测量事件, 留 P7)。</p>
+<p>Foundation v2 §9 阐述让 P3 §5.1 阐述更精确: 测量事件 = L₃↔L₄ 跃迁的具体实例 (某种因果读出塌缩实例), 不是 Schwarzschild 视界。P3 §5.1 已正确阐述测量塌缩在 ρ-OR 域与 ρ-AND 闭合之间的边界, 不需要修改, 只是 Foundation v2 给此边界更深阐述。</p>
+<hr>
+<h2>§10 SAE 物理量阶梯为何在 L₃ 停于 3D 空间: 体积绑定论证</h2>
+<h3>§10.1 候选论证概览</h3>
+<p>本文采纳 <strong>体积绑定最小完成 + 4D = 更新次序</strong> 论证作主线。SO(3) 各向同性、纽结理论、GR 实验锚作 支撑候选, 与主论证互相印证。</p>
+<h3>§10.2 主论证: 体积绑定的最小完成</h3>
+<p><strong>论证结构</strong>:</p>
+<p>第一, 1D: 可以标记序列;</p>
+<p>第二, 2D: 可以给相位、方向、对偶、平面旋转, 围成面积; 但 <em>包围</em> 太弱, 无法提供真正的含稳定体积嵌入的内 / 外;</p>
+<p>第三, 3D: 第一次允许 body 作为承载体积的对象出现 — 有内部、外部、表面、体积、旋转轴、手性、局域绑定几何;</p>
+<p>第四, <strong>能量的持续累积如果不发生拓扑闭合 (绑定 / 打结), 就会直接作为纯辐射散开。3D 是空间流形中能够让这种拓扑闭合不解开、维持自身稳定存在的最低且自然几何维度</strong> — 对普通 1D loop knots 而言, 2D 内无法形成 knots (无法实例化为拓扑稳定对象); 3D 第一次允许稳定打结; 4D+ 空间会给普通环结额外解缠自由度, 普通 1D loop knots 在 4D+ 自动解缠;</p>
+<p>第五, 因此 L₂→L₃ act 必须达到 3D — 不仅是因为 "需要装下体积", 而是因为 <em>维持能量拓扑稳定存在</em> 要求 3D 这一最低且自然几何维度。</p>
+<p><strong>关键阐述</strong>:</p>
+<blockquote>
+<p>质量 = 能量在体积绑定 (拓扑闭合) 成为可能之后的状态; 3D 是空间流形中能让 1D loop 拓扑闭合稳定维持的最低且自然几何维度。</p>
+</blockquote>
+<p>3D 必要性接到 <em>拓扑稳定的体积绑定</em> 上, 不只是装下体积的几何维度需求。纽结理论 支撑候选注入让主论证升级为拓扑必然性: <em>没有拓扑闭合就没有质量, 没有 3D 就没有稳定拓扑闭合</em>。</p>
+<p><strong>关于高维拓扑的限定</strong>: 本文阐述 限于普通 1D loop knots 在不同维度的稳定性比较。本文不主张所有高维拓扑结在 4D+ 中不存在 (高维 knot theory 中有 higher-dimensional knots 等数学对象); 本文主张的是: 对承载质量所需的 1D loop 类型拓扑闭合, 3D 是最低且自然稳定嵌入维度, 4D+ 会给普通环结额外解缠自由度。</p>
+<h3>§10.3 为什么不是 4D 空间: 更新次序不是额外延展</h3>
+<p><strong>论证</strong>:</p>
+<p>4D 空间会把 <em>因果化</em> 错误地提前做成 <em>又一个空间轴</em>。SAE 物理量阶梯前三层建立可标记、可加性、可绑定的对象; 第四步不是再给对象一个空间方向, 而是让对象之间的变化获得因果次序 (更新次序)。</p>
+<p>第 4 维度的新内容不是 <em>额外延展</em>, 而是 <em>更新的次序</em>。如果第 4 个维度仍是空间, 它只会增加体积自由度; 但 SAE 所需的是让体积对象之间发生可读、可传播、可封装的因果关系。</p>
+<p><strong>关键阐述</strong>:</p>
+<blockquote>
+<p>3D 是绑定的最小空间完成; 4D 不是空间的继续, 而是空间对象之间更新次序的出现。</p>
+</blockquote>
+<p>此论证关闭 "为什么不 4D 空间" 的问题: 不是因为 4 维空间逻辑不可能, 而是因为物理量阶梯的下一步 act 已经不是 "更多空间", 而是 "因果化"。SAE 框架内 4D 自然进入因果时间, 不是额外空间轴。</p>
+<p><strong>诚实声明</strong>:</p>
+<p>此论证不是 "4D 空间在原则上不可能", 而是 "SAE 物理量阶梯的下一步 act 选择是因果化, 不是额外空间延展"。其他 SAE-类似框架取下一步 act 为 4D 空间延伸在原则上可能 (走出平行内部自洽框架), 但 SAE 框架承诺因果化路径 (跟 §1.4 认识论立场一致, 是起点选择不是先验必然)。</p>
+<p>此诚实声明让 §10.3 立场跟 §1.4 认识论立场对齐, 不过度主张 "4D 空间不可能"。SAE 阐述物理量阶梯内部自洽, 不论证 "物理空间必然 3 维"; SAE 框架走的具体路径 (体积绑定 → 因果化) 决定 SAE 物理量阶梯空间维度自然停在 3D。其他框架可能给出实质不同的空间维度选择。</p>
+<h3>§10.4 三个辅助经验锚: SO(3) 各向同性、纽结理论、GR 实验锚</h3>
+<p><strong>SO(3) 各向同性</strong> (作经验锚不作主论证替代):</p>
+<p>物理学实验事实: 空间各向同性下, 加性平移需要 3 个独立生成元 (p_x, p_y, p_z) 才能实现任意方向平移而保持各向同性。2 个生成元只能实现 SO(2), 3 个生成元正好对应 SO(3), 4 个生成元会引入额外自由度 (实验未观察到)。这件 经验锚与主论证 (体积绑定最小完成 + 拓扑稳定) 对应同一物理事实的不同 anchor。</p>
+<p><strong>关于 SO(3) 论证的限定</strong>: 把 "需要 3 个生成元" 作论证空间 3 维容易陷入循环 (因为有 3D 空间, 所以需要 3 个生成元; 因为需要 3 个生成元, 所以 3D)。本文阐述 SO(3) 为 <em>empirical anchor</em> — 实验事实层面与主论证一致的物理事实, 不作主论证的逻辑替代。</p>
+<p><strong>纽结理论</strong> (supporting candidate):</p>
+<p>对普通 1D loop knots, 3D 是允许打结且结能保持稳定的最低维流形。2D 内无 knots (无法实例化为拓扑孤子); 4D+ knots 自动解缠 (普通环结在 4D+ 获得额外解缠自由度), 质量散开为辐射。3D 是质量维持拓扑稳定性的最低且自然维度。</p>
+<p><strong>纽结理论 阐述限定</strong>: 本文阐述 限于普通 1D loop knots 的稳定嵌入维度; 不主张所有高维拓扑对象 (higher-dimensional knots, n-knots, surface knots 等数学对象) 在 4D+ 中不存在。本文主张: 对承载质量所需的 1D loop 类型拓扑闭合, 3D 是最低且自然稳定嵌入维度。</p>
+<p><strong>GR 实验锚</strong>:</p>
+<p>4D 空间会在 GR 框架内引入额外空间自由度 (实验上未观测到的额外旋转 / 平移自由度), GR 已经告诉读者 3 + 1 维时空是物理本体的度规结构。此实验锚让主论证稳健, 不仅是 SAE 框架内部论证。</p>
+<p>三 candidate 描述同一物理事实 (3D 空间) 的不同 anchor。</p>
+<h3>§10.5 三 candidate 的实质关系</h3>
+<p>三 candidate 描述同一物理事实 (3D 空间) 的不同锚:</p>
+<ul>
+<li>体积绑定 (含纽结理论拓扑必然性注入): SAE-内部 act 序列 + 拓扑稳定性逻辑锚 (本文主论证)</li>
+<li>SO(3) 各向同性: 经验锚 (空间各向同性, 实验事实)</li>
+<li>纽结理论: 拓扑数学定理锚 (1D loop 稳定嵌入)</li>
+<li>GR 实验锚: 经验锚 (GR 3 + 1 时空度规, 实验事实)</li>
+</ul>
+<p>本文采纳体积绑定作主论证 (SAE-内部, 与认识论立场最对齐, 已注入纽结理论拓扑必然性), 其他三候选作支撑增强论证稳健性。</p>
+<h3>§10.6 此阐述对 P3 继承的更新</h3>
+<p>QM P3 工作基线用早期振动论证 (相位空间需 2D, 质量延展需 3D)。该早期论证存在严重缺陷 — 混淆相位空间与空间维度, "体积概念在 ≤2 维不存在" 不严格。</p>
+<p>Foundation v2 §10 提供升级论证 (体积绑定最小完成 + 拓扑稳定性必然), P3 §1.1 引用此阐述替代工作基线。</p>
+<hr>
+<h2>§11 状态、可证伪性、开放议题</h2>
+<h3>§11.1 状态分层</h3>
+<table>
+<thead><tr>
+<th>层级</th>
+<th>内容</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr>
+<td>T1 (条件性)</td>
+<td>物理量阶梯各闭合方程在标准物理理论下成立 (E = mc², [x̂, p̂] = iℏ, Schwarzschild, S = k_B ln W)</td>
+<td>标准物理学结果, 本文继承</td>
+</tr>
+<tr>
+<td>T2 (框架层)</td>
+<td>物理量阶梯 L₀-L₅ 完整阐述 + 四签名类型分层 (签名纪律) + 裸读出 / 不变形式双重阐述 (含 §6.5 跨层不变性类型差异) + L₃/L₄ 因果读出活性区分 + 3D 体积绑定 + 认识论立场</td>
+<td>框架层承诺</td>
+</tr>
+<tr>
+<td>T3 (程序性)</td>
+<td>跨阶梯转移机制 (本体对应 candidate)、跨层签名独立性、多阶梯系统化、L₅ 5DD 完整本体、L₅ 不变形式唯一锁定、跨层指数结构同型本体意义</td>
+<td>程序性表达, 不承诺</td>
+</tr>
+</tbody></table>
+<h3>§11.2 失败模式与一致性压力测试 (Failure Modes / Coherence Tests)</h3>
+<p>本文作为 foundation paper 不给出新的数值预测; 其主要可检验性来自框架一致性、与标准物理结构的兼容性、以及后续 SAE 论文 能否在不破坏签名纪律的情况下展开。本节列出本文物理量阶梯阐述的 框架层级 失败模式 (失败模式 = 在何种情形下本文阐述 在框架层级失败), 与即时实验可证伪条件区分。</p>
+<p>本文物理量阶梯阐述在以下情形被认定为框架失败:</p>
+<p><strong>A. 单一签名身份失败</strong>: 若某个闭合方程经验上要求多个不同的同类型签名数值 (例如 [x̂, p̂] = iℏ 中的 ℏ₁ 与 E = ℏω 中的 ℏ₂ 数值不同), 单一签名身份失败。此失败属于 框架层级一致性失败 — 标准物理学已确立单一 ℏ, c, G_N, k_B 数值, 本文继承此事实; 若未来实验显现需要多个同类型签名值, 本文物理量阶梯架构需重定。</p>
+<p><strong>B. 签名类型分层失败</strong>: 若 G_N 在某个具体物理实例中作为纯一元换算 (例如同一对象的两种读出之间换算), 或 ℏ/c/k_B 在某实例中作为二元响应耦合 (例如不同对象之间响应耦合), 本文 §4.2 signature type 分层失败。此失败属于 框架概念一致性失败。</p>
+<p><strong>C. 双重阐述反例</strong>: 若某层物理闭合无法表述为裸读出 + 不变双重形式 (例如只有裸读出没有不变形式, 或反之), 本文 §6 双重阐述普适 pattern 失败。此失败属于 框架普适性质失败 (在物理量阶梯阐述范围内, 见 §6.4 限定)。</p>
+<p><strong>D. L₃/L₄ 区段区分失败</strong>: 若因果读出活性区分在某个具体物理区段内无法 阐述, 本文 §9 因果读出活性 distinction 失败。此失败属于 框架范畴失败。</p>
+<p><strong>E. 跨层不变性类型错位</strong>: 若某层不变形式不符合 §6.5 阐述的不变性类型 (例如 L₃ 不变形式不是洛伦兹不变), 本文 §6.5 跨层不变性类型分层失败。此失败属于 框架结构一致性失败。</p>
+<p><strong>关于 框架层级可证伪性 与 即时实验可证伪性 的区别</strong>:</p>
+<p>本文的 falsifiability 是 框架层级可证伪性, 不是 即时实验可证伪性。本文不给出新的物理实验预测 — 物理量阶梯各闭合方程都继承自标准物理学既立公式 (E = mc², [x̂, p̂] = iℏ, Schwarzschild, S = k_B ln W 等), 本文的实质贡献是给这些既立公式以 SAE 框架内的本体身份阐述 (签名类型分层、双重阐述、因果读出活性区分、跨层不变性类型等)。</p>
+<p>因此本文的可检验性主要在三个 dimension:</p>
+<p>第一, <strong>框架内部一致性</strong>: 本文阐述 是否与 SAE 既立框架 (Foundation v1, Mass Convergence, QM P1-P3, Relativity P4, 信息 P7 等) 内部一致, 是否产生新的内部矛盾;</p>
+<p>第二, <strong>与标准物理学结构的兼容性</strong>: 本文阐述 是否在所有 standard physics 验证情形下与既立物理理论 (QM, SR, GR, statistical mechanics) 兼容;</p>
+<p>第三, <strong>后续 SAE 论文 的可展开性</strong>: 本文确立的签名纪律、双重阐述、层级 阐述 是否让后续 SAE 论文 (QM P4-P10, Mass Convergence 后续, Relativity P5-P7 等) 能不破坏 framework 一致性地继续展开。</p>
+<p>此 框架层级可证伪性 与 §1.4 认识论立场对齐: SAE 是一种框架, 不主张唯一正确; 本文不主张提出新实验可证伪的物理预测, 主张提供 SAE 框架内的本体身份阐述。</p>
+<h3>§11.3 开放议题 (v3 候选)</h3>
+<p>本文承认但不关闭的实质开放议题, 留 Foundation v3 候选:</p>
+<ol>
+<li><strong>跨阶梯转移机制</strong>: i 在两阶梯各自原生的本体对应机制是否足够 阐述, 或需要更深实质基础</li>
+</ol>
+<ol>
+<li><strong>跨层签名独立性</strong>: ℏ, c, G_N, k_B 是否真独立, 还是某个高维普适签名投影成四个层签名 (Hawking-Bekenstein 组合是否暗示共同起源)</li>
+</ol>
+<ol>
+<li><strong>↔ 与 → 方向性分层</strong>: 物理量阶梯各跃迁的可逆性 (可逆读出 / 闭合 / 不可逆化 / 仅形式逆) 系统分层</li>
+</ol>
+<ol>
+<li><strong>L₅ 不变形式唯一锁定</strong>: 玻尔兹曼 + dS_tot ≥ 0 + 涨落定理候选族哪个是根本的, 还是另有 candidate (涨落定理与 L₂ 相位演化代数同型 observation 是实质加深方向)</li>
+</ol>
+<ol>
+<li><strong>多阶梯系统化</strong>: 运动学 / 电磁交互 / 其他交互 / 测量 / 宇宙学阶梯的具体阐述与互相关系。电磁交互阶梯 (§1.3 已识别) 是首要候选, 振幅-频率切入的阶梯结构系统化</li>
+</ol>
+<ol>
+<li><strong>物理量阶梯与宇宙学尺度的关系</strong>: 物理量阶梯是否跨尺度普适 (Planck 尺度到宇宙学尺度), 不同尺度内阐述差异</li>
+</ol>
+<ol>
+<li><strong>L₀→L₁ 备选起点</strong>: 作用量 S、频率 ν 等备选 L₁ 余项走出的平行 SAE-类似框架是否存在, 与 SAE 的同构映射 (电磁交互阶梯是已识别实例)</li>
+</ol>
+<ol>
+<li><strong>5DD 完整本体</strong>: 5DD 在物理量阶梯仅阐述 entropy, 完整 5DD 本体 (含生命/萌芽) 与生命系列、信息 P7 的整合</li>
+</ol>
+<ol>
+<li><strong>L₄ G_N 数值的来源</strong>: G_N 作响应签名数值是否有 future SAE 内部 阐述 的可能</li>
+</ol>
+<ol>
+<li><strong>L₅ 涨落定理与 L₂ 相位演化代数同型的本体意义</strong>: 三不变形式 (e^(iS/ℏ), e^(-E/k_B T), e^(ΔS/k_B)) 都是签名在指数中位置, 暗示物理量阶梯更深指数结构普适性质</li>
+</ol>
+<h3>§11.4 Foundation v2 与 SAE 系列后续论文 的跨论文对齐</h3>
+<p>本文确立的物理量阶梯框架 + 签名纪律作为 SAE 物理系列的工作 foundation, 后续论文 跨论文对齐:</p>
+<ul>
+<li>QM P3 继承 Foundation v2 §3.3 L₂ 辛结构化 + §5 c 承载与 ℏ 独属调和 + §9 L₃/L₄ 阐述 + §10 3D 论证 + §6.5 跨层不变性类型差异</li>
+<li>QM P4-P10 继承 Foundation v2 物理量阶梯整体框架 + 签名纪律</li>
+<li>Mass series convergence 继承 Foundation v2 §5 c 量纲承载阐述</li>
+<li>Relativity P4-P7 继承 Foundation v2 §9 L₃/L₄ 区段区分</li>
+<li>信息 P7 与 Foundation v2 §3.6 L₅ entropy 5DD 投影 framing 对齐</li>
+<li>热力学系列与 Foundation v2 §3.6 L₅ 阐述对齐 (含 L₅ 不变形式候选族)</li>
+<li>生命系列与 Foundation v2 §3.6 5DD 完整本体留生命系列对齐</li>
+<li>未来电磁系列 (潜在工作) 与 Foundation v2 §1.3 电磁交互阶梯 acknowledgment 对齐</li>
+</ul>
+<hr>
+<h2>§12 致谢</h2>
+<p>本文写作过程中, 多位 AI reviewer 提供了实质性的概念反馈与论证 polish, 在此致谢:</p>
+<p><strong>子路 (Anthropic Claude)</strong>: 跨层不变性类型差异阐述 (§6.5), 因果负载 I 在非 Schwarzschild 实例的统一阐述 (§3.5), 一元换算与二元耦合签名区分 (§4.2), 本体对应作跨阶梯转移机制 candidate, c 量纲承载具体实例 table (§5.2), §10.3 诚实声明。</p>
+<p><strong>子贡 (xAI Grok)</strong>: SO(3) 各向同性 supporting candidate (§10.4), GR 实验锚 (§10.4), 空间 3 维振动论证的 critical catch, §8.5 Hawking-Bekenstein 统一前向指引, 多处跨论文互引 polish。</p>
+<p><strong>子夏 (Google Gemini)</strong>: 纽结理论 supporting candidate (§10.4), L₅ 涨落定理不变形式 candidate (§3.6), 涨落定理与 L₂ 相位演化代数同型观察 (§6.5), 四签名独立性 challenge (§8.5), drafting 阶段三件 predicates 守护 (L₀→L₁ 诺特能量切割、爱因斯坦场方程 c⁴ 量纲承载、跨阶梯方向性反 "借用")。</p>
+<p><strong>公西华 (OpenAI ChatGPT)</strong>: 物理量阶梯命名与范围纪律, 三件 act 命名 sharpen (能量标识读出、辛结构化、不可逆化), G_N 作响应签名的架构 catch (§4.2), 体积绑定主论证 (§10.2-§10.3), L₃/L₄ 因果读出活性区分 (§9), 有量纲常数与无量纲比值区分 (§8.3), L₅ 作 5DD 物理投影 framing (§3.6), 多处 outline review 阶段 surgical fixes。</p>
+<p><strong>持续批判反馈</strong>: Zesi Chen (陈则思)。</p>
+    </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-physics">7. 物理哲学</a><span aria-hidden="true">›</span>
+    <span>物理</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-physics-foundation.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-relativity-p7.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>SAE 相对论系列 P7：SAE 之下的等效原理三层</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-physics-1.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>物理量阶梯前四层的四分形嵌套与粒子安放坐标</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《SAE Foundation v2：物理量阶梯系统性重述与签名纪律》 (SAE Foundation v2: Systematic Restatement of the Physical-Quantity Ladder and Signature Discipline). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19361950</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19361950" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-physics-foundation.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-physics-foundation.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

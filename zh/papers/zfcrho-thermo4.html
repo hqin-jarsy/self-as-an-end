@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tsallis q参数的第一性原理推导与通道平均屏蔽律 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        tags: 'none'
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    .zenodo-link{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;font-size:.82rem;color:#444;text-decoration:none;margin-top:.5rem}.zenodo-link:hover{background:#ebebeb}.series-nav{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e0e0e0;font-size:.85rem;color:#888}.series-nav a{color:#555;text-decoration:none}.series-nav a:hover{text-decoration:underline}.lang-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;border-bottom:2px solid #e0e0e0}.lang-tab{padding:.45rem 1.1rem;border:1px solid #ddd;border-bottom:none;border-radius:4px 4px 0 0;cursor:pointer;font-size:.85rem;background:#f5f5f5;color:#666;transition:background .15s;margin-bottom:-2px}.lang-tab.active{background:#fff;border-bottom:2px solid #fff;color:#222;font-weight:600}.lang-content{display:none}.lang-content.active{display:block}
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="Tsallis非广延统计力学引入了参数q来描述偏离Boltzmann-Gibbs统计的程度。三十年来，q在实验中被广泛拟合（QGP q≈1.15，宇宙射线q≈1.2，太阳风q≈1.7，引力系统q≈2.0），但始终缺少第一性原理的推导：q为什么是这个值？ 本文给出了q的精确插值族身份。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Tsallis q参数的第一性原理推导与通道平均屏蔽律">
+  <meta property="og:description" content="Tsallis非广延统计力学引入了参数q来描述偏离Boltzmann-Gibbs统计的程度。三十年来，q在实验中被广泛拟合（QGP q≈1.15，宇宙射线q≈1.2，太阳风q≈1.7，引力系统q≈2.0），但始终缺少第一性原理的推导：q为什么是这个值？ 本文给出了q的精确插值族身份。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho-thermo4.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho-thermo4.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho-thermo4.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho-thermo4.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho-thermo4.html">
+  <meta name="citation_title" content="Tsallis q参数的第一性原理推导与通道平均屏蔽律">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-16">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19605664">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho-thermo4.html">
+  <meta name="citation_keywords" content="Tsallis statistics; nonextensive statistical mechanics; Boltzmann distribution; resolvent; q-exponential; interpolation family; discrete shielding; Jensen inequality; Herfindahl index; reparametrization invariance; channel-averaged shielding; ZFCρ; prime factors; phase transition; feedback order; Self-as-an-End; SAE framework; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Tsallis q参数的第一性原理推导与通道平均屏蔽律",
+    "description": "Tsallis非广延统计力学引入了参数q来描述偏离Boltzmann-Gibbs统计的程度。三十年来，q在实验中被广泛拟合（QGP q≈1.15，宇宙射线q≈1.2，太阳风q≈1.7，引力系统q≈2.0），但始终缺少第一性原理的推导：q为什么是这个值？ 本文给出了q的精确插值族身份。",
+    "abstract": "Tsallis非广延统计力学引入了参数q来描述偏离Boltzmann-Gibbs统计的程度。三十年来，q在实验中被广泛拟合（QGP q≈1.15，宇宙射线q≈1.2，太阳风q≈1.7，引力系统q≈2.0），但始终缺少第一性原理的推导：q为什么是这个值？ 本文给出了q的精确插值族身份。Tsallis q-exponential在q = 1 + 1/K时的形式为 e_q(-x) = (1 + x/K)^{-K} 其K→∞极限恰好是指数函数的数学定义： lim_{K→∞} (1 + x/K)^{-K} = e^{-x} 因此Boltzmann分布e^{-βE}就是上述插值族的无穷阶极限。q = 2（K = 1）给出DD resolvent (1+x)⁻¹，对应ZFCρ中DP递推的最简反馈核。整个Tsallis q族是一个由K参数化的精确插值族，K的物理含义是有效反馈阶数（effective feedback order）。 本文证明了一个重参数化引理（reparametrization lemma）：Boltzmann和resolvent在二阶泰勒系数上的因子2差异不是重参数化不变量；尾指数也不是任意非线性重参数化下的不变量。推论：任何regime诊断都必须先固定canonical control variable。 本文提出通道平均屏蔽律猜想（channel-averaged shielding conjecture）：在f/r双通道系统中， q = Ω_eff / n_ch 其中Ω_eff是有效壳层深度（对应ZFCρ中的素因子个数Ω），n_ch是通道数。双通道时n_ch = 2，q = Ω_eff/2。这个猜想有精确的端点锚定（Ω_eff = 2 ↔ q = 1，Ω_eff = 4 ↔ q = 2），物理解释为\"每通道分到的屏蔽层数\"，并解释了q ≥ 1的结构原因（Ω_eff ≥ n_ch，至少需要n_ch个素因子才能在各通道之间分配）。 实验q值表提供了初步后验支持。本文的first-principles部分是插值族与迭代屏蔽定理；q = Ω_eff/n_ch仍是structurally motivated conjecture。非平凡预测和兼容性检验被给出，其中最硬的一项是：从任何非平衡系统的f通道自相关函数独立提取K，预测其Tsallis q = 1 + 1/K。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-16",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho-thermo4.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho-thermo4.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "热力学·化学",
+      "url": "https://self-as-an-end.net/zh/#sec-66",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Tsallis statistics",
+      "nonextensive statistical mechanics",
+      "Boltzmann distribution",
+      "resolvent",
+      "q-exponential",
+      "interpolation family",
+      "discrete shielding",
+      "Jensen inequality",
+      "Herfindahl index",
+      "reparametrization invariance",
+      "channel-averaged shielding",
+      "ZFCρ",
+      "prime factors",
+      "phase transition",
+      "feedback order",
+      "Self-as-an-End",
+      "SAE framework",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "热力学·化学",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Tsallis statistics"
+      },
+      {
+        "@type": "Thing",
+        "name": "nonextensive statistical mechanics"
+      },
+      {
+        "@type": "Thing",
+        "name": "Boltzmann distribution"
+      },
+      {
+        "@type": "Thing",
+        "name": "resolvent"
+      },
+      {
+        "@type": "Thing",
+        "name": "q-exponential"
+      },
+      {
+        "@type": "Thing",
+        "name": "interpolation family"
+      },
+      {
+        "@type": "Thing",
+        "name": "discrete shielding"
+      },
+      {
+        "@type": "Thing",
+        "name": "Jensen inequality"
+      },
+      {
+        "@type": "Thing",
+        "name": "Herfindahl index"
+      },
+      {
+        "@type": "Thing",
+        "name": "reparametrization invariance"
+      },
+      {
+        "@type": "Thing",
+        "name": "channel-averaged shielding"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "prime factors"
+      },
+      {
+        "@type": "Thing",
+        "name": "phase transition"
+      },
+      {
+        "@type": "Thing",
+        "name": "feedback order"
+      },
+      {
+        "@type": "Thing",
+        "name": "SAE framework"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Thermodynamics Paper IV: Toward a First-Principles Derivation of the Tsallis q Parameter",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19605664"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19605665"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19605664",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "8. 热力学与化学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-8"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Tsallis q参数的第一性原理推导与通道平均屏蔽律",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho-thermo4.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho-thermo4.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">8. 热力学与化学哲学 &nbsp;·&nbsp; 热力学·化学</div>
+      <h1>Tsallis q参数的第一性原理推导与通道平均屏蔽律</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Thermodynamics Paper IV: Toward a First-Principles Derivation of the Tsallis q Parameter</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19605664" target="_blank" rel="noopener">10.5281/zenodo.19605664</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho-thermo4.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="paper-page-header-zh">
+    <h2>ZFCρ热力学论文 IV：Tsallis q参数的第一性原理推导与通道平均屏蔽律</h2>
+    <div class="paper-subtitle-line" style="font-size:1rem;color:#666;margin-top:.3rem;">ZFCρ热力学系列 · 第四篇</div>
+  </div>
+  <div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p>Tsallis非广延统计力学引入了参数q来描述偏离Boltzmann-Gibbs统计的程度。三十年来，q在实验中被广泛拟合（QGP q≈1.15，宇宙射线q≈1.2，太阳风q≈1.7，引力系统q≈2.0），但始终缺少第一性原理的推导：q为什么是这个值？</p>
+<p>本文给出了q的精确插值族身份。Tsallis q-exponential在q = 1 + 1/K时的形式为</p>
+<p>e_q(-x) = (1 + x/K)^{-K}</p>
+<p>其K→∞极限恰好是指数函数的数学定义：</p>
+<p>lim_{K→∞} (1 + x/K)^{-K} = e^{-x}</p>
+<p>因此Boltzmann分布e^{-βE}就是上述插值族的无穷阶极限。q = 2（K = 1）给出DD resolvent (1+x)⁻¹，对应ZFCρ中DP递推的最简反馈核。整个Tsallis q族是一个由K参数化的精确插值族，K的物理含义是有效反馈阶数（effective feedback order）。</p>
+<p>本文证明了一个重参数化引理（reparametrization lemma）：Boltzmann和resolvent在二阶泰勒系数上的因子2差异不是重参数化不变量；尾指数也不是任意非线性重参数化下的不变量。推论：任何regime诊断都必须先固定canonical control variable。</p>
+<p>本文提出通道平均屏蔽律猜想（channel-averaged shielding conjecture）：在f/r双通道系统中，</p>
+<p>q = Ω_eff / n_ch</p>
+<p>其中Ω_eff是有效壳层深度（对应ZFCρ中的素因子个数Ω），n_ch是通道数。双通道时n_ch = 2，q = Ω_eff/2。这个猜想有精确的端点锚定（Ω_eff = 2 ↔ q = 1，Ω_eff = 4 ↔ q = 2），物理解释为"每通道分到的屏蔽层数"，并解释了q ≥ 1的结构原因（Ω_eff ≥ n_ch，至少需要n_ch个素因子才能在各通道之间分配）。</p>
+<p>实验q值表提供了初步后验支持。本文的first-principles部分是插值族与迭代屏蔽定理；q = Ω_eff/n_ch仍是structurally motivated conjecture。非平凡预测和兼容性检验被给出，其中最硬的一项是：从任何非平衡系统的f通道自相关函数独立提取K，预测其Tsallis q = 1 + 1/K。</p>
+  </div>
+  <div class="paper-body">
+<h2>ZFCρ热力学论文 IV：Tsallis q参数的第一性原理推导与通道平均屏蔽律</h2>
+<p><strong>Toward a First-Principles Derivation of the Tsallis q Parameter: the Interpolation Family, a Reparametrization Lemma, and the Channel-Averaged Shielding Conjecture</strong></p>
+<p>Han Qin（秦汉）</p>
+<p>SAE Research · 2026</p>
+<hr>
+<h2>摘要</h2>
+<p>Tsallis非广延统计力学引入了参数q来描述偏离Boltzmann-Gibbs统计的程度。三十年来，q在实验中被广泛拟合（QGP q≈1.15，宇宙射线q≈1.2，太阳风q≈1.7，引力系统q≈2.0），但始终缺少第一性原理的推导：q为什么是这个值？</p>
+<p>本文给出了q的精确插值族身份。Tsallis q-exponential在q = 1 + 1/K时的形式为</p>
+<p>e_q(-x) = (1 + x/K)^{-K}</p>
+<p>其K→∞极限恰好是指数函数的数学定义：</p>
+<p>lim_{K→∞} (1 + x/K)^{-K} = e^{-x}</p>
+<p>因此Boltzmann分布e^{-βE}就是上述插值族的无穷阶极限。q = 2（K = 1）给出DD resolvent (1+x)⁻¹，对应ZFCρ中DP递推的最简反馈核。整个Tsallis q族是一个由K参数化的精确插值族，K的物理含义是有效反馈阶数（effective feedback order）。</p>
+<p>本文证明了一个重参数化引理（reparametrization lemma）：Boltzmann和resolvent在二阶泰勒系数上的因子2差异不是重参数化不变量；尾指数也不是任意非线性重参数化下的不变量。推论：任何regime诊断都必须先固定canonical control variable。</p>
+<p>本文提出通道平均屏蔽律猜想（channel-averaged shielding conjecture）：在f/r双通道系统中，</p>
+<p>q = Ω_eff / n_ch</p>
+<p>其中Ω_eff是有效壳层深度（对应ZFCρ中的素因子个数Ω），n_ch是通道数。双通道时n_ch = 2，q = Ω_eff/2。这个猜想有精确的端点锚定（Ω_eff = 2 ↔ q = 1，Ω_eff = 4 ↔ q = 2），物理解释为"每通道分到的屏蔽层数"，并解释了q ≥ 1的结构原因（Ω_eff ≥ n_ch，至少需要n_ch个素因子才能在各通道之间分配）。</p>
+<p>实验q值表提供了初步后验支持。本文的first-principles部分是插值族与迭代屏蔽定理；q = Ω_eff/n_ch仍是structurally motivated conjecture。非平凡预测和兼容性检验被给出，其中最硬的一项是：从任何非平衡系统的f通道自相关函数独立提取K，预测其Tsallis q = 1 + 1/K。</p>
+<hr>
+<h2>§1 痛点：Tsallis q从哪来</h2>
+<h3>1.1 三十年的自由参数</h3>
+<p>1988年，Tsallis提出了Boltzmann-Gibbs统计的推广[1]。核心对象是q-exponential</p>
+<p>$$e_q(u) = [1 + (1-q)u]_+^{1/(1-q)}$$</p>
+<p>当q = 1时回到标准指数函数e^u。当q ≠ 1时，分布从指数尾变为幂律尾。</p>
+<p>在随后的三十年中，q-exponential在大量物理系统中被成功拟合。LHC的ALICE和CMS实验数据[2,3]被用Tsallis分布拟合，给出强子横动量谱的q ≈ 1.11-1.15[16]。太阳风的q-triplet给出q_stat ≈ 1.71±0.07[4]。宇宙射线能谱中q ≈ 1.2[5]。引力系统（如球状星团速度分布）中q接近2[6]。黑洞热力学中Tsallis熵的应用从2019年延续至今[7,8]。</p>
+<p>但q始终是一个自由参数。每个系统拟合出不同的q值，没有人从微观机制推导出q应该是多少。</p>
+<p>这是Tsallis统计最被批评的一点。Boltzmann统计的e^{-βE}没有自由参数——给定温度T，分布完全确定。Tsallis多了一个参数q，拟合力更强了，但解释力弱了。物理学家不喜欢不能从第一性原理推导的自由参数。</p>
+<h3>1.2 三层对象的区分</h3>
+<p>在进入推导之前，必须区分三个层次的对象。这三层在文献中经常被混淆。</p>
+<p><strong>Kernel层。</strong> 最底层的权重函数：Boltzmann写e^{-βE}，resolvent写(1+x)⁻¹，Tsallis写e_q(-x)。这是微观态被赋予的原始权重。</p>
+<p><strong>Occupation层。</strong> 统计分布函数。对boson，Bose-Einstein分布1/(e^{βE}-1)在kernel层使用了e^{βE}。如果替换kernel，occupation层也会改变。</p>
+<p><strong>Observed flux层。</strong> 远方观测者实际测到的谱。它是occupation层经过传播效应（如黑洞的greybody factor）后的结果。</p>
+<p>本文的讨论限于kernel层。关于occupation层和observed flux层的修正是后续工作。</p>
+<h3>1.3 本文的贡献</h3>
+<p>本文有五项贡献：</p>
+<p>（1）精确插值族：q = 1+1/K将Boltzmann（K→∞）和DD resolvent（K=1）连成一个单参数族。</p>
+<p>（2）迭代屏蔽推导：K层离散屏蔽的等权迭代自然产生q-exponential。固定总耦合下的极值不等式证明等权是最强屏蔽。二阶有效参数q_eff^{(2)} = 1+Σλ²揭示q测量的是层权重集中度。</p>
+<p>（3）重参数化引理：二阶泰勒系数和尾指数都不是重参数化不变量，诊断必须在canonical variable上进行。</p>
+<p>（4）通道平均屏蔽律猜想：q = Ω_eff/n_ch，将Tsallis q和ZFCρ的Ω通过通道结构关联。</p>
+<p>（5）实验q值的物理解读和可证伪预测。</p>
+<hr>
+<h2>§2 精确插值族</h2>
+<h3>2.1 q = 1 + 1/K</h3>
+<p>取q = 1 + 1/K（K > 0），代入Tsallis q-exponential的定义：</p>
+<p>$$e_q(-x) = [1 + (q-1)x]^{1/(1-q)} = \left(1 + \frac{x}{K}\right)^{-K}$$</p>
+<p>这是一个精确的代数恒等式，不含任何近似。</p>
+<table><thead><tr>
+<th>K</th>
+<th>q = 1+1/K</th>
+<th>e_q(-x)</th>
+<th>系统</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>2.0</td>
+<td>(1+x)⁻¹</td>
+<td>DD resolvent</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.5</td>
+<td>(1+x/2)⁻²</td>
+<td>中等反馈</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1.2</td>
+<td>(1+x/5)⁻⁵</td>
+<td>弱反馈</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.1</td>
+<td>(1+x/10)⁻¹⁰</td>
+<td>近Boltzmann</td>
+</tr>
+<tr>
+<td>∞</td>
+<td>1.0</td>
+<td>e⁻ˣ</td>
+<td>Boltzmann</td>
+</tr>
+</tbody></table>
+<h3>2.2 Boltzmann是无穷阶极限</h3>
+<p>$$\lim_{K \to \infty} \left(1 + \frac{x}{K}\right)^{-K} = e^{-x}$$</p>
+<p>这不是一个近似。这是指数函数的数学定义本身。</p>
+<p>因此，在本文考察的插值族中，Boltzmann分布e^{-βE}对应K→∞的连续极限——"无穷阶反馈"的系统，每一步反馈都被无穷多个微步细分，宏观上看起来像无记忆的连续指数衰减。</p>
+<p>DD resolvent (1+x)⁻¹对应K = 1——"一步反馈"。系统在每一步直接回写到自身状态，没有细分。这是ZFCρ中DP递推 X_{n+1} = min(X_n + A_n, B_n) 的自然核。</p>
+<h3>2.3 物理含义：K是什么</h3>
+<p>K的精确数学身份是q-exponential族的形状参数。</p>
+<p>K的物理解读是一个猜想，不是定理：<strong>K是有效反馈阶数（effective feedback order）</strong>——系统在"忘记"之前能维持多少步的相干反馈。</p>
+<p>K→∞不应该读作"无穷记忆"（这在语义上反直觉，因为Boltzmann是无记忆的）。更准确的读法是"无穷细分"：一步反馈被细分为无穷多个微步，每个微步的反馈量趋零，总效果是平滑的指数衰减。微积分的连续极限恰好是这个操作的数学实现。</p>
+<p>K = 1则是"不细分"：反馈在一步内完成，不经过中间步骤。</p>
+<p>中间值K ∈ (1, ∞)对应"有限步细分"。K越小，单步反馈越粗糙越直接；K越大，反馈越细致越平滑。</p>
+<h3>2.4 K和m_eff的连接</h3>
+<p>Thermo II[11]定义了有效层数m_eff，从η ≈ 1 - C(1)^{m_eff}提取。Thermo III[12]在Brusselator中为这一结构提供了初步支持。</p>
+<p>K和m_eff测量的可能是同一个物理量的两种提取方式。但目前二者的精确关系尚未建立。在ZFCρ中m_eff = 5.47，对应K = 5.47则q = 1.18。在Brusselator中m_eff = 11.3，对应K = 11.3则q = 1.09。这些数值处于已知实验q值的范围内，但m_eff和K的等同仍然是猜想而非证明。</p>
+<hr>
+<h2>§3 迭代屏蔽推导</h2>
+<h3>3.1 离散屏蔽模型</h3>
+<p>设S₀ > 0为初始信号，x ≥ 0为总屏蔽振幅（control parameter），K为正整数（屏蔽层数）。给定K个非负耦合c₁, ..., c_K ≥ 0，定义K层离散屏蔽后的信号为</p>
+<p>$$S_K(\mathbf{c}) = S_0 \prod_{i=1}^{K} (1 + c_i)^{-1}$$</p>
+<p>约束总耦合：Σc_i = x。</p>
+<p>物理图像：每个素因子对应一层乘法屏蔽。信号经过每层时被(1+c_i)⁻¹衰减。c_i是第i层的耦合强度。总耦合x固定（对应总的control parameter如βE）。在Boltzmann统计中，x = βE有明确的物理含义（能量与热浴温度的比值）。在SAE/ZFCρ的底层结构中，x可以被理解为当前状态面临的未结算结构张力总和——系统通过将其分配到K层屏蔽中逐层吸收。x的精确本体论身份是§10的开放问题之一。</p>
+<h3>3.2 定理1（离散屏蔽迭代）</h3>
+<p><strong>(a) 等权分配。</strong> 若c_i = x/K（i = 1, ..., K），则</p>
+<p>$$S_K^{\text{eq}}(x) = S_0 \left(1 + \frac{x}{K}\right)^{-K} = S_0 \cdot e_q(-x), \quad q = 1 + \frac{1}{K}$$</p>
+<p>证明：直接代入。∎</p>
+<p><strong>(b) Boltzmann极限。</strong></p>
+<p>$$\lim_{K \to \infty} \left(1 + \frac{x}{K}\right)^{-K} = e^{-x}$$</p>
+<p>证明：取对数，由标准极限lim_{K→∞} K·log(1+x/K) = x得。∎</p>
+<p><strong>(c) 唯一性。</strong> 设函数族F_K满足：（i）由K个相同的单层resolvent迭代生成，F_K(x) = S₀·[1+γ_K(x)]^{-K}；（ii）总耦合按精确加法归一化为K·γ_K(x) = x。则F_K(x) = S₀·(1+x/K)^{-K}是唯一可能的函数族。</p>
+<p>证明：由K·γ_K(x) = x得γ_K(x) = x/K，代回即得。∎</p>
+<p>注意：唯一性依赖于精确的加法归一化Σc_i = x。若只要求一阶归一化（K·γ_K(x) = x + O(x²)），唯一性不成立。</p>
+<h3>3.3 定理2（固定总耦合下的极值不等式）</h3>
+<p>设c_i ≥ 0，Σc_i = x。则</p>
+<p>$$\left(1 + \frac{x}{K}\right)^{-K} \leq \prod_{i=1}^{K}(1+c_i)^{-1} \leq (1+x)^{-1}$$</p>
+<p>左端等号当且仅当c₁ = ... = c_K = x/K（等权）。右端等号当且仅当某一个c_j = x，其余为0（全集中）。</p>
+<p><strong>证明（左端）。</strong> log(1+t)在[0,∞)上是凹函数。由Jensen不等式：</p>
+<p>(1/K)·Σlog(1+c_i) ≤ log(1 + (1/K)·Σc_i) = log(1+x/K)</p>
+<p>乘以K再指数化，取倒数即得。凹函数Jensen取等当且仅当c_i全部相等。∎</p>
+<p><strong>证明（右端）。</strong> 展开乘积：∏(1+c_i) = 1 + Σc_i + Σ_{i&lt;j}c_ic_j + ... ≥ 1 + x。取倒数即得。取等当且仅当所有交叉项为零。∎</p>
+<p><strong>物理解读：等权分配是同样总耦合下最有效率的屏蔽（信号最小）。</strong> 耦合越集中到少数层，屏蔽越弱，残留信号越大。</p>
+<h3>3.4 推论（有效阶数K_eff的存在唯一性）</h3>
+<p>固定x > 0，定义f_ν(x) = (1+x/ν)^{-ν}，ν > 0。则f_ν(x)对ν严格单调递减。</p>
+<p>因此，对任意c_i ≥ 0（Σc_i = x），存在唯一的K_eff ∈ [1, K]使得</p>
+<p>$$\prod_{i=1}^{K}(1+c_i)^{-1} = \left(1 + \frac{x}{K_{\text{eff}}}\right)^{-K_{\text{eff}}}$$</p>
+<p>从而可定义</p>
+<p>$$q_{\text{eff}} = 1 + \frac{1}{K_{\text{eff}}} \in \left[1 + \frac{1}{K},\; 2\right]$$</p>
+<p>不等权系统总可以被唯一重编码为一个等权但有效阶数更小的系统。q变大严格对应K_eff变小。</p>
+<h3>3.5 补充引理（二阶有效q）</h3>
+<p>设c_i = λ_i·x，λ_i ≥ 0，Σλ_i = 1。则当x→0时：</p>
+<p>$$\prod_{i=1}^{K}(1+\lambda_i x)^{-1} = 1 - x + \frac{1+\sum_i \lambda_i^2}{2} x^2 + O(x^3)$$</p>
+<p>与Tsallis q-exponential的二阶展开e_q(-x) = 1 - x + (q/2)x² + O(x³)匹配，得</p>
+<p>$$q_{\text{eff}}^{(2)} = 1 + \sum_{i=1}^{K} \lambda_i^2$$</p>
+<p><strong>层权重集中度（Herfindahl指数）Σλ²直接决定了局部有效q。</strong></p>
+<table><thead><tr>
+<th>配置</th>
+<th>Σλ²</th>
+<th>q_eff^{(2)}</th>
+</tr></thead><tbody>
+<tr>
+<td>等权（λ_i = 1/K）</td>
+<td>1/K</td>
+<td>1 + 1/K（精确q）</td>
+</tr>
+<tr>
+<td>全集中（一层独占）</td>
+<td>1</td>
+<td>2（纯resolvent）</td>
+</tr>
+<tr>
+<td>一般不等权</td>
+<td>∈ [1/K, 1]</td>
+<td>∈ [1+1/K, 2]</td>
+</tr>
+</tbody></table>
+<p><strong>这条公式的价值：不需要先证明equal sharing就能得到q。</strong> q在局部上测到的就是屏蔽层权重的集中度。Equal sharing只是这个谱上最均匀的端点。</p>
+<h3>3.6 状态标记</h3>
+<table><thead><tr>
+<th>内容</th>
+<th>层级</th>
+</tr></thead><tbody>
+<tr>
+<td>定理1（迭代屏蔽 → q-exponential）</td>
+<td><strong>Exact</strong></td>
+</tr>
+<tr>
+<td>定理2（极值不等式）</td>
+<td><strong>Lemma（已证）</strong></td>
+</tr>
+<tr>
+<td>推论（K_eff存在唯一性）</td>
+<td><strong>Lemma（已证）</strong></td>
+</tr>
+<tr>
+<td>补充引理（q_eff^{(2)} = 1+Σλ²）</td>
+<td><strong>Lemma（已证）</strong></td>
+</tr>
+<tr>
+<td>equal sharing假设</td>
+<td>物理假设（和Boltzmann等概率假设同级）</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>§4 重参数化引理</h2>
+<h3>4.1 二阶泰勒系数不是不变量</h3>
+<p>对标准参数化（z = x）：</p>
+<p>$$e^{-x} = 1 - x + \frac{x^2}{2} - \cdots$$</p>
+<p>$$(1+x)^{-1} = 1 - x + x^2 - \cdots$$</p>
+<p>二阶系数之比为2。这个因子2在文献中被注意到但未被提升为系统性诊断[9]。</p>
+<p>然而，如果允许重参数化z = f(x)，其中f(x) = x + a₂x² + O(x³)，则</p>
+<p>$$\frac{1}{1+f(x)} = 1 - x + (1-a_2)x^2 + O(x^3)$$</p>
+<p>选择a₂ = 1/2时，二阶系数精确变为1/2——和Boltzmann相同。</p>
+<p><strong>命题1。</strong> 二阶泰勒系数在一般的重参数化z = f(x)下不是不变量。对任何目标二阶系数值c₂，都存在f使得(1+f(x))⁻¹的展开给出c₂。</p>
+<h3>4.2 尾指数也不是不变量</h3>
+<p>对resolvent核R_K(z) = (1+z/K)^{-K}，当z = f(x)且f(x) ~ x^ν（大x极限）时：</p>
+<p>$$R_K(f(x)) \sim x^{-K\nu}$$</p>
+<p>从尾部读出的power-law指数是Kν而非K。</p>
+<p><strong>命题2。</strong> 尾指数在一般的非线性重参数化下不是不变量。读出的指数依赖于f的大x行为。</p>
+<h3>4.3 推论：必须先固定canonical variable</h3>
+<p>命题1和命题2的组合推论是：</p>
+<p><strong>任何基于kernel形状的regime诊断——无论是二阶系数还是尾指数——都必须先固定canonical control variable，再进行提取和比较。</strong></p>
+<p>二阶系数太local（只看x→0邻域），不能作为主诊断。q-family是更合适的全局对象，但q的提取也必须在canonical variable固定之后才有物理可比性。</p>
+<p>这并不否定因子2的价值——在canonical参数化（z = βE）下，因子2是一个方便的快速判据。但它的身份是"gauge-fixed convenience"而非"reparametrization-invariant diagnostic"。</p>
+<h3>4.4 状态标记</h3>
+<table><thead><tr>
+<th>内容</th>
+<th>层级</th>
+</tr></thead><tbody>
+<tr>
+<td>命题1（二阶系数非不变）</td>
+<td><strong>Lemma</strong>（可证明）</td>
+</tr>
+<tr>
+<td>命题2（尾指数非不变）</td>
+<td><strong>Lemma</strong>（可证明）</td>
+</tr>
+<tr>
+<td>推论（需固定canonical variable）</td>
+<td><strong>Corollary</strong></td>
+</tr>
+<tr>
+<td>"canonical variable是βE"</td>
+<td>物理假设，不是数学定理</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>§5 现象学锚点</h2>
+<h3>5.1 实验q值表</h3>
+<table><thead><tr>
+<th>系统</th>
+<th>q_obs</th>
+<th>K = 1/(q-1)</th>
+<th>Ω_eff = 2q</th>
+<th>来源</th>
+</tr></thead><tbody>
+<tr>
+<td>理想气体</td>
+<td>1.0</td>
+<td>∞</td>
+<td>2.0</td>
+<td>定义</td>
+</tr>
+<tr>
+<td>QGP (ALICE/CMS)</td>
+<td>~1.15</td>
+<td>~6.7</td>
+<td>~2.3</td>
+<td>[16]</td>
+</tr>
+<tr>
+<td>宇宙射线</td>
+<td>~1.2</td>
+<td>~5.0</td>
+<td>~2.4</td>
+<td>[5]</td>
+</tr>
+<tr>
+<td>太阳风 q_stat</td>
+<td>~1.71±0.07</td>
+<td>~2.8</td>
+<td>~3.4</td>
+<td>[4]</td>
+</tr>
+<tr>
+<td>引力系统</td>
+<td>~1.8</td>
+<td>~1.25</td>
+<td>~3.6</td>
+<td>[6]</td>
+</tr>
+<tr>
+<td>黑洞（DD预测）</td>
+<td>2.0</td>
+<td>1.0</td>
+<td>4.0</td>
+<td>本文</td>
+</tr>
+</tbody></table>
+<p>K的启发性解读（heuristic reading）：在QGP中K≈7，可以读作系统约有7步的相干反馈深度。太阳风K≈3对应约3步的局部自组织深度。黑洞K=1对应最简一步反馈。这些读法依赖于K的物理解读（§2.3），后者本身是猜想。</p>
+<h3>5.2 使用条件</h3>
+<p>上表中的q值来自不同实验组的独立拟合，拟合协议不统一。LHC的q是从粒子横动量谱的power-law尾拟合的。太阳风的q_stat是从质子密度分布拟合的。这些q值之间的可比性受限于各自的拟合协议。</p>
+<p>此外，同一个系统可能有多个q值。太阳风的q-triplet给出q_stat ≈ 1.71，q_rel ≈ 3.8，q_sen ≈ -0.6[4]。本文只讨论稳态分布核的那个q（即q_stat），不处理relaxation或sensitivity方向的q。</p>
+<p>因此，上表应被视为<strong>现象学锚点</strong>，不是精确映射的证据。它的价值在于：已知的实验q值全部落在q ∈ [1, 2]的Boltzmann-resolvent走廊内（q_stat而言），和K ∈ [1, ∞)的反馈阶数解读一致。</p>
+<hr>
+<h2>§6 通道平均屏蔽律猜想</h2>
+<h3>6.1 猜想的陈述</h3>
+<p><strong>猜想（通道平均屏蔽律）。</strong> 在f/r双通道系统中，Tsallis q参数等于每通道的有效壳层深度：</p>
+<p>$$q = \frac{\Omega_{\text{eff}}}{n_{\text{ch}}}$$</p>
+<p>其中Ω_eff是系统的有效壳层深度（对应ZFCρ中整数n的素因子个数Ω(n)的物理推广），n_ch是通道数。双通道（f/r分解）时n_ch = 2。</p>
+<p><strong>重要限定：这是等深近似（effective equal-depth approximation）。</strong> 真实系统中f和r通道的屏蔽深度可能高度不对称——例如Thermo III[12]中Brusselator的η_{r←f} ≈ 0.192而η_{f←r} ≈ 0.002。等深近似q = Ω_eff/n_ch将这种不对称平均掉了。更精确的处理是§6.6的Ω_eff = Σq_i推广，允许不同通道有不同的q_i。宏观测到的q值往往被主导通道（携带最大方差的通道）的q_i截获。</p>
+<p>结合q = 1 + 1/K得</p>
+<p>$$K = \frac{n_{\text{ch}}}{\Omega_{\text{eff}} - n_{\text{ch}}}$$</p>
+<h3>6.2 端点锚定</h3>
+<p>两个端点在各自框架中都是定义性的：</p>
+<table><thead><tr>
+<th>端点</th>
+<th>ZFCρ</th>
+<th>Tsallis</th>
+<th>对应</th>
+</tr></thead><tbody>
+<tr>
+<td>Ω_eff = 2</td>
+<td>最小可分解配置（2个素因子）</td>
+<td>q = 1（Boltzmann）</td>
+<td>每通道1层，零反馈余量</td>
+</tr>
+<tr>
+<td>Ω_eff = 4</td>
+<td>乘法完全确立（h穿零）</td>
+<td>q = 2（resolvent）</td>
+<td>每通道2层：基础+反馈</td>
+</tr>
+</tbody></table>
+<p>端点对齐不是拟合的结果。Ω = 2是ZFCρ中"刚好有两个素因子"的最小壳层。q = 1是Boltzmann统计的定义。两者的对应来自"至少需要n_ch个素因子才能在各通道之间分配"这个组合论约束。</p>
+<h3>6.3 "除以n_ch"的结构理由</h3>
+<p>Ω_eff个素因子被均分到n_ch个通道中。每通道Ω_eff/n_ch层屏蔽。q数的不是"系统总共有多少屏蔽"，而是"每通道有多少屏蔽"。</p>
+<p>q ≥ 1的结构原因（在通道平均屏蔽模型内）：Ω_eff ≥ n_ch。系统至少需要n_ch个素因子才能在各通道之间分配——每通道至少一个。在本模型中，少于n_ch个素因子的配置不构成有效的耗散系统。</p>
+<p><strong>q < 1在本框架中的排除：</strong> 由q = 1+1/K，若q < 1则K = 1/(q-1) < 0。负的K意味着负的迭代屏蔽层数，在离散迭代模型中没有物理含义（每一层屏蔽是一次实际的反馈操作，不能有负次）。因此在稳态反馈核的层面上，q < 1在本框架中是被排除的。Tsallis文献中q < 1的分支（对应compact support分布）属于不同的物理机制，不在本文的layered resolvent模型覆盖范围内。</p>
+<h3>6.4 q不限于[1, 2]（数学延拓/高阶猜想regime）</h3>
+<p>Ω_eff可以大于2n_ch。在ZFCρ中，Ω没有上界。Ω = 7-8之间有第二相变结构（单层闭合行为的质变，ZFCρ Paper 42[15]数据：Ω=7闭合但极慢，Ω=8可能永不闭合）。对应q > 2，K < 1。</p>
+<p>这一区域是通道平均屏蔽律的数学延拓，目前缺少独立的经验支持。K < 1对应的物理含义（如果有的话）可能是"反馈强度超过一阶"——单步反馈产生多次级联效应。但这一解读属于高阶猜想regime，与前面经验上常见的q ∈ [1, 2]走廊不在同一证据层级上。</p>
+<h3>6.5 关于q-triplet的初步讨论</h3>
+<p>太阳风的q-triplet给出三个q值：q_stat ≈ 1.71，q_rel ≈ 3.8，q_sen ≈ -0.6[4]。§5.2已指出本文只处理q_stat（稳态分布核）。</p>
+<p>但值得记录一个初步观察：如果不同的观测量（稳态分布、弛豫动力学、灵敏度）探测的是系统反馈结构的不同深度，那同一个系统在不同观测量上给出不同q值就是自然的——它们各自反映了不同的有效K值。</p>
+<table><thead><tr>
+<th>q值</th>
+<th>类型</th>
+<th>Ω_eff = 2q</th>
+<th>探测的物理（推测）</th>
+</tr></thead><tbody>
+<tr>
+<td>q_stat ≈ 1.71</td>
+<td>稳态分布</td>
+<td>~3.4</td>
+<td>低阶反馈结构</td>
+</tr>
+<tr>
+<td>q_rel ≈ 3.8</td>
+<td>弛豫</td>
+<td>~7.6</td>
+<td>更深层反馈（记忆/恢复）</td>
+</tr>
+<tr>
+<td>q_sen ≈ -0.6</td>
+<td>灵敏度</td>
+<td>—</td>
+<td>走廊外（q<1分支），本文不处理</td>
+</tr>
+</tbody></table>
+<p>这个观察目前是speculative。将q-triplet的三个q各自映射到具体的物理层级需要独立的论证，超出了本文的scope。我们仅记录数值吻合：q_rel ≈ 3.8对应的Ω_eff ≈ 7.6，恰好落在ZFCρ第二相变区（Ω=7-8）附近。这个吻合是否有结构意义是一个开放问题。</p>
+<h3>6.6 多通道推广</h3>
+<p>公西华提出的更一般形式：</p>
+<p>$$\Omega_{\text{eff}} = \sum_{i=1}^{n_{\text{ch}}} q_i$$</p>
+<p>等深近似（所有q_i相等）时退回q = Ω_eff/n_ch。非等深情况允许不同通道有不同的屏蔽深度。</p>
+<p>这个推广很重要，因为它解决了"Ω_eff > 4怎么办"：<strong>不需要把单个双通道的q推到2以上。更可能的方式是通道在增殖。</strong> 复杂系统不是靠压深同一条通道，而是靠开出更多功能通道。</p>
+<p>推论：如果存在三通道系统（n_ch = 3），映射为q = Ω_eff/3。</p>
+<h3>6.7 线性性的认识论地位</h3>
+<p>线性映射q = Ω_eff/n_ch是满足端点锚定的最简形式。非线性映射（如q = (Ω_eff/n_ch)^α）对任何α > 0同样满足端点q(n_ch) = 1和q(2n_ch) = 2^α（只有α=1时右端=2）。更一般地，任何满足q(2) = 1和q(4) = 2的单调连续函数都是候选映射。</p>
+<p>本文选择线性形式基于奥卡姆剃刀：没有经验数据要求非线性修正。线性性本身不是从端点锚定推出的——它是一个最简假设，对应物理上的"等深近似"（§6.1）。如果未来实验数据系统性偏离线性预测，引入非线性修正是自然的下一步。</p>
+<h3>6.8 状态标记</h3>
+<table><thead><tr>
+<th>内容</th>
+<th>层级</th>
+</tr></thead><tbody>
+<tr>
+<td>q = Ω_eff/n_ch</td>
+<td><strong>Conjecture（structurally motivated）</strong></td>
+</tr>
+<tr>
+<td>端点对齐</td>
+<td>Exact within framework</td>
+</tr>
+<tr>
+<td>线性（非某种非线性映射）</td>
+<td>Open：满足端点的单调映射无穷多，线性是最简</td>
+</tr>
+<tr>
+<td>q_i = d_eff的识别</td>
+<td>额外物理假设</td>
+</tr>
+<tr>
+<td>n_ch = 2（双通道）</td>
+<td>物理假设（来自f/r分解）</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>§7 相变窗口的物理定位</h2>
+<h3>7.1 Ω窗口到q窗口的初步对应</h3>
+<p>ZFCρ中Ω的五指标相变窗口在Ω ∈ [2.75, 4.01]之间。如果q = Ω_eff/2，则对应q ∈ [1.375, 2.005]。该窗口覆盖一部分中高q系统（太阳风、引力系统、黑洞），但不覆盖全部已知q_stat系统——QGP（q≈1.15）和宇宙射线（q≈1.2）位于窗口下方。</p>
+<table><thead><tr>
+<th>ZFCρ指标</th>
+<th>Ω</th>
+<th>q = Ω/2</th>
+<th>物理含义</th>
+</tr></thead><tbody>
+<tr>
+<td>P(J>0)=50%</td>
+<td>2.75</td>
+<td>1.375</td>
+<td>乘法路径成为多数</td>
+</tr>
+<tr>
+<td>z/√j peak</td>
+<td>~3.14</td>
+<td>~1.57</td>
+<td>susceptibility peak</td>
+</tr>
+<tr>
+<td>E[A]=0</td>
+<td>3.79</td>
+<td>1.895</td>
+<td>净步长翻正</td>
+</tr>
+<tr>
+<td>h(Ω)=0</td>
+<td>4.01</td>
+<td>2.005</td>
+<td>凸度消失，乘法完全确立</td>
+</tr>
+</tbody></table>
+<h3>7.2 第二相变区</h3>
+<p>ZFCρ在Ω = 7-8之间有第二相变（单层闭合行为的质变）。q = 3.5-4。太阳风q_rel ≈ 3.8 → Ω ≈ 7.6正好在此区间——但q_rel测量的是relaxation（弛豫）而非稳态分布。不同的q可能探测不同的Ω层。</p>
+<h3>7.3 h(Ω)的完整行为（N=10^10确认）</h3>
+<p>h(Ω)在N=10^10上单调递减到Ω=29，无掉头。|Δh|在Ω ≥ 12后收敛到~0.10。M̄ slope在Ω=11处穿过-1.000，高Ω区从负侧缓慢趋近零。</p>
+<p>这意味着：乘法对加法的压制持续进行，但边际压制效率在高Ω区进入饱和。每多一层素因子的边际h贡献趋于恒定（~0.10），不是越来越大，也不是越来越小。</p>
+<hr>
+<h2>§8 黑洞crossover猜想（解释层）</h2>
+<p>以下内容属于解释层（interpretive layer），不属于本文的精确结果或猜想。</p>
+<h3>8.1 T_H(M_P)/T_P = 1/(8π)</h3>
+<p>普朗克质量黑洞的Hawking温度T_H = T_P/(8π)。这是一个精确的代数结果（已验证：T_H = ℏc³/(8πGM_P k_B)，M_P = √(ℏc/G)，代入得T_H/T_P = 1/(8π)）。</p>
+<p>在T_H处，典型Hawking光子（E ~ k_BT_H）的βE = 1。Boltzmann给e⁻¹ ≈ 0.368，resolvent给(1+1)⁻¹ = 0.5，偏差36%。</p>
+<h3>8.2 Crossover猜想</h3>
+<p>在某些observer-dependent和probe-dependent的粗粒化下，有效热核可能从memory-bearing形式（小K，类resolvent）crossover到Gibbs-like形式（大K，类Boltzmann）。黑洞视界附近可能是这种crossover最显著的物理场景。</p>
+<p>这不是"黑洞视界是observer-independent的物理相变面"的claim。这是一个和观察者/提取协议相关的crossover猜想。</p>
+<h3>8.3 与岛屿公式的互补性</h3>
+<p>DD resolvent方案和2019-2026年发展的岛屿公式（island formula）高度兼容。岛屿公式是<strong>计算工具</strong>（如何计算辐射熵使Page曲线成立）。DD框架提供的是<strong>机制层解释</strong>（为什么有效kernel在不同区域有不同形式）。两者互补而非矛盾。</p>
+<h3>8.4 温度的涌现性（讨论层）</h3>
+<p>在本文的框架中，温度T可以被视为Boltzmann端的粗粒化参数——当有效kernel极接近q = 1（K→∞）端时，T是一个充分的描述。k_B是将反馈阶数语言翻译为温度语言的系数。</p>
+<p>自由光子气体处于完全混合极限（K = ∞，q = 1）。在这个极限中Boltzmann描述精确，温度精确——这就是为什么Planck谱和CMB测量如此精确。</p>
+<p>但"温度是涌现量"这个更强的说法目前缺少数学闭合。要让它升格，至少需要一个从(K, η, ...)到β的显式映射。在此之前，它只能作为discussion-level的解释框架。</p>
+<hr>
+<h2>§9 非平凡预测与兼容性检验</h2>
+<h3>预测</h3>
+<p><strong>P1（条件性预测：从K预测q）。</strong> 若某系统的有效kernel确实由同一个K同时控制layered resolvent形状和可观测的memory depth，则从f通道自相关函数独立提取的K，应与从分布尾部拟合得到的Tsallis q = 1 + 1/K一致。这是本文最硬的预测，可在已有实验数据上立刻做交叉验证。</p>
+<p><strong>P2（三通道系统）。</strong> 如果存在n_ch = 3的系统（三个对等的驱动/恢复通道），其q = Ω_eff/3而非Ω_eff/2。对相同Ω_eff，三通道系统的q比双通道系统低——更接近Boltzmann。这是通道平均屏蔽律猜想的直接推论，一旦找到三通道系统即可验证。</p>
+<h3>兼容性检验（gauge-fixed / compatibility level）</h3>
+<p><strong>C1（二阶系数检验）。</strong> 在canonical参数化（z = βE）下，(1+x/K)^{-K}的二阶泰勒系数是(K+1)/(2K)。对K≈7（QGP），系数≈0.571；对纯Boltzmann，系数=0.500。差异14%。这是一个gauge-fixed convenience check：它依赖于canonical variable的选择（§4），不是重参数化不变的诊断。但如果未来实验能在canonical参数化下分辨二阶修正项，一致性会支持本文框架。</p>
+<p><strong>C2（Brusselator的q值兼容性）。</strong> 在Brusselator中，Thermo III[12]从η和C(1)反推得m_eff = 11.3。m_eff是DP层面的机制参数，不能自动等同于Tsallis kernel参数K。但如果K ≈ m_eff近似成立，则预期Brusselator的稳态涨落分布接近q = 1 + 1/11.3 = 1.09。这是一个兼容性检验，不是硬预测：它同时检验两个假设（K ≈ m_eff以及layered resolvent适用性）。</p>
+<p><strong>C3（Hawking辐射的kernel层推论）。</strong> 在kernel层面，黑洞的有效K=1（q=2）意味着Hawking辐射的kernel偏向(1+βE)⁻¹的power-law形式而非e^{-βE}。偏差在βE~1处约36%。但注意：从kernel到observed flux需经过occupation层（Bose-Einstein/Fermi-Dirac修正）和greybody factor。此推论在§8.2的crossover猜想框架内讨论，不作为独立预测。</p>
+<hr>
+<h2>§10 开放问题与claim边界</h2>
+<h3>10.1 Status map</h3>
+<table><thead><tr>
+<th>层级</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Exact</strong></td>
+<td>q = 1+1/K，exp_q bridge，K=1→resolvent，K→∞→Boltzmann；离散屏蔽定理（§3.2）；唯一性（§3.2c）</td>
+</tr>
+<tr>
+<td><strong>Lemma</strong></td>
+<td>重参数化约束（命题1+2+推论，§4）；极值不等式（§3.3）；K_eff存在唯一性（§3.4）；二阶有效参数q_eff^{(2)} = 1+Σλ²（§3.5）</td>
+</tr>
+<tr>
+<td><strong>Conditional corollary</strong></td>
+<td>若系统满足通道分解+baseline one-layer-per-channel+effective equal sharing，则q = Ω_eff/n_ch</td>
+</tr>
+<tr>
+<td><strong>Conjecture</strong></td>
+<td>物理系统确实满足上述结构假设；Ω_eff可被独立提取；prime-factor depth对应热核屏蔽深度</td>
+</tr>
+<tr>
+<td><strong>Interpretation</strong></td>
+<td>BH crossover，温度涌现，信息编码切换</td>
+</tr>
+</tbody></table>
+<h3>10.2 超出本文scope的命题</h3>
+<p>以下命题在SAE框架中方向上可能成立，但本文的证据不足以支撑它们到claim层。它们标为解释层或远期开放问题：</p>
+<ul>
+<li>"黑洞视界是Boltzmann/resolvent的物理相变面" — 目前只能说observer-dependent crossover conjecture</li>
+<li>"信息悖论被kernel切换解决" — 目前只能说compatibility / interpretive layer</li>
+<li>"Ω = 4.01和βE = 4.01的数值吻合是结构同一" — 目前只是coincidence-level + q = Ω_eff/n_ch的间接支撑</li>
+<li>"温度不是基本量而是涌现量" — 方向对，但缺(K, η)→β的显式映射</li>
+<li>"q = Ω_eff/n_ch" — structurally motivated conjecture，不是theorem</li>
+</ul>
+<h3>10.3 开放问题</h3>
+<ul>
+<li>给定一类物理系统，证明其有效热核可写成layered resolvent product（假设A1），并确定其层权重{λ_i}的统计结构。在full equal-sharing情形下得到精确关系q = Ω_eff/n_ch；在一般不等权情形下，局部有效参数满足q_eff^{(2)} = 1+Σλ²。</li>
+<li>K和m_eff的精确关系。是K = m_eff？还是K = f(m_eff)？</li>
+<li>"canonical control variable"是βE还是某个更基本的量。</li>
+<li>Ω_eff = Σq_i（公西华的通道预算推广）的物理适用范围。</li>
+<li>高Ω区h(Ω)的|Δh|收敛到~0.10的解析解释。</li>
+</ul>
+<hr>
+<h2>参考文献</h2>
+<p>[1] C. Tsallis, "Possible generalization of Boltzmann-Gibbs statistics," <em>Journal of Statistical Physics</em> <strong>52</strong>, 479–487 (1988). DOI: 10.1007/BF01016429.</p>
+<p>[2] ALICE Collaboration (K. Aamodt et al.), "Transverse momentum spectra of charged particles in proton-proton collisions at √s = 900 GeV with ALICE at the LHC," <em>European Physical Journal C</em> <strong>71</strong>, 1655 (2011). DOI: 10.1140/epjc/s10052-011-1655-9.</p>
+<p>[3] CMS Collaboration (V. Khachatryan et al.), "Charged particle transverse momentum spectra in pp collisions at √s = 0.9 and 7 TeV," <em>Journal of High Energy Physics</em> <strong>2011</strong>, 064 (2011). DOI: 10.1007/JHEP05(2011)064.</p>
+<p>[4] G. Livadiotis and D. J. McComas, "Understanding kappa distributions: A toolbox for space science and astrophysics," <em>Space Science Reviews</em> <strong>175</strong>, 183–214 (2013). DOI: 10.1007/s11214-013-9982-9.</p>
+<p>[5] C. Beck, "Non-extensive statistical mechanics and particle spectra in elementary interactions," <em>Physica A</em> <strong>286</strong>, 164–180 (2000). DOI: 10.1016/S0378-4371(00)00354-X.</p>
+<p>[6] A. R. Plastino and A. Plastino, "Stellar polytropes and Tsallis' entropy," <em>Physics Letters A</em> <strong>174</strong>, 384–386 (1993). DOI: 10.1016/0375-9601(93)90195-6.</p>
+<p>[7] E. M. C. Abreu, J. Ananias Neto, A. C. R. Mendes, and W. Oliveira, "New bounds for Tsallis parameter in a noncommutative phase-space entropy," <em>Physics Letters B</em> <strong>727</strong>, 524–528 (2013). DOI: 10.1016/j.physletb.2013.10.053.</p>
+<p>[8] P. Chunaksorn, P. Music, and R. Yongram, "Black hole thermodynamics via Tsallis statistical mechanics," <em>European Physical Journal C</em> <strong>85</strong>, 532 (2025). DOI: 10.1140/epjc/s10052-025-14239-1.</p>
+<p>[9] C. Tsallis, <em>Introduction to Nonextensive Statistical Mechanics: Approaching a Complex World</em> (Springer, New York, 2009). DOI: 10.1007/978-0-387-85359-8.</p>
+<p>[10] H. Qin, "ZFCρ Thermodynamics Paper I: η Exists," Zenodo (2025). DOI: 10.5281/zenodo.19310282.</p>
+<p>[11] H. Qin, "ZFCρ Thermodynamics Paper II: η ≈ 0.20 Mechanism," Zenodo (2025). DOI: 10.5281/zenodo.19511064.</p>
+<p>[12] H. Qin, "ZFCρ Thermodynamics Paper III: Canonical f/r Extraction and Regime Classification of η," Zenodo (2026). DOI: 10.5281/zenodo.19597684.</p>
+<p>[13] G. E. Volovik, "Tsallis–Cirto entropy of black hole and black hole atom," <em>JETP Letters</em> <strong>120</strong>, 749–753 (2024). DOI: 10.1134/S0021364024603361.</p>
+<p>[14] A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian, and A. Tajdini, "The entropy of Hawking radiation," <em>Reviews of Modern Physics</em> <strong>93</strong>, 035002 (2021). DOI: 10.1103/RevModPhys.93.035002.</p>
+<p>[15] H. Qin, "ZFCρ Paper XLII: Conditional Closure of H'," Zenodo (2025). DOI: 10.5281/zenodo.19226607.</p>
+<p>[16] M. D. Azmi and J. Cleymans, "The Tsallis distribution at large transverse momenta," <em>European Physical Journal C</em> <strong>75</strong>, 430 (2015). DOI: 10.1140/epjc/s10052-015-3629-9.</p>
+  </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-66">8. 热力学与化学哲学</a><span aria-hidden="true">›</span>
+    <span>热力学·化学</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho-thermo4.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho-thermo3.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>涨落吸收率η的规范提取与regime分类</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho-thermo5.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>通道归一化卷绕比与Tsallis q的动力学预测</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《Tsallis q参数的第一性原理推导与通道平均屏蔽律》 (ZFCρ Thermodynamics Paper IV: Toward a First-Principles Derivation of the Tsallis q Parameter). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19605664</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19605664" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho-thermo4.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho-thermo4.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

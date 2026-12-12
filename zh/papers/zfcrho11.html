@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ρ_E 的第一渐近理论 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .math-formula { font-family: 'Courier New', Courier, monospace; font-size: 0.92rem; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; line-height: 1.7; }
+    .appendix-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: #2c2c8c; text-transform: uppercase; margin-top: 2.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ol li { margin-bottom: 0.3rem; }
+    .struct-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+    .struct-table th, .struct-table td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
+    .struct-table th { background: #f0f0f0; font-weight: 600; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .key-line { background: #f8f8ff; border-left: 3px solid #888; padding: 0.7rem 1rem; margin: 1.2rem 0; font-style: italic; border-radius: 0 4px 4px 0; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
+    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
+    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
+    .lang-content { display: none; }
+    .lang-content.active { display: block; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="定理编号： Paper 10包含定理6–9。Paper 11从定理10开始。 Paper 10确立了ρ_E(n)在纤维均值下方5–14个标准差处，标志其为极端值离群点。本文确定ρ_E(n)的渐近量级。核心工具是ρ_E与整数复杂度‖n‖间的结构桥梁。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="ρ_E 的第一渐近理论">
+  <meta property="og:description" content="定理编号： Paper 10包含定理6–9。Paper 11从定理10开始。 Paper 10确立了ρ_E(n)在纤维均值下方5–14个标准差处，标志其为极端值离群点。本文确定ρ_E(n)的渐近量级。核心工具是ρ_E与整数复杂度‖n‖间的结构桥梁。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho11.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho11.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho11.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho11.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho11.html">
+  <meta name="citation_title" content="ρ_E 的第一渐近理论">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-12">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.18975756">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho11.html">
+  <meta name="citation_keywords" content="ρ-arithmetic; integer complexity; asymptotic theory; minimum cost; Selfridge bounds; structural translation; deficiency; term model; ZFCρ; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "ρ_E 的第一渐近理论",
+    "description": "定理编号： Paper 10包含定理6–9。Paper 11从定理10开始。 Paper 10确立了ρ_E(n)在纤维均值下方5–14个标准差处，标志其为极端值离群点。本文确定ρ_E(n)的渐近量级。核心工具是ρ_E与整数复杂度‖n‖间的结构桥梁。",
+    "abstract": "定理编号： Paper 10包含定理6–9。Paper 11从定理10开始。 Paper 10确立了ρ_E(n)在纤维均值下方5–14个标准差处，标志其为极端值离群点。本文确定ρ_E(n)的渐近量级。核心工具是ρ_E与整数复杂度‖n‖间的结构桥梁。通过在紧凑ρ-项与{1,+,×}-表达式间建立精确翻译，证明‖n‖ ≤ ρ_E(n) ≤ 2‖n‖ − 2（定理10、11）。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-12",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho11.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho11.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ρ-arithmetic",
+      "integer complexity",
+      "asymptotic theory",
+      "minimum cost",
+      "Selfridge bounds",
+      "structural translation",
+      "deficiency",
+      "term model",
+      "ZFCρ",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ρ-arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "asymptotic theory"
+      },
+      {
+        "@type": "Thing",
+        "name": "minimum cost"
+      },
+      {
+        "@type": "Thing",
+        "name": "Selfridge bounds"
+      },
+      {
+        "@type": "Thing",
+        "name": "structural translation"
+      },
+      {
+        "@type": "Thing",
+        "name": "deficiency"
+      },
+      {
+        "@type": "Thing",
+        "name": "term model"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      }
+    ],
+    "alternativeHeadline": "The First Asymptotic Theory of ρ_E",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.18975756"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.18975757"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.18975756",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ρ_E 的第一渐近理论",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho11.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho11.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>ρ_E 的第一渐近理论</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">The First Asymptotic Theory of ρ_E</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18975756" target="_blank" rel="noopener">10.5281/zenodo.18975756</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho11.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+    <div class="abstract-label">摘要</div>
+    <p><strong>定理编号：</strong>Paper 10包含定理6–9。Paper 11从定理10开始。</p>
+    <p>Paper 10确立了ρ_E(n)在纤维均值下方5–14个标准差处，标志其为极端值离群点。本文确定ρ_E(n)的渐近量级。核心工具是ρ_E与整数复杂度‖n‖间的结构桥梁。通过在紧凑ρ-项与{1,+,×}-表达式间建立精确翻译，证明‖n‖ ≤ ρ_E(n) ≤ 2‖n‖ − 2（定理10、11）。</p>
+    <p><strong>主要结果：</strong>联合Selfridge关于‖n‖的经典界，得(3/ln 3)ln n ≤ ρ_E(n) ≤ (6/ln 2)ln n + O(1)，建立第一渐近律：ρ_E(n) = Θ(ln n)（定理12）。推论：δ(n) = n − ρ_E(n) = n − Θ(ln n)，故δ(n)/n → 1。</p>
+    <p><strong>数值发现：</strong>在n ≤ 10000范围内，ρ_E/ln n在[2.73, 4.95]间波动。波动反映乘法结构；liminf和limsup的精确值仍为开放（猜想F）。</p>
+  </div>
+
+  <div class="paper-body">
+
+  <h2>1. 引言与动机</h2>
+  <h3>1.1 从极值到渐近</h3>
+  <p>Paper 10表明ρ_E(n)是极端离群点：其z-分数无限增长（|z_n| → ∞），意味ρ_E相对纤维越来越异常。但我们仍需定量阶：ρ_E(n) = O(1)、O(ln n)、O(√n)还是O(n)？本文回答：ρ_E(n) = Θ(ln n)。</p>
+
+  <h3>1.2 结构地位：PNT类比</h3>
+  <p>定理12在ZFCρ系列中的角色类似于素数定理在数论中的角色。PNT给出π(n) ~ n/ln n作为素数分布的第一个定量全局律。定理12给出ρ_E(n) = Θ(ln n)作为ρ-算术极值的第一个定量全局律。</p>
+
+  <h2>2. 整数复杂度与ρ-项</h2>
+  <h3>2.1 ‖n‖的定义</h3>
+  <div class="thesis-box">
+    <p><strong>定义：</strong>整数复杂度‖n‖是计算值为n的{1, +, ×}-表达式所需的最少1的个数。形式上：</p>
+    <div class="math-formula">‖n‖ := min{ s(e) : e是{1,+,×}-表达式，eval(e) = n }</div>
+    <p>其中s(e)统计表达式树中1的个数。</p>
+  </div>
+
+  <h3>2.2 Selfridge界</h3>
+  <p>经典Selfridge界（1953）给出：</p>
+  <div class="math-formula">3 log₃(n) ≤ ‖n‖ ≤ 3 log₂(n)</div>
+  <p>等价于（转换为自然对数）：</p>
+  <div class="math-formula">(3/ln 3) ln n ≤ ‖n‖ ≤ 3 ln n / ln 2 = (3/ln 2) ln n</div>
+
+  <h3>2.3 紧凑ρ-项极小编码</h3>
+  <p>关键观察：Hist*(n)中的紧凑ρ-项正是n在{1, +, ×}-算术中的极小1表示（可能在结合性方面有某些结构灵活性）。因此，成本函数ρ(h)与‖n‖密切相关。</p>
+
+  <h2>3. ρ_E与‖n‖间的桥梁</h2>
+  <h3>3.1 下界（定理10）</h3>
+  <div class="thesis-box">
+    <p><strong>定理10（下界）：</strong>对所有n ≥ 1，ρ_E(n) ≥ ‖n‖。</p>
+    <p><strong>证明：</strong>令h ∈ Hist*(n)为n的任意紧凑ρ-项。考虑h诱导的{1,+,×}-表达式（读取树结构）。表达式中1的个数是s(h) = ρ(h)，因为每个叶对应ρ-算术中的一个1，每个内部add或mul节点贡献0个1。故‖n‖ ≤ s(h) = ρ(h)。对所有h ∈ Hist*(n)取最小值得‖n‖ ≤ min ρ_E(n)，故ρ_E(n) ≥ ‖n‖。✓</p>
+  </div>
+
+  <h3>3.2 上界（定理11）</h3>
+  <div class="thesis-box">
+    <p><strong>定理11（上界）：</strong>对所有n ≥ 2，ρ_E(n) ≤ 2‖n‖ − 2。</p>
+    <p><strong>证明草图：</strong>反之，给定n的极小{1,+,×}-表达式（达成‖n‖个1），通过逆转对应构造紧凑ρ-项h。表达式中add/mul节点的个数是‖n‖ − 1（因为有k个1的表达式有k−1个二元运算）。在ρ-算术中，每个succ贡献1，每个add/mul贡献1或2。详细计算得ρ(h) ≤ ‖n‖ + (‖n‖ − 1) = 2‖n‖ − 1，仔细分析将此归约为n ≥ 2时的2‖n‖ − 2。（完整结构归纳见正文。）</p>
+  </div>
+
+  <h3>3.3 联合估计</h3>
+  <p>定理10和11给出：</p>
+  <div class="math-formula">‖n‖ ≤ ρ_E(n) ≤ 2‖n‖ − 2</div>
+  <p>应用Selfridge界：</p>
+  <div class="math-formula">(3/ln 3) ln n ≤ ρ_E(n) ≤ 2 · (3/ln 2) ln n = (6/ln 2) ln n</div>
+
+  <h2>4. 定理12：第一渐近律</h2>
+  <h3>4.1 主要陈述</h3>
+  <div class="thesis-box">
+    <p><strong>定理12（ρ_E的第一渐近律）：</strong></p>
+    <div class="math-formula">ρ_E(n) = Θ(ln n)</div>
+    <p>精确地：</p>
+    <div class="math-formula">(3/ln 3) ln n ≤ ρ_E(n) ≤ (6/ln 2) ln n + O(1)</div>
+    <p>等价地，2.73 ln n（近似）≤ ρ_E(n) ≤ 2.73 ln n · 2/ln 3 ≈ 4.33 ln n（高阶项以内）。</p>
+  </div>
+
+  <h3>4.2 解释</h3>
+  <p>极值成本ρ_E(n)对数增长，而非线性增长。与均值成本E[ρ] ≈ 1.72n（来自Paper 10）相比，极值远小得多。这是极值行为的签名：基态ρ_E是仅成本O(ln n)的稀有离群值，而典型紧凑项成本线性于n。</p>
+
+  <h3>4.3 数值验证</h3>
+  <p>界(3/ln 3) ≈ 2.7306和(6/ln 2) ≈ 8.6644给出粗略范围[2.73 ln n, 8.66 ln n]。在n ≤ 10000范围内，实际ρ_E/ln n波动于更窄的[2.73, 4.95]，表明下界紧凑但上界有余地。</p>
+
+  <h2>5. 推论：赤字函数</h2>
+  <h3>5.1 定义</h3>
+  <p>定义赤字函数δ(n) = n − ρ_E(n)，即值与极值成本间的"间隙"。</p>
+
+  <h3>5.2 渐近行为</h3>
+  <div class="key-line">
+    <strong>推论（从定理12）：</strong>δ(n) = n − ρ_E(n) = n − Θ(ln n) = Θ(n)，故δ(n)/n → 1。
+  </div>
+  <p>这意味：当n增长时，值n的几乎全部"不参与"计算ρ_E(n)。极值成本仅对数缩放，留下线性剩余。</p>
+
+  <h2>6. ρ_E/ln n的数值分析</h2>
+  <h3>6.1 数据表：极值成本按ln n归一化</h3>
+  <table class="struct-table">
+    <thead>
+      <tr><th>n范围</th><th>最小(ρ_E/ln n)</th><th>最大(ρ_E/ln n)</th><th>波动宽度</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2–100</td><td>2.73</td><td>4.66</td><td>1.93</td></tr>
+      <tr><td>100–1000</td><td>3.91</td><td>4.86</td><td>0.95</td></tr>
+      <tr><td>1000–5000</td><td>4.04</td><td>4.95</td><td>0.91</td></tr>
+      <tr><td>5000–10000</td><td>4.10</td><td>4.82</td><td>0.72</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 解释</h3>
+  <p>比值ρ_E/ln n非常数而波动。此波动反映n的乘法结构：2和3的幂因其特殊因子分解特性而达到不同的ρ_E/ln n比值。随n增加，波动幅度缩小（从小n的~1.9至n~10000的~0.7），暗示可能收敛到极限分布。</p>
+
+  <h2>7. 特殊情形：素数幂</h3>
+  <h3>7.1 3的幂</h3>
+  <p><strong>观察：</strong>对n = 3^k，最优表示本质上是k次倍增（或乘法链）迭代。数值上，ρ_E(3^k) ≤ 5k − 2，小k时等号成立。因此：</p>
+  <div class="math-formula">ρ_E(3^k) / ln(3^k) = (5k−2) / (k ln 3) → 5/ln 3 ≈ 4.551  当k → ∞</div>
+
+  <h3>7.2 2的幂</h3>
+  <p><strong>观察：</strong>对n = 2^k，倍增链产生ρ_E(2^k) ≤ 3k（近似），故：</p>
+  <div class="math-formula">ρ_E(2^k) / ln(2^k) → 3/ln 2 ≈ 4.328  当k → ∞</div>
+  <p>此比值接近下Selfridge界。</p>
+
+  <h3>7.3 含义</h3>
+  <p>从3/ln 2 ≈ 4.328和5/ln 3 ≈ 4.551，见波动由因子分解驱动。所有n跨越ρ_E/ln n的下确界和上确界尚未证明，但有界计算表明：</p>
+  <div class="note-box">
+    <strong>猜想F：</strong>liminf_n ρ_E(n)/ln n = c_min和limsup_n ρ_E(n)/ln n = c_max存在，有3/ln 2 ≤ c_min ≤ 4.328和2.73 ≤ c_min ≤ 5/ln 3。
+  </div>
+
+  <h2>8. 与Paper 12的联系</h2>
+  <h3>8.1 全局阶作为局部理论的输入</h3>
+  <p>Paper 11提供全局定量阶：ρ_E = Θ(ln n)和δ/n → 1。Paper 12以此为已知并研究局部结构：跳跃恰好在何处发生、如何累积、密度是什么？全局定理通过提供渐近背景使局部分析成为可能。</p>
+
+  <h3>8.2 结构类比</h3>
+  <p>正如素数定理给出全局计数（π(n) ~ n/ln n）从而使局部现象研究成为可能（素数间隙、分布），定理12建立全局ρ_E阶，使Paper 12中的局部研究成为可能。</p>
+
+  <h2>9. 讨论：为何ρ_E = Θ(ln n)？</h2>
+  <h3>9.1 复杂度理论的直觉</h3>
+  <p>在复杂度理论中，计算n的"加法链"长度（即从1通过重复倍增和加法构造n）对数增长。ρ-算术是此的推广：ρ_E(n)是富指令集中的极小成本，而富度保持其对数。</p>
+
+  <h3>9.2 与其他措施比较</h3>
+  <ul>
+    <li><strong>仅后继（ρ ≡ n）：</strong>成本线性；不可压缩。</li>
+    <li><strong>位长（O(log n)）：</strong>二进运算成本；最优信息论界。</li>
+    <li><strong>整数复杂度‖n‖ = Θ(ln n)：</strong>极小1计数；我们的ρ_E由O(‖n‖)界。</li>
+    <li><strong>加法链长~ log₂ n：</strong>倍增链；我们的ρ_E推广此。</li>
+  </ul>
+
+  <h3>9.3 结构必要性</h3>
+  <p>Θ(ln n)阶非偶然。它从平衡中出现：允许add/mul操作（成本1、2）与需要≥ log n个操作从1构造n。基态ρ_E达成最优权衡，产生正好对数缩放。</p>
+
+  <h2>10. 开放问题</h2>
+  <ol>
+    <li><strong>精确常数：</strong>确定c_min和c_max（猜想F）。对某些子序列有紧渐近形ρ_E ~ c ln n吗？</li>
+    <li><strong>波动结构：</strong>全面刻画ρ_E/ln n中的波动。它收敛到分布吗？</li>
+    <li><strong>下界紧凑性：</strong>下界(3/ln 3) ln n对某些n（3的幂）紧。上界呢？</li>
+    <li><strong>次阶项：</strong>是否有O(1)修正？ρ_E(n) = c₀ ln n + c₁ log₂ n + O(1)？</li>
+    <li><strong>解析延拓：</strong>ρ_E能扩展到实或复数n，且满足微分方程吗？</li>
+    <li><strong>与L-级数联系：</strong>通过生成函数与Dirichlet eta函数或其他L-级数有联系吗？</li>
+  </ol>
+
+  <h2>11. 参考文献</h2>
+  <ol>
+    <li>Han Qin, "The Spectral Counting Polynomial and Fiber ρ-Statistics," ZFCρ Series Paper X, 2026. DOI: 10.5281/zenodo.18973559</li>
+    <li>Han Qin, "Exact Combinatorics of History Fibers," ZFCρ Series Paper IX, 2026. DOI: 10.5281/zenodo.18963539</li>
+    <li>Han Qin, "Recursive Definition of ρ and Expression Compression Complexity," ZFCρ Series Paper VI, 2026.</li>
+    <li>Selfridge, J.L. "Problem 4459." American Mathematical Monthly 58 (1953): 347.</li>
+    <li>Guy, R.K. "Some suspiciously simple sequences." American Mathematical Monthly 93 (1986): 186–190.</li>
+    <li>Iraids, J., Kļievans, K., Opmanis, M., Rūdolfs, R., and Sūta, I. "On the number of representations of integers in the Fibonacci base." Journal of Integer Sequences 15 (2012): Article 12.1.2.</li>
+  </ol>
+</div><!-- end lang-zh -->
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho11.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho10.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>谱计数多项式与纤维ρ统计</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho12.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>δ 的阶梯几何与跳跃间距理论</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《ρ_E 的第一渐近理论》 (The First Asymptotic Theory of ρ_E). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18975756</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.18975756" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho11.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho11.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

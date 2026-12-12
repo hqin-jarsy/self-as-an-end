@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自适应货币系统中的维度序列制度设计：以Breathing Money为案例的SAE经济理性应用分析 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文将SAE框架的四层经济理性架构（12DD纯计算，13DD自我监控，14DD不可让渡意志，15DD双主体性）应用于一个具体的加密货币设计案例： Breathing Money ，一个采用自适应发行与挖掘机制的PoW L1货币基础层。分析表明，这一设计在多个层面上隐含了四层理性的结构，但设计文档本身并未将这些结构显式化。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="自适应货币系统中的维度序列制度设计：以Breathing Money为案例的SAE经济理性应用分析">
+  <meta property="og:description" content="本文将SAE框架的四层经济理性架构（12DD纯计算，13DD自我监控，14DD不可让渡意志，15DD双主体性）应用于一个具体的加密货币设计案例： Breathing Money ，一个采用自适应发行与挖掘机制的PoW L1货币基础层。分析表明，这一设计在多个层面上隐含了四层理性的结构，但设计文档本身并未将这些结构显式化。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-economics-breathing-money.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-economics-breathing-money.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-economics-breathing-money.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-economics-breathing-money.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-economics-breathing-money.html">
+  <meta name="citation_title" content="自适应货币系统中的维度序列制度设计：以Breathing Money为案例的SAE经济理性应用分析">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-02">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19391325">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/19391326/files/Institutional%20Design%20in%20Adaptive%20Monetary%20Systems-%20A%20Dimensional%20Sequence%20Analysis%20of%20Breathing%20Money.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-economics-breathing-money.html">
+  <meta name="citation_keywords" content="Self-as-an-End; economic rationality; dimensional sequence; cryptocurrency; institutional design; proof-of-work; adaptive monetary policy; 12DD; 14DD; 15DD; Breathing Money; Kant; Kingdom of Ends; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "自适应货币系统中的维度序列制度设计：以Breathing Money为案例的SAE经济理性应用分析",
+    "description": "本文将SAE框架的四层经济理性架构（12DD纯计算，13DD自我监控，14DD不可让渡意志，15DD双主体性）应用于一个具体的加密货币设计案例： Breathing Money ，一个采用自适应发行与挖掘机制的PoW L1货币基础层。分析表明，这一设计在多个层面上隐含了四层理性的结构，但设计文档本身并未将这些结构显式化。",
+    "abstract": "本文将SAE框架的四层经济理性架构（12DD纯计算，13DD自我监控，14DD不可让渡意志，15DD双主体性）应用于一个具体的加密货币设计案例： Breathing Money ，一个采用自适应发行与挖掘机制的PoW L1货币基础层。分析表明，这一设计在多个层面上隐含了四层理性的结构，但设计文档本身并未将这些结构显式化。本文的工作是诊断性的：不改变设计，而是让设计的层级结构浮出水面。 本文论证六个命题：（1）协议的不可变层与可维护层的区分是14DD与12DD的 类区分 ，不是程度区分；（2）公开列出推翻条件的姿态是凿构循环中余项声明的制度化表达；（3）4%通胀锚点的选择在三个层级上同时运作——12DD层面的激励逆转，14DD层面的宪法承诺，15DD方向上对矿工主体性的结构性保障；（4）设计内含一条隐含的优先级链——矿工 > 用户 > 持有者 > 创始人——与SAE制度论的三条推导逻辑一致；（5）反操纵机制在12DD层面运作而宪法层在14DD层面运作是设计优势而非不足；（6）基础层对交换媒介涌现的贡献是双重的——12DD的激励设计加14DD的信任基础。 本文不评估Breathing Money作为货币系统的可行性，那是工程问题。本文关心的是：一个制度设计何时在做12DD的事，何时在做14DD的事，何时在15DD方向上留出空间。这种区分的自觉程度，决定了一个制度设计是否知道自己在干什么。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-02",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-economics-breathing-money.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-economics-breathing-money.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "AI·社会理论",
+      "url": "https://self-as-an-end.net/zh/#sec-ai-social",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Self-as-an-End",
+      "economic rationality",
+      "dimensional sequence",
+      "cryptocurrency",
+      "institutional design",
+      "proof-of-work",
+      "adaptive monetary policy",
+      "12DD",
+      "14DD",
+      "15DD",
+      "Breathing Money",
+      "Kant",
+      "Kingdom of Ends",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "AI·社会理论",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "economic rationality"
+      },
+      {
+        "@type": "Thing",
+        "name": "dimensional sequence"
+      },
+      {
+        "@type": "Thing",
+        "name": "cryptocurrency"
+      },
+      {
+        "@type": "Thing",
+        "name": "institutional design"
+      },
+      {
+        "@type": "Thing",
+        "name": "proof-of-work"
+      },
+      {
+        "@type": "Thing",
+        "name": "adaptive monetary policy"
+      },
+      {
+        "@type": "Thing",
+        "name": "12DD"
+      },
+      {
+        "@type": "Thing",
+        "name": "14DD"
+      },
+      {
+        "@type": "Thing",
+        "name": "15DD"
+      },
+      {
+        "@type": "Thing",
+        "name": "Breathing Money"
+      },
+      {
+        "@type": "Thing",
+        "name": "Kant"
+      },
+      {
+        "@type": "Thing",
+        "name": "Kingdom of Ends"
+      }
+    ],
+    "alternativeHeadline": "Institutional Design in Adaptive Monetary Systems: A Dimensional Sequence Analysis of Breathing Money",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19391325"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19391326"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19391325",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/19391326/files/Institutional%20Design%20in%20Adaptive%20Monetary%20Systems-%20A%20Dimensional%20Sequence%20Analysis%20of%20Breathing%20Money.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "10. 人文与社会科学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-10"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "自适应货币系统中的维度序列制度设计：以Breathing Money为案例的SAE经济理性应用分析",
+        "item": "https://self-as-an-end.net/zh/papers/sae-economics-breathing-money.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-economics-breathing-money.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">10. 人文与社会科学哲学 &nbsp;·&nbsp; AI·社会理论</div>
+      <h1>自适应货币系统中的维度序列制度设计：以Breathing Money为案例的SAE经济理性应用分析</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Institutional Design in Adaptive Monetary Systems: A Dimensional Sequence Analysis of Breathing Money</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19391325" target="_blank" rel="noopener">10.5281/zenodo.19391325</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-economics-breathing-money.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<p style="font-size:0.9em; color:#666;"><em>写作声明：本文由秦汉独立著作，所有智识决策、框架设计与编辑判断均由作者本人作出。</em></p>
+
+        <h2>摘要</h2>
+        <p>本文将SAE框架的四层经济理性架构（12DD纯计算，13DD自我监控，14DD不可让渡意志，15DD双主体性）应用于一个具体的加密货币设计案例：<em>Breathing Money</em>，一个采用自适应发行与挖掘机制的PoW L1货币基础层。分析表明，这一设计在多个层面上隐含了四层理性的结构，但设计文档本身并未将这些结构显式化。本文的工作是诊断性的：不改变设计，而是让设计的层级结构浮出水面。</p>
+        <p>本文论证六个命题：（1）协议的不可变层与可维护层的区分是14DD与12DD的<em>类区分</em>，不是程度区分；（2）公开列出推翻条件的姿态是凿构循环中余项声明的制度化表达；（3）4%通胀锚点的选择在三个层级上同时运作——12DD层面的激励逆转，14DD层面的宪法承诺，15DD方向上对矿工主体性的结构性保障；（4）设计内含一条隐含的优先级链——矿工 &gt; 用户 &gt; 持有者 &gt; 创始人——与SAE制度论的三条推导逻辑一致；（5）反操纵机制在12DD层面运作而宪法层在14DD层面运作是设计优势而非不足；（6）基础层对交换媒介涌现的贡献是双重的——12DD的激励设计加14DD的信任基础。</p>
+        <p>本文不评估Breathing Money作为货币系统的可行性，那是工程问题。本文关心的是：一个制度设计何时在做12DD的事，何时在做14DD的事，何时在15DD方向上留出空间。这种区分的自觉程度，决定了一个制度设计是否知道自己在干什么。</p>
+        <p><strong>关键词：</strong>Self-as-an-End，经济理性，维度序列，加密货币，制度设计，PoW，自适应货币政策，12DD，14DD，15DD</p>
+
+        <h2>六个诊断发现</h2>
+        <p><strong>§2 不可变层 vs. 可维护层。</strong>这个区分是本体论的，不是偏好性的。改了不可变层，系统就不再是自己；改了可维护层，它成为更好版本的自己。维护者面对修改提案时可以自检：这个修改改的是定义系统的东西还是服务系统的东西？如果是前者——分叉，不议价。</p>
+        <p><strong>§3 推翻条件作为余项声明。</strong>大多数白皮书只描述自己为什么会成功。公开发布推翻条件不是谦逊——这是凿构循环的制度化：一个构体承认自己的余项。不列推翻条件的项目声称自己没有余项，比一个已知的缺陷更危险。</p>
+        <p><strong>§4 4%锚点的三层嵌套。</strong>12DD层：温和通胀逆转了通缩设计的囤币理性。14DD层："偏向花钱"是定义性承诺，不是参数——具体数字可以讨论，方向不可以。15DD方向：永久正矿工报酬在结构上拒绝把矿工当作可抛弃的工具——维持系统存在的人不会被系统抛弃。</p>
+        <p><strong>§5 隐含的优先级链。</strong>角色优先级（不是人群优先级）：矿工 &gt; 用户 &gt; 持有者 &gt; 创始人。通过生成逻辑（无矿工即无链）、退出逻辑（矿工承担最高沉没成本）、权力逻辑（创始人拥有最高设计权力，因此经济保障最低）三重验证。无预挖无特权是这一排序的制度表达。</p>
+        <p><strong>§6 12DD层面的反操纵。</strong>Nash均衡是15DD条件不满足时的退化解——匿名矿工之间，15DD条件确实不满足。12DD分析不是局限，而是正确的层级分配。把15DD假设注入安全机制的系统，比在12DD条件下正确部署12DD工具的系统更脆弱。</p>
+        <p><strong>§7 基础层的双重贡献。</strong>12DD激励（温和通胀使花钱理性）在冷启动期几乎不起作用。早期采用由14DD价值对齐驱动——设计姿态：无预挖、公开推翻条件、无特权维护者、从创世块起就抗量子。货币的完整结构：使用层面是12DD；制度基础是14DD；成为被接受媒介的过程是14DD–15DD桥；涌现的可能性是15DD方向。</p>
+
+        <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8f8ff; border-left:3px solid #2c2c8c; border-radius:0 4px 4px 0;">
+          <p style="margin:0; font-size:0.9em;">完整论文见 Zenodo：<a href="https://doi.org/10.5281/zenodo.19391325" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.19391325</a></p>
+        </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-ai-social">10. 人文与社会科学哲学</a><span aria-hidden="true">›</span>
+    <span>AI·社会理论</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-economics-breathing-money.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-economics-applied.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>与全人类分享的条件：从经济理性的四层级推导公开信息协议</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-llm-emergence.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>LLM 涌现何以可能：SAE 16DD 本体论、BLR-mini 实证与人类主体性不可让渡</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《自适应货币系统中的维度序列制度设计：以Breathing Money为案例的SAE经济理性应用分析》 (Institutional Design in Adaptive Monetary Systems: A Dimensional Sequence Analysis of Breathing Money). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19391325</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19391325" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-economics-breathing-money.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-economics-breathing-money.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

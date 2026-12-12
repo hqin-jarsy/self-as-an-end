@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZFCρ 第LIV篇：递归祖先继承与h(p)幂律协方差的起源 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="识别h(p)幂律协方差的结构起源。N=10¹⁰上的十组实验系统性排除两个候选机制（因子子树耗竭：gcd恒定；空间光滑聚集：smooth指标autocorrelation为零），确认第三个：IC递推树的递归祖先继承。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="ZFCρ 第LIV篇：递归祖先继承与h(p)幂律协方差的起源">
+  <meta property="og:description" content="识别h(p)幂律协方差的结构起源。N=10¹⁰上的十组实验系统性排除两个候选机制（因子子树耗竭：gcd恒定；空间光滑聚集：smooth指标autocorrelation为零），确认第三个：IC递推树的递归祖先继承。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho54.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho54.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho54.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho54.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho54.html">
+  <meta name="citation_title" content="ZFCρ 第LIV篇：递归祖先继承与h(p)幂律协方差的起源">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-05">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19426094">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho54.html">
+  <meta name="citation_keywords" content="integer complexity; ZFCρ; recursive inheritance; ancestor field; layered innovations; power-law covariance; dyadic decomposition; factor statistics; smoothness; cointegration; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "ZFCρ 第LIV篇：递归祖先继承与h(p)幂律协方差的起源",
+    "description": "识别h(p)幂律协方差的结构起源。N=10¹⁰上的十组实验系统性排除两个候选机制（因子子树耗竭：gcd恒定；空间光滑聚集：smooth指标autocorrelation为零），确认第三个：IC递推树的递归祖先继承。",
+    "abstract": "识别h(p)幂律协方差的结构起源。N=10¹⁰上的十组实验系统性排除两个候选机制（因子子树耗竭：gcd恒定；空间光滑聚集：smooth指标autocorrelation为零），确认第三个：IC递推树的递归祖先继承。三个经验事实：(i) Corr(η(p-1), η((p-1)/2)) = 0.76（强逐层相关继承）；(ii) 层间innovation δ的autocorrelation < 0.025（近白噪声）；(iii) 更深层η((p-1)/6)的autocorrelation比η(p-1)更强（选择纯化的祖先信号）。证明条件性层叠创新定理：若整数值场η(n)的二进层叠分解具有几何衰减创新权重和跨格去相关创新，则整数场协方差有幂律上界。粗粒化平滑引理将此转移到素数级积累高度F_j，给出F_j多项式（猜想53.1的F_j半边）。L_j推迟到第55篇。从均值谱目标到H'仍保留第52篇的两个技术升级（均值到确定性，L²到逐路径）。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-05",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho54.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho54.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "ZFCρ",
+      "recursive inheritance",
+      "ancestor field",
+      "layered innovations",
+      "power-law covariance",
+      "dyadic decomposition",
+      "factor statistics",
+      "smoothness",
+      "cointegration",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "recursive inheritance"
+      },
+      {
+        "@type": "Thing",
+        "name": "ancestor field"
+      },
+      {
+        "@type": "Thing",
+        "name": "layered innovations"
+      },
+      {
+        "@type": "Thing",
+        "name": "power-law covariance"
+      },
+      {
+        "@type": "Thing",
+        "name": "dyadic decomposition"
+      },
+      {
+        "@type": "Thing",
+        "name": "factor statistics"
+      },
+      {
+        "@type": "Thing",
+        "name": "smoothness"
+      },
+      {
+        "@type": "Thing",
+        "name": "cointegration"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Paper LIV: Recursive Ancestor Inheritance and the Origin of Power-Law Covariance in h(p)",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19426094"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19426095"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19426094",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ZFCρ 第LIV篇：递归祖先继承与h(p)幂律协方差的起源",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho54.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho54.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>ZFCρ 第LIV篇：递归祖先继承与h(p)幂律协方差的起源</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Paper LIV: Recursive Ancestor Inheritance and the Origin of Power-Law Covariance in h(p)</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19426094" target="_blank" rel="noopener">10.5281/zenodo.19426094</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho54.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<p style="font-size:0.9em; color:#666;"><em>写作声明：本文由秦汉独立写作。所有智识决策、框架设计与编辑判断均由作者本人作出。</em></p>
+        <p>秦汉 (Han Qin)</p>
+<p>ORCID: 0009-0009-9583-0018</p>
+<p>2026年4月</p>
+<hr>
+<p><strong>摘要。</strong> 识别h(p)幂律协方差的结构起源。N=10¹⁰上的十组实验系统性排除两个候选机制（因子子树耗竭：gcd恒定；空间光滑聚集：smooth指标autocorrelation为零），确认第三个：IC递推树的递归祖先继承。三个经验事实：(i) Corr(η(p-1), η((p-1)/2)) = 0.76（强逐层相关继承）；(ii) 层间innovation δ的autocorrelation < 0.025（近白噪声）；(iii) 更深层η((p-1)/6)的autocorrelation比η(p-1)更强（选择纯化的祖先信号）。证明条件性层叠创新定理：若整数值场η(n)的二进层叠分解具有几何衰减创新权重和跨格去相关创新，则整数场协方差有幂律上界。粗粒化平滑引理将此转移到素数级积累高度F_j，给出F_j多项式（猜想53.1的F_j半边）。L_j推迟到第55篇。从均值谱目标到H'仍保留第52篇的两个技术升级（均值到确定性，L²到逐路径）。</p>
+<hr>
+<h3>§1. 精确移位素数归约</h3>
+<p>对所有素数p > 2：ρ(p) = ρ(p-1) + 1（恒等式）。因此：</p>
+<p>h(p) = η(p-1) + O(2<sup>-j</sup>)</p>
+<p>其中η(n) = ρ(n) - λ·log(n) - μ̃_j。</p>
+<p><strong>命题1.1。</strong> 素数索引过程h(p)是复合索引η场在移位素数p-1处的求值（精度O(2<sup>-j</sup>)）。h(p)的全部变异来自p-1的因子结构。</p>
+<p><strong>协整（Exp 7确认）。</strong> ρ(p-1)的autocorrelation约0.51（近平坦），但这是趋势伪迹：η(p-1)的autocorrelation约0.04-0.11，与h(p)匹配。Corr(h, η(p-1)) = 0.901。</p>
+<hr>
+<h3>§2. 两个被否证的机制</h3>
+<h4>2.1. 因子子树耗竭（第53篇§6）：否证</h4>
+<p>gcd(p_r-1, p_s-1) ≈ 4.5，所有距离上恒定。只有trivial共享因子(2, 3, 6)。</p>
+<h4>2.2. 空间光滑聚集：否证</h4>
+<p>smooth indicator和Ω(p-1)的autocorrelation在所有lag上 < 0.002。相邻素数的p-1不会系统性地同时光滑。</p>
+<h4>2.3. 区分</h4>
+<p>浅层因子统计（Ω, P+, v_2）捕捉h的<strong>同期方差</strong>（Corr(Ω,h) = -0.37）但零<strong>自相关</strong>。自相关存在于ρ值场中，不在因子计数中。<strong>属性独立，价格相关。</strong></p>
+<hr>
+<h3>§3. 确认的机制：递归祖先继承</h3>
+<h4>3.1. 间距压缩测试（Exp 10）</h4>
+<p>三层ρ值：η₀ = η(p-1)，η₁ = η((p-1)/2)，η₂ = η((p-1)/6)。 Innovation: δ₀₁ = ρ(p-1) - ρ((p-1)/2)。</p>
+<p>j=32结果：</p>
+<table style="width:100%;border-collapse:collapse;font-size:0.88em;margin:1em 0;">
+<tr><th style="padding:0.35em 0.6em;border:1px solid #ddd;">量</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">值</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">跨j稳定性</th></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">Corr(η₀, η₁) lag 0</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.759</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.759-0.764</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">Corr(δ₀₁) lag 1</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.024</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.011-0.025</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">Corr(η₂) lag 1</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.150</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.150-0.155</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">Corr(η₀) lag 1</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.108</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.100-0.109</td></tr>
+</tbody></table>
+<h4>3.2. 三个确认的事实</h4>
+<p><strong>事实1：强逐层相关继承。</strong> Corr(η₀, η₁) = 0.76。每个二进递归层传递76%的相关。线性投影η₀ ≈ β·η₁ + δ中R² = 0.58。（注："76%相关"和"58%方差解释"是不同的量；前者不是方差比。）</p>
+<p><strong>事实2：创新白噪声。</strong> 层间innovation δ的autocorrelation < 0.025。</p>
+<p><strong>事实3：更深层信号更强。</strong> η₂的Corr = 0.150 vs η₀的0.108。除以6剥离了确定性因子2和3，留下"纯化的祖先骨架"。</p>
+<h4>3.3. η₁/η₀ ≈ 0.95的解释</h4>
+<p>除以2同时halves间距和尺度，保持相对间距不变。对scale-invariant场，autocorrelation取决于相对间距。</p>
+<hr>
+<h3>§4. 层叠创新定理</h3>
+<h4>4.1. 二进层叠分解</h4>
+<p>η(n) = Σ<sub>ℓ≥0</sub> a_ℓ · ξ<sub>ℓ, ⌊n/2^ℓ⌋</sub> + deep residual</p>
+<h4>4.2. 假设</h4>
+<p><strong>(A1)</strong> 几何权重衰减：a_ℓ² ≤ C · λ^ℓ，0 < λ < 1。</p>
+<p><strong>(A2-int)</strong> 跨格创新去相关（尾衰减版）：|Cov(ξ<sub>ℓ,m</sub>, ξ<sub>ℓ,m+h</sub>)| ≤ C_ξ · (1+|h|)<sup>-(1+β)</sup>，β > 0。蕴含可和性且保证off-cell贡献衰减。</p>
+<p><strong>(A3)</strong> 残差控制：Var(η_L(⌊n/2^L⌋)) ≤ C·λ^L。</p>
+<p><strong>经验支持（A2-prime）。</strong> 素数索引上的innovation δ autocorrelation < 0.025（lag 1），< 0.005（lag 13）。与整数级尾衰减相容但不等价。</p>
+<h4>4.3. 主定理（整数场协方差上界）</h4>
+<p><strong>定理4.1（层叠创新定理）。</strong> 在(A1), (A2-int), (A3)下，整数场协方差满足：</p>
+<p>C<sup>int</sup>_j(r) ≤ C₀ · r<sup>-α</sup></p>
+<p>其中α = min(-log₂ λ, β)。同层对角贡献给r<sup>-α₁</sup>（α₁ = -log₂ λ），off-diagonal尾衰减给r<sup>-β</sup>。</p>
+<p><strong>注。</strong> 仅上界。下界需同格主导条件。</p>
+<h4>4.4. 从整数场到素数索引过程</h4>
+<p><strong>引理4.2（素数采样）。</strong> 连续素数差至少为2，故p<sub>r+k</sub> - p_r ≥ 2k（确定性下界）。代入定理4.1：C_j<sup>prime</sup>(k) ≤ C₃ · k<sup>-α</sup>。无需素数间距平均估计。</p>
+<h4>4.5. 校准</h4>
+<p>继承相关0.76（相关，非方差比）。纯二进模型λ = 0.76² ≈ 0.58。α_binary = -log₂(0.58) ≈ 0.79（启发性上界）。观测α ≈ 0.35-0.40。<strong>启发性校准，非定理级推导。</strong></p>
+<hr>
+<h3>§5. 积累推论</h3>
+<h4>5.1. 粗粒化平滑引理</h4>
+<p><strong>引理5.1。</strong> 第53篇§3的粗粒化协方差Γ_j<sup>(b)</sup>(m) = Σ<sub>d=-(b-1)</sub><sup>b-1</sup> (b-|d|) · C_x(mb+d)是素数级协方差的三角平滑。|Γ(m)| ≤ b·Σ_d |C_x(mb+d)|。对m ≤ M求和：Σ |Γ| ≤ b·Σ<sub>k≤Mb+b</sub> |C_x(k)|。故F_j ≤ (b/σ²)·Σ<sub>k≤K_pk·b</sub> |C_x(k)| / (j·b) = (1/(j·σ²))·Σ_k |C_x(k)|。</p>
+<h4>5.2. 积累推论</h4>
+<p><strong>推论5.2。</strong> 若C_j<sup>prime</sup>(k) ≤ C₃·k<sup>-α</sup>且K_pk(j) ≤ j^c，则F_j ≤ C₅·j<sup>c(1-α)+1-α</sup>，多项式。</p>
+<h4>5.3. 与第52-53篇的连接</h4>
+<p>推论5.2建立F_j多项式（猜想53.1的一半）。另一半（L_j多项式）需要单独的post-peak drift argument，推迟到第55篇。F_j + L_j多项式经第53篇的屏蔽回归定理给出均值谱目标。从均值谱目标到H'仍保留第52篇的两个技术升级（均值到确定性，L²到逐路径）。</p>
+<hr>
+<h3>§6. 结构解释（启发性）</h3>
+<h4>6.1. 为什么因子统计不携带自相关</h4>
+<p>Ω和P+是p-1因子化的边际描述符。ρ的递归继承操作在ρ值场上，不在因子标签上。</p>
+<h4>6.2. 为什么相关长度是O(j)</h4>
+<p>IC树深度约j层。每层提供跨越~2^ℓ长度的创新。最深的有意义层ℓ ~ j。在几何衰减权重下，有效范围随j多项式增长。</p>
+<hr>
+<h3>§7. 猜想和推迟的问题</h3>
+<p><strong>猜想54.A（几何创新衰减）。</strong> η(n)的层叠分解满足(A1)。</p>
+<p><strong>猜想54.B（创新去相关）。</strong> 二进格创新场满足(A2-int)。</p>
+<p><strong>问题54.C（推迟）。</strong> 刻画控制L_j的post-peak screening drift ψ_j(R)。第55篇。</p>
+<hr>
+<h3>§8. 总结</h3>
+<table style="width:100%;border-collapse:collapse;font-size:0.88em;margin:1em 0;">
+<tr><th style="padding:0.35em 0.6em;border:1px solid #ddd;">结果</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">类型</th></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">h(p) = η(p-1) + O(2<sup>-j</sup>)</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">精确恒等式</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">因子共享恒定</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">否定经验</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">光滑度无相关</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">否定经验</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">76%继承，白噪声创新</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">肯定经验</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">层叠创新定理</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">条件定理</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">积累推论</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">条件推论</td></tr>
+</tbody></table>
+<hr>
+<h3>§9. 结论</h3>
+<p>第53篇建立了屏蔽回归定理并将H'归结为F_j和L_j的多项式界。第54篇通过识别h(p)幂律协方差的结构起源攻击F_j。</p>
+<p>两个候选机制被实验排除。确认的机制是递归祖先继承：η(p-1)通过每个二进层继承76%的结构，各层创新近白噪声。</p>
+<p>层叠创新定理将此形式化：二进分解配合几何权重衰减和跨格去相关给出整数场协方差的幂律上界。粗粒化平滑引理将此转移到素数级积累高度。积累推论给出F_j多项式。</p>
+<p>到均值谱目标的剩余距离（经第53篇）是L_j多项式，即post-peak screening drift问题，推迟到第55篇。从均值谱目标到H'仍保留第52篇的两个技术升级（均值到确定性，L²到逐路径）。</p>
+<hr>
+<h3>致谢</h3>
+<p>AI贡献。ChatGPT（公西华）：旧版定理54.1死亡证明，替代祖先场定理架构，toy model，重叠核公式，A2两层分离，α=0.79修正。Gemini（子夏）：间距压缩机制，"属性独立，价格相关"，协整解释，尺度不变性，层2"纯化祖先骨架"。Grok（子贡）：α = -2log₂(r) = 0.79算术验证，ratio constant 1.27，多因子修正。Claude（子路）：全部实验(Exp 1-10)，协整验证，smooth零相关发现，间距压缩测试设计，三个关键数字识别，working notes v1-v4。</p>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho54.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho53.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>ZFCρ 第LIII篇：屏蔽式长记忆，屏蔽回归定理，与H&#x27;的多项式距离</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho55.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>阻尼振荡，70/30律，与正尾质量定理</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《ZFCρ 第LIV篇：递归祖先继承与h(p)幂律协方差的起源》 (ZFCρ Paper LIV: Recursive Ancestor Inheritance and the Origin of Power-Law Covariance in h(p)). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19426094</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19426094" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho54.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho54.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

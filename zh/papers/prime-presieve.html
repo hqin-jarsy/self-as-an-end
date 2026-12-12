@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>为什么素数算不出捷径：基于预计算 ρ_E 表的 O(1) 素性预筛 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$']], tags: 'none' },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <style>
+    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
+    .zenodo-link:hover { background: #ebebeb; }
+    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
+    .series-nav a { color: #555; text-decoration: none; }
+    .series-nav a:hover { text-decoration: underline; }
+    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .thesis-box p { margin: 0; }
+    .thesis-box p + p { margin-top: 0.5rem; }
+    .milestone-box { background: #f4fbf4; border-left: 3px solid #2a7a2a; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .milestone-box p { margin: 0; }
+    .milestone-box p + p { margin-top: 0.5rem; }
+    .warning-box { background: #fff8f0; border-left: 3px solid #cc6600; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
+    .warning-box p { margin: 0; }
+    .proof-box { background: #f0f4ff; border: 1px solid #c8d4f0; border-radius: 4px; padding: 0.9rem 1.2rem; margin: 1rem 0; }
+    .proof-box p { margin: 0; }
+    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
+    .abstract-box { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 5px; padding: 1.1rem 1.3rem; margin-bottom: 1.8rem; }
+    .abstract-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
+    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
+    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+    .paper-body ul li { margin-bottom: 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem 0; font-size: 0.88rem; }
+    th { background: #f0f0f0; font-weight: 600; text-align: left; padding: 0.45rem 0.7rem; border: 1px solid #ddd; }
+    td { padding: 0.4rem 0.7rem; border: 1px solid #ddd; vertical-align: top; }
+    tr:nth-child(even) td { background: #fafafa; }
+  </style>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文是 ZFCρ 系列的应用论文。我们证明了一个关于整数复杂度 \(\rho_E\) 的结构性定理（ 后继支配引理 ）: 在 \(\rho_E\) 的动态规划中，素数的最优表示永远由后继路径（+1）给出，乘法前向传播永远无法到达素数位置。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="为什么素数算不出捷径：基于预计算 ρ_E 表的 O(1) 素性预筛">
+  <meta property="og:description" content="本文是 ZFCρ 系列的应用论文。我们证明了一个关于整数复杂度 \(\rho_E\) 的结构性定理（ 后继支配引理 ）: 在 \(\rho_E\) 的动态规划中，素数的最优表示永远由后继路径（+1）给出，乘法前向传播永远无法到达素数位置。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/prime-presieve.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/prime-presieve.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/prime-presieve.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/prime-presieve.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/prime-presieve.html">
+  <meta name="citation_title" content="为什么素数算不出捷径：基于预计算 ρ_E 表的 O(1) 素性预筛">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-27">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19246377">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/19246378/files/Why%20Primes%20Have%20No%20Shortcuts.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/prime-presieve.html">
+  <meta name="citation_keywords" content="ZFCρ; integer complexity; prime sieve; successor dominance; absolute zero; Omega phase transition; three temperatures; local convexity; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "为什么素数算不出捷径：基于预计算 ρ_E 表的 O(1) 素性预筛",
+    "description": "本文是 ZFCρ 系列的应用论文。我们证明了一个关于整数复杂度 \\(\\rho_E\\) 的结构性定理（ 后继支配引理 ）: 在 \\(\\rho_E\\) 的动态规划中，素数的最优表示永远由后继路径（+1）给出，乘法前向传播永远无法到达素数位置。",
+    "abstract": "本文是 ZFCρ 系列的应用论文。我们证明了一个关于整数复杂度 \\(\\rho_E\\) 的结构性定理（ 后继支配引理 ）: 在 \\(\\rho_E\\) 的动态规划中，素数的最优表示永远由后继路径（+1）给出，乘法前向传播永远无法到达素数位置。素数在 \\(\\rho_E\\) 的乘法有向图中是入度为零的源节点——它们向外辐射，但自身不接收任何乘法信息。这是 ZFCρ 框架所称的\"绝对零度\"的精确形式化。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-27",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/prime-presieve.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/prime-presieve.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ZFCρ",
+      "integer complexity",
+      "prime sieve",
+      "successor dominance",
+      "absolute zero",
+      "Omega phase transition",
+      "three temperatures",
+      "local convexity",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "prime sieve"
+      },
+      {
+        "@type": "Thing",
+        "name": "successor dominance"
+      },
+      {
+        "@type": "Thing",
+        "name": "absolute zero"
+      },
+      {
+        "@type": "Thing",
+        "name": "Omega phase transition"
+      },
+      {
+        "@type": "Thing",
+        "name": "three temperatures"
+      },
+      {
+        "@type": "Thing",
+        "name": "local convexity"
+      }
+    ],
+    "alternativeHeadline": "Why Primes Have No Shortcuts: An O(1) Prime Pre-Sieve from Precomputed ρ_E Tables",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19246377"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19246378"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19246377",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/19246378/files/Why%20Primes%20Have%20No%20Shortcuts.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "为什么素数算不出捷径：基于预计算 ρ_E 表的 O(1) 素性预筛",
+        "item": "https://self-as-an-end.net/zh/papers/prime-presieve.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/prime-presieve.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>为什么素数算不出捷径：基于预计算 ρ_E 表的 O(1) 素性预筛</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Why Primes Have No Shortcuts: An O(1) Prime Pre-Sieve from Precomputed ρ_E Tables</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19246377" target="_blank" rel="noopener">10.5281/zenodo.19246377</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/prime-presieve.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="paper-body">
+
+      <div class="abstract-box">
+        <div class="abstract-label">摘要</div>
+        <p>本文是 ZFCρ 系列的应用论文。我们证明了一个关于整数复杂度 \(\rho_E\) 的结构性定理（<strong>后继支配引理</strong>）: 在 \(\rho_E\) 的动态规划中，素数的最优表示永远由后继路径（+1）给出，乘法前向传播永远无法到达素数位置。素数在 \(\rho_E\) 的乘法有向图中是入度为零的源节点——它们向外辐射，但自身不接收任何乘法信息。这是 ZFCρ 框架所称的"绝对零度"的精确形式化。</p>
+        <p>基于这个引理，我们得到一个 table-side screening predicate: 给定预计算的 \(\rho_E\) 表，对任意 \(n\) 检查 \(\rho_E(n) = \rho_E(n-1)+1\) 是否成立（O(1) 查表）。不成立则 \(n\) 必为合数。\(10^{10}\) 规模的实验验证了该预筛在 100% recall 下稳定消除约 <strong>59.5%</strong> 的搜索空间。</p>
+        <p>这个 trivial theorem 的真正价值在于它的副产品——三个此前不可见的结构常数: 消除率收敛至 ~59.5%，满足 \(\rho_E(p+1) > \rho_E(p)\) 的"逆温素数"占 ~10.9%，以及局部凸度 \(h(n)\) 按 Ω 层的均值零交叉在 \(N = 10^{10}\) 下稳定落在 Ω ≈ 4，与 ZFCρ 主线的 Ω = 3→4 自组织相变边界吻合。</p>
+      </div>
+
+      <h2>§0 与 ZFCρ 主线的关系</h2>
+      <p>ZFCρ 系列论文（Papers 1-42）建立了以整数复杂度 ρ 为核心的数论框架。本文从主线的两个结论出发：（一）Paper 41 将素数定义为"绝对零度"，本文将其形式化为可证明的定理；（二）Papers 33-42 的 Ω 层分析给出 Ω = 3→4 的临界边界，本文通过 \(h(\Omega)\) 零交叉提供独立数值验证。</p>
+
+      <h2>§1 ρ<sub>E</sub> 的动态规划结构</h2>
+
+      <h3>1.1 定义</h3>
+      <div class="proof-box">
+        <p>$$\rho_E(n) = \min\bigl(\underbrace{\rho_E(n-1) + 1}_{\text{后继路径}}, \;\; \underbrace{M(n)}_{\text{乘法路径}}\bigr)$$</p>
+        <p>$$M(n) = \min_{a \cdot b = n,\; 2 \leq a \leq b} \bigl(\rho_E(a) + \rho_E(b) + 2\bigr)$$</p>
+        <p>当 \(n\) 没有满足 \(2 \leq a \leq b\) 的非平凡因子对时，\(M(n) = +\infty\)。</p>
+      </div>
+
+      <h3>1.2 两条路径的语义</h3>
+      <p>后继路径对所有 \(n \geq 2\) 无条件可用，代价固定为 +1。乘法路径对应因子分解 \(n = a \times b\)，代价为 \(\rho_E(a) + \rho_E(b) + 2\)，仅当 \(n\) 有非平凡因子时可用。</p>
+
+      <h3>1.3 后继差分</h3>
+      <p>定义 \(\delta(n) = \rho_E(n) - \rho_E(n-1)\)。由 DP 结构：\(\delta(n) \leq 1\) 对所有 \(n \geq 2\) 成立。</p>
+
+      <h2>§2 后继支配引理</h2>
+
+      <h3>2.1 引理陈述</h3>
+      <div class="thesis-box">
+        <p><strong>Lemma（Successor Dominance at Primes）。</strong>对所有素数 \(p \geq 2\)：</p>
+        <p>$$\rho_E(p) = \rho_E(p-1) + 1$$</p>
+        <p>等价地，\(\delta(p) = 1\)。</p>
+      </div>
+
+      <h3>2.2 证明</h3>
+      <p><strong>上界。</strong>\(\rho_E(n) \leq \rho_E(n-1) + 1\) 对所有 \(n \geq 2\) 成立，故 \(\delta(p) \leq 1\)。</p>
+      <p><strong>下界。</strong>\(M(p)\) 要求存在 \(a, b \geq 2\) 使 \(a \cdot b = p\)。但 \(p\) 是素数，不存在这样的因子对，故 \(M(p) = +\infty\)。从而 \(\rho_E(p) = \min(\rho_E(p-1)+1, +\infty) = \rho_E(p-1)+1\)。\(\blacksquare\)</p>
+      <p>素数在 \(\rho_E\) 定义的乘法有向图中是入度为零的源节点。</p>
+
+      <h3>2.3 推论</h3>
+      <p><strong>Corollary 1（合数必要条件）。</strong>对 \(n \geq 2\)：若 \(\delta(n) \leq 0\)，则 \(n\) 是合数。</p>
+      <p><strong>Corollary 2（Pre-sieve）。</strong>给定 \(\rho_E\) 表，素数只可能出现在 \(\delta(n) = 1\) 的位置。所有 \(\delta(n) \leq 0\) 的位置可以直接排除。</p>
+
+      <h2>§3 预筛算法</h2>
+
+      <h3>3.1 算法描述</h3>
+      <p>对每个候选 \(n\)，检查 \(\rho_E(n) = \rho_E(n-1)+1\) 是否成立（O(1) 数组访问）。不成立则移除；成立则保留为候选素数。后续对候选集执行 Miller-Rabin 等确定性测试。</p>
+
+      <h3>3.2 保证</h3>
+      <p><strong>Recall = 100%</strong>：不会漏掉任何素数。<strong>无假阴性</strong>：被移除的 \(n\) 都确实是合数。</p>
+
+      <h3>3.3 定位与意义</h3>
+      <p>本预筛是（一）结构分析的副产品，边际成本为零；（二）回答"为什么"，揭示因果机制；（三）输出不只是素数列表，还有此前未知的结构常数。这是一个 <strong>table-side screening predicate</strong>，不是 standalone primality algorithm。</p>
+
+      <h2>§4 实验结果</h2>
+
+      <h3>4.1 实验设计</h3>
+      <p>使用 Paper 32 的 DP 实现（rho_dp.c）预计算 \(\rho_E\) 表到 \(N = 10^{10}\)（约 20GB，int16 格式）。在 MacBook Pro（M 系列芯片）上流式处理全部数据，总耗时约 3 小时。</p>
+
+      <h3>4.2 δ(p) = 1 的 Universality 验证</h3>
+      <table>
+        <thead><tr><th>\(N\)</th><th>分析范围内素数</th><th>标准 \(\pi(N)\)</th><th>\(\delta(p) = 1\) universal</th></tr></thead>
+        <tbody>
+          <tr><td>\(10^3\)</td><td>167</td><td>168</td><td>✓</td></tr>
+          <tr><td>\(10^5\)</td><td>9,591</td><td>9,592</td><td>✓</td></tr>
+          <tr><td>\(10^6\)</td><td>78,497</td><td>78,498</td><td>✓</td></tr>
+          <tr><td>\(10^8\)</td><td>5,761,454</td><td>5,761,455</td><td>✓</td></tr>
+          <tr><td>\(10^9\)</td><td>50,847,533</td><td>50,847,534</td><td>✓</td></tr>
+          <tr><td>\(10^{10}\)</td><td>455,052,503</td><td>455,052,511</td><td>✓</td></tr>
+        </tbody>
+      </table>
+      <p>跨 7 个数量级，4.55 亿个素数，无一例外。</p>
+
+      <h3>4.3 预筛性能</h3>
+      <table>
+        <thead><tr><th>\(N\)</th><th>\(\delta=1\) 集合大小</th><th>占比</th><th>消除率</th><th>Precision</th></tr></thead>
+        <tbody>
+          <tr><td>\(10^3\)</td><td>443</td><td>44.4%</td><td>55.6%</td><td>37.7%</td></tr>
+          <tr><td>\(10^5\)</td><td>41,206</td><td>41.2%</td><td>58.8%</td><td>23.3%</td></tr>
+          <tr><td>\(10^6\)</td><td>408,897</td><td>40.9%</td><td>59.1%</td><td>19.2%</td></tr>
+          <tr><td>\(10^8\)</td><td>40,606,840</td><td>40.6%</td><td>59.4%</td><td>14.2%</td></tr>
+          <tr><td>\(10^9\)</td><td>405,501,998</td><td>40.6%</td><td>59.4%</td><td>12.5%</td></tr>
+          <tr><td>\(10^{10}\)</td><td>4,050,243,194</td><td>40.5%</td><td>59.5%</td><td>11.2%</td></tr>
+        </tbody>
+      </table>
+      <div class="milestone-box">
+        <p><strong>消除率在 \(N \geq 10^8\) 后收敛至约 59.5%。</strong>在任意大的 \(N\) 下稳定消除约 60% 的搜索空间。Precision 按 ~1/ln N 下降，与素数定理一致。</p>
+      </div>
+
+      <h3>4.4 三温度分类</h3>
+      <p><strong>（一）热合数（\(\delta(n) \leq 0\)，~59.5%）：</strong>乘法路径严格更优。</p>
+      <p><strong>（二）温合数（\(\delta(n) = 1\) 且为合数，~36.0%）：</strong>乘法路径存在但不优于后继路径。</p>
+      <p><strong>（三）绝对零度（素数，~1/ln N）：</strong>无乘法路径——乘法自组织完全冻结。</p>
+
+      <h3>4.5 δ=1 合数的结构</h3>
+      <p>在 \(N = 10^{10}\)：84.2% 是 squarefree，15.8% 含重复素因子，只有 4.6% 与某个素数相邻。Ω 分布：Ω=2（32.9%），Ω=3（34.5%），Ω=4（20.4%），Ω=5（8.3%），Ω≥6（4.0%）。δ=1 信号检测的是"乘法路径效率不足"，不是"离素数近"。</p>
+
+      <h3>4.6 核心类型分析：sf vs ss</h3>
+      <table>
+        <thead><tr><th>类型</th><th>数量（\(N=10^{10}\)）</th><th>mean \(h(n)\)</th><th>mean \(\rho_E/\log_3 n\)</th></tr></thead>
+        <tbody>
+          <tr><td>prime</td><td>455,052,503</td><td>+0.973</td><td>4.225</td></tr>
+          <tr><td>squarefree (sf)</td><td>5,624,218,367</td><td>+0.291</td><td>4.201</td></tr>
+          <tr><td>含重复因子 (ss)</td><td>3,920,729,027</td><td>−0.530</td><td>4.168</td></tr>
+        </tbody>
+      </table>
+      <p>ss 类的 \(\rho_E/\log_3 n\) 比 sf 低 0.033。重复素因子（如 \(p^2\)）在 DP 中提供路径复用——这是 ZFCρ 框架中 8D（记忆层）的操作性对应，重复因子 = DP 的"记忆锚点"。</p>
+
+      <h3>4.7 h(Ω) 的层级结构与相变</h3>
+      <p>局部凸度 \(h(n) = \rho_E(n) - [\rho_E(n-1)+\rho_E(n+1)]/2\)：</p>
+      <table>
+        <thead><tr><th>Ω</th><th>数量</th><th>mean h</th><th>std</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>455,052,503</td><td>+0.973</td><td>0.597</td></tr>
+          <tr><td>2</td><td>1,493,776,420</td><td>+0.697</td><td>0.646</td></tr>
+          <tr><td>3</td><td>2,227,121,973</td><td>+0.361</td><td>0.680</td></tr>
+          <tr><td>4</td><td>2,139,236,858</td><td>+0.004</td><td>0.685</td></tr>
+          <tr><td>5</td><td>1,570,678,124</td><td>−0.329</td><td>0.667</td></tr>
+          <tr><td>6</td><td>977,694,271</td><td>−0.615</td><td>0.648</td></tr>
+          <tr><td>7</td><td>550,454,750</td><td>−0.855</td><td>0.634</td></tr>
+          <tr><td>8</td><td>291,646,795</td><td>−1.056</td><td>0.625</td></tr>
+          <tr><td>9</td><td>148,930,535</td><td>−1.227</td><td>0.619</td></tr>
+          <tr><td>10</td><td>74,342,563</td><td>−1.376</td><td>0.614</td></tr>
+        </tbody>
+      </table>
+      <div class="milestone-box">
+        <p><strong>零交叉在测试尺度上稳定落在 Ω ≈ 4。</strong>Ω = 4 的 mean h 已接近零（+0.004）；Ω = 5 则明确为负。与 ZFCρ 主线的 Ω = 3→4 自组织相变边界吻合。</p>
+      </div>
+
+      <h2>§5 恒等式与结构约束</h2>
+
+      <h3>5.1 h 与 δ 的恒等式</h3>
+      <div class="proof-box">
+        <p>$$h(n) = \frac{\delta_\mathrm{back}(n) - \delta_\mathrm{fwd}(n)}{2}$$</p>
+        <p>在 \(10^{10}\) 数据上逐点验证（最大误差 &lt; \(10^{-6}\)，来自浮点舍入）。</p>
+      </div>
+
+      <h3>5.2 对素数的推论</h3>
+      <p>由 Lemma，\(\delta_\mathrm{back}(p) = 1\)，故 \(h(p) = [1 - \delta_\mathrm{fwd}(p)]/2\)。</p>
+      <table>
+        <thead><tr><th>\(\delta_\mathrm{fwd}(p)\) 范围</th><th>素数比例</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td>&lt; 0</td><td>62.8%</td><td>\(p+1\) 比 \(p\) 便宜</td></tr>
+          <tr><td>= 0</td><td>26.3%</td><td>\(p+1\) 和 \(p\) 等价</td></tr>
+          <tr><td>&gt; 0</td><td>10.9%</td><td>\(p+1\) 比 \(p\) 贵</td></tr>
+        </tbody>
+      </table>
+      <p>10.9% 的比例在 \(10^9\) 和 \(10^{10}\) 之间完全稳定，是一个结构常数。</p>
+
+      <h3>5.3 h(p) &gt; 0 不是 universal 的</h3>
+      <p>虽然 \(\delta(p) = 1\) 是 universal 的（定理），但 \(h(p) > 0\) 不是——10.9% 的素数违反它。因果关系是：\(\delta(p) = 1\) 是定理，\(h(p)\) 的值从中推出。</p>
+
+      <h2>§6 开放问题</h2>
+      <p><strong>6.1</strong> 标准 \(\rho\) 下的后继支配（完整加法 DP）。在 \(N = 10^5\) 验证，9,591 个素数，零例外。证明仍然开放。</p>
+      <p><strong>6.2</strong> 59.5% 消除率的解析形式。Dickman ρ function 可能是入口。\(1 - 1/e \approx 0.632\) 接近但不精确匹配。</p>
+      <p><strong>6.3</strong> 10.9% 常数的算术特征。猜测与 safe primes 或 \(p+1\) 的最大素因子有关。</p>
+      <p><strong>6.4</strong> \(h(\Omega)\) 的精确函数形式。残差有系统性凹弯曲。候选：\(h(\Omega) = a - b\ln(\Omega+c)\) 或 \(h(\Omega) = a - b\Omega^c\)。</p>
+      <p><strong>6.5</strong> 图论接口。ZFCρ 的 Ω 层分类是否与乘法网络的 community 边界对齐？渗透阈值是否对应 Ω ≈ 3？</p>
+
+      <h2>§7 SAE 框架下的解读</h2>
+
+      <h3>7.1 素数作为 Genesis 位置</h3>
+      <p>\(\rho_E\) 的 DP 对应 SAE 的两种维度展开途径：乘法路径 = 重组，后继路径 = 递增。后继支配引理说明：素数是重组完全不可达的位置，只能通过递增到达。在 SAE 语言中，<em>素数对应的是 genesis 位置</em>——整数世界中的不可还原维度。</p>
+
+      <h3>7.2 三温度与三种 Construct 生成模式</h3>
+      <p><strong>热合数（59.5%）：</strong>重组比递增更高效——SAE 的"常规展开"。<strong>温合数（36.0%）：</strong>重组可能但不经济。<strong>绝对零度（素数，~1/ln N）：</strong>重组不可能——genesis 的精确位置。素数的稀疏性（密度 ~1/ln N → 0）对应 SAE 的基本洞察：真正不可还原的维度涌现越来越稀少，但永远不会停止。</p>
+
+      <h3>7.3 记忆锚点与 8D</h3>
+      <p>ss-core 的低 \(\rho_E/\log_3 n\) 来自路径复用——这是记忆的操作性定义：对已有表示的直接调用，而非重新计算。SAE 的 8D（记忆层）功能正是这个。ss-core 的"记忆锚点"角色是精确的结构对应，不是比喻。</p>
+
+      <h3>7.4 Ω 相变与维度展开的临界点</h3>
+      <p>\(h(\Omega)\) 的零交叉（Ω ≈ 4）标记了 construct 内部复杂度超过临界值后重组变得更高效的临界点——组合爆炸的起点：三到四个组件已足以覆盖大部分目标。</p>
+
+      <h2>§8 结论</h2>
+      <p>后继支配引理在形式上是 trivial 的。但它将 ZFCρ 中"素数是绝对零度"的直觉转化为精确定理，并立即产生了具有实际价值的预筛算法。\(10^{10}\) 规模的实验揭示了三个稳定的结构常数：59.5% 的消除率，10.9% 的逆温素数比例，Ω ≈ 4 的相变零交叉。</p>
+      <p>在 SAE 的视角下：素数是整数世界中的不可还原涌现——它们标记了重组失效的位置，只有纯粹的递增能到达它们。</p>
+
+      <h2>参考文献</h2>
+      <p>[1] Han Qin, ZFCρ Paper 1. Zenodo, <a href="https://doi.org/10.5281/zenodo.18914682" target="_blank" rel="noopener">DOI: 10.5281/zenodo.18914682</a>.<br>
+      [2] Han Qin, ZFCρ Paper 32. Zenodo.<br>
+      [3] Han Qin, ZFCρ Paper 41. Zenodo.<br>
+      [4] Han Qin, ZFCρ Paper 42. Zenodo, <a href="https://doi.org/10.5281/zenodo.19226607" target="_blank" rel="noopener">DOI: 10.5281/zenodo.19226607</a>.<br>
+      [5] Han Qin, ZFCρ Paper 43. Zenodo, <a href="https://doi.org/10.5281/zenodo.19240183" target="_blank" rel="noopener">DOI: 10.5281/zenodo.19240183</a>.<br>
+      [6] J. Arias de Reyna &amp; J. van de Lune, arXiv:1404.1850, 2014.<br>
+      [7] R. K. Guy, <em>Amer. Math. Monthly</em>, 93:186–190, 1986.<br>
+      [8] K. Dickman, <em>Ark. Mat. Astron. Fys.</em>, 22:1–14, 1930.</p>
+
+      <h2>附录 A. 实验代码</h2>
+      <p>\(\rho_E\) 的 DP 计算使用 <code>rho_dp.c</code>（Paper 32），流式分析使用 <code>rho_presieve_from_bin.c</code>。所有代码和原始数据可从作者处获取。</p>
+
+      <h2>附录 B. 符号表</h2>
+      <table>
+        <thead><tr><th>符号</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td>\(\rho_E(n)\)</td><td>整数复杂度（Paper 32 convention）</td></tr>
+          <tr><td>\(\delta(n) = \delta_\mathrm{back}(n)\)</td><td>\(\rho_E(n) - \rho_E(n-1)\)</td></tr>
+          <tr><td>\(\delta_\mathrm{fwd}(n)\)</td><td>\(\rho_E(n+1) - \rho_E(n)\)</td></tr>
+          <tr><td>\(h(n)\)</td><td>局部凸度，\(= [\delta_\mathrm{back}(n) - \delta_\mathrm{fwd}(n)]/2\)</td></tr>
+          <tr><td>\(\Omega(n)\)</td><td>\(n\) 的素因子个数（含重复）</td></tr>
+          <tr><td>\(M(n)\)</td><td>乘法路径最优值</td></tr>
+          <tr><td>sf</td><td>squarefree 合数</td></tr>
+          <tr><td>ss</td><td>含重复素因子的合数</td></tr>
+        </tbody>
+      </table>
+</div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/prime-presieve.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho74.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>五十至七十三篇的阶段性收束：min-plus 容量常数、中心化刚性与规范审计</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《为什么素数算不出捷径：基于预计算 ρ_E 表的 O(1) 素性预筛》 (Why Primes Have No Shortcuts: An O(1) Prime Pre-Sieve from Precomputed ρ_E Tables). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19246377</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19246377" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/prime-presieve.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/prime-presieve.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

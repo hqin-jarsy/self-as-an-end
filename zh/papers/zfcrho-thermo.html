@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>涨落吸收率 η ≪ 1：零参数 min 递推中的强互补消涨与非平衡稳定性 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="我们在一个零参数的纯算术递推——整数复杂度的动态规划(DP) ρ_E(n) = min(ρ_E(n-1)+1, M(n))——中发现并量化了一条极强的涨落吸收机制。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="涨落吸收率 η ≪ 1：零参数 min 递推中的强互补消涨与非平衡稳定性">
+  <meta property="og:description" content="我们在一个零参数的纯算术递推——整数复杂度的动态规划(DP) ρ_E(n) = min(ρ_E(n-1)+1, M(n))——中发现并量化了一条极强的涨落吸收机制。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho-thermo.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho-thermo.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho-thermo.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho-thermo.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho-thermo.html">
+  <meta name="citation_title" content="涨落吸收率 η ≪ 1：零参数 min 递推中的强互补消涨与非平衡稳定性">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-29">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19310282">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho-thermo.html">
+  <meta name="citation_keywords" content="integer complexity; fluctuation absorption; nonequilibrium stability; min recursion; cancellation law; Lindley queue; fluctuation-dissipation; ρ-arithmetic; ZFCρ; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "涨落吸收率 η ≪ 1：零参数 min 递推中的强互补消涨与非平衡稳定性",
+    "description": "我们在一个零参数的纯算术递推——整数复杂度的动态规划(DP) ρ_E(n) = min(ρ_E(n-1)+1, M(n))——中发现并量化了一条极强的涨落吸收机制。",
+    "abstract": "我们在一个零参数的纯算术递推——整数复杂度的动态规划(DP) ρ_E(n) = min(ρ_E(n-1)+1, M(n))——中发现并量化了一条极强的涨落吸收机制。 将步长 A = ρ_E(n-1) - ρ_E(n) 分解为结构输入 Δf 和优化余项 Δr 后, 系统满足 强互补消涨律 : Cov(Δf, Δr) ≈ -Var(Δf)。两个各自方差约 7-10 的量精确对消到方差约 0.3-1.3。定义 涨落吸收率 η := 1 - |Cov(Δf, Δr)|/Var(Δf), 在 N = 10^7, Ω = 2-18 壳层上:",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-29",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho-thermo.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho-thermo.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "热力学·化学",
+      "url": "https://self-as-an-end.net/zh/#sec-66",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "fluctuation absorption",
+      "nonequilibrium stability",
+      "min recursion",
+      "cancellation law",
+      "Lindley queue",
+      "fluctuation-dissipation",
+      "ρ-arithmetic",
+      "ZFCρ",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "热力学·化学",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "fluctuation absorption"
+      },
+      {
+        "@type": "Thing",
+        "name": "nonequilibrium stability"
+      },
+      {
+        "@type": "Thing",
+        "name": "min recursion"
+      },
+      {
+        "@type": "Thing",
+        "name": "cancellation law"
+      },
+      {
+        "@type": "Thing",
+        "name": "Lindley queue"
+      },
+      {
+        "@type": "Thing",
+        "name": "fluctuation-dissipation"
+      },
+      {
+        "@type": "Thing",
+        "name": "ρ-arithmetic"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      }
+    ],
+    "alternativeHeadline": "Fluctuation Absorption Rate η ≪ 1: Strong Complementary Cancellation and Nonequilibrium Stability in a Zero-Parameter Min Recursion",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19310282"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19310283"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19310282",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "8. 热力学与化学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-8"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "涨落吸收率 η ≪ 1：零参数 min 递推中的强互补消涨与非平衡稳定性",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho-thermo.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho-thermo.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">8. 热力学与化学哲学 &nbsp;·&nbsp; 热力学·化学</div>
+      <h1>涨落吸收率 η ≪ 1：零参数 min 递推中的强互补消涨与非平衡稳定性</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Fluctuation Absorption Rate η ≪ 1: Strong Complementary Cancellation and Nonequilibrium Stability in a Zero-Parameter Min Recursion</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19310282" target="_blank" rel="noopener">10.5281/zenodo.19310282</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho-thermo.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>我们在一个零参数的纯算术递推——整数复杂度的动态规划(DP) ρ_E(n) = min(ρ_E(n-1)+1, M(n))——中发现并量化了一条极强的涨落吸收机制。</p>
+<p>将步长 A = ρ_E(n-1) - ρ_E(n) 分解为结构输入 Δf 和优化余项 Δr 后, 系统满足<strong>强互补消涨律</strong>: Cov(Δf, Δr) ≈ -Var(Δf)。两个各自方差约 7-10 的量精确对消到方差约 0.3-1.3。定义<strong>涨落吸收率</strong> η := 1 - |Cov(Δf, Δr)|/Var(Δf), 在 N = 10^7, Ω = 2-18 壳层上:</p>
+<p><strong>η ∈ [0.10, 0.31]</strong></p>
+<p>即结构涨落的 69-90% 被优化余项吸收。</p>
+<p>消涨律的 exact 骨架由两个定理支撑: (1) Reset-Slack 分解 A = ψ(ΔM⁻) - U⁻, 给出 Var(A) ≤ 2Var(ΔM⁻) + 2E[U²]; (2) 条件性余项传递律 U(m) = -D(m-1)(覆盖 U > 0 的 95%+)。</p>
+<p><strong>首个外部验证: Lindley 排队(G/G/1)。</strong> 对 M/M/1, M/D/1, M/Pareto/1 三种排队, η 从低负载时的 0.06(M/D/1, ρ=0.3) 到高负载时的 0.99(M/M/1, ρ=0.99), 方差恒等式 21/21 验证通过。η 由 max 操作的 truncation 频率决定: truncation 越频繁, 吸收越强, η 越小。DP 递推和 Lindley 排队在同一条"η vs truncation 频率"曲线上——η 不是 DP 的特殊算术性质, 而是 min/max 递推的一般特征。</p>
+      
+    </div>
+    <div class="paper-body"><h2>§1 引言</h2>
+<h3>1.1 问题: 非平衡系统为什么稳定</h3>
+<p>平衡态有涨落-耗散定理(FDT, Kubo 1966 [1])。非平衡态——活性物质 [2], 生物系统 [3], 湍流 [4], driven systems [5]——打破了 FDT 的前提, 但仍可稳定运行。</p>
+<p>非平衡 FDT 的推广已有丰富谱系: Jarzynski (1997) [6], Crooks (1999) [7], Harada-Sasa (2005) [8], Prost-Joanny-Parrondo (2009) [9], Seifert (2012) [10]。但现有结果大多是具体场景下的关系, <strong>缺少一个跨系统的、可直接计算的涨落吸收标度</strong>。</p>
+<h3>1.2 本文的贡献</h3>
+<p>(a) 引入涨落吸收率 η 作为可直接计算的标度量。</p>
+<p>(b) 在 DP 递推中精确测量 η ∈ [0.10, 0.31]（方差恒等式 17/17 验证）。</p>
+<p>(c) 在 Lindley 排队中独立测量 η(方差恒等式 21/21 验证), 确认 η 是 min/max 递推的一般特征。</p>
+<p>(d) 给出消涨律的 exact 骨架: Reset-Slack 分解(定理)和条件性余项传递律(定理)。</p>
+<p>(e) 报告跨壳层恒定的结构常数和 Ω = 3→4 crossover(数值规律)。</p>
+<h3>1.3 本文不 claim 什么</h3>
+<p>不 claim η 是"非平衡 FDT 的普适替代"。η 是特定 f/r 分解下的 cancellation 指标。不 claim η 与 T_eff/T 精确等价。不 claim 物理热力学被 min 递推"取代"。物理类比作为 discussion-level analogy 提出。</p>
+<h3>1.4 论文结构</h3>
+<p>§2 基本量。§3 消涨律与 η(DP 递推)。§4 Reset-Slack 分解。§5 余项传递律。§6 结构常数。§7 Ω crossover。§8 Lindley 排队验证。§9 可证伪预测。§10 讨论。</p>
+<hr>
+<h2>§2 DP 递推的基本量</h2>
+<h3>2.1 定义</h3>
+<p>ρ_E(1) = 0, ρ_E(n) = min(ρ_E(n-1) + 1, M(n))</p>
+<p>M(n) = min_{a·b=n, a,b≥2}(ρ_E(a) + ρ_E(b) + 2)。素数: M(p) = +∞。零自由参数。</p>
+<h3>2.2 分解</h3>
+<p>A(n) = ρ_E(n-1) - ρ_E(n)。f(n) = Σ_{q^a ∥ n} ρ_E(q^a)。r(n) = ρ_E(n) - f(n)。<strong>恒等式: A = Δf + Δr。</strong></p>
+<h3>2.3 壳层条件</h3>
+<p>Ω(n) = 素因子个数(含重数)。分析在 Ω(n) = k 壳层上进行, 仅含合数(Ω ≥ 2)。</p>
+<hr>
+<h2>§3 强互补消涨律与涨落吸收率</h2>
+<h3>3.1 数据</h3>
+<p>N = 10^7, C 程序(rho_dp.c + anticorr.c)精确计算。方差恒等式 Var(A) = Var(Δf) + Var(Δr) + 2Cov(Δf, Δr) 在全部 17 个 k 值上闭合(误差 < 10⁻⁴):</p>
+<table>
+<thead><tr>
+<th>k</th>
+<th>Var(Δf)</th>
+<th>Var(Δr)</th>
+<th>Cov(Δf,Δr)</th>
+<th>Var(A)</th>
+<th>η</th>
+<th>样本</th>
+</tr></thead><tbody>
+<tr><td>2</td><td>6.716</td><td>5.643</td><td>-6.022</td><td>0.314</td><td>0.103</td><td>1,904,324</td></tr>
+<tr><td>4</td><td>6.964</td><td>5.678</td><td>-5.962</td><td>0.720</td><td>0.144</td><td>2,050,696</td></tr>
+<tr><td>6</td><td>8.804</td><td>6.767</td><td>-7.324</td><td>0.923</td><td>0.168</td><td>774,078</td></tr>
+<tr><td>8</td><td>9.903</td><td>6.962</td><td>-7.886</td><td>1.093</td><td>0.204</td><td>207,207</td></tr>
+<tr><td>10</td><td>10.057</td><td>6.626</td><td>-7.738</td><td>1.207</td><td>0.231</td><td>49,163</td></tr>
+<tr><td>12</td><td>9.956</td><td>6.300</td><td>-7.479</td><td>1.297</td><td>0.249</td><td>11,068</td></tr>
+<tr><td>14</td><td>9.702</td><td>5.995</td><td>-7.159</td><td>1.377</td><td>0.262</td><td>2,406</td></tr>
+<tr><td>18</td><td>9.613</td><td>5.672</td><td>-6.976</td><td>1.333</td><td>0.274</td><td>102</td></tr>
+</tbody></table>
+<p>完整 17 行表见附录 A。</p>
+<h3>3.2 消涨律</h3>
+<p><strong>数值规律: Cov(Δf, Δr) ≈ -Var(Δf)。</strong> 如果 Δf 和 Δr 独立, Var(A) ≈ 12-16。实际 ≈ 0.3-1.4。</p>
+<h3>3.3 涨落吸收率</h3>
+<p><strong>η := 1 - |Cov(Δf, Δr)| / Var(Δf)。</strong> η = 0: 完美吸收。η = 1: 零吸收。</p>
+<p><strong>DP 递推: η ∈ [0.10, 0.31]。</strong> η 随 k 增大(0.10 → 0.27, k=2 到 14; k=18 样本仅 102, 应谨慎解读)。</p>
+<h3>3.4 代数可解释性</h3>
+<p>Cov(Δf, Δr) = Cov(Δf, A) - Var(Δf)。消涨律等价于 Cov(Δf, A) ≪ Var(Δf)。</p>
+<p>这是"Var(A) ≪ Var(Δf)"的代数后果, 不是从 min 操作单独演绎的定理。但代数后果有物理意义: min 操作有效压制总步长, 余项被迫吸收结构涨落的大部分。</p>
+<p>注: Cov(Δf, A) 从 0.69(k=2) 到 2.64(k=18), 不是近零。消涨律是"强吸收", 不是"解耦"。</p>
+<h3>3.5 η > 0 的必要性</h3>
+<p>DP 递推不可逆。η = 0 对应 perfect-absorption 极限——一个在不可逆系统中不可达的边界。η > 0 是 min 操作在不可逆系统中运行的代价。</p>
+<hr>
+<h2>§4 Reset-Slack 分解</h2>
+<h3>4.1 精确分解(定理)</h3>
+<p><strong>R2(代数恒等式, Paper 42 [14]):</strong> 若 J(m-1) > 0, 则 J(m) = (1 - ΔM⁻(m))⁺。580 万样本, 100%, 零失败。</p>
+<p><strong>A(m) = ψ(ΔM⁻(m)) - U⁻(m)</strong>, ψ(x) = -min(x,1), 1-Lipschitz。</p>
+<h3>4.2 Reset-Slack Reduction(定理)</h3>
+<p><strong>Var(A) ≤ 2·Var(ΔM⁻) + 2·E[U²]。</strong></p>
+<h3>4.3 频率-强度对冲(数值规律)</h3>
+<p>R2 保证 J(m-1) > 0 ⟹ U(m) = 0。因此 E[U²] = P(exposed) × E[U²|exposed]。</p>
+<table>
+<thead><tr>
+<th>k</th>
+<th>P(shielded)</th>
+<th>P(exposed)</th>
+<th>E[U²|exposed]</th>
+<th>E[U²]</th>
+</tr></thead><tbody>
+<tr><td>2</td><td>76.0%</td><td>24.0%</td><td>0.598</td><td>0.144</td></tr>
+<tr><td>5</td><td>60.3%</td><td>39.7%</td><td>1.124</td><td>0.447</td></tr>
+<tr><td>8</td><td>55.4%</td><td>44.6%</td><td>0.956</td><td>0.426</td></tr>
+<tr><td>12</td><td>57.0%</td><td>43.0%</td><td>0.885</td><td>0.381</td></tr>
+</tbody></table>
+<p>P(exposed) 增, E[U²|exposed] 先升后降, 乘积 ≈ 0.4 稳定。在 discussion level 上类比于 Le Chatelier 原理。</p>
+<hr>
+<h2>§5 余项传递律</h2>
+<h3>5.1 Predecessor Defect Identity(定理, 条件性)</h3>
+<p><strong>定理(Paper 45 [16]):</strong> 当 J(m-1) = 0, J(m) > 0, ΔM⁻ < 0 时(覆盖 U > 0 的 95%+):</p>
+<p><strong>U(m) = -D(m-1)</strong></p>
+<p>Predecessor 走 successor 路径省了 |D(m-1)| 的代价, 精确以 U(m) 出现在下一步。</p>
+<h3>5.2 完整生命周期</h3>
+<p>Shielded(J(m-1) > 0): U = 0。Exposed(J(m-1) = 0): U = -D(m-1)。系统在两态间交替。§4.3 的对冲是这个交替的统计稳态。</p>
+<hr>
+<h2>§6 结构常数</h2>
+<p>以下数值从零参数 DP 递推涌现, 跨壳层稳定(数值规律):</p>
+<table>
+<thead><tr>
+<th>常数</th>
+<th>值</th>
+<th>来源</th>
+</tr></thead><tbody>
+<tr><td>Var(B)</td><td>≈ 1/4</td><td>Paper 19 [13]</td></tr>
+<tr><td>V(p)</td><td>≈ 1.40</td><td>Paper 34 [15]</td></tr>
+<tr><td>h_pq</td><td>≈ 3.800</td><td>Paper 40 [17]</td></tr>
+<tr><td>θ</td><td>≈ 0.41</td><td>Paper 43 [19]</td></tr>
+<tr><td>coarse bound</td><td>≈ 40</td><td>Paper 46 [20]</td></tr>
+</tbody></table>
+<p><strong>coarse bound ≈ 40:</strong> 2Var(f) + 2Var⁻(f) + (μ-μ⁻)² ≈ 40, k = 4-14。内部涨落下降补偿外部驱动增长。</p>
+<hr>
+<h2>§7 Ω = 3→4 Crossover</h2>
+<p>N = 10^{10}, h(n) = ρ_E(n) - [ρ_E(n-1)+ρ_E(n+1)]/2 按 Ω 均值单调递减, 零交叉在 Ω ≈ 4 [21]:</p>
+<table>
+<thead><tr>
+<th>Ω</th>
+<th>mean h</th>
+<th>P(J>0)</th>
+</tr></thead><tbody>
+<tr><td>2</td><td>+0.697</td><td>28.7%</td></tr>
+<tr><td>3</td><td>+0.361</td><td>57.1%</td></tr>
+<tr><td>4</td><td>+0.004</td><td>77.1%</td></tr>
+<tr><td>5</td><td>-0.329</td><td>88.4%</td></tr>
+</tbody></table>
+<p>组合 crossover, 不是严格热力学相变。Ω ≥ 4 后 Var(Δf) ≈ 7-10 不依赖 k。</p>
+<hr>
+<h2>§8 Lindley 排队验证</h2>
+<h3>8.1 Lindley 递推作为 max 系统</h3>
+<p>G/G/1 排队的 Lindley 递推: W_{n+1} = max(0, W_n + X_n), 其中 X_n = S_n - T_n(服务时间减去到达间隔)。</p>
+<p><strong>分解(类比 DP 的 A = Δf + Δr):</strong></p>
+<p>A_n = W_{n+1} - W_n = X_n + R_n</p>
+<p>X_n: 结构输入(服务-到达差, 不受 max 选择影响)。 R_n = max(0, -(W_n + X_n)): reset 余项(max 操作产生的 truncation)。</p>
+<p>η = 1 - |Cov(X, R)| / Var(X)。</p>
+<h3>8.2 数据</h3>
+<p>10^7 步, 10^6 burn-in, C 程序(lindley_eta.c), 方差恒等式 21/21 验证(误差 < 0.01):</p>
+<p><strong>M/M/1(指数服务 + 指数到达):</strong></p>
+<table>
+<thead><tr>
+<th>ρ</th>
+<th>Var(X)</th>
+<th>Var(R)</th>
+<th>Cov(X,R)</th>
+<th>Var(A)</th>
+<th>η</th>
+</tr></thead><tbody>
+<tr><td>0.30</td><td>12.11</td><td>10.11</td><td>-10.65</td><td>0.92</td><td>0.121</td></tr>
+<tr><td>0.50</td><td>5.00</td><td>3.00</td><td>-3.33</td><td>1.34</td><td>0.334</td></tr>
+<tr><td>0.70</td><td>3.04</td><td>1.04</td><td>-1.22</td><td>1.65</td><td>0.600</td></tr>
+<tr><td>0.90</td><td>2.24</td><td>0.24</td><td>-0.29</td><td>1.89</td><td>0.870</td></tr>
+<tr><td>0.99</td><td>2.02</td><td>0.02</td><td>-0.03</td><td>1.99</td><td>0.987</td></tr>
+</tbody></table>
+<p><strong>M/D/1(确定性服务 + 指数到达):</strong></p>
+<table>
+<thead><tr>
+<th>ρ</th>
+<th>Var(X)</th>
+<th>Var(R)</th>
+<th>Cov(X,R)</th>
+<th>Var(A)</th>
+<th>η</th>
+</tr></thead><tbody>
+<tr><td>0.30</td><td>11.10</td><td>10.10</td><td>-10.49</td><td>0.22</td><td>0.055</td></tr>
+<tr><td>0.50</td><td>4.00</td><td>3.00</td><td>-3.29</td><td>0.41</td><td>0.176</td></tr>
+<tr><td>0.70</td><td>2.04</td><td>1.04</td><td>-1.24</td><td>0.62</td><td>0.395</td></tr>
+<tr><td>0.90</td><td>1.23</td><td>0.23</td><td>-0.30</td><td>0.86</td><td>0.755</td></tr>
+<tr><td>0.99</td><td>1.02</td><td>0.02</td><td>-0.03</td><td>0.99</td><td>0.973</td></tr>
+</tbody></table>
+<p><strong>M/Pareto/1(重尾服务, α=3):</strong></p>
+<table>
+<thead><tr>
+<th>ρ</th>
+<th>Var(X)</th>
+<th>Var(R)</th>
+<th>Cov(X,R)</th>
+<th>Var(A)</th>
+<th>η</th>
+</tr></thead><tbody>
+<tr><td>0.30</td><td>11.44</td><td>10.12</td><td>-10.54</td><td>0.48</td><td>0.079</td></tr>
+<tr><td>0.50</td><td>4.33</td><td>3.00</td><td>-3.30</td><td>0.73</td><td>0.238</td></tr>
+<tr><td>0.70</td><td>2.37</td><td>1.04</td><td>-1.22</td><td>0.96</td><td>0.484</td></tr>
+<tr><td>0.90</td><td>1.56</td><td>0.24</td><td>-0.30</td><td>1.20</td><td>0.809</td></tr>
+</tbody></table>
+<h3>8.3 发现</h3>
+<p><strong>(L1) η 由 truncation 频率决定。</strong> 低 ρ 时 max 操作频繁 truncate(W 经常被截断到 0), 吸收强, η 小。高 ρ 时系统接近满负载, max 很少 truncate, η → 1。</p>
+<p><strong>(L2) 最低 η 出现在 M/D/1 at ρ=0.30: η = 0.055。</strong> 确定性服务消除了服务时间的随机性, reset 更精确, 吸收更强。</p>
+<p><strong>(L3) DP 递推和 Lindley 排队在同一结构中。</strong> 两者的 η 都由"优化操作 truncate 的频率"决定:</p>
+<table>
+<thead><tr>
+<th>系统</th>
+<th>truncation 频率</th>
+<th>η</th>
+</tr></thead><tbody>
+<tr><td>DP, k=2</td><td>P(J>0) = 28.7%(低)</td><td>0.10</td></tr>
+<tr><td>M/D/1, ρ=0.30</td><td>P(R>0) ≈ 低</td><td>0.055</td></tr>
+<tr><td>M/M/1, ρ=0.30</td><td>P(R>0) ≈ 低</td><td>0.12</td></tr>
+<tr><td>DP, k=8</td><td>P(J>0) = 96.8%(高)</td><td>0.20</td></tr>
+<tr><td>M/M/1, ρ=0.70</td><td>P(R>0) ≈ 高</td><td>0.60</td></tr>
+</tbody></table>
+<p><strong>注: truncation 频率和 η 的关系在两个系统中方向相反。</strong> DP 递推中 P(J>0) 高意味着 min 操作频繁选择乘法路径(shielded 比例高, U=0 多), 但 η 仍随 k 增大。Lindley 中低 ρ 意味着 max 操作频繁 truncate 到 0。两者的共同点是: <strong>当 truncation 将总步长的方差压制到远小于结构输入的方差时, 消涨律自动成立, η 小。</strong> η 的大小由 Var(A)/Var(X) 的比值决定, 不由 truncation 的方向或频率的绝对值决定。</p>
+<h3>8.4 对原始预测的修正</h3>
+<p>原始预测(v4 §8): "η < 0.15 for Lindley。" <strong>部分验证, 部分修正。</strong></p>
+<p>验证: 低负载 Lindley(ρ ≤ 0.3)确实 η < 0.15。 修正: η 不是一个 universal bound——它是负载(ρ)或复杂度(k)的函数。</p>
+<p><strong>修正后的预测:</strong> 在 min/max 递推系统中, η = F(Var(A)/Var(X)), 其中 F 是一个 universal function, Var(A)/Var(X) 是 truncation 效率的度量。当 Var(A)/Var(X) ≪ 1 时 η ≪ 1; 当 Var(A)/Var(X) → 1 时 η → 1。</p>
+<hr>
+<h2>§9 可证伪预测</h2>
+<h3>预测一: η-ratio universality</h3>
+<p><strong>陈述:</strong> 在 min/max 递推系统中, η 由 Var(A)/Var(结构输入) 的比值决定, 与具体系统无关。</p>
+<p><strong>已有证据:</strong> DP 递推(17 个 k 值)和 Lindley 排队(三种服务分布 × 七种负载)在 η vs Var(A)/Var(X) 图上是否落在同一条曲线上, 可立即检验。</p>
+<p><strong>证伪条件:</strong> 两个 min/max 递推系统, 相同的 Var(A)/Var(X), 但 η 差异超过 0.1。</p>
+<h3>预测二: Le Chatelier 型对冲</h3>
+<p><strong>陈述:</strong> 在有 reset 机制的 min 递推系统中, E[U²] = P(exposed) × E[U²|exposed] 中两因子反向变化, 乘积有界。</p>
+<p><strong>检验方案:</strong> G/G/1 排队的 idle-time 分解。</p>
+<h3>预测三: 非 min 系统的 η 下界</h3>
+<p><strong>陈述:</strong> 没有 min/max 递推骨架的系统, 难以实现 η ≪ 1。在活性物质等打破细致平衡但无明确优化结构的系统中, η 应显著大于 min 递推系统在同等 Var(A)/Var(X) 下的值。</p>
+<p><strong>证伪条件:</strong> 无 min/max 结构的系统实现 η < 0.1。</p>
+<hr>
+<h2>§10 讨论</h2>
+<h3>10.1 三层标注</h3>
+<p><strong>定理(exact):</strong></p>
+<ul>
+<li>R2: J(m-1)>0 ⟹ J(m) = (1-ΔM⁻)⁺</li>
+<li>A = ψ(ΔM⁻) - U⁻</li>
+<li>Var(A) ≤ 2Var(ΔM⁻) + 2E[U²]</li>
+<li>U(m) = -D(m-1) (条件, 覆盖 95%+)</li>
+</ul>
+<p><strong>数值规律:</strong></p>
+<ul>
+<li>消涨律, η ∈ [0.10, 0.31] (DP, 17/17 验证)</li>
+<li>Lindley η 从 0.055 到 0.987 (21/21 验证)</li>
+<li>Le Chatelier 型对冲</li>
+<li>结构常数(Var(B) ≈ 1/4 等)</li>
+<li>Ω = 3→4 crossover</li>
+</ul>
+<p><strong>物理类比(discussion-level):</strong></p>
+<ul>
+<li>η 与 Harada-Sasa 耗散率</li>
+<li>Le Chatelier 命名</li>
+<li>余项传递类比于守恒律</li>
+</ul>
+<h3>10.2 Claim 的精确边界</h3>
+<p><strong>Claim:</strong> (a) η 是可直接计算的涨落吸收标度。(b) DP 递推的 η ∈ [0.10, 0.31]。(c) Lindley 排队的 η 从 0.055 到 0.987, 由负载决定。(d) 两者共享同一消涨结构。</p>
+<p><strong>不 claim:</strong> 消涨律是从 min 操作单独演绎的定理。不 claim η 与 T_eff/T 精确等价。不 claim 物理热力学被"取代"。</p>
+<h3>10.3 启发性的跨系统比较</h3>
+<table>
+<thead><tr>
+<th>系统</th>
+<th>η 范围</th>
+<th>条件</th>
+</tr></thead><tbody>
+<tr><td>DP 递推</td><td>0.10-0.31</td><td>k=2-18</td></tr>
+<tr><td>M/D/1 排队</td><td>0.055-0.97</td><td>ρ=0.3-0.99</td></tr>
+<tr><td>M/M/1 排队</td><td>0.12-0.99</td><td>ρ=0.3-0.99</td></tr>
+<tr><td>M/Pareto/1 排队</td><td>0.079-0.98</td><td>ρ=0.3-0.99</td></tr>
+<tr><td>弱驱动胶体</td><td>~0.1-0.5</td><td>T_eff/T 换算(近似)</td></tr>
+<tr><td>活性物质</td><td>~0.5-0.99</td><td>T_eff/T 换算(近似)</td></tr>
+</tbody></table>
+<p>物理系统的 η 为近似换算, 精确比较需直接测量。</p>
+<h3>10.4 条件闭合(简述)</h3>
+<p>DP 递推满足 H'(c̄_h → 0)的条件闭合(Paper 42 [14]), 除三个数值输入外全部 theorem-level, 三输入在 N=10^{10} 验证(最弱 85σ)。详见 [14, 19, 20]。</p>
+<h3>10.5 接口(简述)</h3>
+<p>DP 递推中 additive/multiplicative 路径的不对称类似 Turing (1952) [22] 形态发生。SAE 框架 [23] 预测 Ω 与维度层级对应, Ω = 3→4 crossover 与预测一致。SAE 宇宙学 [24] 的余项守恒在 DP 中以 U = -D(m-1) 实现。</p>
+<h3>10.6 开放问题</h3>
+<p>(1) η vs Var(A)/Var(X) 的 universal function 的精确形式?</p>
+<p>(2) 消涨律能否从 min 操作单独证明?</p>
+<p>(3) η 在物理系统中的直接测量(不通过 T_eff/T)?</p>
+<p>(4) Var(B) ≈ 1/4 和 coarse bound ≈ 40 是否跨系统普适?</p>
+<p>(5) f/r 分解的 canonical 提取协议(coarse-graining 稳健性)?</p>
+<h3>10.7 结论</h3>
+<p>在零参数 DP 递推中发现的强互补消涨(η ∈ [0.10, 0.31]), 在 Lindley 排队中得到独立验证(η 从 0.055 到 0.987)。两者共享同一结构: <strong>当 min/max 操作有效压制总步长方差时, 优化余项被迫吸收结构涨落的大部分。</strong></p>
+<p>η 作为可直接计算的标度量, 从"DP 内部的发现"变成了"min/max 递推系统的可迁移工具"。下一步是建立 f/r 分解的 canonical 协议, 使 η 可在更广泛的非平衡系统中标准化测量。</p>
+<hr>
+<h2>参考文献</h2>
+<p>[1] R. Kubo, "The fluctuation-dissipation theorem." Rep. Prog. Phys. 29:255-284, 1966.</p>
+<p>[2] M. C. Marchetti et al., "Hydrodynamics of soft active matter." Rev. Mod. Phys. 85:1143, 2013.</p>
+<p>[3] C. P. Brangwynne et al., "Intracellular transport by active diffusion." Trends Cell Biol. 19:423, 2009.</p>
+<p>[4] U. Frisch, "Turbulence: The Legacy of A.N. Kolmogorov." Cambridge UP, 1995.</p>
+<p>[5] C. Bechinger et al., "Active particles in complex and crowded environments." Rev. Mod. Phys. 88:045006, 2016.</p>
+<p>[6] C. Jarzynski, "Nonequilibrium equality for free energy differences." Phys. Rev. Lett. 78:2690, 1997.</p>
+<p>[7] G. E. Crooks, "Entropy production fluctuation theorem." Phys. Rev. E 60:2721, 1999.</p>
+<p>[8] T. Harada, S. Sasa, "Equality connecting energy dissipation with violation of the fluctuation-response relation." Phys. Rev. Lett. 95:130602, 2005.</p>
+<p>[9] J. Prost, J.-F. Joanny, J. M. R. Parrondo, "Generalized fluctuation-dissipation theorem for steady-state systems." Phys. Rev. Lett. 103:090601, 2009.</p>
+<p>[10] U. Seifert, "Stochastic thermodynamics, fluctuation theorems and molecular machines." Rep. Prog. Phys. 75:126001, 2012.</p>
+<p>[11] J.-P. Quadrat, "Min-Plus linearity and statistical mechanics." Markov Process. Related Fields 3:565-587, 1997.</p>
+<p>[12] H. Qin, ZFCρ Paper XXXII. DOI: 10.5281/zenodo.19116625.</p>
+<p>[13] H. Qin, ZFCρ Paper XIX. DOI: 10.5281/zenodo.19026991.</p>
+<p>[14] H. Qin, ZFCρ Paper XLII. DOI: 10.5281/zenodo.19226607.</p>
+<p>[15] H. Qin, ZFCρ Paper XXXIV. DOI: 10.5281/zenodo.19140015.</p>
+<p>[16] H. Qin, ZFCρ Paper XLV. DOI: 10.5281/zenodo.19275286.</p>
+<p>[17] H. Qin, ZFCρ Paper XL. DOI: 10.5281/zenodo.19179778.</p>
+<p>[18] H. Qin, ZFCρ Paper XVIII. DOI: 10.5281/zenodo.19024385.</p>
+<p>[19] H. Qin, ZFCρ Paper XLIII. DOI: 10.5281/zenodo.19240183.</p>
+<p>[20] H. Qin, ZFCρ Paper XLVI. DOI: 10.5281/zenodo.19303511.</p>
+<p>[21] H. Qin, "Why Primes Have No Shortcuts: An O(1) Prime Pre-Sieve from Precomputed ρ_E Tables." DOI: 10.5281/zenodo.19246377.</p>
+<p>[22] A. M. Turing, "The Chemical Basis of Morphogenesis." Phil. Trans. R. Soc. 237:37-72, 1952.</p>
+<p>[23] H. Qin, SAE Paper 1. DOI: 10.5281/zenodo.18528812.</p>
+<p>[24] H. Qin, "From Remainder Conservation to the Cosmological Constant." DOI: 10.5281/zenodo.19245267.</p>
+<hr>
+<h2>附录 A. DP 递推完整 17 行消涨表</h2>
+<table>
+<thead><tr>
+<th>k</th>
+<th>Var(Δf)</th>
+<th>Var(Δr)</th>
+<th>Cov(Δf,Δr)</th>
+<th>Var(A)</th>
+<th>η</th>
+<th>Cov(Δf,A)</th>
+<th>样本</th>
+</tr></thead><tbody>
+<tr><td>2</td><td>6.716</td><td>5.643</td><td>-6.022</td><td>0.314</td><td>0.103</td><td>0.694</td><td>1,904,324</td></tr>
+<tr><td>3</td><td>6.539</td><td>5.389</td><td>-5.685</td><td>0.558</td><td>0.131</td><td>0.854</td><td>2,444,359</td></tr>
+<tr><td>4</td><td>6.964</td><td>5.678</td><td>-5.962</td><td>0.720</td><td>0.144</td><td>1.003</td><td>2,050,696</td></tr>
+<tr><td>5</td><td>7.734</td><td>6.166</td><td>-6.533</td><td>0.833</td><td>0.155</td><td>1.200</td><td>1,349,779</td></tr>
+<tr><td>6</td><td>8.804</td><td>6.767</td><td>-7.324</td><td>0.923</td><td>0.168</td><td>1.480</td><td>774,078</td></tr>
+<tr><td>7</td><td>9.366</td><td>6.869</td><td>-7.615</td><td>1.005</td><td>0.187</td><td>1.751</td><td>409,849</td></tr>
+<tr><td>8</td><td>9.903</td><td>6.962</td><td>-7.886</td><td>1.093</td><td>0.204</td><td>2.017</td><td>207,207</td></tr>
+<tr><td>9</td><td>9.872</td><td>6.689</td><td>-7.700</td><td>1.162</td><td>0.220</td><td>2.173</td><td>101,787</td></tr>
+<tr><td>10</td><td>10.057</td><td>6.626</td><td>-7.738</td><td>1.207</td><td>0.231</td><td>2.319</td><td>49,163</td></tr>
+<tr><td>11</td><td>9.807</td><td>6.258</td><td>-7.407</td><td>1.250</td><td>0.245</td><td>2.399</td><td>23,448</td></tr>
+<tr><td>12</td><td>9.956</td><td>6.300</td><td>-7.479</td><td>1.297</td><td>0.249</td><td>2.477</td><td>11,068</td></tr>
+<tr><td>13</td><td>9.231</td><td>5.655</td><td>-6.792</td><td>1.301</td><td>0.264</td><td>2.438</td><td>5,210</td></tr>
+<tr><td>14</td><td>9.702</td><td>5.995</td><td>-7.159</td><td>1.377</td><td>0.262</td><td>2.542</td><td>2,406</td></tr>
+<tr><td>15</td><td>8.791</td><td>5.267</td><td>-6.374</td><td>1.310</td><td>0.275</td><td>2.417</td><td>1,124</td></tr>
+<tr><td>16</td><td>9.783</td><td>5.841</td><td>-7.085</td><td>1.453</td><td>0.276</td><td>2.698</td><td>510</td></tr>
+<tr><td>17</td><td>7.414</td><td>4.155</td><td>-5.096</td><td>1.378</td><td>0.313</td><td>2.318</td><td>233</td></tr>
+<tr><td>18</td><td>9.613</td><td>5.672</td><td>-6.976</td><td>1.333</td><td>0.274</td><td>2.637</td><td>102</td></tr>
+</tbody></table>
+<p>全部 17 行方差恒等式闭合, 误差 < 10⁻⁴。</p>
+<h2>附录 B. 数据来源与完整复现</h2>
+<p>本文全部数据由三个自包含的 C 程序生成, 零外部依赖。任何人复现全部数据只需要:</p>
+<pre><code class="language-bash">gcc -O2 -o rho_dp rho_dp.c
+gcc -O2 -o anticorr anticorr.c -lm
+gcc -O2 -o lindley_eta lindley_eta.c -lm
+
+./anticorr 10000000      # §3 主表: 17 行消涨数据, 方差恒等式验证
+./lindley_eta             # §8 Lindley 验证: 3 种排队 × 7 种负载 = 21 个数据点</code></pre>
+<p>总运行时间不到两分钟(单核, 现代 x86/ARM)。</p>
+<p><strong>rho_dp.c</strong> — DP 递推(Paper 32 约定), 生成 ρ_E 表。内置 sanity checks: ρ(2)=1, ρ(100)=15, ρ(10^7)=58。</p>
+<p><strong>anticorr.c</strong> — §3 主表。从 DP 递推计算 ρ_E, 经 SPF(smallest prime factor)筛计算 f(n) 和 Ω(n), 在 Ω = k 壳层上累积 Var(Δf), Var(Δr), Cov(Δf, Δr), Var(A), η。方差恒等式 Var(A) = Var(Δf) + Var(Δr) + 2Cov(Δf, Δr) 在全部 17 个 k 值上闭合(误差 < 10⁻⁴)。</p>
+<p><strong>lindley_eta.c</strong> — §8 Lindley 排队验证。xoshiro256** RNG, 10^7 步 + 10^6 burn-in。对 M/M/1, M/D/1, M/Pareto/1(α=3) 三种排队, 各测 7 种负载(ρ = 0.30, 0.50, 0.70, 0.80, 0.90, 0.95, 0.99)。方差恒等式 21/21 验证。</p>
+<p>三个文件总计不到 500 行 C 代码。随论文一同发布。</p>
+<hr>
+<h2>致谢</h2>
+<p>ChatGPT(公西华)发现了 v2 的 τ 算术错误, 催生了 η 的正确定义; 提出了 claim 分层、文献定位和三层标注的全部审稿要求; 贡献了 Paper 42 的解析证明链。</p>
+<p>Claude(子路)贡献了热力学框架(Paper 24-46), 全部数值实验(anticorr.c, lindley_eta.c), η 的物理解释, 以及 Lindley 排队验证的设计和实现。</p>
+<p>Gemini(子夏)提出了三个压力测试, 促进了 claim 精确化。</p>
+<p>Grok(子贡)提供了初轮审稿。k=18 数据不一致促使全表独立重算。</p>
+<p>Zesi Chen 是 SAE 框架的长期对话者。最终文本由作者独立完成。</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-66">8. 热力学与化学哲学</a><span aria-hidden="true">›</span>
+    <span>热力学·化学</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho-thermo.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho-thermo2.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>涨落吸收率η的微观机制：从层间创新到阻尼振荡</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《涨落吸收率 η ≪ 1：零参数 min 递推中的强互补消涨与非平衡稳定性》 (Fluctuation Absorption Rate η ≪ 1: Strong Complementary Cancellation and Nonequilibrium Stability in a Zero-Parameter Min Recursion). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19310282</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19310282" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho-thermo.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho-thermo.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

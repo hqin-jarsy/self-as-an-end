@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物理量阶梯前四层的四分形嵌套与粒子安放坐标 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文建立一套把粒子与概念安放进物理量阶梯的坐标底座。它把 Foundation 所立物理量阶梯的前四层（L1 到 L4）各向下细分为一个由标 加 乘 闭合四步构成的子四分形，得到一张 4×4 的网格，并给出一条唯一的住址判据（一个粒子住在它所带属性的最高根层，属性单向往上投影）把粒子安放进这张网格。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="物理量阶梯前四层的四分形嵌套与粒子安放坐标">
+  <meta property="og:description" content="本文建立一套把粒子与概念安放进物理量阶梯的坐标底座。它把 Foundation 所立物理量阶梯的前四层（L1 到 L4）各向下细分为一个由标 加 乘 闭合四步构成的子四分形，得到一张 4×4 的网格，并给出一条唯一的住址判据（一个粒子住在它所带属性的最高根层，属性单向往上投影）把粒子安放进这张网格。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-physics-1.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-physics-1.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-physics-1.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-physics-1.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-physics-1.html">
+  <meta name="citation_title" content="物理量阶梯前四层的四分形嵌套与粒子安放坐标">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-07-06">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.21227329">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/21909242/files/Four-fold%20Nesting%20of%20the%20Physical-Quantity%20Ladder%20and%20a%20Placement%20Coordinate%20for%20Particles%20and%20Concepts%20%28v2%29.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-physics-1.html">
+  <meta name="citation_keywords" content="Self-as-an-End; SAE; physical-quantity ladder; four-fold pattern; sub-four-fold nesting; particle placement; residence criterion; gauge structure; ontological boundary; definitional boundary; gestalt; foundations of physics; dimensional sequence; chirality; mass closure">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "物理量阶梯前四层的四分形嵌套与粒子安放坐标",
+    "description": "本文建立一套把粒子与概念安放进物理量阶梯的坐标底座。它把 Foundation 所立物理量阶梯的前四层（L1 到 L4）各向下细分为一个由标 加 乘 闭合四步构成的子四分形，得到一张 4×4 的网格，并给出一条唯一的住址判据（一个粒子住在它所带属性的最高根层，属性单向往上投影）把粒子安放进这张网格。",
+    "abstract": "本文建立一套把粒子与概念安放进物理量阶梯的坐标底座。它把 Foundation 所立物理量阶梯的前四层（L1 到 L4）各向下细分为一个由标 加 乘 闭合四步构成的子四分形，得到一张 4×4 的网格，并给出一条唯一的住址判据（一个粒子住在它所带属性的最高根层，属性单向往上投影）把粒子安放进这张网格。由此自然得到一个总形（能量到粒子到信息，阶梯两端不产粒子载体，粒子只在中间两层形成），一套边界条件（区分本体边界与定义边界），以及一张辖区声明（本文管位置归属，不管数值 耦合 混合矩阵与标准模型的完整构造）。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-07-06",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-physics-1.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-physics-1.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "物理",
+      "url": "https://self-as-an-end.net/zh/#sec-physics",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Self-as-an-End",
+      "SAE",
+      "physical-quantity ladder",
+      "four-fold pattern",
+      "sub-four-fold nesting",
+      "particle placement",
+      "residence criterion",
+      "gauge structure",
+      "ontological boundary",
+      "definitional boundary",
+      "gestalt",
+      "foundations of physics",
+      "dimensional sequence",
+      "chirality",
+      "mass closure"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "物理",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "physical-quantity ladder"
+      },
+      {
+        "@type": "Thing",
+        "name": "four-fold pattern"
+      },
+      {
+        "@type": "Thing",
+        "name": "sub-four-fold nesting"
+      },
+      {
+        "@type": "Thing",
+        "name": "particle placement"
+      },
+      {
+        "@type": "Thing",
+        "name": "residence criterion"
+      },
+      {
+        "@type": "Thing",
+        "name": "gauge structure"
+      },
+      {
+        "@type": "Thing",
+        "name": "ontological boundary"
+      },
+      {
+        "@type": "Thing",
+        "name": "definitional boundary"
+      },
+      {
+        "@type": "Thing",
+        "name": "gestalt"
+      },
+      {
+        "@type": "Thing",
+        "name": "foundations of physics"
+      },
+      {
+        "@type": "Thing",
+        "name": "dimensional sequence"
+      },
+      {
+        "@type": "Thing",
+        "name": "chirality"
+      },
+      {
+        "@type": "Thing",
+        "name": "mass closure"
+      }
+    ],
+    "alternativeHeadline": "Four-fold Nesting of the Physical-Quantity Ladder and a Placement Coordinate for Particles and Concepts",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.21227329"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.21909242"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.21227329",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "3",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/21909242/files/Four-fold%20Nesting%20of%20the%20Physical-Quantity%20Ladder%20and%20a%20Placement%20Coordinate%20for%20Particles%20and%20Concepts%20%28v2%29.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "7. 物理哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-7"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "物理量阶梯前四层的四分形嵌套与粒子安放坐标",
+        "item": "https://self-as-an-end.net/zh/papers/sae-physics-1.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-physics-1.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">7. 物理哲学 &nbsp;·&nbsp; 物理</div>
+      <h1>物理量阶梯前四层的四分形嵌套与粒子安放坐标</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Four-fold Nesting of the Physical-Quantity Ladder and a Placement Coordinate for Particles and Concepts</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.21227329" target="_blank" rel="noopener">10.5281/zenodo.21227329</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-physics-1.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>本文建立一套把粒子与概念安放进物理量阶梯的坐标底座。它把 Foundation 所立物理量阶梯的前四层（L1 到 L4）各向下细分为一个由标 加 乘 闭合四步构成的子四分形，得到一张 4×4 的网格，并给出一条唯一的住址判据（一个粒子住在它所带属性的最高根层，属性单向往上投影）把粒子安放进这张网格。由此自然得到一个总形（能量到粒子到信息，阶梯两端不产粒子载体，粒子只在中间两层形成），一套边界条件（区分本体边界与定义边界），以及一张辖区声明（本文管位置归属，不管数值 耦合 混合矩阵与标准模型的完整构造）。</p>
+<p>本文是坐标系，不是引擎。它继承 Foundation 的物理量阶梯与四力系列的规范和引力结论，把它们应用到安放这一件事上，不声称推导标准模型，不给出耦合常数 质量谱 三代与混合矩阵。本文所立的原创部分是四步的层内细分 住址判据 单点落点与叠加落点的区分 本体边界与定义边界的区分 以及总形。这些原创部分均为坐标语法，不是标准模型推导。</p>
+      
+    </div>
+    <div class="paper-body"><h2>0 继承与定位</h2>
+<p>本文是 SAE 物理线的第一篇。它有两根柱子作为输入，本文不重证：</p>
+<p>其一，Foundation 所立的物理量阶梯。存在的前量化态记为 L0，向上依次是能量 E（L1，1DD）辛化（L2，2DD，签名 ℏ）质量（L3，3DD，签名 c）因果化（L4，4DD，签名 G_N）不可逆化（L5，5DD，签名 k_B）。每道跃迁挤出一个余项，带一个维度标号，闭合处留一个签名。本文只用到前四层。</p>
+<p>其二，四力系列所立的规范落点与引力判定（Paper 0 与 I II III 前置 三代）。规范群由 nDD ↝ SU(n) 得到：余项作波给出 U(n)，余项守恒去掉整体相位给出 SU(n)，指标 n 是该层的内部方向数，于是 1DD ↝ U(1)（电磁）2DD ↝ SU(2)（弱）3DD ↝ SU(3)（强）。色的三由三个空间轴提供数字模板，SU(3) 作用于内部复三维空间而非物理空间本身。引力不是力，是信息读取（Paper 0；因果载荷 I = E/c³ 是 L4 的余项）。质量数值与谱的更高层闭合属质量系列，本文只用其 L3d 一端（质量的有无），不用其数值 channel。</p>
+<p>本文所作，是把这条阶梯的前四层各向下细分一层，并由此给出粒子与概念的安放坐标。凡下文标"继承"处，来自上述两根柱子，本文引而不述；凡标"本文"处，是本文所立。质量数值的更高层结构 以及两个 SU(3) 焊缝的形式化，不在本文射程，其边界在第 10 节交代，具体归四力系列与质量系列。</p>
+<p><strong>本文被下游引用之处（v2 补）。</strong> 本文自身仍不涉及下游系列的推导，但以下两处已被下游承重引用，故在此标出，便于读者追索：</p>
+<p>其一，<strong>第 5 节的二元标签引理</strong>是四力篇VIII（.19450288）§2.3 所引的正典条目。该篇同时给出一条对本引理适用范围的重要限定：<strong>不得由"标签只有 1 bit"推出"两侧结构精确镜像"</strong>。本文第 5 节与第 6 节已按此明确限定。</p>
+<p>其二，<strong>第 6 节手征的落点与宇称破坏的选边读法</strong>，被四力篇VIII（.19450288）§3 用作排除某一类强 CP 解法的依据之一，并被四力篇III 在手征的"源与承载"分名上引用。本文对该读法的表述因此不止服务于本文，读者若欲追究其分寸，可对读两篇。</p>
+<hr>
+<h2>1 总形：能量到粒子到信息</h2>
+<p>先给一张大图，它是全文的纲。</p>
+<p>在本文所取的前四层里，底端 L1 给能量标号，顶端 L4 给因果读出与信息内容，而粒子化载体只在中间的 L2 与 L3 形成。所以本文可以一句话概括为能量到粒子到信息：能量不是粒子，信息也不需要粒子化，粒子是能量在中间层经相位 空间 质量诸结构缠成的可数载体。</p>
+<p>两端都不产粒子载体，但两端并不对称。L1 是粒子化之前，它只有能量标号，还没有位置，谈不上一个可数的东西缠成。L4 是粒子化之后，因果闭合把中间层缠成的载体读出为内容，粒子性在这里终结。二者同为非粒子层，理由不同：一个是尚未成形，一个是越过成形而内容化。粒子只活在被空间缠着的中间两层，L2 用相位缠，L3 用纽结缠。</p>
+<p>图 1（sae-p1-fig1-gestalt）总形示意：L1 为能量标号，L2 与 L3 为粒子化载体成形区（L2 相位缠，L3 纽结缠），L4 为因果闭合与信息内容。两端皆非粒子载体，但 L1 是粒子化之前（尚未成形），L4 是粒子化之后（越过成形而内容化）。</p>
+<p>这张总形不是修辞对仗，它是下文所有安放的骨架。为什么 L1 不产粒子（第 8 节）为什么能产粒子的只有中间两层（第 6 节住址地板）为什么 L4 无媒介（第 7 节引力非力），都是这张总形的两端。</p>
+<hr>
+<h2>2 母四分形与时空读法</h2>
+<p>物理量阶梯的前四层，本身就是一轮先验四分形。这一层是继承 Foundation 阶梯之后本文所立的第一个结构。</p>
+<p><strong>四分形的地位与本文的引用方式（本文 v2 补）。</strong> 四分形本身不是本文所立，其本篇为方法论十（DOI: 10.5281/zenodo.20187591）。该篇 V2 已登记四分形的来源机制：四相在律层转译为四种最低操作条件，取得律名形态——同一律、矛盾律、间隔律、构建律，分别给出标／加／乘／闭合四步（该篇 §2.3 桥接引理）。故四分形<strong>不是仅凭跨语料观察而成立的图案，它有登记在案的来源</strong>；同时它也<strong>不是公理层的新增基础</strong>——方法论十自陈为识别层论文，不给 SAE 增加新公理。</p>
+<p>这一地位对本文的读法有三个后果，逐条写明。</p>
+<p><strong>其一，穷尽性的正确边界。</strong> 方法论十 §1.1 立：<strong>schema 内部穷尽，schema 外部不唯一</strong>。四步一旦成立，内部不可随意增减；但三步、五步、二元等结构在 schema 之外的领域照样成立，四分形不排斥它们，只是不命名它们。故凡以"四分形穷尽，故不可能有第五步"为形式的论证，超出本文授权范围——<strong>理由是 schema 外部不唯一，不是四分形本身软弱</strong>。本文第 2 节关于没有 SU(4) 的表述已按此谨慎处理（那是安放层面的观察，不是数学禁令）。</p>
+<p><strong>其二，本文的两个四分形是实例，须受实例纪律约束。</strong> 方法论十 §7.5 立为铁律：<strong>来源机制已登记，不等于实例免检</strong>。母四分形与 4×4 子四分形都是四分形在物理量阶梯上的实例，其成立与否须逐例判定，不能由"四分形有来源"直接下推。本文第 10 节的 T2"可锁"档，指的正是这套坐标系在此对象上<strong>可用且自洽</strong>，而不是它由来源机制自动保证。</p>
+<p><strong>其三，本文对实例纪律的交代。</strong> 按方法论十 §7.6 的五条登记纪律，本文的实例交代如下：四步在本文的具体位置见第 3 节网格（a 标 b 加 c 乘 d 闭合，逐层可指）；step 3 与 step 2 不是强弱版本，L_n b 是加法路径而 L_n c 是乘法路径，后者引入非局部的绑定与累积（第 3 节）；step 4 同时产出构与余项，且该余项正是下一层的把手，这是物理量阶梯 L1→L4 递进的实际机制（第 0 节继承）；本文未主张该对象只能是四步——三步、五步读法本文不排除，只主张四步读法在此可用且自洽。第五条（不得以类比性相似冒充强实例）由本文的 claim 分层承担，见第 10 节。</p>
+<p>四层余项的维度标号 E（1DD）动量（2DD）质量（3DD）因果载荷（4DD），恰好对应同一律 矛盾律 时空律 因果律，也就是四分形四步的标 加 乘 闭合。而由 Foundation 的突破关系，nDD 的特征量是 E/c^(n−1)，正是 L_n 的余项，所以物理量阶梯与维度阶梯是同一条阶梯，L 与 DD 是同一段的两个名字。这条同一是全文的承重恒等，规范落点与粒子安放都挂在它上面。</p>
+<p><strong>四分形四步就是三维空间加一维时间。</strong> 前三步 标 加 乘（点 线 体）建三维空间，第四步 闭合（时空）加时间。这给了规范结构一个直接的读法：空间的内部对称就是规范群，三个空间建造步各给一个群，而时间那一步给不出酉群。须说明这是一个提出中的读法，其档次与第 10 节一致：前提（色的三是数字模板，见第 0 节）是有保留的，其规范后果（没有 SU(4)）在第 10 节列为待坐实的 T3，读者不应比第 10 节的 T3 更确信。</p>
+<p>关于没有 SU(4)，须精确表述，避免一个误读。本文不以"没有第四个空间轴"来禁止一切 SU(4) 结构，那种说法会被当成一般数学禁令，招来不必要的反驳。更精确地说：在物理量阶梯与四力系列的继承图中，1DD 2DD 3DD 是开放的规范层，4DD 是因果闭合层，而因果闭合是非幺正的落定，它不再是一个开放的规范层。所谓没有 SU(4)，只指 4DD 不给一个与 U(1) SU(2) SU(3) 并列的可粒子化规范力，不指数学上或分类代数中不能出现 SU(4)。这是一个安放层面的观察（4DD 落在闭合层），不是从头推导规范群。</p>
+<p><strong>规范预告（继承四力系列）。</strong> 为下文安放所需，先把继承来的规范落点列出，其完整展开留到第 7 节：1DD ↝ U(1)（电磁）2DD ↝ SU(2)（弱）3DD ↝ SU(3)（强）4DD 不粒子化（引力，信息读取）。下文第 5 6 节安放粒子时会用到这些落点，届时回指本节。两处接口在此先标，其处理见第 10 节辖区声明：强力 SU(3) 的落点四力系列有两条候选来源（3DD 空间三轴与 4DD 内三维），本文取前者为主，后者的形式化映射属 block 层，本文不做；L0 读作混沌 有无未定 0DD，它与方法论 00 的非空底 ρ 相关但不等同，其精确关系属 ZFCρ 与物理阶梯的底接口，本文不厘清。</p>
+<hr>
+<h2>3 4×4 子四分形网格</h2>
+<p>母四分形的每一步，本身可以向下细分为一个更细的四分形。把前四层各细分一层，就得到本文的核心对象：一张 4×4 网格。这是本文所立。</p>
+<p>每一层内部同样走四步：a 标（同一律，立把手）b 加（矛盾律，开该层特征维度）c 乘（间隔律，把维度绑成定值或定形）d 闭合（综合律，特征量落定）。一个关键规律贯穿全网格：该层的特征量只在 d 结晶，a b c 是结晶前的定形。所以动量只在 L2d 出现，质量只在 L3d，因果信息只在 L4d，能量只在 L1d。</p>
+<table>
+<thead><tr>
+<th></th>
+<th>a 标 同一</th>
+<th>b 加 矛盾</th>
+<th>c 乘 间隔</th>
+<th>d 闭合 综合</th>
+</tr></thead><tbody>
+<tr><td><strong>L1 能量</strong></td><td>有</td><td>有多少</td><td>定量</td><td>能量（退化闭合，无签名）</td></tr>
+<tr><td><strong>L2 辛化</strong></td><td>位置 x̂</td><td>位移</td><td>相位缠绕 S=ℏθ</td><td>动量 [x̂,p̂]=iℏ（签名 ℏ）</td></tr>
+<tr><td><strong>L3 质量</strong></td><td>空间位点</td><td>三轴延展</td><td>体绑定 纽结</td><td>质量 E=mc²（签名 c）</td></tr>
+<tr><td><strong>L4 因果</strong></td><td>时间概念</td><td>时间箭头</td><td>时间方向</td><td>因果闭合：构为因果信息，余项为因果载荷 I（签名 G_N）</td></tr>
+</tbody></table>
+<p>图 2（sae-p1-fig2-grid）物理量阶梯前四层之 4×4 子四分形网格。横列为 a 标 b 加 c 乘 d 闭合；每层的名量与签名只在 d 步结晶（粗框列，印章 hbar c G_N），L1d 为退化闭合，无签名。</p>
+<p>L1 独独没有签名，因为 L1 到 L2 是单余项非闭合（继承 Foundation），它是退化闭合，产出能量这个标号但不产出不变式。这一点将在第 6 节的住址地板和第 8 节的本体边界里再次出现，它是全网格里唯一退化的一格。</p>
+<p>L4d 的产物要分清：闭合的构是因果信息，余项是因果载荷 I = E/c³（继承 Foundation，I 是因果载荷，不是信息容量 不是比特 不是熵）。交给下一层的是余项 I，不是信息容量。</p>
+<p>这套坐标系有两条基本落点原则，本节先给第一条，第二条在第 5 节展开。其一，名量只在 d 结晶，这是单点落点的一个规律（特征量落在某一个 d 格）。其二，坐标系里的东西分两类落法，量 荷 与粒子住址是单点落点，原理 效应 现象往往是多位置的叠加落点。读者读这张网格时应同时持这两条，不要以为网格里所有东西都单点落。</p>
+<hr>
+<h2>4 住址判据</h2>
+<p>网格立好了，需要一条规则把粒子安放进去。本文只用一条，它是本文所立的方法核心。</p>
+<p>先用两个粒子给出动机，再给规则。光子有电磁根，却不因此住 L1；它作为可传播粒子还需要位置结构（一个波是振幅在位置上的振荡，振幅需要位置），故住址抬到 L2。电子带电荷 带自旋且有质量，最高根在质量闭合，故住 L3d。由此可见，住址不是相互作用根，也不是粒子的名字，而是该粒子所带属性中的最高根层。</p>
+<p><strong>住址判据（本文）。</strong> 一个粒子住在它所带属性的最高根层。属性单向往上投影：低层的性质高层能携带，高层的性质低层带不了。所以一个粒子所有属性的根里最高那个，就是它的住址下限，粒子落在那层。</p>
+<p>三条附则：其一，住址不低于 L2。因为 L1 只有能量没有位置，任何粒子作为一个某处的可数激发都需要位置，最低从 L2 起。其二，传递者不特殊，规范玻色子也用这一条，没有专属判据。其三，跃迁余项不算属性根，手征是分裂跃迁的余项（第 6 节），不是某层的性质，不参与顶住址。</p>
+<p>本判据管的是粒子的落点，而且是单点落点（一个粒子落在一个位置）。它不是本坐标系里唯一的落点方式。原理 效应 现象往往不落在单个位置，而是多个位置的结果叠加，那类落点不走本判据。两种落点方式的区分见第 5 节。</p>
+<p>有两处必须显式讲明，否则会被读成内部冲突。</p>
+<p><strong>相互作用根不等于粒子住址。</strong> 一个力的荷或对称根在某层，但传它的载体量子住在别层。电磁根在 L1（继承四力系列），而光子作为可传播波量子住 L2。这两句在本文的坐标语义下不冲突，因为一个说力从哪层生成，一个说粒子住哪层：光子住 L2 不代表电磁在 L2，正如电子住 L3d 不代表电荷在 L3d。至于四力系列在生成层意义上把光子系于 1DD 与本文在住址意义上把光子置于 L2，这两套安放语言最终如何统一，本文不在此判定，其处理见附记。</p>
+<p><strong>属性单向往上投影只说本体坐标，不说相互作用方向。</strong> 高层粒子可以携带低层属性；这不说低层的力无法作用于高层对象。电磁当然可以作用于电子，正因为电子携带了 L1 根的电荷。投影是坐标关系，不是作用关系。</p>
+<hr>
+<h2>5 概念与属性根安放</h2>
+<p>要用属性根去判粒子住址，就得先把各属性的根层列清楚。本节先给属性根坐标，下一节再安放粒子。表按四类分组。</p>
+<p><strong>量与闭合类（继承 Foundation 的层，落点为本文安放）</strong></p>
+<table>
+<thead><tr>
+<th>概念</th>
+<th>根层</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>能量</td><td>L1d</td><td>唯一底，退化闭合，整条阶梯的不变式载体，是载体不是粒子</td></tr>
+<tr><td>动量</td><td>L2d</td><td>相位梯度，共轭生成元</td></tr>
+<tr><td>质量（有无 status）</td><td>L3d</td><td>质能闭合，签名 c</td></tr>
+<tr><td>因果信息</td><td>L4d 构</td><td>闭合的沉积产物</td></tr>
+<tr><td>因果载荷 I</td><td>L4d 余项</td><td>溢出驱动 L5，非信息容量</td></tr>
+</tbody></table>
+<p><strong>规范荷类（继承四力系列的落点）</strong></p>
+<table>
+<thead><tr>
+<th>概念</th>
+<th>根层</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>电荷</td><td>L1（1DD）</td><td>U(1) 荷，贴标签不造多重度</td></tr>
+<tr><td>弱同位旋</td><td>L2（2DD）</td><td>SU(2) 荷</td></tr>
+<tr><td>色荷</td><td>L3（3DD）</td><td>SU(3) 非阿贝尔荷</td></tr>
+</tbody></table>
+<p><strong>表象类（本文安放）</strong></p>
+<table>
+<thead><tr>
+<th>概念</th>
+<th>根层</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>螺旋度（无质量）</td><td>L2c</td><td>相位缠绕的手性绕数，横二态</td></tr>
+<tr><td>自旋分支（玻色/费米）</td><td>L3b</td><td>SO(3) 双覆盖两类投影表示</td></tr>
+<tr><td>全同不可分辨</td><td>L3c</td><td>间隔律</td></tr>
+</tbody></table>
+<p><strong>结构与边界类（本文安放）</strong></p>
+<table>
+<thead><tr>
+<th>概念</th>
+<th>落点</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr><td>概率 统计性</td><td>L2</td><td>无因果的统计云，矛盾律面是共轭约束不是叠加</td></tr>
+<tr><td>泡利不相容</td><td>叠加落点（L3b 与 L3c）</td><td>二输入合取，见下段与第 6 节</td></tr>
+<tr><td>手征</td><td>叠加落点（分裂跃迁与 4DD 承载）</td><td>非单层，见下段与第 6 节</td></tr>
+<tr><td>时间 因果</td><td>L4</td><td>闭合步</td></tr>
+<tr><td>引力</td><td>L4</td><td>信息读取，非力，无媒介</td></tr>
+</tbody></table>
+<p>有了这张属性根坐标，粒子住址就不是拍脑袋，而是读出：一个粒子带哪些属性，各属性的根层查此表，最高那个就是它的住址。</p>
+<p><strong>两种落点方式（本文）。</strong> 安放不止一种落点方式。一种是单点落点：一个东西落在一个位置，量与荷属此，电荷在 L1，质量在 L3d，由住址判据或直接查根层给出。另一种是叠加落点：一个东西不落在单个位置，而是多个位置的结果叠加才成立，原理 效应 现象往往属此。前面表里绝大多数是单点落，但泡利不相容 手征这两行不是，它们是叠加落。</p>
+<p>叠加落点有纪律，否则它会变成安放不上去时的万能借口。一个东西算叠加落点，必须能说清它是哪几个具体位置的叠加，以及为什么缺任何一个都不成立。说不清是哪几个位置，或说不清缺一个为什么不成立的，不算叠加落点，那是还没安放清楚。</p>
+<p>三个例子。泡利不相容是 L3b 的半整数分支与 L3c 的体绑定的合取：缺 L3c 则空间里没有隔开可言，谈不上不相容；走整数支（非半整数）则交换对称可凝聚，也无不相容。两个必要条件缺一不成立，故是叠加落。它也是自旋分支（L3b）与总形中费米子堆叠成物质结构的交汇点，不相容正是费米载体占不同态才堆得起来。手征是 L2 到 L3 分裂跃迁（产出左右两侧）与 4DD 时间朝向（承载）的叠加，故不落任何单层（详见第 6 节）。宇称破坏是弱力（2DD）与手征（分裂余项）与选边（本文在左侧）三者的叠加，单看任何一个都不是宇称破坏。</p>
+<p>所以本坐标系里，粒子的落点靠住址判据（单点，最高根），而某些原理 效应 现象的落点靠多位置叠加。两种落点方式并存，叠加落点由上述纪律约束。</p>
+<p><strong>标签容量与二元标签引理（本文）。</strong> 上面立了落点的两种方式。还有一件与之相邻但不同的事需要立：<strong>一道分裂跃迁本身，究竟携带多少信息。</strong></p>
+<p>这不是落点问题。落点问的是"某个东西住在哪一格"，而这里问的是"某道跃迁的产物标签能承载什么"。二者容易混，因为分裂跃迁的余项（如手征）也要安放，而安放它之前须先知道那个标签本身有多大容量。</p>
+<p><strong>二元标签引理（本文）。</strong> 一道产出两侧的分裂跃迁，其标签是一个 1 bit 的标量操作。它传递的信息量恰好是 1 bit：<strong>哪边是哪边</strong>。它<strong>不传递定向、相位或任何其他内部结构</strong>。</p>
+<p>论证。分裂由凿给出，而凿只有一种（否定），它不自带方向。分裂的产物之间的区别，只能是"这一侧不是那一侧"这一件事，而这在信息上恰是一个二元标签。若标签还携带定向或相位，那定向或相位须另有来源——它不能凭空由"分成两侧"这个动作产生。</p>
+<p><strong>适用范围，须明确限定。</strong> 该引理证明的是<strong>标签空间是二元的</strong>。它<strong>不推出</strong>两侧的作用量、背景与耦合完全镜像：即便标签只有 1 bit，仍可有 $g_L \neq g_R$、$V_L \neq V_R$、$\mu_L \neq \mu_R$。<strong>标签容量小，不等于两侧结构相同。</strong></p>
+<p>$$\boxed{\text{标签只有 1 bit }\not\Rightarrow\ \text{两侧精确镜像}}$$</p>
+<p>这一条须与前一句并读。引理限制的是<strong>这道跃迁能生出什么</strong>，不限制<strong>两侧此后各自长成什么</strong>。凡以本引理去论证"两侧结构精确对称"的，都超出了它的适用范围。</p>
+<p><strong>引理与手征的关系。</strong> 该引理直接解释了为什么手征必须是叠加落点（第 6 节）而非单层属性：分裂只给 1 bit（哪一侧），而 1 bit 不足以成为一个有定向的物理属性——它需要一个承载者。承载者是 4DD 的时间朝向。<strong>这不是补丁，是引理的直接后果</strong>：容量不足，所以必须有第二个位置来补足，于是落点必为叠加。</p>
+<hr>
+<h2>6 粒子安放</h2>
+<p>把住址判据应用到已知粒子。每个粒子列出住址 住址依据 与所携带的低层属性。</p>
+<table>
+<thead><tr>
+<th>粒子</th>
+<th>住址</th>
+<th>住址依据</th>
+<th>低层携带</th>
+</tr></thead><tbody>
+<tr><td>光子</td><td>L2</td><td>电磁根在 L1，但作为可传播无质量媒介，其螺旋度与相位传播结构顶到 L2</td><td>U(1) 根 L1，无质量无色</td></tr>
+<tr><td>胶子</td><td>L3（d 前）</td><td>色根在 L3，未入质量闭合故不到 d</td><td>螺旋度 L2c，无质量</td></tr>
+<tr><td>W/Z</td><td>L3d</td><td>弱根在 L2，但经对称破缺进入质量闭合，顶到 L3d</td><td>弱荷 L2，自旋 1</td></tr>
+<tr><td>电子</td><td>L3d</td><td>质量闭合顶到 L3d</td><td>电荷 L1，自旋 L3b</td></tr>
+<tr><td>夸克</td><td>L3d</td><td>质量闭合顶到 L3d</td><td>电荷 L1，色荷 L3，自旋 L3b</td></tr>
+<tr><td>中微子</td><td>L3d</td><td>质量闭合顶到 L3d（其质量问题落在 L3d 内部靠前的来源分岔处）</td><td>自旋 L3b</td></tr>
+<tr><td>希格斯</td><td>L3d</td><td>质量闭合本身</td><td>标量，自旋 0</td></tr>
+</tbody></table>
+<p>图 3（sae-p1-fig3-projection）住址判据示意。属性根（点）可向上投影，粒子住址（方块）由其最高属性根决定；相互作用根不等于粒子住址。图中只画示例粒子：光子住 L2（螺旋度），胶子住 L3（色荷，d 前），W/Z 与电子住 L3d，其 L3d 住址由质量闭合顶定（弱荷 电荷 自旋为低层携带）。</p>
+<p>此表把带质量的粒子都置于 L3d，这里的 L3d 只管质量的有无（质量作为何种物理量闭合）。质量的数值与谱属更高层的质量 channel（质量系列），本文不展开也不否定；同一粒子的质量有无（L3d）与其数值 channel 是两个不同意义的位置，见第 10 节辖区声明。</p>
+<p>住址高低读出质量有无：住 L2 的无质量（光子）住 L3 但 d 前的无质量却有色（胶子）住 L3d 的有质量（其余）。这不是贴标签，是住 L3d 即最高根是质量的直接读出。</p>
+<p>三个真力媒介的住址各不相同（L2 L3 L3d），各由不同属性顶定：光子被螺旋度顶到 L2，胶子被色荷定在 L3，W/Z 被质量顶到 L3d。媒介住址与它传递的力没有固定对应，胶子住址碰巧等于强力荷层，纯因它带的色恰是 L3 结构，不是因为强力在 L3 所以媒介在 L3。</p>
+<p><strong>手征的落点（本文）。</strong> 手征不在任何一层。2DD 本身无手征，手征是 2DD 分裂为三个 3DD 这道跃迁的余项，分裂产出左手与右手两侧 3DD，本文所在为左侧，由 4DD 时间朝向承载。它和质量是嵌套的两层：手征是分裂动作的余项，质量是分裂产物再闭合的余项。宇称破坏因此是一个选边事实（分裂即选边，我们在左侧，故左侧弱力只对左手敏感），不是一条破坏对称的动力学定律。手征作为属性挂在费米子身上，但它不是层属性，不参与顶住址。</p>
+<p><strong>为什么手征必须是叠加落点。</strong> 由第 5 节的二元标签引理：分裂跃迁只给 1 bit（哪一侧），不给定向。而手征作为一个物理属性是有定向的——左手场与右手场在动力学上可分辨。1 bit 的标签不足以承载这个定向，所以必须有第二个位置提供承载。这就是 4DD 时间朝向那一半的来处。</p>
+<p>于是手征的两半各有其职，缺一不可：</p>
+<table>
+<thead><tr>
+<th>半</th>
+<th>内容</th>
+<th>由什么给出</th>
+</tr></thead><tbody>
+<tr><td><strong>源</strong></td><td>分成两侧这件事本身（1 bit）</td><td>2DD → 3DD 分裂跃迁</td></tr>
+<tr><td><strong>承载</strong></td><td>该 bit 被哪个结构携带为可分辨的定向</td><td>4DD 时间朝向</td></tr>
+</tbody></table>
+<p>缺源则无两侧可言；缺承载则那 1 bit 无处附着、不成其为物理属性。<strong>这正是第 5 节叠加落点纪律要求的"说清是哪几个位置，以及缺任何一个为什么不成立"。</strong></p>
+<p><strong>一处适用范围的提醒。</strong> 由本引理可得"分裂只给 1 bit"，<strong>不可由此推出"两侧结构精确镜像"</strong>（第 5 节已详）。两侧此后各自长成什么，本引理不涉及。凡以"标签只有 1 bit，故两侧对称"为形式的论证，都超出了它的适用范围——这类论证在四力篇VIII v2 中已被排除，其详见该篇 §2.3。</p>
+<hr>
+<h2>7 三力加一个非力与传递机制</h2>
+<p>本节把第 2 节预告的规范落点完整展开，并区分出一个与住址平行的另一机制：传递。规范落点承第 2 节的 nDD ↝ SU(n)。</p>
+<p><strong>三力加一非力。</strong> U(1) 电磁根在 1DD，SU(2) 弱根在 2DD，SU(3) 强根在 3DD，这三个是真力，各有媒介。L4 引力不是力，是信息读取（继承四力系列 Paper 0）：4DD 是闭合层，因果闭合产出全局共识而非局域事件，故不可粒子化。所以本文所谓四力，实为三个可粒子化的规范力加一个非力。规范玻色子带不带自己那级的荷由阿贝尔性定（继承标准规范论）：阿贝尔（U(1)）的媒介不带荷（光子电中性）非阿贝尔（SU(3)）的媒介带荷（胶子带色）。</p>
+<p><strong>传递机制与住址判据是两个机制。</strong> 住址判据管一个粒子住哪层，不管它作为媒介传递作用时的行为。传递的可由结构给出的部分有两条（继承标准群论与对称破缺机制，本文只作层归属）：媒介个数等于规范群的伴随表示维数（U(1) 一个 SU(2) 三个 SU(3) 八个）媒介有无质量取决于对称性破缺与否（电磁与强不破缺，故光子胶子无质量；弱被破缺，故 W/Z 有质量，而破缺就是质量闭合，故 W/Z 住 L3d，故弱力短程）。</p>
+<p>传递机制中不能由结构给出 而属于标定输入的部分（电弱能标的具体数值 个体媒介质量的具体数值），不在本文射程，其归属在第 10 节辖区声明中一并交代。</p>
+<hr>
+<h2>8 边界条件：本体边界与定义边界</h2>
+<p>本节讲这套坐标系的边界，即哪些组合本文判为不出现。须先声明清楚这一节是什么，否则会被误读。</p>
+<p><strong>本节不是列新粒子预言表。</strong> 所谓边界分两类。一类是本体继承带来的边界，原则上可能被未来物理推翻，但只是原则上。另一类只是本文坐标系的定义后果，不能冒充经验预测。二者若混同，本文就会把分类语法包装成物理预言，这是本文明确避免的。以下分两栏，先声明后列。</p>
+<p><strong>本体边界（本体主张，原则可证伪，实际难）</strong></p>
+<p>L4 引力不粒子化，故本体上无引力子。这继承四力系列的判定。它原则上可被真正的单引力子或引力量子媒介证据挑战，但实践上极难分辨（四力系列自承这是实际上难以证伪的立场），故本文不称其为可证伪的把柄，只作本体主张。须注意，本文所否的是普朗克能标以上的基本引力子，不是把广义相对论当低能有效场论时的红外引力子（后者是真实的低能激发），二者不同。</p>
+<p>L1 不给完整粒子住址，只给能量标号与相互作用根。这是住址地板（第 4 节）与 L1 退化无签名（第 3 节）的另一面。若发现一个无需 L2 或 L3 结构即可成为可传播粒子载体的纯 L1 粒子，则本坐标地板失败。</p>
+<p><strong>定义边界（坐标系的自洽性后果，不可独立测，非新预言）</strong></p>
+<p>不存在带色荷的光子。这不是经验预言的缺失，而是名字冲突：光子的定义就是无色的 U(1) 玻色子，若带色便不再是本文定义下的光子。它不可观测不是因为被禁，而是因为定义如此。</p>
+<p>不存在有质量却无自旋归属的粒子。质量根在 L3d，其前必过 L3b 自旋分支，故任何有质量的东西都已被分为玻色或费米（自旋 0 也是归属，希格斯是有质量的自旋 0）。</p>
+<p>不存在同时住两层的粒子。住址是唯一的最高根；粒子仍可携带多个低层根属性。</p>
+<p>不存在带高层荷却住低层的粒子。这是住址判据单向投影的内在一致性要求。</p>
+<p>这四条是坐标系的自洽性边界。观测到反例则住址判据失败，但它们不是定义上允许而框架说不出现的可证伪新预言。标准模型之外的带色矢量玻色子不叫光子，不构成第一条的反例。</p>
+<hr>
+<h2>9 二层嵌套样本</h2>
+<p>本节示范一件事：这个坐标系可以递归，d 步本身可以再向下细分一层。作为底座论文，只需证明可递归，不展开二层理论，故只给一个样本。</p>
+<p>以 L3d（质量闭合）为样本，它内部再走一遍四步，是质量的分级结晶：</p>
+<table>
+<thead><tr>
+<th>L3d-a 有质量</th>
+<th>L3d-b 来源分岔</th>
+<th>L3d-c 定值</th>
+<th>L3d-d 不变式闭合</th>
+</tr></thead><tbody>
+<tr><td>裸质量把手</td><td>质量来源的两种路</td><td>质量谱定形</td><td>质量锁为洛伦兹标量</td></tr>
+<tr><td>中微子近此</td><td>中微子的质量问题落此</td><td>带电轻子 夸克</td><td>数值锁死</td></tr>
+</tbody></table>
+<p>这个样本给中微子质量极小一个坐标读法：中微子的质量问题落在 L3d 内部靠前的来源分岔处。本文不由此推出质量数值，也不声称解释中微子质量谱，数值与混合仍属更高层的质量 channel。三条二层嵌套通则（本文）：第二层不出新签名，共用第一层的签名；防塌缩，子步的 d 必须严格细于母步；子步 d 的产物即母层的余项。</p>
+<p>L4d 的细分在其他工作中另有应用，本文作为底座不调用其内容，此处不列。</p>
+<hr>
+<h2>10 claim 三档分层与辖区声明</h2>
+<p>本文最容易被误读为推出了标准模型。因此本节的分层与辖区声明不是多余的谨慎，而是本文的核心防火墙，划清本文做了什么 界在哪。</p>
+<table>
+<thead><tr>
+<th>档位</th>
+<th>本文主张</th>
+<th>例</th>
+</tr></thead><tbody>
+<tr><td><strong>T2 可锁</strong></td><td>坐标系与本体读法</td><td>4×4 子四分形；住址判据；单点落点与叠加落点两种落点方式；<strong>二元标签引理</strong>；能量到粒子到信息的总形；本体边界与定义边界的区分</td></tr>
+<tr><td><strong>T3 开放</strong></td><td>有本体理由但待形式化或待接口</td><td>弱 SU(2) 精确位置；两个 SU(3) 焊接（待 block 层）；质量数值 channel；手征的弱相互作用接口；没有 SU(4)（非幺正论证待坐实）；<strong>光子住址与作用层的统一表述（见附记）</strong></td></tr>
+<tr><td><strong>不得作本篇结论</strong></td><td>本文不认领</td><td>标准模型完整推导；三代；Yukawa 与质量谱数值；CKM PMNS 混合矩阵；反常消除；复合粒子住址；<strong>两侧结构是否精确镜像（二元标签引理不回答此问，见第 5 节）</strong></td></tr>
+</tbody></table>
+<p><strong>关于 T2 可锁的一处限定（v2 补）。</strong> 上表 T2 所称"可锁"，指的是这套坐标系<strong>在物理量阶梯这个对象上可用且自洽</strong>，不是指四分形由其来源机制自动保证在此成立。四分形本身有登记在案的来源（方法论十 §2.3），但该篇 §7.5 同时立为铁律：<strong>来源机制已登记，不等于实例免检</strong>。本文的两个四分形是实例，其成立须逐例判定；本文对五条登记纪律的交代见第 2 节。凡把 T2 可锁读作"四分形的来源已证，故本文的网格自动成立"的，是误读。</p>
+<p><strong>辖区声明。</strong> 在本文所定义的坐标系内部，粒子 概念 属性的位置归属以本文为准，因为那正是四分形细分产出的东西。但数值 计数 混合矩阵 质量谱及标准模型的完整构造，不在本文辖区，不得用本文去校。三处边界须写明：</p>
+<p>质量双框架。本文的 L3d 管质量 status（有无质量，质量作为何种物理量闭合）；质量数值与谱的更高层结构管 channel。同一粒子的质量 status 在 L3d，其数值 channel 在更高层，两者不矛盾，一个管有无一个管多少。本文不否定更高层的质量框架。</p>
+<p>L0 的读法。本文把 L0 读作混沌 有无未定 0DD，这是物理阶梯底的物理读法；它与余项本体律里那个非空的底相关但不等同，不混。</p>
+<p>两个 SU(3)。强力的 SU(3) 落点，四力系列有两条来源（3DD 的空间三轴，以及 4DD 内三维），本文主张二者为同一个空间三，但其严格等同的形式化需要 block 层的对应映射，属四力系列，本文不做。</p>
+<p>最后给一张读者防误解表，把最可能的误读与本文实际主张并列：</p>
+<table>
+<thead><tr>
+<th>读者可能误读</th>
+<th>本文实际主张</th>
+</tr></thead><tbody>
+<tr><td>本文推出标准模型</td><td>本文只给坐标底座</td></tr>
+<tr><td>本文推出希格斯质量或真空期望值</td><td>本文只说质量闭合的位置</td></tr>
+<tr><td>本文推出三代 混合矩阵</td><td>不在本文</td></tr>
+<tr><td>本文重写四力系列</td><td>本文继承四力系列，并在住址语义上作细分</td></tr>
+<tr><td>带色光子不存在是新预言</td><td>它是定义边界，不是新经验预言</td></tr>
+<tr><td>引力子不存在与带色光子同类</td><td>不是。前者是本体边界，后者是定义边界</td></tr>
+</tbody></table>
+<hr>
+<h2>附记：递归细分的回溯校正，以光子住址为例</h2>
+<p>本文的坐标是通过对物理量阶梯递归细分得到的。细分除了产出坐标，还带来一个副产品：它把原先在粗粒度下同处一格的东西分开，从而使一些在先的粗粒度表述需要回修。这是一条方法论观察，此处只作札记，其一般性质与更多实例留待素材足够时另文详述。</p>
+<p>一个实例是光子的住址。四力系列在力的生成层意义上把光子系于 1DD（电磁在 1DD 作用层，光子是该层的粒子化载体）。本文把每层再细分为 a 到 d，于是位置（L2a）与能量标号（L1）第一次被分到不同的格子里，相互作用根与粒子住址第一次可以分辨。据此本文的住址判据把光子置于 L2（其电磁根在 L1，但作为可传播波量子，位置结构把它顶到 L2）。</p>
+<p>需要如实标出的是，这里的两个位置分属两套尚未完全合缝的安放系统：一套按力的作用层放载体，一套按最高属性根放粒子。哪一套是最终的统一表述，是一个跨篇尚未厘清的问题，本文不单方判定。所以本札记不呈现为四力系列的表述有误 而本文正确，而是呈现为：</p>
+<blockquote>
+<p>本文住址判据将光子置于 L2；四力系列在作用层意义上将光子系于 1DD。二者的统一表述留待四力系列相关文本修订时处理；本文仅记录作用层与粒子住址的坐标差异，不在此重写四力系列。</p>
+</blockquote>
+<p>再次强调本文第 4 节已立的区分：相互作用根不等于粒子住址。光子这一例，正是这条区分第一次显出它的必要。</p>
+<hr>
+<h2>v2 升级说明</h2>
+<blockquote>
+<p>本节是本篇由 v1 至 v2 的完整变更记录，供已读 v1 的读者与引用本篇的后续工作查考。<strong>正文不逐处对比版本</strong>，只读 v2 者可略过本节。</p>
+</blockquote>
+<p>本次修订不撤回 v1 的任何主张，也不改变任何已有落点。它做三件事：<strong>接收一条本属本文辖区的引理</strong>、<strong>按方法论十标清四分形的地位并交代实例纪律</strong>、<strong>补齐系列内引用的 concept DOI</strong>。</p>
+<h3>改了什么</h3>
+<table>
+<thead><tr>
+<th>节</th>
+<th>改动</th>
+</tr></thead><tbody>
+<tr><td>§0</td><td>新增"本文被下游引用之处"：标出第 5 节引理与第 6 节手征读法已被四力篇VIII 引用</td></tr>
+<tr><td>§2</td><td><strong>新增四分形的地位与引用方式</strong>：其本篇为方法论十，来源机制已登记（四相经律层转译为先验四律）；穷尽性为"schema 内穷尽、schema 外不唯一"；并按方法论十 §7.6 交代本文两个四分形作为实例的登记纪律</td></tr>
+<tr><td>§5</td><td><strong>新增「标签容量与二元标签引理」段</strong>：立引理本体，明确限定其适用范围（1 bit $\not\Rightarrow$ 两侧精确镜像），并指出它解释了手征为何必为叠加落点</td></tr>
+<tr><td>§6</td><td>手征段接入该引理：补"为什么手征必须是叠加落点"，给出源／承载两半的分工表，并附一处适用范围的提醒</td></tr>
+<tr><td>§10</td><td>claim 表：T2 增列二元标签引理；T3 增列光子住址的统一表述；"不得作本篇结论"增列"两侧结构是否精确镜像"。另加 T2 可锁的限定说明</td></tr>
+<tr><td>卷末</td><td>新增本节与参考文献（系列内引用改 concept DOI）</td></tr>
+</tbody></table>
+<h3>为什么改</h3>
+<p><strong>触发一：接收引理。</strong> 二元标签引理原出现在四力篇VIII v1 的强 CP 论证之中，作为该篇命题 S1 论证的一步。SAE 三系列一致性审计（2026-07）判定：该引理与强 CP 论证<strong>逻辑独立</strong>，其内容是"标签容量／对象类型"的定义，属本文（坐标语法篇）的辖区；四力篇VIII v2 已改为仅引用本文。<strong>本文 v2 正式接收之。</strong></p>
+<p><strong>触发二：明确引理的适用范围。</strong> 四力篇VIII v1 曾以该引理支持"两侧 3DD 精确镜像"，进而推出单侧的 $\bar\theta = 0$。该推论已由四力篇VIII v2 撤回。撤回的一半理由正在于：<strong>引理只证标签空间是二元的，不证两侧结构相同</strong>。本文 v2 在立引理的同时把这条限定一并写明，以免同类的超范围使用再次发生。</p>
+<p><strong>触发三：四分形的地位与实例纪律。</strong> 本文 v1 使用四分形而未交代其地位，也未交代本文两个四分形作为实例所应满足的登记条件。方法论十 V2（DOI: 10.5281/zenodo.20187591）已登记四分形的来源机制（§2.3 桥接引理），同时立"来源机制已登记，不等于实例免检"为铁律（§7.5），并给出五条登记纪律（§7.6）。v2 补标地位，并按该五条交代本文的实例。</p>
+<h3>地位变化</h3>
+<table>
+<thead><tr>
+<th>项</th>
+<th>v1</th>
+<th>v2</th>
+</tr></thead><tbody>
+<tr><td>二元标签引理</td><td>不在本文（在四力篇VIII 的论证中）</td><td><strong>本文 T2，正典所在地</strong></td></tr>
+<tr><td>引理的适用范围</td><td>未限定</td><td><strong>明确限定</strong>：$1$ bit $\not\Rightarrow$ 两侧精确镜像</td></tr>
+<tr><td>四分形的地位</td><td>未标</td><td><strong>标明来源机制已登记（方法论十 §2.3），非公理层新增</strong>；穷尽性为 schema 内穷尽、schema 外不唯一</td></tr>
+<tr><td>本文两个四分形作为实例</td><td>未交代登记纪律</td><td><strong>按方法论十 §7.6 五条逐条交代</strong>（第 2 节）</td></tr>
+<tr><td>手征为何是叠加落点</td><td>由叠加落点纪律给出</td><td><strong>由引理直接给出</strong>（容量不足，故必须有承载）</td></tr>
+<tr><td>其余全部落点、住址、总形、边界</td><td>—</td><td><strong>不变</strong></td></tr>
+</tbody></table>
+<h3>下游影响</h3>
+<table>
+<thead><tr>
+<th>受影响者</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr><td><strong>四力篇VIII v2</strong>（.19450288）</td><td>其 §2.3 引本文为二元标签引理的正典所在地。本次接收后该引用闭合</td></tr>
+<tr><td><strong>四力篇III</strong>（.19379412）</td><td>其手征"源（$\chi$，2DD 分裂）+ 承载（$\tau$，4DD 时间朝向）"的分名引本文第 5、6 节。本文 v2 的源／承载分工表与之对齐</td></tr>
+<tr><td><strong>本篇其余部分</strong></td><td>不受影响。所有粒子住址、属性根、总形、边界条件均未改动</td></tr>
+</tbody></table>
+<hr>
+<h2>参考文献</h2>
+<blockquote>
+<p>SAE 系列内部引用一律使用 concept DOI（永远指向最新版本）。涉及具体主张者另注节次。</p>
+</blockquote>
+<h3>本文的两根柱子（第 0 节）</h3>
+<p>[1] 秦汉，《SAE 方法论总论》（物理量阶梯 L0–L5 与突破关系），DOI: 10.5281/zenodo.18842449.</p>
+<p>[2] 秦汉，《四力 Paper 0：引力不是力，是信息读取》。[本文引：因果载荷 $I = E/c^3$ 是 L4 的余项]</p>
+<p>[3] 秦汉，《四力前置篇：DD Splitting 与 $\alpha_G = \alpha_{\rm em}^{65/4}$》，DOI: 10.5281/zenodo.19341042. [本文引：2DD 手征分裂]</p>
+<p>[4] 秦汉，《四力篇I：nDD ↝ SU(n) 对应》，DOI: 10.5281/zenodo.19342106. [本文引：规范落点 1DD ↝ U(1)，2DD ↝ SU(2)，3DD ↝ SU(3)]</p>
+<p>[5] 秦汉，《四力篇II：超荷表与等权定理》，DOI: 10.5281/zenodo.19360101.</p>
+<p>[6] 秦汉，《四力篇III：$\sin^2\theta_W = 3/13$》，DOI: 10.5281/zenodo.19379412. [本文第 6 节手征分名被该篇引用]</p>
+<p>[7] 秦汉，《四力世代篇：三代费米子的拓扑起源与质量结构》，DOI: 10.5281/zenodo.19394500.</p>
+<h3>引用本文者（第 0 节）</h3>
+<p>[8] 秦汉，《四力篇VIII v2：强CP与DD层级——一条镜像no-go，与 $\bar\theta$ 的边界条件地位》，DOI: 10.5281/zenodo.19450288. [该篇 §2.3 引本文第 5 节的二元标签引理；§3 引本文第 6 节的选边读法]</p>
+<h3>四分形的本篇（第 2 节）</h3>
+<p>[9] 秦汉，《方法论十：四分形》V2，DOI: 10.5281/zenodo.20187591. [本文引：§1.1 schema 内穷尽／外部不唯一；§2.3 桥接引理与来源机制；§7.5 来源机制已登记不等于实例免检；§7.6 五条登记纪律]</p>
+<h3>辖区之外，本文不入（第 10 节）</h3>
+<p>[10] 质量系列（质量数值与谱的 channel 结构）；四力系列 block 层（两个 SU(3) 的焊接映射）。本文只用其结论边界，不用其内部构造。</p>
+<hr>
+<p>（本文为中文权威版；英文版另行独立重写，非逐句翻译。三张配图 sae-p1-fig1-gestalt sae-p1-fig2-grid sae-p1-fig3-projection 随文上传，图中文字保留英文以便英文版复用，正文各处已给中文图注。）</p>
+<p>Concept DOI: 10.5281/zenodo.21227329</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-physics">7. 物理哲学</a><span aria-hidden="true">›</span>
+    <span>物理</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-physics-1.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-physics-foundation.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>SAE Foundation v2：物理量阶梯系统性重述与签名纪律</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《物理量阶梯前四层的四分形嵌套与粒子安放坐标》 (Four-fold Nesting of the Physical-Quantity Ladder and a Placement Coordinate for Particles and Concepts). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.21227329</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.21227329" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-physics-1.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-physics-1.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

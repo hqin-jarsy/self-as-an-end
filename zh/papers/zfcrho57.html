@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>筛选谱界与块均值目标 — 数学基础（ZFCρ 系列） — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="第五十六篇将直接加权谱比值 R_j^{wt} = I_j(0)/(j·D_j) 提升为均值谱目标的正门猜想，第53–55篇重新解读为机制/证明纲要。本文通过一个条件定理完成DSF分支，将第53–54篇的筛选长记忆框架连接到谱比值。 定理57.1（筛选谱界）。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="筛选谱界与块均值目标 — 数学基础（ZFCρ 系列）">
+  <meta property="og:description" content="第五十六篇将直接加权谱比值 R_j^{wt} = I_j(0)/(j·D_j) 提升为均值谱目标的正门猜想，第53–55篇重新解读为机制/证明纲要。本文通过一个条件定理完成DSF分支，将第53–54篇的筛选长记忆框架连接到谱比值。 定理57.1（筛选谱界）。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho57.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho57.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho57.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho57.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho57.html">
+  <meta name="citation_title" content="筛选谱界与块均值目标">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-08">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19469013">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho57.html">
+  <meta name="citation_keywords" content="integer complexity; ZFCρ; screened spectral bound; block mean; DSF; H&#x27; conjecture; phase transition; spectral ratio; screened long memory; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "筛选谱界与块均值目标",
+    "description": "第五十六篇将直接加权谱比值 R_j^{wt} = I_j(0)/(j·D_j) 提升为均值谱目标的正门猜想，第53–55篇重新解读为机制/证明纲要。本文通过一个条件定理完成DSF分支，将第53–54篇的筛选长记忆框架连接到谱比值。 定理57.1（筛选谱界）。",
+    "abstract": "第五十六篇将直接加权谱比值 R_j^{wt} = I_j(0)/(j·D_j) 提升为均值谱目标的正门猜想，第53–55篇重新解读为机制/证明纲要。本文通过一个条件定理完成DSF分支，将第53–54篇的筛选长记忆框架连接到谱比值。 定理57.1（筛选谱界）。 若素数序号自相关满足幂律积累（|ρ(k)| ≤ A·k^{-α}，k ≤ n_cross，α > 0），交叉后屏蔽（累积负值），以及线性交叉尺度（n_cross ≤ c·j），则方差比 Ψ_j ≤ 1 + C·j^{1-α}，由此 E[R_j^{wt}] = O(j^{-α}) → 0。 7个二进块（j = 14, 17, 20, 23, 26, 29, 32）的扩展数据确认：R_wt ∈ [2.7, 25.3] 有界，z/√j 在 j ≈ 23 处展现交叉峰值后下降，z²/j^{0.65} ∈ [9.0, 72.0] 有界——均与α ≈ 0.35下的 z² = O(j^{0.65}) 一致。单次实现的波动大于趋势，但上包络受控。 在第53–56篇支持的三个猜想输入加上二阶矩正则假设下，定理57.1条件性关闭DSF分支的均值谱目标。H'的剩余差距为BL_α验证，均值到确定性升级，以及L²到逐路径升级。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-08",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho57.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho57.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "ZFCρ",
+      "screened spectral bound",
+      "block mean",
+      "DSF",
+      "H' conjecture",
+      "phase transition",
+      "spectral ratio",
+      "screened long memory",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "screened spectral bound"
+      },
+      {
+        "@type": "Thing",
+        "name": "block mean"
+      },
+      {
+        "@type": "Thing",
+        "name": "DSF"
+      },
+      {
+        "@type": "Thing",
+        "name": "H' conjecture"
+      },
+      {
+        "@type": "Thing",
+        "name": "phase transition"
+      },
+      {
+        "@type": "Thing",
+        "name": "spectral ratio"
+      },
+      {
+        "@type": "Thing",
+        "name": "screened long memory"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Paper 57: The Screened Spectral Bound and the Block Mean Target",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19469013"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19469014"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19469013",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "筛选谱界与块均值目标",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho57.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho57.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>筛选谱界与块均值目标</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Paper 57: The Screened Spectral Bound and the Block Mean Target</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19469013" target="_blank" rel="noopener">10.5281/zenodo.19469013</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho57.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="paper-abstract">
+          <h2>摘要</h2>
+          <p>第五十六篇将直接加权谱比值 R_j^{wt} = I_j(0)/(j·D_j) 提升为均值谱目标的正门猜想，第53–55篇重新解读为机制/证明纲要。本文通过一个条件定理完成DSF分支，将第53–54篇的筛选长记忆框架连接到谱比值。</p>
+<p><strong>定理57.1（筛选谱界）。</strong> 若素数序号自相关满足幂律积累（|ρ(k)| ≤ A·k^{-α}，k ≤ n_cross，α > 0），交叉后屏蔽（累积负值），以及线性交叉尺度（n_cross ≤ c·j），则方差比 Ψ_j ≤ 1 + C·j^{1-α}，由此 E[R_j^{wt}] = O(j^{-α}) → 0。</p>
+<p>7个二进块（j = 14, 17, 20, 23, 26, 29, 32）的扩展数据确认：R_wt ∈ [2.7, 25.3] 有界，z/√j 在 j ≈ 23 处展现交叉峰值后下降，z²/j^{0.65} ∈ [9.0, 72.0] 有界——均与α ≈ 0.35下的 z² = O(j^{0.65}) 一致。单次实现的波动大于趋势，但上包络受控。</p>
+<p>在第53–56篇支持的三个猜想输入加上二阶矩正则假设下，定理57.1条件性关闭DSF分支的均值谱目标。H'的剩余差距为BL_α验证，均值到确定性升级，以及L²到逐路径升级。</p>
+<hr>
+        </div>
+        <div class="paper-body">
+          
+        </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho57.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho56.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>仿射谷定理、直接谱比值与谱闭合方程</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho58.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>确定性谱目标与BL_α——通过交叉积和谱导数</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《筛选谱界与块均值目标》 (ZFCρ Paper 57: The Screened Spectral Bound and the Block Mean Target). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19469013</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19469013" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho57.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho57.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>余项的定量身份：从ρ≠∅到欧拉公式 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="ZFCρ 第一篇 (DOI: 10.5281/zenodo.18914682) 确立了余项命题: 对任意形式化操作 $C$ 作用于任意域 $U$, $\rho(C,U)\ne\varnothing$. 余项不可消除, 是形式化的结构性痕迹. 但 ρ 命题是定性的 —— 它保证余项存在, 却不告诉我们余项是什么.">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="余项的定量身份：从ρ≠∅到欧拉公式">
+  <meta property="og:description" content="ZFCρ 第一篇 (DOI: 10.5281/zenodo.18914682) 确立了余项命题: 对任意形式化操作 $C$ 作用于任意域 $U$, $\rho(C,U)\ne\varnothing$. 余项不可消除, 是形式化的结构性痕迹. 但 ρ 命题是定性的 —— 它保证余项存在, 却不告诉我们余项是什么.">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho2.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho2.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho2.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho2.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho2.html">
+  <meta name="citation_title" content="余项的定量身份：从ρ≠∅到欧拉公式">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-03-09">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.18927658">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/21539092/files/The%20Quantitative%20Identity%20of%20the%20Remainder%20V2.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho2.html">
+  <meta name="citation_keywords" content="ZFCρ; remainder; formalization; Euler&#x27;s formula; self-referential generation; Turing degrees; exponential map; closure; meta-theory; philosophy of mathematics; SAE framework; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "余项的定量身份：从ρ≠∅到欧拉公式",
+    "description": "ZFCρ 第一篇 (DOI: 10.5281/zenodo.18914682) 确立了余项命题: 对任意形式化操作 $C$ 作用于任意域 $U$, $\\rho(C,U)\\ne\\varnothing$. 余项不可消除, 是形式化的结构性痕迹. 但 ρ 命题是定性的 —— 它保证余项存在, 却不告诉我们余项是什么.",
+    "abstract": "ZFCρ 第一篇 (DOI: 10.5281/zenodo.18914682) 确立了余项命题: 对任意形式化操作 $C$ 作用于任意域 $U$, $\\rho(C,U)\\ne\\varnothing$. 余项不可消除, 是形式化的结构性痕迹. 但 ρ 命题是定性的 —— 它保证余项存在, 却不告诉我们余项是什么. 本文追问余项的定量身份从哪里来.",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-03-09",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho2.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho2.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ZFCρ",
+      "remainder",
+      "formalization",
+      "Euler's formula",
+      "self-referential generation",
+      "Turing degrees",
+      "exponential map",
+      "closure",
+      "meta-theory",
+      "philosophy of mathematics",
+      "SAE framework",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "remainder"
+      },
+      {
+        "@type": "Thing",
+        "name": "formalization"
+      },
+      {
+        "@type": "Thing",
+        "name": "Euler's formula"
+      },
+      {
+        "@type": "Thing",
+        "name": "self-referential generation"
+      },
+      {
+        "@type": "Thing",
+        "name": "Turing degrees"
+      },
+      {
+        "@type": "Thing",
+        "name": "exponential map"
+      },
+      {
+        "@type": "Thing",
+        "name": "closure"
+      },
+      {
+        "@type": "Thing",
+        "name": "meta-theory"
+      },
+      {
+        "@type": "Thing",
+        "name": "philosophy of mathematics"
+      },
+      {
+        "@type": "Thing",
+        "name": "SAE framework"
+      }
+    ],
+    "alternativeHeadline": "The Quantitative Identity of the Remainder: From ρ≠∅ to Euler's Formula",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.18927658"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.21539092"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.18927658",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "2",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/21539092/files/The%20Quantitative%20Identity%20of%20the%20Remainder%20V2.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "余项的定量身份：从ρ≠∅到欧拉公式",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho2.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho2.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>余项的定量身份：从ρ≠∅到欧拉公式</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">The Quantitative Identity of the Remainder: From ρ≠∅ to Euler&#x27;s Formula</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18927658" target="_blank" rel="noopener">10.5281/zenodo.18927658</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho2.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>ZFCρ 第一篇 (DOI: 10.5281/zenodo.18914682) 确立了余项命题: 对任意形式化操作 $C$ 作用于任意域 $U$, $\rho(C,U)\ne\varnothing$. 余项不可消除, 是形式化的结构性痕迹. 但 ρ 命题是定性的 —— 它保证余项存在, 却不告诉我们余项是什么. 本文追问余项的定量身份从哪里来.</p>
+<p>第一, ρ 的存在性可以在它所属的层内读出, 但其定量刻画需要高一层的结构. π 是这个原则的第一个完整样例.</p>
+<p>第二, 本文提出一种解释性主张: 在欧拉公式 $e^{i\pi}+1=0$ 中, $i$ 和 $\pi$ 是同一个 $L_1\to L_2$ 跃迁的两个面向的余项 —— 代数 (线性／平面) 和调和分析 (格／对偶格). 指数映射 $x\mapsto e^x$ 是行为: 在 $f'=f$ ($f(0)=1$) 的唯一解中, 行为与其结果重合为同一个函数. 欧拉公式因而可被重读为: <strong>一个行为 (指数映射) 作用于两个余项 ($i$, $\pi$), 产生闭合 (归零).</strong></p>
+<p>第三, 本文提出 $L_2\to L_3$ 跃迁同样具有「两个余项 + 一个行为」的结构: 两个余项 (哥德尔不完备／Tarski 不可定义) 和一个行为 (对角化, Ω 为其凝结).</p>
+<p><strong>层级标记.</strong> $L_0$: 二元区分 (有／无). $L_1$: 离散／可数结构 (整数格、实数轴的有序结构). $L_2$: 连续／形式化结构 (复平面、$L^2$ 空间、形式系统的内部). $L_3$: 语义／元层观察 (模型论、从外部看形式系统的能力). $L_4$: 因果／物理时空. 每一层比上一层多一种不可还原的闭合能力. 在 SAE 框架中, 这些层被称为 DD (developmental dimension, 发展维度).</p>
+      
+    </div>
+    <div class="paper-body"><h2>1. ρ 命题回顾与边界</h2>
+<p>第一篇论文确立了以下结论:</p>
+<blockquote>
+<p><strong>ρ 命题.</strong> 对于任何在 ZFC 内部外延式形式化的域, 操作的形式化在结构上将操作性行为还原为其外延输出. 仅仅外延式地丰富形式语言不能完全吸收那个行为, 只能重新安置余项.</p>
+</blockquote>
+<p>ρ 命题区分了两样东西: <strong>余项</strong> (外延闭合的产物, 被搁置的结构性痕迹) 和<strong>行为</strong> (使得闭合得以发生的操作性施行, 不被图所穷尽). 第一篇论文的回退论证表明行为不可被还原为图: 每一次试图形式化行为的努力都产生一个新的余项.</p>
+<p>但 ρ 命题有一个明确的边界: <strong>它是定性的.</strong> $\rho(C,U)\ne\varnothing$ 说余项存在. 它不说余项等于什么, 不说行为长什么样, 更不说余项和行为之间有什么精确关系.</p>
+<p><strong>关于标准闭包算子的澄清.</strong> 在标准闭包算子框架中, 若把余项定义为 $\mathrm{cl}(A)\setminus A$, 则已闭合的对象余项为空. ZFCρ 的 ρ 不是集合差, 而是一个元理论标记 —— 标记外延表示与操作性施行之间的结构不对称. 回退论证适用于任何外延式形式化, 包括对「已经闭合」这一状态的形式化.</p>
+<hr>
+<h2>2. π: 余项定量化的第一个完整样例</h2>
+<h3>2.1 π 从哪来</h3>
+<p>考虑最简单的离散域: 整数格 $\mathbb{Z}^d$. 对这个 $L_1$ 对象执行闭合操作 —— Poisson 求和 —— 把格与对偶格交换. Gaussian $e^{-\pi x^2}$ 的 Fourier 自对偶性在交换过程中把 π 带进来. <strong>π 不是从外部加入的, 是闭合操作本身挤出来的不可还原量.</strong></p>
+<p>$$\theta_3(e^{-\pi t}) = t^{-1/2}\cdot\theta_3(e^{-\pi/t})$$</p>
+<h3>2.2 ρ 为什么只能给 π 定性</h3>
+<p>ρ 命题告诉我们: 闭合必然留下余项 ($\rho\ne\varnothing$), 余项不可被有限操作吸收. 但它不能告诉我们余项等于 $3.14159\ldots$ 而非其他超越数. <strong>定量刻画需要高一层的结构.</strong></p>
+<h3>2.3 $L_2$ 的输入: Fourier 自对偶不动点条件</h3>
+<p>计算一维线性衰减函数的全实轴积分, 必须升维到二维并引入极坐标 —— 即引入圆的几何 —— 才能闭合:</p>
+<p>$$\left(\int e^{-x^2}dx\right)^2 = \int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}r\,dr\,d\theta = \pi$$</p>
+<p>线性空间被迫闭合到圆形几何, π 就是这个强制闭合的度量.</p>
+<h3>2.4 π 的双重身份</h3>
+<p>π 因此具有双重身份: 作为余项, 它标记闭合的失败; 作为几何常数, 它度量闭合的成功. Gaussian 积分的极坐标证明揭示了两个身份的共同根源: 无穷线性空间与闭合圆形几何之间的结构性张力.</p>
+<h3>2.5 一般原则</h3>
+<p>$\rho(L_n)$ 的存在性可以在 $L_n$ 内部读出, 但其定量刻画需要 $L_{n+1}$ 的结构. 用 $L_{n+k}$ 的工具去计算 $\rho(L_n)$, 效率更高 —— Ramanujan 用 $L_3$ 工具 (模方程、奇异值) 算 π, 每项 8 位数字, 远超 $L_2$ 工具 (莱布尼茨级数).</p>
+<hr>
+<h2>3. $L_1\to L_2$ 跃迁: 两个余项与一个行为</h2>
+<h3>3.1 $i$ 和 π: 两个余项</h3>
+<p><strong>π = 格／对偶格面向 (调和分析).</strong> 离散格 ($L_1$) 试图通过 Fourier 变换与对偶格交换. 交换不干净, 挤出 π. π 是闭合操作的外延产物 —— 一个确定的常数, 可以被计算到任意精度.</p>
+<p><strong>$i$ = 线性／平面面向 (代数).</strong> 实数轴 ($L_1$, 有序、线性) 试图代数闭合. $x^2+1=0$ 在一维实轴上无解, 需要跳到二维复平面. $i$ 是商环 $\mathbb{R}[x]/\langle x^2+1\rangle$ 的字面余项 —— 在所有数学常数中, $i$ 的 ρ 身份是最字面、最不需要解释的.</p>
+<h3>3.2 指数映射: 行为</h3>
+<p>严格说, 行为不是常数 $e$ 本身, 而是指数映射 $x\mapsto e^x$. 本文用 $e$ 标记这一行为的规范化签名.</p>
+<p>$e^x$ 是唯一满足 $f'=f$ ($f(0)=1$) 的函数. 这意味着: 微分 (操作) 作用于 $e^x$, 得到的是 $e^x$ 本身. <strong>行为等于结果.</strong> 操作和它的输出不可区分 —— 这正是「行为不可被还原为图」的形式化签名.</p>
+<p>没有指数映射, $i$ 和 π 只是两个静态常数, 之间没有关系. 指数映射 $t\mapsto e^{it}$ 是让它们发生关系的<strong>动作</strong> —— 把实数轴 (线性、无穷) 卷到单位圆 (紧致、闭合).</p>
+<h3>3.3 结构总结</h3>
+<table>
+<thead><tr>
+<th>角色</th>
+<th>记号</th>
+<th>数学身份</th>
+<th>ZFCρ 对应</th>
+</tr></thead><tbody>
+<tr><td>余项 (代数面向)</td><td>$i$</td><td>$\mathbb{R}[x]/\langle x^2+1\rangle$ 的商环余项</td><td>ρ (外延产物)</td></tr>
+<tr><td>余项 (调和分析面向)</td><td>$\pi$</td><td>Fourier 自对偶不动点唯一常数</td><td>ρ (外延产物)</td></tr>
+<tr><td>行为</td><td>$x\mapsto e^x$</td><td>$f'=f$ 唯一解 (行为 = 结果)</td><td>act (操作性施行)</td></tr>
+</tbody></table>
+<h3>3.4 $i$ 和 π 的独立性</h3>
+<p>$i$ 的定义是纯代数的 ($x^2+1=0$ 的解), 不需要分析. π 的定义是纯几何的 (圆周与直径之比), 不需要代数. 在基本代数与初等几何的范畴内, 两个定义之间没有直接桥梁.</p>
+<p><strong>可保留的较弱数学陈述是: π 在 $\mathbb{Q}(i)$ 上超越.</strong> 等价地, 若 $P\in\mathbb{Q}[X,Y]$ 且 $P(i,\pi)=0$, 则 $P$ 必属于理想 $(X^2+1)$ —— 即不存在<strong>涉及 π 的</strong>非平凡额外代数关系.</p>
+<p>〔须注意: <strong>不可写</strong>「不存在非零 $P$ 使 $P(i,\pi)=0$」—— $P=X^2+1$ 即是反例, 因 $i$ 自身当然满足 $x^2+1=0$.〕</p>
+<p><strong>指数映射是 $i$ 与 π 关系在本 trajectory 中的规范绑定来源.</strong></p>
+<blockquote>
+<p><strong>〔v2 修订〕</strong> v1 写作「指数映射是使另外两个余项发生关系的<strong>唯一原因</strong>」, 该措辞过强. 至少有两座不经复指数的桥:</p>
+<ol>
+<li><strong>旋转几何</strong>: 复平面构造完成后, 乘以 $i$ 是四分之一转, 而弧度制中四分之一转是 $\pi/2$. 该桥只用复乘法与欧氏圆周几何;</li>
+<li><strong>围道积分</strong>: 取 $z(t)=\cos t+i\sin t$, 则 $dz=i\,z(t)\,dt$, 故 $\oint_{|z|=1}dz/z=\int_0^{2\pi}i\,dt=2\pi i$. 该计算不用复指数.</li>
+</ol>
+<p>且 SAE 数学 Paper 4 已把 $2\pi i$ 的覆叠生成元身份与留数归一身份登记为同一陈述的两种呈现 —— 从系列内部亦不支持「唯一」. <strong>「没有代数关系」不等于「没有任何几何、解析或拓扑桥」.</strong> 详 SAE 数学 Paper 5 § 9.9 与 § 11.4 勘误 11.</p>
+</blockquote>
+<hr>
+<h2>4. 欧拉公式: 行为绑定余项的结构恒等式</h2>
+<h3>4.1 精确机制</h3>
+<p>指数映射 $t\mapsto e^{it}$ 是从 $\mathbb{R}$ 到 $S^1$ 的覆盖映射, 核是 $2\pi\mathbb{Z}$. 正合列:</p>
+<p>$$0\to\mathbb{Z}\xrightarrow{\ \times 2\pi\ }\mathbb{R}\xrightarrow{\ e^{i(\cdot)}\ }S^1\to 1$$</p>
+<p>$e^{i\pi}$ 做的事情是: 指数映射在代数余项 ($i$) 打开的正交维度中运行, 走过调和分析余项 (π) 度量的半圈距离, 到达起点的对径点 $-1$.</p>
+<p>$$e^{i\pi}+1=0$$</p>
+<h3>4.2 ρ 重读</h3>
+<p>欧拉公式可被重读为: 一个行为 (指数映射) 作用于两个余项, 产生闭合. 指数映射把两个静态的闭合失败 —— 线不能变面 ($i$)、格不能干净对偶 (π) —— 绑定为一次动态的成功闭合 (半圈旋转到对径点), 与单位元抵消为零.</p>
+<h3>4.3 余项不是缺陷</h3>
+<p>$i$ 和 π 的产生不是数学的崩溃, 而是域向其自然完成形式扩展时的生成性产物.</p>
+<p><strong>余项不是裂缝, 是生成下一个维度的种子. 行为不是修补, 是生长.</strong></p>
+<hr>
+<h2>5. 跨层余项与层内余项</h2>
+<p><strong>跨层余项</strong>: $L_n\to L_{n+1}$ 跃迁产生的余项. 如 $i$, π ($L_1\to L_2$). 跨层余项的不可还原性更容易证明 (π 的超越性, Lindemann 1882).</p>
+<p><strong>层内余项</strong>: 同一层闭合操作未能完全闭合时留下的残余. 如 Catalan 常数 $G=\beta(2)$. $G$ 是 $L_2$ 内部的余项, 没有跨出形式连续统的边界. 层内余项的不可还原性更难证明 ($G$ 的无理性至今未证).</p>
+<p><strong>工作性猜想</strong>: 层内余项的不可还原性证明可能比跨层余项更棘手. Catalan 常数 $G$ 只是这一猜想的首个测试点.</p>
+<hr>
+<h2>6. 已知数学结果的结构重读: $L_2\to L_3$</h2>
+<h3>6.1 两个余项与一个行为</h3>
+<p><strong>余项一: 形式／完备面向 (证明的边界).</strong> 哥德尔不完备定理 (1931): 任何足够强的一致形式系统包含在其内部不可判定的命题. <strong>余项 = 不可判定命题类.</strong></p>
+<p>〔<strong>v2 交叉引用</strong>: 该类在 SAE 数学 Paper 5 中被精确化为 $\mathrm{Ind}_T=\{\varphi: T\nvdash\varphi\ \text{且}\ T\nvdash\neg\varphi\}$, 复杂度 $\Pi^0_1$, 度 $0'$, 且 $\Pi^0_1$-many-one 完全. <strong>该集含每对独立句的两侧</strong>, 与「真而不可证」$U_T=\mathrm{Th}(\mathbb{N})\setminus\mathrm{Th}(T)$ 不是同一对象 ($U_T$ 的度为 $0^{(\omega)}$). 本文的「不可判定命题类」指前者. 详 Paper 5 § 12.3. <strong>本条不改原文, 只作交叉引用.</strong>〕</p>
+<p><strong>余项二: 语言／语义面向 (表达的边界).</strong> Tarski 不可定义性定理 (1936): 足够强的一致形式语言不能在自身内部定义自身的完整真值谓词. <strong>余项 = 不存在原语言内的单一完整真谓词统一实现所有层级</strong> —— 即分层真谓词族无统一成员.</p>
+<p>须注意: 在外部元理论中存在有效过程, 给定 $n$ 产生第 $n$ 层部分真谓词 $\mathrm{Tr}_{\Sigma_n}$ 的代码; 不存在的是原语言内的<strong>全层统一器</strong>. 其见证是完整算术真理 $\mathrm{Th}(\mathbb{N})$, 度为 $0^{(\omega)}$.</p>
+<blockquote>
+<p><strong>〔v2 修订〕</strong> v1 写作「余项 = $\Sigma_1$ 真值谓词类」. 该表述须消歧, 而消歧的结果是<strong>替换而非澄清</strong>:</p>
+<ul>
+<li>读作<strong>分层真谓词族无统一成员</strong>, 即是 Tarski 定理本身, 该读法正确;</li>
+<li>读作<strong>真 $\Sigma_1$ 句的集合</strong> $\mathrm{Th}_{\Sigma_1}(\mathbb{N})$, 则不成立 —— 对每个 $n\ge 1$ 存在复杂度为 $\Sigma_n$ 的部分真谓词 $\mathrm{Tr}_{\Sigma_n}$, PA 逐公式证其 T-biconditional; 故 $\mathrm{Th}_{\Sigma_1}(\mathbb{N})$ 是<strong>可定义且可有效枚举的</strong>, 其度为 $0'$ 而非 $0^{(\omega)}$, 不能承担不可定义性.</li>
+</ul>
+<p>v1 明确写 $\Sigma_1$, 把它解释为全层分层族过于善意, 故本次是以正确对象替换原对象. 详 Paper 5 § 11.4 勘误 8.</p>
+</blockquote>
+<p><strong>行为: 算法／计算面向.</strong> 对角化／通用求值操作 (程序将自身编码作为输入并运行). Chaitin 常数 $\Omega_U$ (相对于某个 prefix-free 通用机 $U$ 的停机概率) 是这一行为在整个程序域上的全息测度 —— 正如 $e$ 是指数映射的规范化签名, $\Omega_U$ 是对角化操作的规范化凝结.</p>
+<h3>6.2 图灵度空间中的坍缩</h3>
+<p>在图灵度空间 $\mathcal{D}$ 中:</p>
+<p>$$[\Omega_U]_T = [K]_T = [\mathrm{Th}_{\Sigma_1}]_T = 0'$$</p>
+<p>其中 $K$ 是停机集, $\mathrm{Th}_{\Sigma_1}$ 是真 $\Sigma_1$ 句的 Gödel 数集, $\Omega_U$ 是 Chaitin 常数. 这三个图灵度等价是递归论的已知结果 (Chaitin 1975, Post 1944).</p>
+<p><strong>本文的重读是</strong>: <strong>通用求值行为的两个产物</strong> ($K$ 与 $\Omega_U$) 与<strong>真理分层的第一个非平凡片段</strong> ($\mathrm{Th}_{\Sigma_1}$) 在图灵度商空间中重合于同一点.</p>
+<p><strong>须防两处误读</strong>:</p>
+<ol>
+<li><strong>该式不含完整的余项二.</strong> $\mathrm{Th}(\mathbb{N})$ 的度是 $0^{(\omega)}$, 进不了这个单点; 而 $\mathrm{Th}_{\Sigma_1}$ 是<strong>被成功捕获的片段</strong> (可定义、可有效枚举), 不是余项的成员;</li>
+<li><strong>不可由 $0'$ 读出「语法侧」.</strong> 度商遗忘来源 —— 同一个 $0'$ 由 $K$、$\Omega_U$、$\mathrm{Th}_{\Sigma_1}$、$\mathrm{Th}(T)$、$\mathrm{Ind}_T$ 等异质对象共同实现.</li>
+</ol>
+<blockquote>
+<p><strong>〔v2 修订〕</strong> v1 读作「两个余项和一个行为从不同方向出发, 在图灵度商空间中坍缩为同一个边界点」. 该读法不成立 (理由见上两条). <strong>等式本身一字未改</strong>, 改的是它的解释 —— 故本条登记为<strong>实质修订</strong>而非消歧. 详 Paper 5 § 8.2 与 § 11.4 勘误 9.</p>
+</blockquote>
+<h3>6.3 归零机制: 相对化</h3>
+<p>$0'$ 在 $L_2$ 内部<strong>不可逆</strong>: 不存在由 $A$ 自身统一决定所有 $A$-相对程序是否停机的 $A$-算法, 该统一自询问产生严格更高的 $A'$. 归零的唯一方式是<strong>相对化</strong>: 把 $0'$ 本身作为预言机吞入系统:</p>
+<p>$$\deg^{0'}(0')=0$$</p>
+<blockquote>
+<p><strong>〔v2 修订〕</strong> v1 写作「图灵度空间是上半格, $0'$ 不能在 $L_2$ 内部被『减去』」. 上半格性质 (join 总存在而 meet 未必, 即存在无下确界的度对) 与 $0'$ 的不可逆性<strong>无生成关系</strong> —— 后者来自自应用, 而「meet 不存在」推不出「不能相减」(meet 是共同下界, 不是减法; 缺 meet 的度对不产生任何统一的、规范的余项). 二者并置易致误读, 故分开陈述.</p>
+<p><strong>该条超出 Paper 5 § 11.4 已登记的四条</strong>, 是 v2 自行追加的澄清.</p>
+</blockquote>
+<table>
+<thead><tr>
+<th></th>
+<th>$L_1\to L_2$</th>
+<th>$L_2\to L_3$</th>
+</tr></thead><tbody>
+<tr><td>商空间</td><td>$S^1$ ($\mathbb{R}$ mod $2\pi\mathbb{Z}$)</td><td>$\mathcal{D}$ (集合 mod 图灵可归约)</td></tr>
+<tr><td>坍缩点</td><td>$-1\in S^1$</td><td>$0'\in\mathcal{D}$</td></tr>
+<tr><td>归零方式</td><td>代数逆: $+1$</td><td>预言机相对化: $(\bmod\ 0')$</td></tr>
+<tr><td>闭合方程</td><td>$e^{i\pi}+1=0$</td><td>$\deg^{0'}(0')=0$</td></tr>
+<tr><td>归零性质</td><td>对称 (代数抵消)</td><td>不对称 (向高层过渡)</td></tr>
+</tbody></table>
+<p>$L_1\to L_2$ 的归零是对称的 —— $-1$ 和 $+1$ 是对等的代数对象. $L_2\to L_3$ 的归零是不对称的 —— $0'$ 不能在 $L_2$ 内部被逆转, 只能被 $L_3$ 从外部吞噬. 系统被迫跃迁到更高层, 把不可逾越的墙硬编码为地板.</p>
+<blockquote>
+<p><strong>两条注 (v2 增补)</strong></p>
+<p><strong>注一 · $0'$ 是坍缩点, 不是度剖面的边界.</strong> SAE 数学 Paper 5 § 5.2 给出的 $L_3$ 度剖面是<strong>算术度理想</strong> $\mathrm{AR}=\{d:\exists n\ d\le_T 0^{(n)}\}$, 它下闭且对 jump 封闭, 故 $0'$ 只是其中一个度. <strong>且由 Spector 的 exact pair 定理, $\mathrm{AR}$ 在 $\mathcal{D}$ 中无最小上界</strong> —— 可数度理想 $I$ 有 exact pair $(a,b)$ 使 $I=\{d:d\le a\ \text{且}\ d\le b\}$; 若 $I$ 有最小上界 $c$ 则 $c\le a,b$ 故 $c\in I$, 即 $c$ 为 $I$ 的最大元, 与 $0^{(n)}<_T 0^{(n+1)}$ 矛盾. <strong>故不可说「剖面的上确界是 $0^{(\omega)}$」</strong> —— $0^{(\omega)}$ 是有限 jump 塔的最小<strong>一致</strong>上界 (相对于固定的有效枚举), 不是 $\mathrm{AR}$ 的上确界.</p>
+<p><strong>注二 · 该归零式未把完整余项二展示为不可删除的输入.</strong> 上式中不出现 $\mathrm{Th}(\mathbb{N})$ (度 $0^{(\omega)}$), 故该式<strong>尚未被证明</strong>构成「两独立余项闭合」的实例. 这是<strong>证据不足之判定</strong>, 不是「已证明该式单侧」的定理 —— 后者须先有一个已定义的二元闭合映射, 而尚无. 详 Paper 5 § 10.3 与 § 15.2.</p>
+</blockquote>
+<h3>6.4 余项是下一层的公理</h3>
+<p>低维系统闭合不了的东西, 成为高维系统的基底零点. <strong>发展不是消除余项, 而是把余项变成下一层的地面.</strong></p>
+<hr>
+<h2>7. 研究纲领性猜想: 从自指生成到层间行为的统一</h2>
+<p>下文不再陈述已知数学结果, 而提出一条解释性纲领. <strong>以下论述是结构猜想, 而非已完成证明.</strong></p>
+<h3>7.1 $L_0\to L_1$: 为什么闭合需要两个余项</h3>
+<p>$L_0$ 是纯粹的二元区分: 有／无, 0 和 1. $L_0$ 只有一个区分, 因此闭合操作只能沿一个方向失败, 只能产生<strong>一个余项: 2</strong> —— 第一个从「有／无」的区分中被挤出来的东西.</p>
+<p>$L_0\to L_1$ 有行为: <strong>后继操作</strong> $S(n)=n\cup\{n\}$. 但 $L_0\to L_1$ <strong>没有闭合方程</strong>. 后继只能向前推: $0\to1\to2\to3\to\cdots$, 永远不回头.</p>
+<p><strong>闭合需要两个独立的失败方向, 行为才能把它们绑成一个环回到零.</strong> 只有一个方向, 没有东西可以跟它对消. 一个余项只能展开, 不能闭合. 单一余项的不可闭合性就是无穷的来源.</p>
+<h3>7.2 自指生成: 统一行为的候选定义</h3>
+<p>本文提出的核心研究纲领: 驱动所有层间跃迁的可能是同一类行为 —— <strong>自指生成 (self-referential generation)</strong>: 操作将自身纳入自身的输出.</p>
+<table>
+<thead><tr>
+<th>层</th>
+<th>自指生成的面目</th>
+<th>签名</th>
+</tr></thead><tbody>
+<tr><td>$L_0\to L_1$</td><td>后继 $S(n)=n\cup\{n\}$</td><td>把自身包含为元素</td></tr>
+<tr><td>$L_1\to L_2$</td><td>指数映射 ($f'=f$)</td><td>操作输出自身</td></tr>
+<tr><td>$L_2\to L_3$</td><td>对角化 (Ω 为其凝结)</td><td>程序判定自身</td></tr>
+<tr><td>$L_3\to L_4$</td><td>时间 (因果后继)</td><td>时刻包含前一时刻 (不可逆)</td></tr>
+</tbody></table>
+<h3>7.3 纲领的完整图景</h3>
+<table>
+<thead><tr>
+<th></th>
+<th>$L_0\to L_1$</th>
+<th>$L_1\to L_2$</th>
+<th>$L_2\to L_3$</th>
+<th>$L_3\to L_4$</th>
+</tr></thead><tbody>
+<tr><td>行为</td><td>后继 $S$</td><td>指数映射</td><td>对角化 (Ω)</td><td>时间</td></tr>
+<tr><td>余项数</td><td>1</td><td>2</td><td>2</td><td>2 (预测)</td></tr>
+<tr><td>余项一</td><td>2 (区分)</td><td>$i$ (代数)</td><td>哥德尔句 (证明)</td><td>? (观测)</td></tr>
+<tr><td>余项二</td><td>—</td><td>π (调和分析)</td><td>Tarski 真谓词 (语义)</td><td>? (时空几何)</td></tr>
+<tr><td>结果</td><td>展开 ($\infty$)</td><td>$e^{i\pi}+1=0$</td><td>$\deg^{0'}(0')=0$</td><td>闭合 (预测)</td></tr>
+</tbody></table>
+<p>〔<strong>v2 注</strong>: $L_2\to L_3$ 一列的「余项数 = 2」是本文的结构主张. 按 § 6.3 注二, 现有的闭合方程<strong>尚未被证明</strong>同时以两余项为不可删除输入; 若该论证始终不能给出, 该跃迁应改称「两边界耦合归零」而非「两独立余项闭合」. 详 Paper 5 § 9.7 与 § 15.2.〕</p>
+<hr>
+<h2>8. 分工</h2>
+<h3>本文完成</h3>
+<ol>
+<li>确立 ρ 命题是定性的, 余项的定量刻画需要高一层结构.</li>
+<li>给出 π 作为余项定量化的第一个完整样例.</li>
+<li>将指数映射 (以 $e$ 标记) 定位为「行为」, 与 $i$、π (余项) 区分. $f'=f$ 是行为不可还原为图的形式化表达.</li>
+<li>确认 $i$ 和 π 在初等代数与几何的范畴内没有直接桥梁; <strong>指数映射是二者关系在本 trajectory 中的规范绑定来源</strong> (v2 修订: v1 写作「唯一来源」, 见 § 3.4).</li>
+<li>重读欧拉公式为「一个行为绑定两个余项产生闭合」的结构恒等式.</li>
+<li>并置留数定理、Gauss–Bonnet、Atiyah–Singer 为同构模式 (并置, 非递推).</li>
+<li>区分跨层余项与层内余项, 提出层内余项可能更难证明不可还原性的工作性猜想.</li>
+<li>识别 $L_2\to L_3$ 跃迁的「两个余项 + 一个行为」结构, 重读其在图灵度空间中的重合与相对化归零 (v2 修订: v1 写作「坍缩」, 见 § 6.2).</li>
+<li>通过分析 $L_0\to L_1$ (只有一个余项, 只能展开不能闭合), 提出闭合需要两个余项的结构性论证.</li>
+</ol>
+<h3>本文提出的研究纲领</h3>
+<p><strong>核心研究纲领</strong>: 后继、指数映射、对角化操作、时间, 可以被解释为同一类自指生成行为在不同层的展开. 这一解释若要成为严格数学命题, 仍需额外的形式化工作.</p>
+<p><strong>预测</strong>: $L_3\to L_4$ 跃迁中, 行为 (时间) 绑定两个余项产生闭合, 闭合方程需要 $L_4$ 视角.</p>
+<h3>v2 未完成而登记的</h3>
+<ul>
+<li>$L_2\to L_3$ 的闭合方程是否满足「两余项皆不可删除」, <strong>尚未被证明</strong> (§ 6.3 注二);</li>
+<li>若该论证始终不能给出, 该跃迁的措辞须改 (§ 7.3 注).</li>
+</ul>
+<hr>
+<h2>关联论文</h2>
+<ul>
+<li><strong>ZFCρ Paper I</strong>: 《论选择的余项: 关于 ZFC 的一个元理论命题》 DOI: 10.5281/zenodo.18914682</li>
+<li><strong>SAE 数学 Paper 4</strong> ($L_2$): DOI: 10.5281/zenodo.21538494</li>
+<li><strong>SAE 数学 Paper 5</strong> ($L_3$): DOI: 10.5281/zenodo.21538494 — 本次 v2 修订的来源</li>
+</ul></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho2.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>论选择的余项：关于ZFC的一个元理论命题</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho3.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>ρ守恒：余项沿层级链的不灭定律</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《余项的定量身份：从ρ≠∅到欧拉公式》 (The Quantitative Identity of the Remainder: From ρ≠∅ to Euler&#x27;s Formula). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18927658</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.18927658" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho2.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho2.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>强CP问题的层级消解 — 物理 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="强CP问题的真正目标是 rephasing-invariant 的组合 $\bar\theta = \theta + \arg\det(M_u M_d)$，实验约束 $\bar\theta &lt; 10^{-10}$。主流解法（axion/Peccei-Quinn，Nelson-Barr，parity 对称）均在标准模型框架内操作。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="强CP问题的层级消解 — 物理">
+  <meta property="og:description" content="强CP问题的真正目标是 rephasing-invariant 的组合 $\bar\theta = \theta + \arg\det(M_u M_d)$，实验约束 $\bar\theta &lt; 10^{-10}$。主流解法（axion/Peccei-Quinn，Nelson-Barr，parity 对称）均在标准模型框架内操作。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-four-forces-VIII.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-four-forces-VIII.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-four-forces-VIII.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-four-forces-VIII.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-four-forces-VIII.html">
+  <meta name="citation_title" content="强CP问题的层级消解">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-07">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19450288">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-four-forces-VIII.html">
+  <meta name="citation_keywords" content="strong CP problem; DD hierarchy; Self-as-an-End; SAE framework; theta-bar; DD levels; mirror no-go; boundary conditions; retraction; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "强CP问题的层级消解",
+    "description": "强CP问题的真正目标是 rephasing-invariant 的组合 $\\bar\\theta = \\theta + \\arg\\det(M_u M_d)$，实验约束 $\\bar\\theta < 10^{-10}$。主流解法（axion/Peccei-Quinn，Nelson-Barr，parity 对称）均在标准模型框架内操作。",
+    "abstract": "强CP问题的真正目标是 rephasing-invariant 的组合 $\\bar\\theta = \\theta + \\arg\\det(M_u M_d)$，实验约束 $\\bar\\theta < 10^{-10}$。主流解法（axion/Peccei-Quinn，Nelson-Barr，parity 对称）均在标准模型框架内操作。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-07",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-four-forces-VIII.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-four-forces-VIII.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "物理",
+      "url": "https://self-as-an-end.net/zh/#sec-physics",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "strong CP problem",
+      "DD hierarchy",
+      "Self-as-an-End",
+      "SAE framework",
+      "theta-bar",
+      "DD levels",
+      "mirror no-go",
+      "boundary conditions",
+      "retraction",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "物理",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "strong CP problem"
+      },
+      {
+        "@type": "Thing",
+        "name": "DD hierarchy"
+      },
+      {
+        "@type": "Thing",
+        "name": "SAE framework"
+      },
+      {
+        "@type": "Thing",
+        "name": "theta-bar"
+      },
+      {
+        "@type": "Thing",
+        "name": "DD levels"
+      },
+      {
+        "@type": "Thing",
+        "name": "mirror no-go"
+      },
+      {
+        "@type": "Thing",
+        "name": "boundary conditions"
+      },
+      {
+        "@type": "Thing",
+        "name": "retraction"
+      }
+    ],
+    "alternativeHeadline": "Strong CP and DD Levels: A Mirror No-Go, and the Boundary-Condition Status of θ̄",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19450288"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.21856889"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19450288",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "2",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "7. 物理哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-7"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "强CP问题的层级消解",
+        "item": "https://self-as-an-end.net/zh/papers/sae-four-forces-VIII.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-four-forces-VIII.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">7. 物理哲学 &nbsp;·&nbsp; 物理</div>
+      <h1>强CP问题的层级消解</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Strong CP and DD Levels: A Mirror No-Go, and the Boundary-Condition Status of θ̄</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19450288" target="_blank" rel="noopener">10.5281/zenodo.19450288</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-four-forces-VIII.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>强CP问题的真正目标是 rephasing-invariant 的组合 $\bar\theta = \theta + \arg\det(M_u M_d)$，实验约束 $\bar\theta < 10^{-10}$。主流解法（axion/Peccei-Quinn，Nelson-Barr，parity 对称）均在标准模型框架内操作。</p>
+<p>一类自然的想法是：若理论具有精确的宇称对称性，则 $\theta = -\theta$，故 $\theta = 0$。在具有双侧结构的框架中，这一想法常被表述为"两侧互为镜像，故宇称精确"。</p>
+<p><strong>本文的主结论是一条 no-go：这条路走不通。</strong> 若两个扇区因果断开而宇称交换二者，则宇称的不动点集为空——它约束的是组合系统，不是任一单侧。由此至多得到跨侧配对 $\theta_L = -\theta_R$，得不到 $\theta_L = 0$。而且即便退到配对关系也仍未交付：$\bar\theta$ 的两个分账项各自随手征基底迁移，其跨侧变换律须单独建立。这条 no-go 不限于 SAE，适用于任何把宇称实现为"两个不互通扇区之间的映射"的构造。</p>
+<p><strong>本文的正面结果是一项解耦。</strong> SAE 的构成顺位把质量构造（3DD）与弱混合（2DD）分属不同 DD 层级，Yukawa 耦合是二者在低能有效理论中的投影叠加而非基本对象。因此 CKM 复相位不流入 $\det(M)$：$\bar\theta$ 与 CKM CP 破缺<strong>互不牵连</strong>。这拆掉了标准模型强CP问题中"同一个 Yukawa 同时给出 $O(1)$ 的 CKM 相位与 $<10^{-10}$ 的 $\bar\theta$"这一张力的一半——但<strong>不解释另一半</strong>，即 $\bar\theta$ 自身为何反常小。</p>
+<p><strong>因此本文把 $\bar\theta$ 登记为边界参数</strong>：一个无量纲、反常小、SAE 尚未解释的输入。SAE 当前不解决 strong CP naturalness，不预测也不排除 axion，对中子电偶极矩无独立数值预言；实验只是在约束这个边界参数。</p>
+      <p class="paper-keywords"><strong>关键词:</strong> 强CP问题，θ̄，DD层级，镜像no-go，Yukawa涌现，边界条件</p>
+    </div>
+    <div class="paper-body"><h2>§1 强CP问题的正确目标</h2>
+<h3>§1.1 θ̄ 而非裸 θ</h3>
+<p>QCD 拉格朗日允许一个拓扑项：</p>
+<p>$$\mathcal{L}_\theta = \frac{\theta}{32\pi^2} g^2 F^a_{\mu\nu} \tilde{F}^{a,\mu\nu}$$</p>
+<p>该项破缺 P 和 CP。若 θ 非零，中子将具有电偶极矩 $d_n \propto \theta$。实验约束 $d_n < 1.8 \times 10^{-26}$ e·cm（90% CL），推出 $\bar\theta < 10^{-10}$。</p>
+<p>强CP问题的真正目标不是裸 θ，而是 rephasing-invariant 的组合：</p>
+<p>$$\bar{\theta} = \theta + \arg\det(M_u M_d)$$</p>
+<p>其中 $M_u, M_d$ 是夸克质量矩阵。手征旋转可以在 θ 和 $\arg\det(M)$ 之间搬运相位，但 $\bar\theta$ 不变。</p>
+<p><strong>这一区分在本文中承重，须先立为纪律：</strong></p>
+<p>$$\boxed{\theta_{\rm QCD}\ \text{与}\ \arg\det M_q\ \text{各自的数值\textbf{依赖手征基底的选择}；唯一的物理可观测组合是}\ \bar\theta}$$</p>
+<p>凡下文提及"$\theta = 0$"或"$\arg\det M = 0$"处，均须理解为在某个指定基底下的<strong>分账项</strong>陈述，而非独立的物理主张。一个论证若只处理其中一项而不给出另一项的行为，就尚未处理强CP问题。</p>
+<h3>§1.2 标准模型内的回应</h3>
+<p><strong>Axion / Peccei-Quinn 机制。</strong> 引入全局 $U(1)_{\rm PQ}$ 对称性和伴随的 Goldstone 玻色子（axion），θ 被动力学地驱动到 CP 守恒点。引入新粒子与新对称性。实验上未找到 axion，搜索仍在进行（ADMX、IAXO 等）。</p>
+<p><strong>Massless up quark。</strong> 若 $m_u = 0$，θ 可由手征旋转旋走。Lattice QCD 的精确计算已排除 $m_u = 0$。</p>
+<p><strong>Nelson-Barr 机制。</strong> CP 是高能精确对称性，通过特定的 Yukawa/mediator 结构自发破缺，使 tree-level $\bar\theta = 0$ 而 CKM 相位非零。面对 radiative regeneration 的技术困难：loop 修正倾向于重新点亮 $\bar\theta$。</p>
+<p><strong>Parity 对称方案。</strong> 令裸 θ 由宇称不变性为零，同时通过 Hermitian Yukawa 结构等控制 $\arg\det(M)$。同样面对辐射稳定性困难。</p>
+<p><strong>共同点</strong>：四者都在标准模型框架内操作，接受 Yukawa 耦合是基本对象、接受 $M = Yv$，然后在这个框架内安排参数或引入新粒子。</p>
+<h3>§1.3 本文的定位</h3>
+<p>本文不提出新的技术性解法。它交付三样东西：</p>
+<p><strong>一条 no-go</strong>（§3）。宇称若被实现为"两个不互通扇区之间的镜像"，则不能由此得到任一单侧的 $\bar\theta = 0$。这条排除对整类进路成立，不依赖模型细节。</p>
+<p><strong>一项解耦</strong>（§4）。SAE 的层级分工使 CKM 复相位不流入 $\det(M)$。这拆掉了标准模型强CP问题中"两个量同源却量级悬殊"这一张力的一半。</p>
+<p><strong>一次登记</strong>（§5）。$\bar\theta$ 列为边界参数。SAE 目前对它为何反常小<strong>没有答案</strong>，本文明说不导出，而非以任何方式暗示已导出。</p>
+<hr>
+<h2>§2 DD 层级与宇称</h2>
+<h3>§2.1 凿构序列中的对称性地图</h3>
+<p>DD 层级的结构：</p>
+<table>
+<thead><tr>
+<th>层级</th>
+<th>物理对象</th>
+<th>特征量</th>
+<th>关键操作</th>
+</tr></thead><tbody>
+<tr><td>1DD</td><td>电荷，标记</td><td>$E$</td><td>标而不构（OR）</td></tr>
+<tr><td>2DD</td><td>手征性，弱力</td><td>$p = E/c$</td><td>加法路径（OR）</td></tr>
+<tr><td>3DD</td><td>色，强力</td><td>$m = E/c^2$</td><td>乘法路径（OR）</td></tr>
+<tr><td>4DD</td><td>引力，block 结构</td><td>$m/c = E/c^3$</td><td>AND 闭合</td></tr>
+</tbody></table>
+<p>2DD 手征分裂是凿构序列中第一个明确的对称性破缺：它区分 L 与 R。弱力只耦合左手场，这是 2DD 层级的定义性质。</p>
+<p>3DD 在 2DD 之上形成。L 侧与 R 侧各自独立地产生 3DD 色结构。</p>
+<h3>§2.2 宇称给出 θ = 0 的确切条件</h3>
+<p>θ 项在 P 下变号：$\theta \to -\theta$。由此得到的标准结论，其条件必须精确陈述：</p>
+<p>$$\boxed{\textbf{若 P 是某个理论\textit{自身}的精确对称性}\ \text{（P 把该理论的拉格朗日量映回\textbf{它自己}），则}\ \theta = -\theta,\ \text{故}\ \theta = 0}$$</p>
+<p><strong>"P 把理论 A 映到另一个理论 B"不给出这个结论</strong>，无论 A 与 B 多么互为镜像。前者是<strong>对称性</strong>（自映射），后者是<strong>关系</strong>（两个对象之间的映射）。二者在形式上相似，在推论力上不同：自映射的不变性约束该理论自身的耦合；关系的不变性只约束<strong>组合系统</strong>。</p>
+<p>这一区分是 §3 的全部内容。</p>
+<h3>§2.3 SAE 中的 L-R 3DD 镜像关系</h3>
+<p><strong>命题 S1（L-R 3DD 镜像关系）。</strong> DD 凿构序列在 3DD 层级产生的两侧 3DD 结构<strong>互为</strong>精确镜像。</p>
+<p><strong>论证。</strong></p>
+<p>（a）凿只有一种（否定），它不区分方向。凿构序列的每一步对 L 侧和 R 侧施加相同的操作。</p>
+<p>（b）<strong>二元标签引理。</strong> 2DD 手征分裂是 1 bit 的标量操作（L 或 R）。它传递的信息量恰好是 1 bit：哪边是哪边。不传递定向、相位或其他内部结构。</p>
+<p>（c）两侧 3DD 各自独立执行空间三轴分裂。由（a）和（b），两侧的 3DD 结构在整体上互为精确镜像。</p>
+<p>（d）ZFCρ 的余项守恒原则对此提供独立的数学支持。</p>
+<p><strong>二元标签引理的适用范围。</strong> 该引理证明的是：<strong>标签空间是二元的</strong>——$\chi$ 本身只含一个二元标签位。它<strong>不推出</strong> L、R 两扇区的作用量、背景与耦合完全镜像：即便标签只有 1 bit，仍可有 $g_L \neq g_R$、$V_L \neq V_R$、$\mu_L \neq \mu_R$。故该引理不能单独用来回答"两侧是否精确镜像"。其正典所在地在物理量阶梯篇（.21227329），作为"标签容量／对象类型"的定义；本文仅引用。</p>
+<p><strong>S1 的确切类型。</strong> S1 是一条<strong>关于两侧之间关系的命题</strong>，不是关于任一单侧的对称性命题：</p>
+<table>
+<thead><tr>
+<th>陈述</th>
+<th>类型</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr><td>L-3DD 与 R-3DD 互为镜像</td><td>两侧之间的<strong>关系</strong></td><td>接近定理级</td></tr>
+<tr><td>我们这一侧的 3DD 有效描述在 P 下不变</td><td>单侧的<strong>对称性</strong></td><td><strong>S1 推不出</strong></td></tr>
+</tbody></table>
+<p><strong>关键区分。</strong> S1 不需要 4DD 层面的轴配对。我们不声称 L 侧的轴1 = R 侧的轴1（世代篇 G1 已论证该 canonical identification 不存在）。我们只声称 L-3DD 作为整体与 R-3DD 作为整体互为镜像——<strong>而正是这个"作为整体互为"，使 S1 无法给出单侧约束。</strong></p>
+<p><strong>级别。</strong> 接近定理级（ZFCρ + DD 公理链双线支持）。</p>
+<h3>§2.4 DD 层级间的双向信息隔离</h3>
+<p>世代篇 G5（Isospin 全局性）建立了一个平行的论证：色（3DD）在跨 block 投影时坍缩为色单态，但 isospin（2DD）保持完整。原因：isospin 来自更深的 2DD 共享层，3DD 的过程不能破坏它。</p>
+<p>本文 §4 的论证是 G5 的逆向：3DD 的结构不继承 2DD 的破缺。2DD 手征分裂引入了 L-R 不对称（CP 破缺的源头），但这个不对称被封装在 2DD 内部，不传递到 3DD。</p>
+<p>两个方向合在一起构成一个一般原则：</p>
+<p>$$\boxed{\textbf{DD 层级之间的信息隔离是双向的。}}$$</p>
+<p>低层的结构不被高层过程破坏（G5）；高层的结构不继承低层的破缺（本文 §4）。</p>
+<p><strong>这条原则独立于 §2.3 的镜像关系</strong>，是 §4 的上游。</p>
+<hr>
+<h2>§3 镜像 no-go</h2>
+<h3>§3.1 命题 N1</h3>
+<p>SAE 的双 4DD 结构在此处的相关事实有三条，均已发表：</p>
+<table>
+<thead><tr>
+<th>事实</th>
+<th>出处</th>
+</tr></thead><tbody>
+<tr><td>双 4DD 因果断开（时间箭头相反）；<strong>跨因果边界不能施加局域约束，只能做全局记账</strong></td><td>四力篇I §5.4</td></tr>
+<tr><td>我们的可观测宇宙是<strong>左手 3DD 中一对双 4DD 的一侧</strong></td><td>四力前置篇 §4.4</td></tr>
+<tr><td>不同支／轴的 4DD 光锥不重叠、因果结构独立；右手规范拓扑<strong>隔离在对侧手征分支</strong></td><td>四力前置篇 §5.1、§7 预言4</td></tr>
+</tbody></table>
+<p>于是宇称 P 把我们这一侧的 3DD 映到<strong>对侧</strong>的 3DD，而对侧因果不可及。</p>
+<p><strong>命题 N1（镜像 no-go）。</strong> 设两个 3DD 扇区 $S_L$、$S_R$ 因果断开，P 交换二者且使 θ 变号。则由此至多得到跨侧配对关系</p>
+<p>$$\theta_L = -\theta_R$$</p>
+<p><strong>而得不到</strong> $\theta_L = 0$。</p>
+<p><strong>证明。</strong> P 的不动点集为空——它交换两个不相交的扇区。一个把 $\mathcal{L}_L$ 映为 $\mathcal{L}_R$ 的变换，其不变性约束的是<strong>组合系统</strong> $\mathcal{L}_L \oplus \mathcal{L}_R$，不是 $\mathcal{L}_L$。要得 $\theta_L = 0$，须有一个把 $S_L$ 映到<strong>自身</strong>的宇称操作，即 $S_L$ 单独 P-对称。这比"$S_L$ 与 $S_R$ 互为镜像"强，且不由 S1 给出。□</p>
+<p><strong>级别。</strong> 定理（条件于因果断开这一 SAE 结构事实）。</p>
+<h3>§3.2 第二层：全局配对零亦未交付</h3>
+<p>即便接受 $\theta_{{\rm QCD},L} = -\theta_{{\rm QCD},R}$，也推不出</p>
+<p>$$\bar\theta_L = -\bar\theta_R$$</p>
+<p>因为 $\bar\theta = \theta_{\rm QCD} + \arg\det M_q$，而<strong>质量矩阵及其行列式相位在跨侧映射下的变换律尚未给出</strong>。按 §1.1 的纪律，$\theta_{\rm QCD}$ 与 $\arg\det M_q$ 各自随手征基底迁移；二者的跨侧对应须单独建立，不能由裸 θ 的变换律顺推。</p>
+<p>$$\boxed{\textbf{当前状态：单侧零判否；全局配对零未交付。}}$$</p>
+<h3>§3.3 N1 的适用范围与不适用范围</h3>
+<p><strong>N1 不限于 SAE。</strong> 它适用于任何把宇称实现为"两个不互通扇区之间的映射"的构造。凡此类构造若要解决局域强CP问题，都须另行说明宇称如何作用于<strong>本侧</strong>。证明只用到一条纯结构的事实（P 的不动点集为空），不依赖任何模型细节。</p>
+<p><strong>N1 不判死一切单侧 strong-CP 机制。</strong> 它不证明以下任何一条：</p>
+<ul>
+<li>QCD 扇区不可能另有精确 CP</li>
+<li>UV 完成不可能强制 $\bar\theta = 0$</li>
+<li>Nelson-Barr 型质量矩阵机制不可能</li>
+<li>axion 不可能存在</li>
+</ul>
+<p><strong>它只判否"因果断开的镜像"这一条路。</strong></p>
+<p><strong>N1 的证伪条件</strong>（框架内部，不依赖实验）：若能证明在 SAE 结构中存在把我们这一侧映到<strong>自身</strong>的宇称实现——即两侧并非因果断开，或存在另一种把 L-3DD 映回 L-3DD 的宇称操作——则 N1 失效。这条与四力篇I §5.4 及前置篇 §4.4／§5.1 直接挂钩：若那三处的"因果断开"读法被修订，本文主结论须重审。</p>
+<hr>
+<h2>§4 Yukawa 涌现：CKM CP 与 θ̄ 的解耦</h2>
+<blockquote>
+<p>本节不依赖 §2.3 的镜像关系，也不依赖 §3 的任何内容。它依赖世代篇 G7 的构成顺位。</p>
+</blockquote>
+<h3>§4.1 构成顺位</h3>
+<p>在标准模型中，Yukawa 矩阵 $Y$ 同时承载两个功能：质量生成（$M = Yv$）与弱力混合（CKM 从 $Y_u$、$Y_d$ 的对角化不匹配得到）。$Y$ 是复矩阵，因此复相位同时进入 $M$ 与 CKM，两者不可分。<strong>这正是强CP问题的根源</strong>——无法在保持 CKM CP 破缺的同时让 $\arg\det(M) = 0$，除非引入额外机制。</p>
+<p><strong>Yukawa 涌现原则。</strong> 在 SAE 的构成顺位下，Yukawa 耦合不是基本对象，而是 3DD 质量结构与 2DD 弱混合结构在低能有效理论中的投影叠加。</p>
+<p>SAE 的构成顺位（世代篇 G7）拆开这两个功能：</p>
+<ol>
+<li><strong>质量由 3DD 层级独立构造。</strong> 拓扑屏障高度决定 natural mass，色场重分配决定 actual mass。质量的定义不依赖 2DD 弱力的存在——即使关掉弱力，夸克仍然有质量。</li>
+</ol>
+<ol>
+<li><strong>弱混合由 2DD 层级独立给出。</strong> 2DD 弱力读取已由 3DD 构造好的物理质量态，产生代间跃迁振幅。CKM 矩阵是这个读出过程的输出，不是质量矩阵对角化的副产物。</li>
+</ol>
+<ol>
+<li><strong>2DD 手征分裂区分 L 与 R</strong>，允许复结构（CP 破缺）存在于弱 vertex 中。这是实验观测到的 CKM CP 破缺的来源。</li>
+</ol>
+<ol>
+<li>低能实验者同时观测到质量和弱力（W 玻色子同时改变 flavor 与传递动量），用一个统一的 Yukawa 矩阵 $Y$ 描述两者。$Y$ 是复矩阵，因为它把 3DD 的质量信息与 2DD 的复混合信息叠合在一个对象里。<strong>但 $Y$ 不是基本对象</strong>，它是两个不同 DD 层级的投影叠加。</li>
+</ol>
+<p>因此在 SAE 中：$M$ 来自 3DD，$V$ 来自 2DD（酉矩阵，可有复相位）。<strong>$V$ 不参与 $M$ 的构造，$V$ 不出现在 $\det(M_u M_d)$ 的表达式中。</strong></p>
+<p><strong>级别。</strong> 结构性论证，依赖 G7 构成顺位。</p>
+<h3>§4.2 解耦交付了什么，没交付什么</h3>
+<p>$$\boxed{\textbf{交付：}\ \text{CKM CP 与}\ \bar\theta\ \text{解耦}}$$</p>
+<p>标准模型强CP问题的一个尖锐形式是：CKM 相位是 $O(1)$ 的（$\delta_{\rm CP} \approx 1.14$ rad，$\sin\delta_{\rm CP} \approx 0.91$），为何同源的 $\bar\theta$ 却 $< 10^{-10}$？在 SAE 中这个"同源"不成立——二者来自不同 DD 层级，<strong>互不牵连</strong>。因此"为何同源却量级悬殊"这一问在 SAE 中不出现。</p>
+<p>$$\boxed{\textbf{未交付：}\ \bar\theta\ \textbf{为何小}}$$</p>
+<p>解耦只说明 CKM 相位不流入 $\bar\theta$；它<strong>不说明</strong> $\bar\theta$ 自身为何取一个反常小的值。$\arg\det M$ 有其独立的来源（§4.3），SAE 目前对其未定。</p>
+<p><strong>两句话不可混淆：</strong></p>
+<ul>
+<li>"$\bar\theta$ 与 CKM CP 无关" —— <strong>本文主张</strong></li>
+<li>"$\bar\theta$ 因此为零或极小" —— <strong>本文不主张</strong></li>
+</ul>
+<h3>§4.3 arg det M 的来源</h3>
+<p>SAE 中夸克质量矩阵的构造分两步（世代篇 G3、G6）：</p>
+<p><strong>第一步：拓扑屏障给出 natural mass。</strong> 不同世代的质量差来自观测者 block 到 source block 的拓扑距离。natural mass 矩阵 $D_{\rm nat}$ 是<strong>实正对角矩阵</strong>，$\det(D_{\rm nat}) > 0$。</p>
+<p><strong>第二步：3DD 色场重分配算子 $R$ 作用于 $D_{\rm nat}$。</strong> $M = R \cdot D_{\rm nat}$。</p>
+<p>关于 $R$，SAE 结构给出一条约束：</p>
+<p><strong>$\det R > 0$。</strong> $R$ 从单位算子 $I$ 连续形变而来——凿构序列是逐步的，色场重分配不是一次跳跃，而是从"无重分配"（$R = I$）连续演化到实际重分配强度。$\det(I) = 1 > 0$，且 $\det R$ 在连续形变中连续变化。$\det R = 0$ 意味某个质量本征值被压到零，即 3DD 色空间的定向体积坍缩为零、3DD 降维为 2DD，这违背 3DD 已完成凿构的前提；后验上也被排除（lattice QCD 排除 $m_u = 0$）。$\det R < 0$ 意味 3DD 发生内翻（空间定向反转），但 3DD 是在已被 2DD 锚定手征方向的子空间内部构建的，没有自由度执行全局的奇宇称反转。故 $\det R > 0$。</p>
+<p><strong>但 $\det R > 0$ 不给出 $\arg\det M = 0$。</strong> 前者说 $R$ 不翻转定向，后者要求 $R$ <strong>为实</strong>。</p>
+<p>$$\boxed{\arg\det M\ \text{的全部来源集中在色场重分配算子}\ R\ \text{的\textbf{相位结构}上；SAE 目前对其未定。}}$$</p>
+<p>这是一个<strong>具体的、可算的对象</strong>，比"证明某个对称性"具体得多。它是本文列出的开放问题中最有希望先落地的一条（§7.2）。</p>
+<h3>§4.4 关于辐射稳定性</h3>
+<p>Parity 与 Nelson-Barr 方案面对辐射稳定性困难：tree-level $\bar\theta = 0$ 可被 loop 修正重新点亮。原因是它们在标准模型 EFT 框架内操作——质量与弱混合来自同一个 Yukawa 对象，loop 可以在两者之间搬运相位。</p>
+<p>SAE 的情况不同。$M$ 与 $V$ 的分离不是 tree-level 近似，而是 DD 层级结构的定义性质。DD 层级不是有效理论的微扰展开——3DD 不是"tree-level 的 3DD 加上 loop 修正"，正如 1DD 不是"tree-level 的电荷加上修正到 2DD"。层级是本体论结构，不存在"量子修正打破层级归属"的概念。</p>
+<p><strong>这条论证保护的是 §4.2 的解耦，不是任何"零"</strong>：它说明 loop 不能把 CKM 相位搬运到 $\det(M)$ 中，因为二者分属不同 DD 层级而非同一 Yukawa 对象的两面。本文既不主张 tree-level $\bar\theta = 0$，也就无所谓"loop 重新点亮"。</p>
+<p>SAE 仍欠的，是一个从 DD 对象分层到低能可观测量的<strong>系统投影规则</strong>。§4.1 给出的是这一投影的一个片段，而非完整理论。这是 SAE 整个物理系列的开放问题（§7.2），不限于本文。</p>
+<hr>
+<h2>§5 θ̄ 的地位</h2>
+<h3>§5.1 边界参数</h3>
+<p>综合 §3 与 §4，SAE 对 $\bar\theta$ 的诚实表述是：</p>
+<p>$$\boxed{\bar\theta\ \text{是一个无量纲、反常小、SAE 尚未解释的\textbf{边界参数}}}$$</p>
+<p><strong>四条后果，逐条明书：</strong></p>
+<ol>
+<li><strong>SAE 不解决 strong CP naturalness。</strong> $\bar\theta$ 为何 $< 10^{-10}$ 而自然值应为 $O(1)$，SAE 目前没有机制。</li>
+<li><strong>SAE 不预测也不排除 axion。</strong> Peccei-Quinn 的动机在 SAE 中既未消除也未确立。</li>
+<li><strong>SAE 对中子电偶极矩没有独立数值预言。</strong> 实验只是在<strong>约束这个边界参数</strong>。</li>
+<li><strong>中子 EDM 实验不构成对 SAE 强CP部分的判决。</strong> 无论测到与否，SAE 在此没有下注。</li>
+</ol>
+<h3>§5.2 在边界条件表中的位置</h3>
+<p>四力系列的边界条件表须相应扩栏。$\bar\theta$ 与既有条目<strong>类型不同</strong>：</p>
+<table>
+<thead><tr>
+<th>栏</th>
+<th>条目</th>
+<th>类型</th>
+</tr></thead><tbody>
+<tr><td>单位／标度输入</td><td>$\hbar$、$G_*$、$m_e$</td><td>标度；自然单位下 $O(1)$</td></tr>
+<tr><td>无量纲耦合</td><td>$\alpha_{\rm em}$</td><td>无量纲，$\sim 10^{-2}$</td></tr>
+<tr><td><strong>受限 CP 角</strong></td><td>$\bar\theta$</td><td><strong>无量纲角；自然值 $O(1)$，实测 $< 10^{-10}$；且不是已知精确值，是有上界的自由参数</strong></td></tr>
+</tbody></table>
+<p>$$\boxed{\bar\theta\ \text{是该表中唯一一个"不自然地小"的条目}}$$</p>
+<p>把一个量列入边界条件表，意思是"本框架不导出它"，<strong>不是</strong>"本框架解释了它为何取这个值"。对 $\hbar$、$G_*$、$m_e$ 而言，不导出一个标度是正常的（广义相对论也不预言 $G$ 的数值）；对 $\bar\theta$ 而言，不导出的是一个<strong>反常小的无量纲数</strong>，这是一笔更重的欠账，须如实标出。</p>
+<h3>§5.3 与宇宙学常数的对照</h3>
+<p>SAE 对宇宙学常数的 $10^{-122}$ 有说法，对 $\bar\theta$ 的 $10^{-10}$ 却没有。两者的地位不同，但<strong>都未闭合</strong>：</p>
+<table>
+<thead><tr>
+<th></th>
+<th>$\Lambda$</th>
+<th>$\bar\theta$</th>
+</tr></thead><tbody>
+<tr><td>结构候选</td><td><strong>有</strong>（双拓扑时钟频率差）</td><td><strong>无</strong></td></tr>
+<tr><td>no-go 清算</td><td><strong>有</strong>（宇宙学篇VII）</td><td>本文 N1</td></tr>
+<tr><td>实现级目标关系</td><td><strong>有</strong>（$\mathcal{N}^2\lambda k = 8$）</td><td>无</td></tr>
+<tr><td>无参数作用量实现</td><td><strong>未闭合</strong></td><td>未闭合</td></tr>
+</tbody></table>
+<p>$\Lambda$ 已有结构候选与 no-go 清算，但实现级仍未闭合；$\bar\theta$ <strong>连对应的结构候选也没有</strong>。不应把两者说成同一档。</p>
+<hr>
+<h2>§6 对比与可证伪状态</h2>
+<h3>§6.1 三类方案的对比</h3>
+<table>
+<thead><tr>
+<th></th>
+<th>Axion/PQ</th>
+<th>Parity/NB</th>
+<th>SAE</th>
+</tr></thead><tbody>
+<tr><td>框架</td><td>标准模型 + 新对称性/粒子</td><td>标准模型 + parity/特殊结构</td><td>DD 层级本体论</td></tr>
+<tr><td>裸 θ 压零</td><td>动力学（axion 场）</td><td>parity 对称性</td><td><strong>无机制</strong></td></tr>
+<tr><td>$\arg\det M$ 压零</td><td>axion 场同时处理</td><td>Hermitian Yukawa 等</td><td><strong>无机制</strong></td></tr>
+<tr><td>CKM CP 来源</td><td>复 Yukawa</td><td>复 Yukawa（parity soft breaking）</td><td><strong>2DD 弱 vertex 独立读出</strong></td></tr>
+<tr><td>CKM CP 与 $\bar\theta$</td><td>同源</td><td>同源</td><td><strong>解耦</strong>（§4）</td></tr>
+<tr><td>$\bar\theta$ 值</td><td>动力学 → 0</td><td>tree-level 0，loop 可能非零</td><td><strong>边界参数，未解释</strong></td></tr>
+<tr><td>需要新粒子</td><td>是（axion）</td><td>可能</td><td><strong>不表态</strong></td></tr>
+<tr><td>辐射稳定性</td><td>自动</td><td>困难（loop regeneration）</td><td>不适用（DD 层级非 EFT 展开；见 §4.4）</td></tr>
+</tbody></table>
+<p><strong>须读出的一点</strong>：SAE 在前两行是<strong>空白</strong>，不是"另有机制"。本文不与 axion/PQ 或 Nelson-Barr 竞争解法，只在第五行（解耦）与它们不同。</p>
+<h3>§6.2 可证伪状态</h3>
+<p><strong>本文对实验没有独立赌注。</strong> $\bar\theta$ 是边界参数（§5.1），中子 EDM 与 axion 搜索的结果都不判决本文。</p>
+<p><strong>本文有一条框架内部的可证伪点</strong>：N1 的证伪条件（§3.3）——若 SAE 结构中存在把我们这一侧映到自身的宇称实现，N1 失效。</p>
+<p><strong>一致性观察（非反预测）</strong>：所有确认的 CP 破缺（K、B、D 介子系统）均在弱力介导的过程中观测到，这与 §4 的图景一致。<strong>但标准模型对此有同样的描述，二者在此不可区分</strong>，故它不构成反预测。</p>
+<h3>§6.3 四力系列硬反预测总表</h3>
+<table>
+<thead><tr>
+<th>反预测</th>
+<th>来源</th>
+<th>判决实验</th>
+<th>时间窗口</th>
+<th>级别</th>
+</tr></thead><tbody>
+<tr><td>无 GUT 质子衰变</td><td>篇VI</td><td>Hyper-K</td><td>~2030s</td><td>硬反预测</td></tr>
+<tr><td>无磁单极</td><td>篇VI</td><td>各 monopole 搜索</td><td>持续</td><td>硬反预测</td></tr>
+<tr><td>无额外规范玻色子</td><td>篇VI</td><td>LHC/FCC</td><td>~2030s-2040s</td><td>硬反预测</td></tr>
+</tbody></table>
+<p>$$\boxed{\text{三条硬反预测，全部来自篇VI，全部可实验判决。}}$$</p>
+<p><strong>本篇不贡献硬反预测。</strong> 篇VI 的三条依赖 Spin(10) 是<strong>分类群而非规范群</strong>这一结构判断，与本文的镜像论证<strong>无依赖关系</strong>。</p>
+<hr>
+<h2>§7 讨论</h2>
+<h3>§7.1 依赖链</h3>
+<table>
+<thead><tr>
+<th>依赖</th>
+<th>来源</th>
+<th>级别</th>
+<th>用处</th>
+</tr></thead><tbody>
+<tr><td>双 4DD 因果断开；跨因果边界只能全局记账</td><td>四力篇I §5.4</td><td>结构规则</td><td>N1 的前件</td></tr>
+<tr><td>我们的宇宙在左手支的一对双 4DD 的一侧</td><td>前置篇 §4.4</td><td>结构定位</td><td>N1 的前件</td></tr>
+<tr><td>不同支／轴的 4DD 光锥不重叠</td><td>前置篇 §5.1</td><td>结构事实</td><td>N1 的前件</td></tr>
+<tr><td>构成顺位：质量先于弱混合</td><td>世代篇 G7</td><td>structural argument</td><td>§4 的唯一支柱</td></tr>
+<tr><td>质量来自 3DD 拓扑屏障</td><td>世代篇 G3</td><td>structural argument</td><td>§4.3</td></tr>
+<tr><td>3DD 色场重分配保持 doublet 总质量</td><td>世代篇 G6</td><td>conditional theorem</td><td>§4.3</td></tr>
+<tr><td>Isospin 全局性（G5 平行）</td><td>世代篇 G5</td><td>theorem</td><td>§2.4</td></tr>
+<tr><td>L-R 3DD 镜像<strong>关系</strong>（S1）</td><td>DD 凿构序列 + ZFCρ</td><td>接近定理级</td><td>§2.3；<strong>不用于单侧约束</strong></td></tr>
+</tbody></table>
+<p><strong>本文不依赖</strong>：L-R 4DD 轴配对（G1）；OR/AND 不混合假设；Mass-Channel Proportionality；任何连续参数或边界条件；任何单侧宇称对称性。</p>
+<h3>§7.2 开放问题</h3>
+<p><strong>1. $\bar\theta$ 的反常小，SAE 无解释。</strong> 这是本文最大的空白。$\bar\theta$ 列为边界参数（§5），<strong>这不解释它的小，只是明说不导出</strong>。</p>
+<p><strong>2. 色场重分配算子 $R$ 的相位结构。</strong> §4.3 表明 $\arg\det M$ 的全部来源集中于此，而 SAE 对其未定。<strong>这是一个具体的、可算的对象</strong>，是本表中最有希望先落地的一条。</p>
+<p><strong>3. Yukawa 涌现原则的形式化。</strong> §4.1 是本文唯一的正面结果，其形式化——证明在 G7 构成顺位下不存在使 CKM 相位回流到 $\det(M)$ 的机制——<strong>是本文的承重待办</strong>，不是可选的后续工作。</p>
+<p><strong>4. 单侧 strong-CP 机制的其他路线。</strong> N1 只判否因果断开的镜像。以下仍开放：QCD 扇区是否另有精确 CP；UV 完成是否强制 $\bar\theta = 0$；Nelson-Barr 型质量矩阵机制在 SAE 中是否可实现。<strong>验收对象是 $\arg\det M_q$</strong>，与第 2 条同一。</p>
+<p><strong>5. 跨层级泄漏的定量理论。</strong> DD 层级之间的信息隔离极强但非绝对，跨层级泄漏原则上存在。标准模型计算给出 CKM 对 $d_n$ 的贡献约 $10^{-32}$ e·cm，可作泄漏量级的后验标定——但那是<strong>标准模型的计算结果，不是 SAE 的预言</strong>。SAE 目前没有从先验给出泄漏量级的理论。泄漏率是否可从 DD 层级间的"距离"计算出来（类比世代篇中拓扑距离决定质量层级），是一个有意义的开放问题。</p>
+<p><strong>6. DD 到低能可观测量的完整投影规则。</strong> §4.1 给出的是片段。系统投影规则的建立对 SAE 整个物理系列都有意义，且是第 3 条形式化的前置。</p>
+<p><strong>7. Electroweak baryogenesis。</strong> 若 CKM 是唯一的 CP 源，baryogenesis 的充分性需要独立论证。这不影响本文对 $\bar\theta$ 的论证。</p>
+<h3>§7.3 一条负结果的价值</h3>
+<p>本文的主结论 N1 是一条负结果。它值得单独发表，理由有二。</p>
+<p><strong>其一，它的适用范围超出 SAE。</strong> N1 指出：任何把宇称实现为"两个不互通扇区之间的镜像"的构造，都不能由此解决任一单侧的局域强CP问题。这是对整类进路的排除，而排除的理由是纯结构的（宇称的不动点集为空），不依赖模型细节。凡采用双侧、镜像、平行宇宙、CPT 配对等结构的框架，若欲以宇称压零，都须先答 N1。</p>
+<p><strong>其二，它在 SAE 内部把一条已有规则用到了新地方。</strong> 四力篇I §5.4 的"跨因果边界不能施加局域约束"原本管的是 $\Lambda$、$B$、$E$ 的双侧记账。本文表明它同样管 $\bar\theta$——一个此前被当作可由镜像单独压零的量。</p>
+<p>$$\boxed{\text{一条正确的负结果，比一条过强的正解扎实。}}$$</p>
+<p>至于强CP问题本身：它在 SAE 中<strong>仍然是问题</strong>。SAE 的层级分工拆掉了标准模型版本中"两个量同源却量级悬殊"这一张力的一半——二者不同源，故不必解释"为何同源却悬殊"。<strong>但"为何 $\bar\theta$ 小"这一半仍在，且 SAE 目前没有机制。</strong></p>
+<hr>
+<h2>命题状态总表</h2>
+<table>
+<thead><tr>
+<th>命题</th>
+<th>状态</th>
+<th>依赖</th>
+<th>可检验</th>
+</tr></thead><tbody>
+<tr><td>L-R 3DD 镜像<strong>关系</strong>（S1，§2.3）</td><td>接近定理级</td><td>DD 凿构序列 + ZFCρ</td><td>间接</td></tr>
+<tr><td>二元标签引理（§2.3）</td><td>引理（正典在物理量阶梯篇）</td><td>2DD 分裂</td><td>间接</td></tr>
+<tr><td><strong>镜像 no-go（N1，§3.1）</strong></td><td><strong>定理</strong>（条件于因果断开）</td><td>篇I §5.4 + 前置篇 §4.4/§5.1</td><td>框架内部（§3.3）</td></tr>
+<tr><td>全局配对零未交付（§3.2）</td><td>状态陈述</td><td>质量矩阵跨侧变换律缺失</td><td>—</td></tr>
+<tr><td><strong>Yukawa 涌现 / CKM-θ̄ 解耦（§4.1–4.2）</strong></td><td><strong>结构性论证（主要正面结果）</strong></td><td>世代篇 G7</td><td>间接</td></tr>
+<tr><td>$\det R > 0$（§4.3）</td><td>条件性命题</td><td>连续形变 + 3DD 已闭合 + 无零质量夸克</td><td>间接</td></tr>
+<tr><td>$\arg\det M$ 未定（§4.3）</td><td>开放</td><td>—</td><td>—</td></tr>
+<tr><td>DD 层级双向信息隔离（§2.4）</td><td>一般原则</td><td>G5 + 本文 §4</td><td>间接</td></tr>
+<tr><td><strong>$\bar\theta$ 为边界参数（§5.1）</strong></td><td><strong>登记</strong></td><td>—</td><td>实验只约束，不判决</td></tr>
+</tbody></table>
+<hr>
+<h2>致谢</h2>
+<p>本次修订源于 SAE 三系列一致性审计（2026-07），由四个人工智能系统分工协作完成。</p>
+<p><strong>子路（Claude）</strong>担任跨系列对象身份的横向核对，指出本篇 v1 §3.1 步骤3 与四力篇I §5.4 的冲突，定位断裂点，并识别出 v1 §3.2 与之同源同病、而 v1 §3.3 独立于二者可以保留。</p>
+<p><strong>公西华（ChatGPT）</strong>担任推导复核与纵向清算，确认上述诊断，追加"全局配对零亦未交付"这第二层，并要求全文自始至终以 $\bar\theta$ 而非裸 θ 为审计对象。</p>
+<p><strong>子夏（Gemini）</strong>参与几何与叙事复核，<strong>子贡（Grok）</strong>参与对抗性压力测试与独立重构。</p>
+<p>四者的贡献限于辅助性的核对、检验与批评。全部智识决策、地位裁定与最终取舍由作者本人作出，不构成对本文科学主张的作者身份。</p>
+<p>所遵循的对象纪律与证据纪律，见《三系列升级施工宪法 v1.5》。</p>
+<hr>
+<h2>作者责任声明</h2>
+<p>本篇 v1 的主结论已由本 v2 撤回。撤回的理由、范围与残留结果，均在文末的 v2 升级说明中逐条列出。凡 v1 中被撤回的主张，作者不再持有；凡本 v2 中保留或新增的主张，责任在作者。</p>
+<p>本文遵循"错了就改，改了就标"的原则：v1 全文保留在 Zenodo 的版本历史中，不删除、不隐去。</p>
+<hr>
+<h2>v2 升级说明</h2>
+<blockquote>
+<p>本节是本篇由 v1 至 v2 的完整变更记录，供已读 v1 的读者与引用本篇的后续工作查考。<strong>正文不逐处对比版本</strong>，只读 v2 者可略过本节。</p>
+</blockquote>
+<p><strong>v1 题《强CP的层级消解》</strong>，主张 SAE 的 L-R 3DD 镜像对称把 bare θ 钉在零、3DD 构造的质量矩阵取实正行列式，因而 θ̄ 的 3DD 贡献为零。<strong>v2 撤回这一主张，改题，转为交付一条 no-go、一项较弱但独立的结构结果、以及 θ̄ 的边界参数登记。</strong></p>
+<h3>改了什么</h3>
+<table>
+<thead><tr>
+<th>v1 节</th>
+<th>v1 内容</th>
+<th>v2 处置</th>
+</tr></thead><tbody>
+<tr><td>标题</td><td>强CP的层级消解</td><td><strong>改题</strong>（不再主张消解）</td></tr>
+<tr><td>§3.1</td><td>条件性定理：bare θ = 0</td><td><strong>撤回</strong>；证明的<strong>步骤3不成立</strong>。改写为 v2 §3 的 no-go</td></tr>
+<tr><td>§3.2</td><td>条件性命题：arg det M = 0</td><td><strong>撤回</strong>；其"3DD 镜像禁止 preferred orientation"与 §3.1 步骤3 同源同病。其中 det R > 0 的连续形变论证<strong>不依赖镜像，保留</strong>（v2 §4.3）</td></tr>
+<tr><td>§3.3</td><td>Yukawa 涌现（支撑性论证）</td><td><strong>保留并升格为本文主要正面结果</strong>（v2 §4）。它依赖世代篇 G7，不依赖 S1</td></tr>
+<tr><td>§3.4</td><td>主结论 θ̄_3DD = 0</td><td><strong>撤回</strong>（两个加项均已撤回）</td></tr>
+<tr><td>§3.5</td><td>跨层级泄漏</td><td><strong>撤回</strong>（前件为 §3.4）。泄漏的一般原则移入 v2 §7.2 开放项</td></tr>
+<tr><td>§2.2</td><td>"若一个理论具有精确 P 对称性"</td><td><strong>加限定</strong>：须 P 映该理论<strong>到自身</strong>（v2 §2.2）</td></tr>
+<tr><td>§2.3（b）</td><td>1 bit 论证</td><td>更名<strong>二元标签引理</strong>，收窄适用范围；<strong>正典所在地迁至物理量阶梯篇</strong>，本文改为引用</td></tr>
+<tr><td>§4.3 预测1、2</td><td>θ̄ 的 3DD 贡献为零；无 strong-CP axion</td><td><strong>均撤回</strong></td></tr>
+<tr><td>§4.3 预测3</td><td>CP 破缺归于弱 sector</td><td><strong>保留，降为一致性观察</strong>（与标准模型不可区分，非反预测）</td></tr>
+<tr><td>§4.4</td><td>五条硬反预测 + 一条结构性预期</td><td><strong>改为三条</strong>（全部来自篇VI，不受影响）；<strong>本篇归零</strong></td></tr>
+<tr><td>§5.3</td><td>"强CP 不是 problem，是 SM artifact"</td><td><strong>撤回重新归类</strong>；保留较弱主张：分层<strong>解耦</strong> CKM CP 与 θ̄</td></tr>
+<tr><td>—</td><td>—</td><td><strong>新增</strong>：命题 N1（镜像 no-go）；θ̄ 的边界参数登记</td></tr>
+</tbody></table>
+<h3>为什么改</h3>
+<p><strong>触发</strong>：SAE 三系列一致性审计（2026-07）。该次审计对四力、质量、宇宙学三个系列作了跨系列的对象身份核对，发现本篇 v1 §3.1 的证明与四力篇I §5.4 自立的一条规则冲突。审计所立的对象纪律与证据纪律，见《三系列升级施工宪法 v1.5》§1.1。</p>
+<p><strong>核心诊断，两层。</strong></p>
+<p><strong>第一层：单侧零不成立。</strong> 命题 S1 说的是 L-3DD 与 R-3DD <strong>互为</strong>镜像。而宇称 P 把我们这一侧映到<strong>对侧</strong>，不是映到自身。四力篇I §5.4 明立：跨因果边界不能施加局域约束，只能做全局记账。故 S1 至多给出跨侧配对，不给单侧零。同一诊断适用于 v1 §3.2 的"镜像禁止 preferred orientation"——我们这一侧<strong>就是</strong>左手支，它本身即一个定向。</p>
+<p><strong>第二层：连全局配对零也未交付。</strong> 即便接受裸 θ 的跨侧反号，也推不出 $\bar\theta$ 的跨侧反号：质量矩阵及其行列式相位在跨侧映射下的变换律尚未给出。本篇 v1 未把审计对象自始至终锁定在 $\bar\theta$ 上，是这一层被漏掉的原因；v2 已在 §1.1 立为纪律。</p>
+<h3>地位变化</h3>
+<table>
+<thead><tr>
+<th>命题</th>
+<th>v1</th>
+<th>v2</th>
+</tr></thead><tbody>
+<tr><td>bare θ = 0</td><td>条件性定理</td><td><strong>撤回</strong></td></tr>
+<tr><td>arg det(M_u M_d) = 0</td><td>条件性命题</td><td><strong>撤回</strong></td></tr>
+<tr><td>θ̄_3DD = 0</td><td>条件性结论</td><td><strong>撤回</strong></td></tr>
+<tr><td>跨层级泄漏 ≪ 实验精度</td><td>结构性预期</td><td><strong>撤回</strong></td></tr>
+<tr><td>无 strong-CP-motivated axion</td><td>硬反预测</td><td><strong>撤回</strong></td></tr>
+<tr><td>L-R 3DD 镜像（S1）</td><td>接近定理级</td><td><strong>保留，重新定性</strong>：两侧之间的<strong>关系</strong>，非任一单侧的<strong>对称性</strong></td></tr>
+<tr><td>Yukawa 涌现</td><td>结构性论证（支撑）</td><td><strong>结构性论证（本文主要正面结果）</strong></td></tr>
+<tr><td>镜像 no-go（N1）</td><td>—</td><td><strong>新增，定理</strong>（条件于因果断开）</td></tr>
+<tr><td>θ̄ 的边界参数地位</td><td>—</td><td><strong>新增登记</strong></td></tr>
+</tbody></table>
+<h3>下游影响</h3>
+<table>
+<thead><tr>
+<th>受影响者</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr><td><strong>四力篇VI</strong>（.19426067）</td><td><strong>不受影响</strong>。其三条硬反预测依赖 Spin(10) 是分类群而非规范群，与 L-R 镜像论证无依赖关系</td></tr>
+<tr><td><strong>世代篇</strong>（.19394500）</td><td>G3/G6/G7 不受影响。本文对 G7 的依赖反而加重（它成为唯一正面结果的支柱）</td></tr>
+<tr><td><strong>四力篇I</strong>（.19342106）</td><td>本文 §7.1 引其 §5.4 为 N1 的前件。另：v1 曾引"nDD → SU(n)"为篇I 定理，该定理的论证有独立勘误（篇II §2.2：去整体相位给出 PU(n)），v2 已移除该引用</td></tr>
+<tr><td><strong>物理量阶梯篇</strong>（.21227329）</td><td><strong>二元标签引理</strong>迁往该篇为正典所在地；本文改为引用</td></tr>
+<tr><td><strong>对外表述</strong></td><td>四力系列硬反预测由五条变为<strong>三条</strong>，全部来自篇VI</td></tr>
+</tbody></table>
+<hr>
+<h2>参考文献</h2>
+<h3>强CP问题与 θ̄</h3>
+<p>[1] S. Weinberg, <em>The Quantum Theory of Fields, Vol. 2: Modern Applications</em>, Cambridge University Press (1996), Ch. 23.6.</p>
+<p>[2] R.D. Peccei, "The Strong CP Problem and Axions," <em>Lect. Notes Phys.</em> 741, 3-17 (2008), arXiv:hep-ph/0607268.</p>
+<p>[3] M. Dine, "The Strong CP Problem," SCIPP preprint, https://scipp.ucsc.edu/~dine/solutions_of_strong_cp.pdf</p>
+<h3>Axion / Peccei-Quinn</h3>
+<p>[4] R.D. Peccei, H.R. Quinn, "CP Conservation in the Presence of Instantons," <em>Phys. Rev. Lett.</em> 38, 1440 (1977).</p>
+<p>[5] S. Weinberg, "A New Light Boson?", <em>Phys. Rev. Lett.</em> 40, 223 (1978).</p>
+<p>[6] F. Wilczek, "Problem of Strong P and T Invariance in the Presence of Instantons," <em>Phys. Rev. Lett.</em> 40, 279 (1978).</p>
+<h3>Nelson-Barr / Parity 方案</h3>
+<p>[7] A.E. Nelson, "Naturally Weak CP Violation," <em>Phys. Lett. B</em> 136, 387 (1984).</p>
+<p>[8] S.M. Barr, "Solving the Strong CP Problem without the Peccei-Quinn Symmetry," <em>Phys. Rev. Lett.</em> 53, 329 (1984).</p>
+<p>[9] J. de Vries, P. Draper, H.H. Patel, "Do Minimal Parity Solutions to the Strong CP Problem Work?", arXiv:2109.01630.</p>
+<p>[10] A. Valenti, L. Vecchi, "The CKM Phase and θ̄ in Nelson-Barr Models," <em>JHEP</em> 07, 203 (2022), arXiv:2112.09122.</p>
+<h3>中子电偶极矩实验</h3>
+<p>[11] C. Abel et al. (nEDM Collaboration), "Measurement of the Permanent Electric Dipole Moment of the Neutron," <em>Phys. Rev. Lett.</em> 124, 081803 (2020). [当前最佳约束：$|d_n| < 1.8 \times 10^{-26}$ e·cm]</p>
+<p>[12] n2EDM Collaboration at PSI, https://www.psi.ch/en/nedm [下一代实验，基线灵敏度 $\sim10^{-27}$ e·cm，升级目标 $\sim10^{-28}$ e·cm]</p>
+<h3>标准模型 CKM 对 $d_n$ 的贡献</h3>
+<p>[13] I.B. Khriplovich, A.R. Zhitnitsky, "What Is the Value of the Neutron Electric Dipole Moment in the Kobayashi-Maskawa Model?", <em>Phys. Lett. B</em> 109, 490 (1982).</p>
+<p>[14] N. Yamanaka et al., "Standard model contribution to the electric dipole moment of the neutron, deuteron, and helion," arXiv:1512.03013.</p>
+<h3>SAE 系列已发表论文</h3>
+<blockquote>
+<p>全部使用 concept DOI（永远指向最新版本）。承重引用另注节次。</p>
+</blockquote>
+<p>[15] H. Qin, "Self-as-an-End: 凿-构-余项循环"（SAE P1-P3），DOI: 10.5281/zenodo.18528812, .18666645, .18727327.</p>
+<p>[16] H. Qin, "四力前置篇：DD Splitting 与 $\alpha_G = \alpha_{\rm em}^{65/4}$"，DOI: 10.5281/zenodo.19341042. [本文引 §4.4、§5.1、§7 预言4]</p>
+<p>[17] H. Qin, "四力篇I：nDD → SU(n) 对应"，DOI: 10.5281/zenodo.19342106. [本文引 §5.4]</p>
+<p>[18] H. Qin, "四力篇III：$\sin^2\theta_W = 3/13$"，DOI: 10.5281/zenodo.19379412.</p>
+<p>[19] H. Qin, "世代篇：三代费米子的拓扑起源与质量结构"，DOI: 10.5281/zenodo.19394500. [本文引 G3、G5、G6、G7]</p>
+<p>[20] H. Qin, "四力篇VI：Spin(10) 分类与三条硬反预测"，DOI: 10.5281/zenodo.19426067. [本文 §6.3]</p>
+<p>[21] H. Qin, "四力篇VII：三层修正结构"，DOI: 10.5281/zenodo.19433220.</p>
+<p>[22] H. Qin, "物理量阶梯的四重嵌套"，DOI: 10.5281/zenodo.21227329. [二元标签引理的正典所在地]</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-physics">7. 物理哲学</a><span aria-hidden="true">›</span>
+    <span>物理</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-four-forces-VIII.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-four-forces-VII.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>S³ Packing定理与耦合常数的三层修正结构</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-four-forces-finale.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>力的语法：四力系列收束篇</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《强CP问题的层级消解》 (Strong CP and DD Levels: A Mirror No-Go, and the Boundary-Condition Status of θ̄). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19450288</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19450288" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-four-forces-VIII.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-four-forces-VIII.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

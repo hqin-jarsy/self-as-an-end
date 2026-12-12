@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZFCρ 第LIII篇：屏蔽式长记忆，屏蔽回归定理，与H&#x27;的多项式距离 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="修正第52篇的&quot;谱谷&quot;claim，建立H&#x27;谱目标背后的真实机制：屏蔽式长记忆（screened long memory）。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="ZFCρ 第LIII篇：屏蔽式长记忆，屏蔽回归定理，与H&#x27;的多项式距离">
+  <meta property="og:description" content="修正第52篇的&quot;谱谷&quot;claim，建立H&#x27;谱目标背后的真实机制：屏蔽式长记忆（screened long memory）。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho53.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho53.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho53.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho53.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho53.html">
+  <meta name="citation_title" content="ZFCρ 第LIII篇：屏蔽式长记忆，屏蔽回归定理，与H&#x27;的多项式距离">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-04">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19415440">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho53.html">
+  <meta name="citation_keywords" content="integer complexity; ZFCρ; screened long memory; screening return theorem; power-law correlation; cumulative covariance; spectral target; Le Chatelier; additive-multiplicative competition; IC tree depth; curvature criterion; coarse-graining; Self-as-an-End; SAE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "ZFCρ 第LIII篇：屏蔽式长记忆，屏蔽回归定理，与H'的多项式距离",
+    "description": "修正第52篇的\"谱谷\"claim，建立H'谱目标背后的真实机制：屏蔽式长记忆（screened long memory）。",
+    "abstract": "修正第52篇的\"谱谷\"claim，建立H'谱目标背后的真实机制：屏蔽式长记忆（screened long memory）。N = 10¹⁰上的三组实验揭示：(i) θ=0在所有测试块（j=14-32）上为块周期图的严格局部极大值（曲率Σk²Γ_j(k) > 0），否证纯共边界模型；(ii) 素数级自相关遵循幂律Corr(m) ~ m -α_prime(j) ，指数α_prime(j)随j从0.88降至0.58；(iii) 方差比阈值穿越以O(j)标度（n_cross/j ≈ 30，稳定）。证明屏蔽回归定理：若粗粒化累积协方差G_j(M)的积累高度F_j与屏蔽horizon L_j满足尾和非正且F_j·L_j = o(N_j)（N_j ~ 2^j/j²为粗粒化块数），则均值谱目标E[I_j(0)] ≤ Cj·D_j成立。扩展实验确认F_j·L_j/N_j < 0.4（j=20-32），完整的积累-峰值-屏蔽-回归cycle在j=29, 32处观测到。均值谱目标的剩余距离归结为假设A（粗粒化块过分散有界，数据支持）以及证明F_j和L_j至多多项式增长；从均值目标到H'仍保留第52篇的两个技术升级（均值到确定性，L²到逐路径）。42项无条件数值结果支持此框架。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-04",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho53.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho53.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "integer complexity",
+      "ZFCρ",
+      "screened long memory",
+      "screening return theorem",
+      "power-law correlation",
+      "cumulative covariance",
+      "spectral target",
+      "Le Chatelier",
+      "additive-multiplicative competition",
+      "IC tree depth",
+      "curvature criterion",
+      "coarse-graining",
+      "Self-as-an-End",
+      "SAE"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "integer complexity"
+      },
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "screened long memory"
+      },
+      {
+        "@type": "Thing",
+        "name": "screening return theorem"
+      },
+      {
+        "@type": "Thing",
+        "name": "power-law correlation"
+      },
+      {
+        "@type": "Thing",
+        "name": "cumulative covariance"
+      },
+      {
+        "@type": "Thing",
+        "name": "spectral target"
+      },
+      {
+        "@type": "Thing",
+        "name": "Le Chatelier"
+      },
+      {
+        "@type": "Thing",
+        "name": "additive-multiplicative competition"
+      },
+      {
+        "@type": "Thing",
+        "name": "IC tree depth"
+      },
+      {
+        "@type": "Thing",
+        "name": "curvature criterion"
+      },
+      {
+        "@type": "Thing",
+        "name": "coarse-graining"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Paper LIII: Screened Long Memory, the Screening Return Theorem, and the Polynomial Gap for H'",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19415440"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19415441"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19415440",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ZFCρ 第LIII篇：屏蔽式长记忆，屏蔽回归定理，与H'的多项式距离",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho53.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho53.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>ZFCρ 第LIII篇：屏蔽式长记忆，屏蔽回归定理，与H&#x27;的多项式距离</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Paper LIII: Screened Long Memory, the Screening Return Theorem, and the Polynomial Gap for H&#x27;</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19415440" target="_blank" rel="noopener">10.5281/zenodo.19415440</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho53.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<p style="font-size:0.9em; color:#666;"><em>写作声明：本文由秦汉独立写作。所有智识决策、框架设计与编辑判断均由作者本人作出。</em></p>
+        <p>秦汉 (Han Qin)</p>
+<p>ORCID: 0009-0009-9583-0018</p>
+<p>2026年4月</p>
+<hr>
+<p><strong>摘要。</strong> 修正第52篇的"谱谷"claim，建立H'谱目标背后的真实机制：屏蔽式长记忆（screened long memory）。N = 10¹⁰上的三组实验揭示：(i) θ=0在所有测试块（j=14-32）上为块周期图的严格局部极大值（曲率Σk²Γ_j(k) > 0），否证纯共边界模型；(ii) 素数级自相关遵循幂律Corr(m) ~ m<sup>-α_prime(j)</sup>，指数α_prime(j)随j从0.88降至0.58；(iii) 方差比阈值穿越以O(j)标度（n_cross/j ≈ 30，稳定）。证明屏蔽回归定理：若粗粒化累积协方差G_j(M)的积累高度F_j与屏蔽horizon L_j满足尾和非正且F_j·L_j = o(N_j)（N_j ~ 2^j/j²为粗粒化块数），则均值谱目标E[I_j(0)] ≤ Cj·D_j成立。扩展实验确认F_j·L_j/N_j < 0.4（j=20-32），完整的积累-峰值-屏蔽-回归cycle在j=29, 32处观测到。均值谱目标的剩余距离归结为假设A（粗粒化块过分散有界，数据支持）以及证明F_j和L_j至多多项式增长；从均值目标到H'仍保留第52篇的两个技术升级（均值到确定性，L²到逐路径）。42项无条件数值结果支持此框架。</p>
+<hr>
+<h3>§1. 引言</h3>
+<h4>1.1. 修正：从谱谷到屏蔽式长记忆</h4>
+<p>第52篇发现了均值回归，提出块周期图在θ=0处有"谱谷"。第53篇实验否定了这一点：曲率检验I_j''(0) = -2Σk²Γ_j(k)在所有测试块上给出Σk²Γ > 0，意味着θ=0是严格局部极大值。</p>
+<p>正确框架是屏蔽式长记忆：素数级相关以长记忆方式积累（幂律，V ~ n<sup>2-α</sup>），但在O(j)穿越尺度上被屏蔽，aggregate协方差在此处转负，累积协方差回归到零。与标准短记忆过程中相关性简单消退不同，IC递推表现出一种"橡皮筋"效应：长期的加法惯性拉伸了系统，最终不可避免地通过深层乘法重置猛烈弹回。</p>
+<p>第52篇的条件定理（代数交叉积界，MW均值目标，L²-BL）不受此修正影响。</p>
+<h4>1.2. 贡献概览</h4>
+<p>(i) 三项实验结果（§2）：曲率正，幂律α_prime(j)递减，阈值穿越O(j)。</p>
+<p>(ii) 屏蔽回归定理（§4）：本篇主定理。非循环的均值谱目标条件闭合。</p>
+<p>(iii) 完整G_j(M)轮廓（§5）：积累-峰值-屏蔽-回归。F·L/N < 0.4。</p>
+<p>(iv) 结构起源（§6）：屏蔽式长记忆追溯至IC递推的加法/乘法竞争。</p>
+<p>(v) 距离锐化（§7）：H'归结为F_j, L_j的多项式界。</p>
+<hr>
+<h3>§2. 三项实验结果</h3>
+<h4>2.1. 曲率：θ=0处处为严格局部极大值</h4>
+<p>O(m_j)前缀和方法，全范围精确计算。N = 10¹⁰：</p>
+<table style="width:100%;border-collapse:collapse;font-size:0.88em;margin:1em 0;">
+<tr><th style="padding:0.35em 0.6em;border:1px solid #ddd;">j</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">Σk²Γ_j(k)</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">I_j''(0)</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">θ=0</th></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">14-20</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">+40到+3300</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">< 0</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">局部极大</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">23-32</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">+2100到+370000</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">< 0</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">局部极大</td></tr>
+</tbody></table>
+<p><strong>引理2.1（非纯共边界）。</strong> 若Σk²Γ > 0对所有足够大的j成立，则任何谱目标证明必须允许非平凡DC成分。纯共边界X = Z - Z'被否证。</p>
+<h4>2.2. 尺度相关指数的幂律相关</h4>
+<p>子块自相关（n* = j），拟合为Corr(m) ~ m<sup>-α_prime(j)</sup>：</p>
+<table style="width:100%;border-collapse:collapse;font-size:0.88em;margin:1em 0;">
+<tr><th style="padding:0.35em 0.6em;border:1px solid #ddd;">j</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">α_prime(j)</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">Corr(m=89)</th></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">26</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.88</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.049</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">29</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.71</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.092</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">32</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.58</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.141</td></tr>
+</tbody></table>
+<p>α_prime(j)近似线性递减，斜率约-0.05/j。更大的块有更重的尾，更深的IC树通过更多层传递记忆。</p>
+<p><strong>不同的积累指数。</strong> 方差比V(n)/(nσ²)在积累阶段（n ≤ n_cross）以~n<sup>1-α_build</sup>增长。观测增长V ~ n<sup>0.65</sup>给出α_build ≈ 0.35。α_build与α_prime(j)是不同对象：α_build刻画aggregate尺度的有效积累指数（对所有lag加权平均），α_prime(j)刻画子块尺度n* = j的逐点相关衰减。一般α_build < α_prime因为方差积分对短lag的权重更大。</p>
+<h4>2.3. 阈值穿越以O(j)标度</h4>
+<p>V(n)/(nσ²)/j到达1.0（谱目标阈值）：n_cross/j ≈ 27-33，跨j=26-32稳定。</p>
+<hr>
+<h3>§3. 粗粒化框架</h3>
+<h4>3.0. 概率设定与归一化</h4>
+<p>设(Ω, F, P)为概率空间。块I_j内的素数序列X<sub>j,r</sub> = h(p<sub>j,r</sub>)，零均值平方可积。加权序列x<sub>j,r</sub> = X<sub>j,r</sub>/p<sub>j,r</sub>。块级量：</p>
+<p>D_j = Σ x<sub>j,r</sub>²,  σ²<sub>x,j</sub> = D_j/m_j,  B_j = Σ x<sub>j,r</sub>,  I_j(0) = B_j²</p>
+<p>x<sub>j,r</sub>零均值（类均值剥离），故E[B_j<sup>rand</sup>] = 0，E[I_j<sup>rand</sup>(0)] = Var(Σ x<sub>j,r</sub>)。</p>
+<p><strong>建模注。</strong> h(p)是确定性的。概率框架是建模选择。定理约束E[I_j<sup>rand</sup>(0)]；对实际I_j(0)的适用性取决于模型能否捕捉真实二阶结构。</p>
+<h4>3.1. 定义</h4>
+<p>粗粒化块大小b = b_j。粗粒化和Y<sub>j,ℓ</sub> = Σ<sub>r=(ℓ-1)b+1</sub><sup>ℓb</sup> x<sub>j,r</sub>。N_j = ⌊m_j/b⌋。粗粒化协方差Γ_j<sup>(b)</sup>(m) = Cov(Y_ℓ, Y<sub>ℓ+m</sub>)，累积和G_j<sup>(b)</sup>(M) = Σ<sub>m=1</sub>^M Γ<sup>(b)</sup>(m)。</p>
+<h4>3.2. 粗粒化Abel恒等式</h4>
+<p><strong>引理3.1。</strong> Var(Σ<sub>ℓ=1</sub>^N Y_ℓ) = N·Γ<sup>(b)</sup>(0) + 2 Σ<sub>M=1</sub><sup>N-1</sup> G<sup>(b)</sup>(M)。</p>
+<h4>3.3. 四个特征尺度</h4>
+<ul>
+<li>粗粒化块过分散：A_j = Γ<sup>(b)</sup>(0) / (j·b·σ²)</li>
+<li>积累高度：F_j = sup_M G(M) / (j·b·σ²)</li>
+<li>屏蔽回归时间：L_j</li>
+<li>粗粒化块数：N_j ≈ 2^j/(j·b)</li>
+</ul>
+<p><strong>假设A（有界过分散）。</strong> sup_j A_j < ∞。数据：A_j = 0.36 (j=20), 0.71 (j=23), 1.09 (j=29), 1.13 (j=32)，与A_j趋常数≈1.1相容。</p>
+<hr>
+<h3>§4. 屏蔽回归定理</h3>
+<h4>4.1. 主定理</h4>
+<p><strong>定理4.1（屏蔽回归定理）。</strong> 若：(A1) Γ(0) ≤ A_j·j·b·σ²，(A2) 存在horizon L_j使sup<sub>M≤L_j</sub> G(M) ≤ F_j·j·b·σ²，(A3) Σ<sub>M>L_j</sub> G(M) ≤ 0（horizon之后尾和非正），则：</p>
+<p>E[I_j(0)] ≤ (A_j + 2F_j·L_j/N_j) · j · D_j</p>
+<p><strong>注。</strong> (A3)是尾和条件，不是逐点条件。允许G在L_j之后振荡回正，只要净尾贡献非正。</p>
+<p><strong>证明。</strong> 由引理3.1，在L_j处分割：Σ G(M) = Σ<sub>M≤L_j</sub> G(M) + Σ<sub>M>L_j</sub> G(M) ≤ L_j·F_j·j·b·σ² + 0。代入Var表达式并归一化。 □</p>
+<h4>4.2. 非循环性</h4>
+<p>谱目标控制的是Σ<sub>M=1</sub><sup>N-1</sup> G(M)这个整体Abel和；定理4.1将其拆分为两个几何量：积累峰高F_j（控制正贡献部分）和屏蔽horizon L_j（控制正贡献持续多久）。两者均非等价于谱目标。</p>
+<h4>4.3. 多项式充分性</h4>
+<p><strong>推论4.2。</strong> 在假设A（sup_j A_j < ∞）下，若F_j ≤ j^q, L_j ≤ j^r，则F_j·L_j/N_j ≤ j<sup>q+r+1</sup>·b/2^j趋于0。故E[I_j(0)] ≤ C·j·D_j，其中C = sup A_j。</p>
+<p><strong>任何多项式增长都被指数级N_j消灭，假设A提供统一常数。</strong></p>
+<hr>
+<h3>§5. 扩展累积协方差数据</h3>
+<h4>5.1. b=30j处的完整G_j(M)轮廓</h4>
+<table style="width:100%;border-collapse:collapse;font-size:0.88em;margin:1em 0;">
+<tr><th style="padding:0.35em 0.6em;border:1px solid #ddd;">j</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">A_j (Var/(jbσ²))</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">F_j</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">L_j</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">N_j</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;"><strong>F·L/N</strong></th></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">20</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.36</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.15</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">16</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">122</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.020</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">23</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.71</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.79</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">8</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">744</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.009</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">29</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">1.09</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">7.20</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">1103</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">30123</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">0.264</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">32</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">1.13</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">31.75</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">2404</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">198266</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;"><strong>0.385</strong></td></tr>
+</tbody></table>
+<p>处处F·L/N < 1。</p>
+<p>定理4.1代入j=32：E[I_j(0)] ≤ (1.13 + 2 × 0.385)·j·D_j ≈ 1.90·j·D_j。<strong>精确线性均值谱目标数值确认。</strong></p>
+<h4>5.2. j=32完整轮廓</h4>
+<p>积累（M=1到445, G从0到30.9），峰值（M≈1167, G=31.75），屏蔽（M=1167到2276, 急降到2.5），回归（M=2404, G首次≤0，代码精确追踪），后续振荡（与定理4.1的尾和条件一致）。</p>
+<p>完整cycle观测到。</p>
+<hr>
+<h3>§6. 结构起源：加法/乘法竞争（启发性论证）</h3>
+<p>本节的论证是启发性解释，不是已证定理。它们识别屏蔽式长记忆背后的结构机制并motivate猜想53.1，但不构成证明。</p>
+<h4>6.1. IC递推的两条路径</h4>
+<p>IC递推ρ(n) = min(ρ(n-1)+1, min<sub>d|n</sub> ρ(d)+ρ(n/d)+2)是两条路径的竞争：</p>
+<p><strong>加法路径</strong>（ρ(n-1)+1）：线性，有方向性，创造惯性。连续η值趋同。在素数索引过程中：幂律正相关C(k) ~ k<sup>-α_prime(j)</sup>。</p>
+<p><strong>乘法路径</strong>（ρ(d)+ρ(n/d)+2）：递归，通过深度~j的因子化树携带记忆。创造屏蔽：当η偏离过远时，深层因子化重置将其拉回。</p>
+<h4>6.2. 遗忘时间为O(j)</h4>
+<p>n ~ 2^j的数的乘法树深度~j。屏蔽需要遍历所有相关树层以"重置"非典型ρ值。每层贡献一个单位的结构记忆。总屏蔽深度：O(j)。</p>
+<h4>6.3. α_prime(j)递减</h4>
+<p>更大的j意味着更深的IC树。更深的树通过更多层传递加法惯性。每增加一层，添加一个缓慢衰减的相关分量。结果：α_prime(j)随j递减。</p>
+<h4>6.4. 屏蔽回归的因子子树机制</h4>
+<p>因子引理（第51篇）：P(共享因子子树 ≥ M) ≤ 2τ(d)/M。分离很远的两个素数共享深层因子的概率趋零。因子共享耗竭后，aggregate协方差必须转负。</p>
+<p>P-∇Z交叉项（持久性-重置耦合）控制符号变化：历史上的正向惯性必然迫使未来重置，产生延迟反关联。</p>
+<h4>6.5. Le Chatelier平衡（推测性）</h4>
+<p>谱目标可解读为Le Chatelier平衡：加法惯性随j增强（α_prime递减），乘法屏蔽随j加深（树深增长）。两者等比例增长。F_j·L_j/N_j保持有界，因为N_j的指数增长吸收了F_j和L_j的任何多项式增长。这种动态平衡确保了：尽管涨落的振幅（巨大的中频hump）随j增长，零频率处的关键边界仍受保护且有界。</p>
+<h4>6.6. 可证伪预测</h4>
+<ol>
+<li>F_j至多多项式。</li>
+<li>L_j至多多项式。</li>
+<li>F·L/N 趋于0。</li>
+</ul>
+<p>j=20-32数据与三者相容：F·L/N在所有测试j处保持在0.4以下，但可用范围尚不足以definitively确认渐近趋势。</p>
+<hr>
+<h3>§7. 剩余距离</h3>
+<h4>7.1. 猜想53.1（多项式屏蔽回归）</h4>
+<p><strong>猜想53.1。</strong> 对粗粒化块大小b_j = 30j，存在常数q, r > 0使对所有足够大的j：F_j ≤ j^q, L_j ≤ j^r。数据支持q ≈ 3-4, r ≈ 2-3。</p>
+<h4>7.2. 距离演进</h4>
+<table style="width:100%;border-collapse:collapse;font-size:0.88em;margin:1em 0;">
+<tr><th style="padding:0.35em 0.6em;border:1px solid #ddd;">篇</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">距离表述</th><th style="padding:0.35em 0.6em;border:1px solid #ddd;">可测性</th></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">50</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">DSF_α + BL_α</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">两个抽象条件</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">51</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">I_j(0) ≤ Cj·D_j</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">谱目标，未连接动力学</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;">52</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">指数遗忘R_j = O(j)</td><td style="padding:0.35em 0.6em;border:1px solid #ddd;">被幂律数据否证</td></tr>
+<tr><td style="padding:0.35em 0.6em;border:1px solid #ddd;"><strong>53</strong></td><td style="padding:0.35em 0.6em;border:1px solid #ddd;"><strong>假设A + F_j, L_j多项式</strong></td><td style="padding:0.35em 0.6em;border:1px solid #ddd;"><strong>直接可测，与j ≤ 32数据相容</strong></td></tr>
+</tbody></table>
+<hr>
+<h3>§8. 总结</h3>
+<p>42项无条件结果（第50-52篇36项 + 第53篇6项新增）。</p>
+<p>第53篇新增（37-42）：</p>
+<ol>
+<li>θ=0处处严格局部极大。</li>
+<li>幂律α_prime(j)递减0.88到0.58。</li>
+<li>阈值穿越n_cross/j ≈ 30。</li>
+<li>完整G_j(M)积累-峰值-屏蔽-回归cycle。</li>
+<li>F·L/N < 0.4。</li>
+<li>屏蔽回归时间L_j观测。</li>
+</ul>
+<hr>
+<h3>§9. 结论</h3>
+<p>第52篇发现均值回归并提出谱谷机制。第53篇修正机制（θ=0是局部极大，不是谷），以屏蔽式长记忆取代：真实结构是幂律正相关被乘法重置在O(j)尺度上屏蔽。</p>
+<p>屏蔽回归定理（定理4.1）提供非循环的<strong>均值谱目标</strong>条件闭合：若F_j和L_j至多多项式增长，N_j ~ 2^j/j²的指数大小保证F·L/N趋于0，因此E[I_j(0)] ≤ Cj·D_j。j=20-32数据确认F·L/N < 0.4。</p>
+<p>结构起源（§6，启发性论证）是IC递推的加法/乘法竞争：加法惯性创造幂律积累，乘法屏蔽创造回归。</p>
+<p><strong>到均值谱目标的距离：</strong> 一个猜想（F_j, L_j多项式）。<strong>从均值目标到H'：</strong> 第52篇的两个技术升级（均值到确定性，L²到逐路径）仍然open。</p>
+<p>从第50篇的两个抽象条件，经第51篇的谱目标，第52篇的均值回归机制，到第53篇的屏蔽回归定理：每篇都锐化了距离。到H'的距离现在是一个关于两个直接可测量的多项式增长的猜想。</p>
+<hr>
+<h3>致谢</h3>
+<p>AI贡献。ChatGPT（公西华）：屏蔽式长记忆框架命名，屏蔽回归定理及证明，推论4.2，Route B循环性诊断，截断MW，证明骨架。Gemini（子夏）：h(p) = P(p) + ∇Z(p)分解，P-∇Z交叉项控制符号变化，critical slowing down识别。Grok（子贡）：aggregate协方差幂律m<sup>-0.74</sup>拟合，α(j)线性递减。Claude（子路）：全部数值实验（p53_exp.c曲率，p53_cumcov.c累积协方差，p53_ext.c扩展G轮廓），θ=0局部极大发现，幂律识别，F·L/N < 1验证，结构起源分析（§6），Route B循环性识别。</p>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho53.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho52.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>均值回归，谱谷，与H&#x27;的投射准则</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho54.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>ZFCρ 第LIV篇：递归祖先继承与h(p)幂律协方差的起源</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《ZFCρ 第LIII篇：屏蔽式长记忆，屏蔽回归定理，与H&#x27;的多项式距离》 (ZFCρ Paper LIII: Screened Long Memory, the Screening Return Theorem, and the Polynomial Gap for H&#x27;). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19415440</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19415440" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho53.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho53.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

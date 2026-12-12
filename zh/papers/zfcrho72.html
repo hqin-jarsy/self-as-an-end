@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spectral Bridge Front II——正向凸起标度与前沿残差锁定 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="第 71 篇识别了线性 signed Abel 预算作为剩余谱目标, 并在判据 71.E 内给出条件式 closure pathway.">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Spectral Bridge Front II——正向凸起标度与前沿残差锁定">
+  <meta property="og:description" content="第 71 篇识别了线性 signed Abel 预算作为剩余谱目标, 并在判据 71.E 内给出条件式 closure pathway.">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho72.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho72.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho72.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho72.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho72.html">
+  <meta name="citation_title" content="Spectral Bridge Front II——正向凸起标度与前沿残差锁定">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-05-04">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.20029941">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho72.html">
+  <meta name="citation_keywords" content="ZFCρ; Self-as-an-End; SAE; Conjecture 59.1; Spectral Bridge Front geometry; Front Residual Locking; universal lag-domain constants; Bartlett triangular Abel budget; linear signed Abel budget; finite-sample identity; sample-centered ACF; window-response coefficients; Regime-1 chiseling exponent resurfacing; ACF non-stationary decay; Criterion 72.S-front; front residual locking observable; 4-AI collaboration methodology; articulation refinement; prime block count; DP saturated skeleton; zero-mode reduction; deterministic Abel transfer; critical path identification">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Spectral Bridge Front II——正向凸起标度与前沿残差锁定",
+    "description": "第 71 篇识别了线性 signed Abel 预算作为剩余谱目标, 并在判据 71.E 内给出条件式 closure pathway.",
+    "abstract": "第 71 篇识别了线性 signed Abel 预算作为剩余谱目标, 并在判据 71.E 内给出条件式 closure pathway. 跨 $N = 10^9$ 数据 audit (跨 12 configurations × 16 blocks) 暴露一件 mathematical fact: 第 71 篇判据 71.E 中线性 signed Abel 预算 (H4a) 在 full-window sample-centered Bartlett 读数 ($W = m_j$) 下 是 finite-sample identity, $A_j^{\\rm signed}(m_j) \\equiv 0$, vacuous. 该 identity 触发条件: ACF computation 内 sample mean 减除 + $W = m_j$ boundary 二者 combined. 真正 non-vacuous theorem-target readout scale 是 block-relative pre-full window, 例如 $\\theta = 1/2$.",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-05-04",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho72.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho72.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "数学基础（ZFCρ 系列）",
+      "url": "https://self-as-an-end.net/zh/#sec-math-foundations",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "ZFCρ",
+      "Self-as-an-End",
+      "SAE",
+      "Conjecture 59.1",
+      "Spectral Bridge Front geometry",
+      "Front Residual Locking",
+      "universal lag-domain constants",
+      "Bartlett triangular Abel budget",
+      "linear signed Abel budget",
+      "finite-sample identity",
+      "sample-centered ACF",
+      "window-response coefficients",
+      "Regime-1 chiseling exponent resurfacing",
+      "ACF non-stationary decay",
+      "Criterion 72.S-front",
+      "front residual locking observable",
+      "4-AI collaboration methodology",
+      "articulation refinement",
+      "prime block count",
+      "DP saturated skeleton",
+      "zero-mode reduction",
+      "deterministic Abel transfer",
+      "critical path identification"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "数学基础（ZFCρ 系列）",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ZFCρ"
+      },
+      {
+        "@type": "Thing",
+        "name": "Conjecture 59.1"
+      },
+      {
+        "@type": "Thing",
+        "name": "Spectral Bridge Front geometry"
+      },
+      {
+        "@type": "Thing",
+        "name": "Front Residual Locking"
+      },
+      {
+        "@type": "Thing",
+        "name": "universal lag-domain constants"
+      },
+      {
+        "@type": "Thing",
+        "name": "Bartlett triangular Abel budget"
+      },
+      {
+        "@type": "Thing",
+        "name": "linear signed Abel budget"
+      },
+      {
+        "@type": "Thing",
+        "name": "finite-sample identity"
+      },
+      {
+        "@type": "Thing",
+        "name": "sample-centered ACF"
+      },
+      {
+        "@type": "Thing",
+        "name": "window-response coefficients"
+      },
+      {
+        "@type": "Thing",
+        "name": "Regime-1 chiseling exponent resurfacing"
+      },
+      {
+        "@type": "Thing",
+        "name": "ACF non-stationary decay"
+      },
+      {
+        "@type": "Thing",
+        "name": "Criterion 72.S-front"
+      },
+      {
+        "@type": "Thing",
+        "name": "front residual locking observable"
+      },
+      {
+        "@type": "Thing",
+        "name": "4-AI collaboration methodology"
+      },
+      {
+        "@type": "Thing",
+        "name": "articulation refinement"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Paper LXXII: Spectral Bridge Front II — Positive-Lobe Scaling and Front Residual Locking",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.20029941"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.20029942"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.20029941",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "6. 数学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-6"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Spectral Bridge Front II——正向凸起标度与前沿残差锁定",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho72.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho72.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">6. 数学哲学 &nbsp;·&nbsp; 数学基础（ZFCρ 系列）</div>
+      <h1>Spectral Bridge Front II——正向凸起标度与前沿残差锁定</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Paper LXXII: Spectral Bridge Front II — Positive-Lobe Scaling and Front Residual Locking</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.20029941" target="_blank" rel="noopener">10.5281/zenodo.20029941</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho72.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>第 71 篇识别了线性 signed Abel 预算作为剩余谱目标, 并在判据 71.E 内给出条件式 closure pathway. 跨 $N = 10^9$ 数据 audit (跨 12 configurations × 16 blocks) 暴露一件 mathematical fact: 第 71 篇判据 71.E 中线性 signed Abel 预算 (H4a) 在 full-window sample-centered Bartlett 读数 ($W = m_j$) 下 是 finite-sample identity, $A_j^{\rm signed}(m_j) \equiv 0$, vacuous. 该 identity 触发条件: ACF computation 内 sample mean 减除 + $W = m_j$ boundary 二者 combined. 真正 non-vacuous theorem-target readout scale 是 block-relative pre-full window, 例如 $\theta = 1/2$.</p>
+<p>本文做五件事.</p>
+<p>(i) <strong>修正第 71 篇 (H4a) 观测对象选择</strong>. 第 71 篇 §5 数值 anchor 实际 在 $W_f = m_j / 2$ 上 (non-vacuous, carry signed cancellation 信息), 但 第 71 篇 §7.1 (H4a) literal theorem statement 写在 $W_{\rm full} = m_j$ (vacuous). 二者 scale 不一致. 本文 articulate $W_f = m_j / 2$ 为 <strong>canonical non-vacuous interior readout scale</strong> (不是 替代 full-block theorem scale; full-block transfer 仍 由 第 71 篇 (H4b) deterministic Abel transfer at $W_f$ 承担). 第 71 篇 v3 hotfix (本文 published 之前) 同步修正.</p>
+<p>(ii) <strong>识别 Spectral Bridge Front 几何</strong>. 跨 $N = 10^8, 10^9$, 跨 3 种 centering, 跨 4 种 $\theta$ (96 measurements at $j \ge 22$), </p>
+<p>$$c_0 := k_c / m_j \approx 1/166, \qquad c_t := k_t / m_j \approx 1/16.8$$</p>
+<p>universal stable, std < 5%, 比例 $\langle c_t \rangle / \langle c_0 \rangle \approx 9.87 : 1$ (接近 10:1).</p>
+<p>(iii) <strong>识别 Regime-1 标度 resurfacing</strong>. 正向凸起预算 </p>
+<p>$$P_j(\theta = 1/2) \sim m_j^{\beta_P}, \qquad \beta_P \approx 0.70 - 0.71$$</p>
+<p>asymptotic estimate 跨 $N$ stable. 这是第 66/67 篇 Regime-1 chiseling exponent 在 Regime-1/front-onset boundary scale 上的 manifestation. 与 第 71 篇 K-abs envelope $\beta_{\rm abs} \approx 0.50$ 不矛盾, 因为 ACF 在 不同 lag regime 上 effective decay rate 不同 (短 lag $C_{\rm short} \approx 0.29$ vs 宽 lag $C_{\rm broad} \approx 0.50$).</p>
+<p>(iv) <strong>重新定量化 closure 余项</strong>. 第 71 篇 (H4a) 改写为 <strong>Front Residual Locking Observable</strong>:</p>
+<p>$$\boxed{\Lambda_j(\theta) := \frac{|s_j(\theta) \cdot P_j(\theta)|}{j}, \qquad s_j(\theta) := 1 - c_1(j, \theta) + \tau(j, \theta)}$$</p>
+<p>这是本文 main observable. 跨 $j = 22$ 至 $29$ 在 $N = 10^9$ 上 $\Lambda_j(1/2) \in [0.067, 0.468]$ bounded $O(1)$ 经验上 (mean 0.243, std 0.127). 这是 <strong>product 锁定</strong> ($P_j \sim m_j^{0.71}$ exponential 与 $s_j$ phase-fluctuating 二者 inverse locking), 不是 单 $P_j$ 或 单 $s_j$ 自身 bounded.</p>
+<p>(v) <strong>Criterion 72.S-front (Front Residual Locking Criterion)</strong>. 由 (F1) 几何 + (F2) 标度 + (F3) front residual locking, 推出 $A_j^{\rm signed}(\theta m_j) = O(j)$. (F3) 自身 是 真 frontier 待 proof, criterion 形态 让 frontier 数学 isolate, 不替代 proof.</p>
+<p>本文不证明 59.1, 也不证明 Front Residual Locking. 本文 articulate <strong>closure pathway 的 真 frontier 是 surviving 残差 与 Regime-1 mass 的 product 在 j scale 上 bounded</strong> 这一 specific question, 并 identify critical path components: (F3) proof + 第 65 篇 (c0)(c2)(c3) unconditional 化 + 第 71 篇 (H4b) deterministic Abel transfer at $W_f$ scale.</p>
+      
+    </div>
+    <div class="paper-body"><h2>§1. 引言: 从第 70/71 篇到 non-vacuous front problem</h2>
+<h3>1.1 第 70 篇给的 deterministic 对象 + cross-N substrate validation</h3>
+<p>第 70 篇 Theorem 70.A 把 59.1 化归为饱和骨架 $S_{D^*(j)}$ 上的等价陈述, $D^*(j) = \lceil \sqrt{2^{j+1}} \rceil$. 化归是 deterministic, 无条件.</p>
+<p>跨 $N = 10^8$ 与 $N = 10^9$ audit (本文 §3) 数据层面 verify 实现一致性:</p>
+<ul>
+<li><strong>$\rho$-substrate</strong>: 在 $j = 14$ 至 $25$ 共同饱和块上 $\rho$-array byte-identical 跨 $N$ (第 70 篇 Theorem 70.A 是 deterministic mathematical statement; cross-$N$ 数据 equality validates computational substrate 实现读取 same 饱和有限对象, <strong>不 substitute mathematical proof</strong>).</li>
+<li><strong>Derived observables</strong> ($c_0, c_t, c_1, \tau, P_j$ 等): numerical agreement 至 high precision 跨 $N = 10^8/10^9$ 跨 $j \le 24$, mild boundary deviations near $j = 25$ (来自 reference centering 在 块 edge 上 finite-sample noise + adjacent block availability).</li>
+<li><strong>j=26 处 数值 begin to diverge</strong> (例如 $c_0$ 在 $N = 10^8$: 0.01167 vs $N = 10^9$: 0.00602), 因为 $N = 10^8$ 上 块 $[2^{26}, 2^{27}) = [67M, 134M)$ 只 cover 半块, $N = 10^9$ cover 全块. 这是 truncation artifact, 不 mechanism artifact.</li>
+</ul>
+<p>cross-N substrate validation 给 paper 72 后续 Spectral Bridge Front geometry (§2-§4) 一个 重要 status: 不是 $N = 10^9$ finite-sample 假象, 是 ZFCρ DP 块结构 的 真 invariant 在 saturated regime 上 跨 $N$ stable.</p>
+<h3>1.2 第 71 篇给 conditional criterion + 一个 articulation gap</h3>
+<p>第 71 篇 (v3 hotfix, DOI 10.5281/zenodo.20011553, 2026-05-03 publish, 2026-05-04 hotfix) 把 59.1 的剩余 mathematical content 沿 §6 articulation 收敛 到 (H4a) + (H4b) 两条具体的 spectral / inequality 估计:</p>
+<p>(H4a) 线性 signed Abel 预算: $A_j^{\rm signed}(W_f) \le C_S \cdot j$ for sufficiently large $j$, 其中 $W_f = m_j / 2$ (v3 修正后).</p>
+<p>(H4b) Deterministic Abel transfer 不等式: $B_{\rm resid}(j)^2 \le C_A \cdot A_j^{\rm signed}(W_f) \cdot D_j$ for sufficiently large $j$.</p>
+<p>第 71 篇 v1 / v2 publish 时 (H4a) literal form 写在 $W_{\rm full} = m_j$ scale 上. 本文 §1.3 暴露 在 该 scale 上 $A_j^{\rm signed}$ 是 finite-sample identity vacuous. 第 71 篇 v3 hotfix 同步 修正 (H4a) at $W_f = m_j/2$.</p>
+<h3>1.3 finite-sample identity issue</h3>
+<p>跨 $N = 10^9$ 数据 (本文 §4) 跨 12 configurations (3 centerings × 4 $\theta$ values) 测 $A_j^{\rm signed}(W = m_j)$, 在 max $|A| < 10^{-12}$ 跨所有 $j$.</p>
+<p><strong>Identity 触发条件</strong>:</p>
+<p>设 原始 input sequence 为 $\{y_i\}_{i=1}^m$. Standard sample-centered ACF 使用 sample-mean-centered version:</p>
+<p>$$\tilde y_i := y_i - \bar y, \qquad \bar y := \frac{1}{m} \sum_{i=1}^m y_i$$</p>
+<p>按 sample-centered 定义, $\tilde y$ 序列 自动 满足</p>
+<p>$$\sum_{i=1}^m \tilde y_i = 0$$</p>
+<p>故 full-window Bartlett identity 给出:</p>
+<p>$$A_{\tilde y}^{\rm signed}(W = m) = \frac{\left(\sum_{i=1}^m \tilde y_i\right)^2}{m \cdot \widehat{\rm Var}(\tilde y)} = \frac{0}{m \cdot \widehat{\rm Var}(\tilde y)} = 0$$</p>
+<p>$A^{\rm signed}(m) \equiv 0$ identically 跨所有 input sequences when standard sample-centered ACF used. </p>
+<p><strong>关键 articulation</strong>: identity 触发 来自 <strong>ACF computation method</strong> (sample-mean-centered $\hat\gamma$ 强制 $\sum \tilde y_i = 0$) + <strong>$W = m_j$ boundary</strong> 二者 combined. 若 用 raw ACF (不 减 sample mean):</p>
+<p>$$A_y^{\rm signed}(W = m) = \frac{\left(\sum_{i=1}^m y_i\right)^2}{m \cdot \widehat{\rm Var}(y)}$$</p>
+<p>不 必然 0, carry full-block zero-mode 信息. paper 71 与 paper 72 audit 都 用 standard sample-centered ACF, 故 identity 触发 跨所有 12 configurations.</p>
+<p>paper 71 (H4a) 在 $W = m_j$ literal form, <strong>使用 standard sample-centered Bartlett</strong>, mathematically vacuous: 任何 $C$ satisfy $0 \le C j$.</p>
+<p>但 paper 71 数据 anchor 实际 在 <strong>$W_f = m_j / 2$ (paper 71 §5.3 表 8)</strong>, 不 $W = m_j$. paper 71 §5.3 数据 给 $A_j^{\rm signed}(W_f) / j \in [0.06, 1.20]$ across $j = 14$ 至 $29$, <strong>non-trivial $O(1)$ bounded</strong>. 即:</p>
+<ul>
+<li>paper 71 <strong>数据 anchor 在 right scale</strong> ($W_f$, non-vacuous, carry signed cancellation 信息)</li>
+<li>paper 71 <strong>literal theorem statement (H4a) 在 wrong scale</strong> ($W_{\rm full}$, vacuous, identity 强制 0)</li>
+</ul>
+<p>paper 72 把 paper 71 empirical proxy $W_f$ 提升 为 canonical theorem-target readout scale, 同时 articulate $W_{\rm full}$ 上 boundary identity 是 paper 72 Spectral Bridge Front 几何 在 $W \to m_j^-$ 上 的 closure manifestation.</p>
+<h3>1.4 paper 72 reframe</h3>
+<p>非 vacuous theorem-target scale 选择: $\theta = W / m_j \in (0, 1)$ 严格 interior. 本文取 $\theta = 1/2$ 作 canonical non-vacuous interior readout scale. 数据 给 non-trivial $A_j^{\rm signed}(m_j / 2)$.</p>
+<p><strong>重要 articulation</strong>: $W_f = m_j / 2$ <strong>不是 "the" theorem scale</strong>. 59.1 仍是 full-block zero-mode statement; 从 $A_j^{\rm signed}(\theta m_j) \le C_\theta j$ 推 到 59.1 $R_{\rm wt} = O(1)$ 仍需 第 71 篇 (H4b) deterministic Abel transfer at non-vacuous scale (本文 §6.4 Component (B)). paper 72 articulate $W_f$ 为 <strong>canonical non-vacuous interior readout</strong>, 第 71 篇 (H4b) 承担 transfer.</p>
+<p>具体说: 第 71 篇 (H4b) 在 v3 hotfix 之后 articulate 为 $B_{\rm resid}^2 \le C_A \cdot A_j^{\rm signed}(W_f) \cdot D_j$. 本文 articulate 这个 transfer 在 $\theta = 1/2$ 上 mathematical content + boundary terms cancellation 仍 open, 是 closure pathway component (B) 一部分.</p>
+<h3>1.5 本文所做工作</h3>
+<p>(i) Spectral Bridge Front 几何识别 (§2): $c_0 \approx 1/166, c_t \approx 1/16.8$ universal lag-domain constants 跨 12 configurations × $j \ge 22$ std < 5%, 比例 $c_t/c_0 \approx 9.87:1$.</p>
+<p>(ii) 正向凸起标度 (§3): $P_j(\theta = 1/2) \sim m_j^{\beta_P}$ with $\beta_P \approx 0.70-0.71$ asymptotic estimate, Regime-1/front-onset boundary connection, ACF non-stationary decay reconciliation.</p>
+<p>(iii) 前沿响应系数 (§4): $c_1(j, \theta), \tau(j, \theta)$ window-response coefficients, surviving residual $s_j = 1 - c_1 + \tau$ phase-sensitive.</p>
+<p>(iv) 真 frontier observable (§5): $\Lambda_j(\theta) = |s_j P_j| / j$ paper 72 main observable, product locking, cross-config robust.</p>
+<p>(v) Criterion 72.S-front (§6): (F1)+(F2)+(F3) ⟹ $A_j^{\rm signed}(\theta m_j) = O(j)$, (F3) 是 真 frontier, criterion 形态 让 frontier mathematical isolate.</p>
+<p>(vi) Mechanism candidates for $s_j$ (§7): paper 73+ territory, paper 72 不 commit specific mechanism.</p>
+<p>(vii) 状态汇总 + critical path identification (§8): closure pathway critical components 与 mechanism articulation 分离.</p>
+<hr>
+<h2>§2. Spectral Bridge Front 几何</h2>
+<h3>2.1 Front geometry definition</h3>
+<p>设 ZFCρ DP 在 $j$-smooth adjacent reference centering 之下, $\rho$-array 序列 $\{x_p\}_{p \in I_j}$ 的 lag-$k$ 自相关 $\hat\gamma_j(k)$ (sample-mean-centered) 在 fixed Bartlett observation window $W = \theta m_j$ 上 的 Bartlett 三角 加权 累积 (作 cumulative cutoff $K \le W - 1$ 的 函数):</p>
+<p>$$F_j(K; W) := \sum_{k=1}^{K} \left(1 - \frac{k}{W}\right) \hat\gamma_j(k), \qquad 1 \le K \le W - 1$$</p>
+<p>其中 $W$ 是 fixed Bartlett observation window (paper 72 canonical $W = \theta m_j$ with $\theta = 0.5$), $K$ 是 cumulative lag cutoff. $K = W - 1$ 时 $F_j(W-1; W) = (A_j^{\rm signed}(W) - 1)/2$ 即 完整 Bartlett 三角 累积.</p>
+<p>数据 上 $F_j(K; W)$ 作 $K$ 函数 跨 $K \in [1, W-1]$ 显 三段 transition geometry:</p>
+<p>(i) <strong>短 lag positive lobe</strong>: $K \in [0, k_c]$, $F_j(K; W) > 0$ 累积 monotonic 增长 (ii) <strong>中程 lag negative compensation band</strong>: $K \in [k_c, k_t]$, $F_j(K; W)$ 从 first peak 降 到 first post-peak minimum (iii) <strong>远 lag tail rebate</strong>: $K \in [k_t, W-1]$, $F_j(K; W)$ 余项 从 minimum 部分 rebound</p>
+<p><strong>Operational definitions</strong> (固定):</p>
+<p>$$k_c(j; W) := \arg\max_{1 \le K < W} F_j(K; W) \quad \text{(first global maximum)}$$</p>
+<p>$$k_t(j; W) := \arg\min_{k_c < K < W} F_j(K; W) \quad \text{(first post-peak minimum after } k_c\text{)}$$</p>
+<p>注: $k_t$ 的 alternative definition (first zero crossing) 在 数据 上 与 first post-peak minimum 接近 但 不严格 等价; paper 72 采用 first post-peak minimum 作 unique operational definition.</p>
+<h3>2.2 Universal constants $c_0, c_t$</h3>
+<p>跨 12 configurations × $j \ge 22$ saturated blocks (96 measurements) audit:</p>
+<p>$$c_0 := \frac{k_c}{m_j}, \qquad \langle c_0 \rangle = 0.00602, \quad \text{std} = 0.000288 \quad \text{(std/mean = 4.78\%)}$$</p>
+<p>$$c_t := \frac{k_t}{m_j}, \qquad \langle c_t \rangle = 0.0595, \quad \text{std} = 0.00281 \quad \text{(std/mean = 4.72\%)}$$</p>
+<p>跨 3 种 centering (adjacent / $\mu_{12}$ / block) 几乎 identical (差 < 0.005 in $c_0$, < 0.005 in $c_t$), 跨 4 种 $\theta \in \{0.25, 0.5, 0.75, 1.0\}$ drift 在 std/mean range 内, 跨 $j \ge 22$ std < 5%.</p>
+<p>精确化:</p>
+<p>$$\boxed{c_0 \approx \frac{1}{166}, \qquad c_t \approx \frac{1}{16.8}}$$</p>
+<p>front 区间 宽度 $c_t - c_0 \approx 1/18.7$, 即 negative compensation band 占 块内 $\approx 5.4\%$, positive lobe 占 $\approx 0.6\%$, <strong>比例 $\langle c_t \rangle / \langle c_0 \rangle \approx 9.87 : 1$</strong> (即 接近 10:1) stable 跨 12 configurations.</p>
+<p>注: 这两 universal constants 的 数论 / 群论 / dynamics 来源 articulation 是 paper 73 territory, paper 72 不 commit. 详见 §7.5 (c).</p>
+<h3>2.3 cross-N substrate validation</h3>
+<p>$c_0, c_t$ 在 $N = 10^8$ 与 $N = 10^9$ 共同 cover 的 saturated blocks ($j = 22$ 至 $24$ 完整 cover, $j = 25$ partial cover) 上 numerical agreement 至 < 1% deviation. 这 verify $c_0, c_t$ 不是 finite-$N$ artifact, 是 ZFCρ DP saturated 块结构 内 invariant.</p>
+<p><strong>表 1</strong>. $c_0, c_t$ 跨 N audit 数据 (adjacent centering, $\theta = 0.5$):</p>
+<table>
+<thead><tr>
+<th>$j$</th>
+<th>$m_j$ ($N=10^9$)</th>
+<th>$c_0$ ($N=10^9$)</th>
+<th>$c_0$ ($N=10^8$)</th>
+<th>$c_t$ ($N=10^9$)</th>
+<th>$c_t$ ($N=10^8$)</th>
+</tr></thead><tbody>
+<tr><td>22</td><td>268216</td><td>0.006118</td><td>0.006118</td><td>0.057771</td><td>0.057771</td></tr>
+<tr><td>23</td><td>513708</td><td>0.006155</td><td>0.006155</td><td>0.058237</td><td>0.058237</td></tr>
+<tr><td>24</td><td>985818</td><td>0.006070</td><td>0.006070</td><td>0.057938</td><td>0.057938</td></tr>
+<tr><td>25</td><td>1894120</td><td>0.005966</td><td>0.005966</td><td>0.057940</td><td>0.057941</td></tr>
+<tr><td>26</td><td>3645744</td><td>0.006020</td><td>(truncated)</td><td>0.064633</td><td>(truncated)</td></tr>
+</tbody></table>
+<p>mid-block boundaries ($j = 25, 26$) 在 $N = 10^8$ 上 truncated, $c_0, c_t$ 数值 不 直接 可比 在 $j = 26$.</p>
+<hr>
+<h2>§3. 正向凸起标度: Regime-1 exponent resurfaces</h2>
+<h3>3.1 cross-N audit 数据 (paper 70 substrate validation)</h3>
+<p>在 $\theta = 1/2$ adjacent centering 下 ($W = m_j / 2$), 计算:</p>
+<p>$$P_j(\theta) := \sum_{k=1}^{k_c(j)} \left(1 - \frac{k}{\theta m_j}\right) \hat\gamma(k)$$</p>
+<p>即 短 lag positive lobe 的 Bartlett 三角 加权 累积.</p>
+<p><strong>表 2</strong>. $P_j(\theta = 0.5)$ 跨 $j$ 跨 $N$ audit (adjacent centering):</p>
+<table>
+<thead><tr>
+<th>$j$</th>
+<th>$m_j$</th>
+<th>$P_j$ ($N=10^9$)</th>
+<th>$P_j$ ($N=10^8$)</th>
+<th>agreement</th>
+</tr></thead><tbody>
+<tr><td>18</td><td>20390</td><td>1.9756</td><td>1.9756</td><td>byte-identical</td></tr>
+<tr><td>20</td><td>73586</td><td>3.5959</td><td>3.5959</td><td>byte-identical</td></tr>
+<tr><td>21</td><td>140336</td><td>5.4174</td><td>5.4174</td><td>byte-identical</td></tr>
+<tr><td>22</td><td>268216</td><td>9.3798</td><td>9.3798</td><td>byte-identical</td></tr>
+<tr><td>23</td><td>513708</td><td>13.6343</td><td>13.6343</td><td>byte-identical</td></tr>
+<tr><td>24</td><td>985818</td><td>21.1083</td><td>21.1083</td><td>byte-identical</td></tr>
+<tr><td>25</td><td>1894120</td><td>32.4587</td><td>32.4398</td><td>< 0.06%</td></tr>
+<tr><td>26</td><td>3645744</td><td>53.1292</td><td>(truncated)</td><td>n/a</td></tr>
+</tbody></table>
+<p>substrate 验证 ($j=18$ 至 $24$): $P_j$ 数值 跨 $N$ byte-identical (cross-N substrate consistency). $j = 25$ 处 mild deviation 由 $N = 10^8$ block partial truncation 解释. 与 paper 70 Theorem 70.A deterministic substrate consistency 一致.</p>
+<h3>3.2 $P_j$ scaling fit</h3>
+<p>在 $j \ge 20$ large-sample regime (saturated regime, 跨 $N$ stable):</p>
+<p>$$P_j(\theta = 1/2) \sim c \cdot m_j^{\beta_P}$$</p>
+<p>跨 $N = 10^9$ ($j = 20$ 至 $29$) full fit: $\beta_P = 0.709$, $c = 0.00123$.</p>
+<p>跨 saturated regime ($j = 20$ 至 $25$ $N = 10^8/10^9$ byte-equal) fit: $\beta_P = 0.680$, $c = 0.00179$.</p>
+<p><strong>asymptotic estimate</strong>: $\beta_P \approx 0.70 - 0.71$ in large-$j$ asymptotic regime. 二 fit 之间 0.029 差 反映 finite-sample boundary effects + $j$ range 不同; 进一步 $N = 10^{10}$ 数据 可 refinement.</p>
+<h3>3.3 Regime-1 connection</h3>
+<p>第 66 篇 articulate Regime 1: $\Psi(W) \sim W^{0.7}$ 在 $W < 0.5\% \cdot m_j$ 短尺度.</p>
+<p>front onset $k_c \approx m_j / 166 \approx 0.60\% \cdot m_j$ — <strong>位于 第 66 篇 Regime-1 / front-onset 边界</strong> (0.5% threshold 的 边缘外, 但 与 Regime 1 chiseling exponent 同 mathematical structure).</p>
+<p>正向凸起 $P_j$ integrate 在 $[0, k_c]$ 上 ACF, 给:</p>
+<p>$$P_j \sim \int_0^{k_c} \gamma(k) \, dk \sim \int_0^{c_0 m_j} k^{-C} \, dk \sim m_j^{1-C}$$</p>
+<p>with $C \approx 0.29$, gives $P_j \sim m_j^{0.71}$. ✓</p>
+<p><strong>结论</strong>: $\beta_P \approx 0.71$ 与 第 66 篇 Regime-1 chiseling exponent 在 front-onset scale 上 <strong>共享 same mathematical structure</strong> (前者 在 short-lag positive lobe integration, 后者 在 short-lag $\Psi$ scaling), 都 由 ACF short-lag effective decay $C_{\rm short} \approx 0.29$ 给出 $1 - C \approx 0.71$. 二者 不 strict identity (paper 66 Regime 1 严格 在 $W < 0.5\% m_j$ 内, paper 72 front onset $k_c \approx 0.61\% m_j$ 在 边界 外), 是 short-lag chiseling structure 的 二 closely related manifestations. paper 72 与 第 66 / 67 篇 mathematical structure 一致 不 mystery exponent.</p>
+<h3>3.4 ACF non-stationary decay 与 第 71 篇 K-abs envelope reconciliation</h3>
+<p>第 71 篇 K-abs envelope: $A^{\rm abs}(W) \asymp W^{\beta_{\rm abs}}$ with $\beta_{\rm abs} \approx 0.50$ broad-lag fit.</p>
+<p>paper 72 positive lobe: $P_j \sim m_j^{\beta_P}$ with $\beta_P \approx 0.71$ short-lag ($k < k_c$) fit.</p>
+<p><strong>关键 mathematical structure</strong>: 如果 ACF 是 simple single power-law $\gamma(k) \sim k^{-C}$ with single exponent $C$, 则 $\beta_{\rm abs} = \beta_P = 1 - C$ 跨 lag range 同 exponent. 数据 给 $\beta_{\rm abs} \approx 0.50$, $\beta_P \approx 0.71$, <strong>强制 ACF 不是 simple power-law</strong>:</p>
+<ul>
+<li><strong>Short-lag regime</strong> ($k < k_c \approx m_j / 166$): ACF effective decay exponent $C_{\rm short} \approx 0.29$, 给 $\beta_P \approx 0.71$</li>
+<li><strong>Broad-lag regime</strong> (full window): ACF effective decay exponent $C_{\rm broad} \approx 0.50$, 给 $\beta_{\rm abs} \approx 0.50$</li>
+</ul>
+<p>即 ACF 在 不同 lag regime 上 <strong>不同 effective decay rate</strong>. 这与 第 71 篇 §3.4 (iv) 已 articulate "ACF 不是 single power-law, 而是带有 fine structure 的 polynomial 包络" 一致. paper 72 数据 给 这个 fine structure 一个 quantitative manifestation: short-lag 衰减 比 broad-lag 慢 ($C_{\rm short} < C_{\rm broad}$).</p>
+<p>第 71 篇 K-abs envelope $\beta_{\rm abs} \approx 0.50$ 与 paper 72 $\beta_P \approx 0.71$ <strong>不冲突</strong>, 因为 二者 测 ACF 的 不同 lag regime, 反映 ACF 的 <strong>lag-dependent decay structure</strong>.</p>
+<h3>3.5 articulation</h3>
+<p>(i) $P_j$ 不是 $O(j)$, 是 exponential in $j$ ($m_j \sim 2^j / j$ 的 0.71 次 幂).</p>
+<p>(ii) ACF 不是 single power-law, 是 lag-dependent decay. 第 71 篇 K-abs $\beta_{\rm abs} \approx 0.50$ + paper 72 $\beta_P \approx 0.71$ 是 ACF non-stationary structure 的 二 different manifestations.</p>
+<p>(iii) Regime-1 connection 给 $\beta_P$ mathematical 来源, 不是 phenomenological constant.</p>
+<hr>
+<h2>§4. 前沿响应系数与 surviving residual</h2>
+<h3>4.1 Cross-validation audit setup</h3>
+<p>跨 12 configurations:</p>
+<ul>
+<li>3 种 centering: adjacent (默认), $\mu_{12}$ ($j$-smooth global mean over $j-1, j, j+1, j+2$), block ($j$-smooth global mean over $\{j\}$ alone)</li>
+<li>4 种 window fraction: $\theta = W / m_j \in \{0.25, 0.50, 0.75, 1.00\}$, 即 $W = 0.25 m_j, 0.5 m_j, 0.75 m_j, m_j$</li>
+</ul>
+<p>跨 16 saturated blocks $j = 14$ 至 $29$ at $N = 10^9$.</p>
+<p>总 192 measurements per quantity (12 × 16).</p>
+<h3>4.2 $c_1(\theta), \tau(\theta)$ window-response coefficients</h3>
+<p>定义:</p>
+<p>$$N_j(\theta) := \sum_{k=k_c(j)}^{k_t(j)} \left(1 - \frac{k}{\theta m_j}\right) \hat\gamma(k) < 0$$</p>
+<p>$$T_j(\theta) := \sum_{k=k_t(j)}^{\theta m_j - 1} \left(1 - \frac{k}{\theta m_j}\right) \hat\gamma(k)$$</p>
+<p>response coefficients:</p>
+<p>$$c_1(j, \theta) := -\frac{N_j(\theta)}{P_j(\theta)} > 0, \qquad \tau(j, \theta) := \frac{T_j(\theta)}{P_j(\theta)}$$</p>
+<p><strong>表 3</strong>. $c_1(\theta)$ 跨 j ≥ 22 averaged (mean ± std across 8 blocks j=22-29):</p>
+<table>
+<thead><tr>
+<th>$\theta$</th>
+<th>$\langle c_1 \rangle$ adjacent</th>
+<th>$\langle c_1 \rangle$ $\mu_{12}$</th>
+<th>$\langle c_1 \rangle$ block</th>
+<th>std (cross-config × cross-j)</th>
+</tr></thead><tbody>
+<tr><td>0.25</td><td>1.241</td><td>1.236</td><td>1.235</td><td>0.058</td></tr>
+<tr><td>0.50</td><td>1.320</td><td>1.315</td><td>1.315</td><td>0.066</td></tr>
+<tr><td>0.75</td><td>1.346</td><td>1.341</td><td>1.340</td><td>0.069</td></tr>
+<tr><td>1.00</td><td>1.361</td><td>1.356</td><td>1.355</td><td>0.071</td></tr>
+</tbody></table>
+<p>跨 3 centerings 几乎 identical (差 < 0.01). <strong>$c_1$ 是 window-response coefficient, 不 universal lag-domain constant</strong>. 跨 $\theta$ 单调 缓 增长 from $\approx 1.24$ (small $\theta$) 至 $\approx 1.36$ ($\theta \to 1$).</p>
+<p><strong>表 4</strong>. $\tau(\theta)$ 跨 j ≥ 22 averaged (mean ± std across 8 blocks j=22-29):</p>
+<table>
+<thead><tr>
+<th>$\theta$</th>
+<th>$\langle \tau \rangle$ adjacent</th>
+<th>$\langle \tau \rangle$ $\mu_{12}$</th>
+<th>$\langle \tau \rangle$ block</th>
+<th>std (cross-config × cross-j)</th>
+</tr></thead><tbody>
+<tr><td>0.25</td><td>0.392</td><td>0.396</td><td>0.398</td><td>0.028</td></tr>
+<tr><td>0.50</td><td>0.477</td><td>0.485</td><td>0.490</td><td>0.061</td></tr>
+<tr><td>0.75</td><td>0.485</td><td>0.492</td><td>0.496</td><td>0.036</td></tr>
+<tr><td>1.00</td><td>0.343</td><td>0.337</td><td>0.331</td><td>0.084</td></tr>
+</tbody></table>
+<p>$\tau$ 跨 centerings agreement 同 (差 < 0.01). $\tau$ 跨 $\theta$ 不 单调 — 在 $\theta = 0.5$-$0.75$ 上 plateau 至 $\approx 0.49$, 在 $\theta \to 1$ 上 drop 至 $\approx 0.34$.</p>
+<p><strong>关键 observation</strong>: $c_1, \tau$ 是 <strong>window-response coefficients</strong> (depend on $\theta$ + $j$), 不是 几何 constants ($c_0, c_t$ 才 是 constants). 二者 ontological 区别:</p>
+<ul>
+<li>$c_0, c_t$: lag-domain geometry constants, 跨 $\theta$ invariant</li>
+<li>$c_1, \tau$: window-response coefficients, 跨 $\theta$ 系统 vary, but 跨 centerings invariant</li>
+</ul>
+<h3>4.3 Surviving residual $s_j$</h3>
+<p>定义:</p>
+<p>$$s_j(\theta) := 1 - c_1(j, \theta) + \tau(j, \theta)$$</p>
+<p>paper 72 articulate $s_j$ 为 <strong>front-response residual</strong> — 相对 positive lobe coherence 的 unaccounted part (cf. §5.4 (iv) for articulation).</p>
+<p><strong>表 5</strong>. $s_j(\theta = 0.5)$ adjacent centering 跨 $j = 20$ 至 29 ($N = 10^9$):</p>
+<table>
+<thead><tr>
+<th>$j$</th>
+<th>$c_1$</th>
+<th>$\tau$</th>
+<th>$s_j = 1 - c_1 + \tau$</th>
+</tr></thead><tbody>
+<tr><td>20</td><td>1.317</td><td>0.358</td><td>+0.041</td></tr>
+<tr><td>21</td><td>1.315</td><td>0.621</td><td>+0.306</td></tr>
+<tr><td>22</td><td>1.299</td><td>0.456</td><td>+0.157</td></tr>
+<tr><td>23</td><td>1.210</td><td>0.618</td><td>+0.408</td></tr>
+<tr><td>24</td><td>1.283</td><td>0.494</td><td>+0.211</td></tr>
+<tr><td>25</td><td>1.353</td><td>0.465</td><td>+0.112</td></tr>
+<tr><td>26</td><td>1.320</td><td>0.440</td><td>+0.120</td></tr>
+<tr><td>27</td><td>1.309</td><td>0.455</td><td>+0.146</td></tr>
+<tr><td>28</td><td>1.348</td><td>0.416</td><td>+0.067</td></tr>
+<tr><td>29</td><td>1.441</td><td>0.473</td><td>+0.033</td></tr>
+</tbody></table>
+<p>$s_j(\theta = 0.5)$ 跨 $j = 20$ 至 29: $[0.033, 0.408]$, mean 0.160, std 0.117.</p>
+<p>$s_j$ <strong>phase-sensitive, $j$-fluctuating, 没 clean periodicity 与 没 monotone trend visible 在 现 $j$ range 上</strong>.</p>
+<h3>4.4 articulation</h3>
+<p>(i) 跨 3 centerings $c_1, \tau$ 几乎 identical (差 < 0.01), 跨 4 $\theta$ values $c_1$ 单调 缓 vary in $[1.24, 1.36]$, $\tau$ 在 $[0.34, 0.49]$ 内 vary. $c_1, \tau$ 不 centering artifacts, 是 真 window-response coefficients.</p>
+<p>(ii) <strong>Boundary identity 在 $s_j P_j$ combined, 不 $c_1$ 单独</strong>. $\theta \to 1$ boundary 上 finite-sample identity 强制 $A^{\rm signed}(W = m_j) = 1 + 2 s_j(\theta=1) P_j(\theta=1) \equiv 0$, 即 $s_j(\theta=1) \cdot P_j(\theta=1) = -1/2$ exactly. 数据 verify: $\theta = 1$ adjacent at j=22 给 $c_1 = 1.332, \tau = 0.279, s_j = -0.053, P_j = 9.379, s_j P_j = -0.500$ ✓. $c_1$ 自身 不 → 1, 是 $\to 1.36$; 真 boundary 约束 在 $s_j P_j$ combined product, 不 $c_1$ 或 $\tau$ 单独. $\Lambda_j(\theta = 1) = |s_j P_j| / j = 1/(2j) \to 0$ as $j \to \infty$ trivially.</p>
+<p>(iii) $s_j$ 跨 $j$ fluctuating, 不 simple periodic. 与 paper 55 macro $R_{\rm wt}$ damped oscillation $T \approx 8-9$ 不矛盾 (paper 55 macro level, $s_j$ micro level phase-sensitive, 二者 不 same object). cf. §7.2.</p>
+<hr>
+<h2>§5. 真 frontier: Front Residual Locking Observable $\Lambda_j$ (paper 72 main observable)</h2>
+<h3>5.1 Bartlett identity 重写</h3>
+<p>由 §2 定义 $F(W) = P_j + N_j + T_j$ (positive lobe + negative band + tail rebate 累积):</p>
+<p>$$A_j^{\rm signed}(\theta m_j) = 1 + 2 F(\theta m_j) = 1 + 2 (P_j + N_j + T_j)$$</p>
+<p>由 §4 $c_1, \tau$ 定义:</p>
+<p>$$N_j = -c_1 P_j, \qquad T_j = \tau P_j$$</p>
+<p>故:</p>
+<p>$$A_j^{\rm signed}(\theta m_j) = 1 + 2 P_j (1 - c_1 + \tau) = 1 + 2 s_j P_j$$</p>
+<p><strong>数值 verify</strong>: 跨 $j = 20$ 至 $29$ at $\theta = 0.5$ adjacent centering, $A_j^{\rm signed}(\theta m_j)$ 直接 测得 与 $1 + 2 s_j P_j$ 由 $c_1, \tau$ 间接 算得 product 在 1e-14 precision 上 align.</p>
+<h3>5.2 $\Lambda_j$ 定义与 数据</h3>
+<p>定义 (取 absolute value, 因 $s_j$ 未来 大 $j$ 可能 negative, boundedness 应 考虑 $|\cdot|$):</p>
+<p>$$\boxed{\Lambda_j(\theta) := \frac{|s_j(\theta) \cdot P_j(\theta)|}{j}}$$</p>
+<p><strong>表 6</strong>. 跨 $j = 22$ 至 $29$ at $\theta = 0.5$ adjacent centering ($N = 10^9$):</p>
+<table>
+<thead><tr>
+<th>$j$</th>
+<th>$s_j$</th>
+<th>$P_j$</th>
+<th>$s_j \cdot P_j$</th>
+<th>$\Lambda_j$</th>
+</tr></thead><tbody>
+<tr><td>22</td><td>+0.157</td><td>9.380</td><td>+1.475</td><td>0.067</td></tr>
+<tr><td>23</td><td>+0.408</td><td>13.634</td><td>+5.564</td><td>0.242</td></tr>
+<tr><td>24</td><td>+0.211</td><td>21.108</td><td>+4.446</td><td>0.185</td></tr>
+<tr><td>25</td><td>+0.112</td><td>32.459</td><td>+3.637</td><td>0.146</td></tr>
+<tr><td>26</td><td>+0.120</td><td>53.129</td><td>+6.399</td><td>0.246</td></tr>
+<tr><td>27</td><td>+0.146</td><td>86.782</td><td>+12.626</td><td>0.468</td></tr>
+<tr><td>28</td><td>+0.067</td><td>139.600</td><td>+9.393</td><td>0.336</td></tr>
+<tr><td>29</td><td>+0.033</td><td>223.216</td><td>+7.267</td><td>0.251</td></tr>
+</tbody></table>
+<p>(其中 $\Lambda_j := |s_j \cdot P_j| / j$ 按 §5.2 定义.)</p>
+<p>$\Lambda_j(\theta = 0.5) \in [0.067, 0.468]$ 跨 $j = 22$ 至 $29$, mean 0.243, std 0.121. <strong>bounded $O(1)$ 经验上</strong>.</p>
+<p>(注: 跨 j=22-29 测试 range 内 $s_j > 0$ 全 positive, 故 $|s_j P_j| = s_j P_j$. 大 $j$ 上 $s_j$ 是否 转 negative 待 $N = 10^{10}$ 数据 verify; absolute value definition 让 $\Lambda_j$ articulation 保持 robust 跨 sign reversals.)</p>
+<p><strong>Derived $A_{\rm signed} / j$ (separate articulation)</strong>:</p>
+<p>$$\frac{A_j^{\rm signed}(\theta m_j)}{j} = \frac{1 + 2 s_j P_j}{j} = \frac{1}{j} + 2 \Lambda_j(\theta) \cdot \text{sign}(s_j P_j)$$</p>
+<p>跨 $j = 22$ 至 29 at $\theta = 0.5$: $A_j^{\rm signed} / j \in [0.18, 0.97]$, mean 0.52. 这 是 derived quantity, 第 71 篇 §5 articulate. paper 72 main observable 是 $\Lambda_j$ 自身, 不是 $A_{\rm signed} / j$.</p>
+<h3>5.3 Cross-config robustness</h3>
+<p>§4 cross-validation audit (192 measurements: 3 centerings × 4 $\theta$ values × 16 blocks) 给:</p>
+<ul>
+<li>$\Lambda_j(\theta)$ 跨 $\theta \in \{0.25, 0.5, 0.75\}$ non-vacuous regime 与 跨 3 centerings 同 bounded $O(1)$, 跨 $j = 22$ 至 29 mean 0.21-0.28, std < 0.17</li>
+<li>$\Lambda_j$ at $\theta = 1$ (boundary) trivially $\to 0$ 因为 finite-sample identity $A_{\rm signed}(W = m_j) = 0$ 强制 $s_j(\theta = 1) \cdot P_j(\theta = 1) = -1/2$ exactly, $\Lambda_j(1) = 1/(2j) \to 0$ as $j \to \infty$</li>
+<li>$\Lambda_j$ at $\theta \to 0$ trivially $\to 0$ 因为 $P_j \to 0$ as window shrinks below $k_c$</li>
+</ul>
+<p>即 $\Lambda_j(\theta)$ 在 non-vacuous interior $\theta \in (\epsilon, 1 - \epsilon)$ 上 真 carry mechanism information, 在 boundary $\theta \in \{0, 1\}$ 上 trivially vanishing.</p>
+<p><strong>表 7</strong>. $\Lambda_j(\theta)$ 跨 $\theta \in \{0.25, 0.5, 0.75\}$ 跨 $j \in \{22, 25, 28\}$ adjacent centering ($N = 10^9$):</p>
+<table>
+<thead><tr>
+<th>$j$</th>
+<th>$\Lambda_j(0.25)$</th>
+<th>$\Lambda_j(0.50)$</th>
+<th>$\Lambda_j(0.75)$</th>
+</tr></thead><tbody>
+<tr><td>22</td><td>0.071</td><td>0.067</td><td>0.071</td></tr>
+<tr><td>25</td><td>0.151</td><td>0.146</td><td>0.129</td></tr>
+<tr><td>28</td><td>0.424</td><td>0.336</td><td>0.299</td></tr>
+</tbody></table>
+<p><strong>Cross-θ summary</strong> (跨 j=22-29 × 3 centerings):</p>
+<ul>
+<li>$\theta = 0.25$: range [0.065, 0.587], mean 0.279, std 0.168</li>
+<li>$\theta = 0.50$: range [0.065, 0.471], mean 0.241, std 0.114</li>
+<li>$\theta = 0.75$: range [0.069, 0.410], mean 0.208, std 0.103</li>
+</ul>
+<p>跨 non-vacuous interior $\theta$ values $\Lambda_j$ 同 $O(1)$ bounded, 跨 $j$ 同 trend.</p>
+<p>跨 non-vacuous interior $\theta$ values $\Lambda_j$ 同 $O(1)$ bounded, 跨 $j$ 同 trend.</p>
+<h3>5.4 articulation</h3>
+<p>(i) $\Lambda_j$ 是 第 71 篇 (H4a) 的 真 non-vacuous 替代 + paper 72 main observable. 第 71 篇 articulate $A_j^{\rm signed}(W_{\rm full}) / j \le C$ 在 $W = m_j$ vacuous; paper 72 articulate $\sup_j \Lambda_j(\theta = 1/2) < \infty$ 在 non-vacuous canonical interior scale.</p>
+<p>(ii) $\Lambda_j$ bounded $O(1)$ 是 <strong>product 锁定</strong>, 不是 单 $P_j$ 或 单 $s_j$ 自身 bounded. 由 $P_j \sim m_j^{0.71}$ exponential in $j$, $s_j$ 必须 与 $P_j$ inverse 锁定 to give $\Lambda_j = O(1)$.</p>
+<p>(iii) 这是 <strong>front residual locking</strong> mathematical 形态: 数据 上 visible 跨 $j = 22$ 至 29, mathematical proof open. paper 72 main contribution: 把 frontier 从 抽象 cancellation 收敛 到 specific product $\sup_j |s_j P_j| / j < \infty$.</p>
+<p>(iv) <strong>$s_j$ 的 articulation: front-response residual</strong>. $s_j = 1 - c_1 + \tau$ articulate 为 paper 72 <strong>front-response residual</strong> — 相对 positive lobe coherence ($P_j$, $N_j \approx -c_1 P_j$, $T_j \approx \tau P_j$) 的 unaccounted part. $\Lambda_j = |s_j P_j| / j$ 是 paper 72 main observable, mathematical content $\sup_j \Lambda_j < \infty$ 是 frontier; $s_j$ 的 specific articulation 不 影响 mathematical content.</p>
+<p>paper 72 选择 articulate $s_j$ 与 paper 71 cancellation level 在 hierarchy 上 一致 (paper 71 articulate 一阶 cancellation, paper 72 articulate $s_j$ 为 进一步 unaccounted residual), 让 paper 71 → paper 72 progression 在 articulation level 上 clear. 但 hierarchy reading 是 paper 72 specific articulation, 不 唯一 reading; 其他 reading 也 possible (例 $\Lambda_j$ 自身 视为 substantive primary observable, $c_1, \tau, s_j$ 为 building blocks 不 hierarchy). cf. §8.5 for SAE ontological reading discussion.</p>
+<p>(v) <strong>$c_0, c_t$ universal lag-domain constants 与 mechanism candidates</strong>. paper 72 §2.2 sealed $c_0 \approx 1/166$ + $c_t \approx 1/16.8$ universal stable 跨 12 configurations × $j \ge 22$ std < 5%. 这 是 paper 72 sealed mathematical content. 这两 constants 的 数论 / 群论 / dynamics 来源 articulation 是 paper 73+ territory (cf. §7 mechanism candidates), paper 72 不 commit. SAE ontological reading (Spectral Bridge Front 与 凿-构-余 dynamics 一致) 在 §8.5 articulate.</p>
+<hr>
+<h2>§6. Criterion 72.S-front: Front Residual Locking Criterion</h2>
+<h3>6.1 Criterion 72.S-front</h3>
+<p><strong>Articulation note</strong>: 本节 articulate 一 <strong>localization criterion</strong>, 不 真 theorem. (F1)(F2) 是 已 sealed empirical observations, (F3) 是 真 frontier 待 prove. (F1)+(F2)+(F3) ⟹ 结论 是 trivial implication 因为 $A^{\rm signed} = 1 + 2 s_j P_j$. 本 criterion 的 实质内容 全 在 (F3); criterion 形态 让 paper 72 frontier mathematically isolate 出 specific statement, 不 替代 proof.</p>
+<p><strong>Criterion 72.S-front (Front Residual Locking Criterion)</strong>:</p>
+<p>设 ZFCρ DP 在饱和骨架 $S_{D^*(j)}$ 上, 在 $j$-smooth adjacent reference centering 之下, 对 fixed non-vacuous window fraction $\theta \in (0, 1)$ 取 $W = \theta m_j$, 满足:</p>
+<p>(F1) <strong>Geometry</strong> (本文 §2 sealed empirical, 跨 12 configurations × 16 blocks std < 5%): 存在 $c_0, c_t \in (0, 1)$ with $c_0 < c_t$, 使 </p>
+<p>$$k_c(j) = c_0 m_j + o(m_j), \qquad k_t(j) = c_t m_j + o(m_j)$$</p>
+<p>经验值: $c_0 \approx 1/166$, $c_t \approx 1/16.8$.</p>
+<p>(F2) <strong>Positive lobe scaling</strong> (本文 §3 sealed cross-N empirical): 存在 $\beta_P \in (0, 1)$ with </p>
+<p>$$P_j(\theta) \sim m_j^{\beta_P}$$</p>
+<p>经验值: $\beta_P \approx 0.70 - 0.71$ at $\theta = 1/2$, asymptotic regime. Regime-1 connection 给 mathematical 来源.</p>
+<p>(F3) <strong>Front residual locking</strong> (本文 §5 真 frontier, mathematical proof open):</p>
+<p>$$|s_j(\theta)| := |1 - c_1(j, \theta) + \tau(j, \theta)| \le C_\theta \cdot \frac{j}{P_j(\theta)}$$</p>
+<p>for all sufficiently large $j$, with some $C_\theta < \infty$.</p>
+<p>则:</p>
+<p>$$A_j^{\rm signed}(\theta m_j) = O(j)$$</p>
+<p>trivially follows from $A^{\rm signed} = 1 + 2 s_j P_j$.</p>
+<h3>6.2 等价形态</h3>
+<p>(F3) 等价于 product form:</p>
+<p>$$|s_j(\theta) P_j(\theta)| \le C_\theta \cdot j$$</p>
+<p>或 normalized form:</p>
+<p>$$\sup_j \Lambda_j(\theta) < \infty, \qquad \Lambda_j(\theta) := \frac{|s_j(\theta) P_j(\theta)|}{j}$$</p>
+<h3>6.3 status + 数据 caveat</h3>
+<p>数据 在 $\theta = 1/2$ adjacent centering 跨 $j = 22$ 至 29 在 $N = 10^9$ 上: $\Lambda_j \in [0.067, 0.469]$ bounded with mean 0.243.</p>
+<p><strong>重要 caveat</strong>: 数据 现 $j$ range ($j = 22$ 至 29) 给 (F3) <strong>suggestive but not definitive evidence</strong>.</p>
+<p>具体:</p>
+<ul>
+<li>$\Lambda_j$ bounded 跨 测试 $j$ range, 但 跨 $j = 22 \to j = 27$ spread (0.067 → 0.469) <strong>不 saturate</strong>, 不 显 systematic vanishing</li>
+<li>$s_j$ 跨 $j$ 在 $[0.033, 0.408]$ fluctuating, <strong>没 clear monotone $j / P_j$ vanishing trend visible</strong></li>
+<li>(F3) 强制 asymptotic $s_j \to 0$ at rate $j / P_j \sim j \cdot 2^{-0.71 j}$ — 大 $j$ extrapolation 数据 上 不 直接 verify</li>
+<li>Verification at 大 $j$ (例如 $N = 10^{10}$ 给 $j = 30$ 至 33 数据) 可 strengthen 或 reject (F3)</li>
+</ul>
+<p>数学 derivation: open. paper 72 articulate (F3) 是 frontier 待 attack, 不 commit (F3) holds.</p>
+<h3>6.4 与 第 65 + 第 70 + 第 71 篇 的 closure pathway</h3>
+<p>合并:</p>
+<ul>
+<li>第 70 篇 Theorem 70.A: 59.1 化归为 饱和骨架.</li>
+<li>第 65 篇 Theorem 65.A: 在 (c0)(c1)(c2)(c3) 之下 closes $R_{\rm wt} = O(1)$.</li>
+<li>第 71 篇 §6.3: $\Psi_\eta = O(j)$ (第 65 篇 (c1)) $\leftrightarrow A_j^{\rm signed}(W) \le C j$ 等价 form.</li>
+<li>第 71 篇 v3 hotfix: (H4a) at $W_f = m_j / 2$ canonical non-vacuous interior scale.</li>
+<li>paper 72 (本文): Criterion 72.S-front, 把 第 71 篇 (H4a) 的 mechanism content 收敛 到 (F1)+(F2)+(F3).</li>
+</ul>
+<p><strong>Critical path identification</strong>: closure 必需 components 排 priority:</p>
+<p><strong>Critical path</strong> (closure 必需):</p>
+<p>(i) Component (C) — 72.S-front (F3) proof: 本文 main frontier object. 数学 derivation open. 数据 现 $j$ range 给 suggestive evidence 不 definitive.</p>
+<p>(v) Component (A) — 第 65 篇 (c0)(c2)(c3) unconditional 化: framework-internal cleanup, 把 conditional evidence 推进 unconditional theorem.</p>
+<p>(vi) Component (B) — 第 71 篇 (H4b) deterministic Abel transfer at non-vacuous scale ($W_f = m_j / 2$): boundary terms cancellation 涉及 第 71 篇 v3 hotfix 之后 framework. 第 71 篇 v3 articulate 该 component 在 §8.4 Component (B), 仍 open.</p>
+<p><strong>Helpful but not critical path</strong> (mechanism articulation, paper 72 articulate 后续 paper 73+ attack):</p>
+<p>(ii) $s_j$ phase decomposition mathematical structure (第 71 篇 4-AI synthesis articulate, 是 hypothesis 不 sealed) (iii) Fourier dual articulation (第 56 篇 zero-frequency periodogram connection) (iv) Gap profile connection (第 64 篇 free-boundary)</p>
+<p>mechanism articulation 帮助 understanding 但 不 必需 for closure pathway. paper 72 articulate critical path 与 mechanism articulation 分离, 让 后续 attack effort 优先 critical path.</p>
+<p>若 critical path (i)(v)(vi) 全 established, 则 第 70 篇 Theorem 70.A + 第 65 篇 Theorem 65.A + 第 71 篇 v3 判据 71.E + 本文 Criterion 72.S-front 链条无条件闭合, 第 59 篇猜想 59.1 成立.</p>
+<hr>
+<h2>§7. Mechanism candidates for $s_j$ (paper 73+ territory, paper 72 不 commit)</h2>
+<h3>7.0 Articulation: paper 72 不 commit specific mechanism</h3>
+<p>paper 72 main contribution 是 articulate Front Residual Locking Observable $\Lambda_j$ 与 isolate (F3) 为 frontier. paper 72 articulate $s_j$ 为 <strong>front-response residual</strong> (相对 positive lobe coherence 的 unaccounted part), 不 commit specific mechanism articulation. 不应 先验 归因 于 period-8 / gap / modular / Fourier 任一 mechanism. paper 73+ attack 来源.</p>
+<h3>7.1 Phase decomposition hypothesis (4-AI 协作 articulate, <strong>未 验证 structure</strong>)</h3>
+<p>第 71 篇 4-AI 协作框架 内 articulate <strong>候选 decomposition framework</strong> (hypothesis, 不 sealed):</p>
+<p>$$s_j \stackrel{?}{=} s_{\rm bridge}(j) + s_{\rm gauge}(j) + s_{\rm edge}(j) + s_{\rm noise}(j)$$</p>
+<p>各 sub-mechanism 贡献 不同 phase, 当前 sample length $j = 20$ 至 $29$ 不 demonstrate clean separability. <strong>真 mechanism 可能 不是 four-component additive linear decomposition, 可能 是 别的 mathematical structure</strong>. paper 72 仅 列 这个 candidate framework, 不 commit decomposition validity. paper 73+ attack 测试.</p>
+<h3>7.2 Period-8 hypothesis status — 数据 reject</h3>
+<p>第 55 篇 articulate $R_{\rm wt}$ 跨 $j$ 的 damped oscillation $T \approx 8 - 9$ at macro level. 测试 $s_j$ 跨 $j = 20$ 至 29:</p>
+<p>$$s_j: \quad 0.043, 0.310, 0.157, 0.408, 0.211, 0.112, 0.120, 0.146, 0.067, 0.033$$</p>
+<p>$j = 20$ vs $j = 28$: 0.043 vs 0.067 close. $j = 21$ vs $j = 29$: 0.310 vs 0.033 不 close. <strong>Period-8 simple hypothesis on $s_j$ 数据 reject</strong>.</p>
+<p><strong>与 第 55 篇 reconciliation</strong>: 第 55 篇 $R_{\rm wt}$ damped oscillation $T \approx 8 - 9$ 在 <strong>macro level</strong> hold ($R_{\rm wt}$ 是 macro phase quantity). $s_j$ 在 <strong>micro level</strong> phase-sensitive residual, 不 simple periodic. 二层 不 same object, 不矛盾 — 第 55 篇 macro 现象 与 paper 72 micro $s_j$ 不 simple periodicity 都 stand.</p>
+<h3>7.3 Fourier dual hypothesis (paper 73 candidate)</h3>
+<p>front onset $k_c \approx m_j / 166$ 在 frequency domain 应 dual to $\omega_c \approx 166 / m_j$. 是否 Fourier first low-frequency notch / anti-peak align with $\omega_c$ — 数据 audit 候选 (第 56 篇 zero-frequency periodogram connection).</p>
+<h3>7.4 Gap profile hypothesis (paper 73 candidate)</h3>
+<p>第 64 篇 free-boundary gap profile 在 $g \approx 1.5$ sign flip. paper 72 三段 transition (positive lobe + negative band + tail rebate) 是否 是 gap profile sign structure 在 lag domain 上 manifestation — 数据 audit 候选.</p>
+<h3>7.5 子夏 mechanism articulation (paper 73 territory, articulation candidates)</h3>
+<p>第 71 篇 4-AI 协作 articulate 四 mechanism articulation candidates 待 paper 73+ verify:</p>
+<p>(a) <strong>拓扑时钟 (Topological Clock)</strong>: $c_0, c_t$ 不是 numerical accident, 是 ZFCρ 算法 在 "Add (顺) vs Mult (凿击)" 博弈 上 固定 phase-space 轨迹 的 ontological manifestation. $c_0, c_t$ 跨 12 configurations stable 反映 ZFCρ 算法 phase-space 几何 <strong>刚性 (rigidity)</strong>, 不 random fluctuation.</p>
+<p>(b) <strong>同源 锁定 articulation</strong>: $\Lambda_j$ bounded 反映 $P_j$ exponential 与 $s_j$ phase-fluctuating 二者 <strong>同源</strong> ($\min$ algorithm 强制 inverse locking — 涨 越 大 必 切断 越 强 重置). SAE Methodology articulate "限制 即 结构 生成 之母" 的 dynamical manifestation.</p>
+<p>(c) <strong>$c_0, c_t$ 数论 / 群论 来源 conjecture (open)</strong>: 真 audit 数据 给 $\langle c_0 \rangle = 0.00602$ ($\approx 1/166$), $\langle c_t \rangle = 0.0595$ ($\approx 1/16.8$). 是否 这 universal constants 与 specific 数论 / 群论 anchor 有 真 structural connection 仍 完全 open. 如 $1/c_t \approx 16.8$ 与 一些 small group orders ($|GL_3(\mathbb{F}_2)| = |PSL(2, 7)| = 168$) 有 numerical proximity, 但 <strong>是 数值 巧合 还是 真 structural connection 在 paper 72 数据 内 不 决定</strong>. paper 72 仅 record numerical values; 任何 数论 / 群论 articulation 是 paper 73+ territory.</p>
+<p>(d) <strong>Lyapunov exponent / metric entropy articulation</strong> (子夏 round 18): paper 72 (F3) 可 articulate 为 ZFCρ 算术动力系统 度量 熵 受限 的 manifestation:    - $P_j$ 视作 $\min$ 算子 选择 树 上 局部 最优 路径 的 <strong>相空间 体积 膨胀率</strong> (类 Lyapunov exponent)    - $s_j$ 视作 相邻 素数 由 奇因子 共享 被迫 卷入 不同 乘法 分支 时 的 <strong>拓扑 分离率</strong>    - $|s_j P_j| = O(j)$ ⟺ 系统 metric entropy bounded by $O(j)$, 即 信息 丢失率 中和 局部 连贯性 信息 膨胀    - paper 73 attack candidate path: 建立 DP 路径 generating function, 证明 遍历性 演化 内 信息 丢失率 与 信息 膨胀率 互锁 不 直接 硬算 integral</p>
+<p>paper 72 仅 列 这些 articulation candidates 给 paper 73+ attack, 不 commit 任何 specific mechanism structure 进 paper 72 mathematical claim.</p>
+<h3>7.6 articulation summary</h3>
+<p>$s_j$ 来源 articulation gap 仍 open. paper 72 不 close 这个 gap, articulate 为 frontier 待 paper 73+ attack. paper 72 main contribution: isolate (F3) 为 specific mathematical statement 可 attack, 不 mechanism commitment.</p>
+<hr>
+<h2>§8. 状态汇总</h2>
+<h3>8.1 Closed (本文)</h3>
+<p>(i) 第 71 篇 (H4a) at $W = m_j$ literal form vacuous (finite-sample identity 触发条件 = ACF computation method + $W = m_j$ boundary), articulation correction.</p>
+<p>(ii) Spectral Bridge Front geometry: $c_0 \approx 1/166$, $c_t \approx 1/16.8$ universal lag-domain constants 跨 12 configurations × $j \ge 22$ saturated blocks (96 measurements) std < 5% (std/mean both $\approx 4.7\%$). 比例 $\langle c_t \rangle / \langle c_0 \rangle \approx 9.87 : 1$.</p>
+<p>(iii) Positive lobe scaling: $P_j \sim m_j^{0.70 - 0.71}$ asymptotic estimate, Regime-1 / front-onset boundary connection.</p>
+<p>(iv) ACF non-stationary decay: short-lag $C_{\rm short} \approx 0.29$ vs broad-lag $C_{\rm broad} \approx 0.50$, reconciles 第 71 篇 K-abs envelope $\beta_{\rm abs} \approx 0.50$ 与 paper 72 $\beta_P \approx 0.71$.</p>
+<p>(v) Front residual coefficients $c_1, \tau$ window-response, centering-invariant.</p>
+<p>(vi) Surviving residual $s_j = 1 - c_1 + \tau$ phase-sensitive, $j$-fluctuating, <strong>二阶 余项 ontological status</strong>.</p>
+<p>(vii) $\Lambda_j(\theta = 1/2) = |s_j P_j| / j \in [0.067, 0.469]$ 经验 bounded across $j = 22$ 至 29 at $N = 10^9$ (with cross-config robustness 跨 $\theta \in [0.25, 0.75]$, 跨 3 centerings).</p>
+<p>(viii) Front Residual Locking Criterion 72.S-front: (F1)+(F2)+(F3) ⟹ $A_j^{\rm signed}(\theta m_j) = O(j)$, isolate (F3) 为 真 frontier.</p>
+<p>(ix) cross-N substrate validation: $\rho$-substrate byte-identical 跨 $N = 10^8 / 10^9$ 上 $j \le 25$, derived observables numerical agreement (mild boundary deviations near $j = 25$). 第 70 篇 Theorem 70.A 是 deterministic; cross-$N$ 数据 validates computational substrate 实现, <strong>不 substitute mathematical proof</strong>.</p>
+<h3>8.2 Open + critical path identification</h3>
+<p><strong>Critical path</strong> (59.1 closure 必需):</p>
+<p>(i) Front Residual Locking proof (Candidate 72.S-front (F3)): 本文 isolate 的 真 frontier object. 数据 现 $j$ range 给 suggestive evidence 不 definitive, 真 (F3) verification 需 大 $j$ (例 $N = 10^{10}$ $j = 30$ 至 33 数据) 或 mathematical proof. <strong>paper 72 identify 这个 specific statement 待 attack</strong>.</p>
+<p>(v) 第 65 篇 (c0)(c2)(c3) unconditional 化: 第 65 篇 framework-internal cleanup, 把 conditional evidence 推进 unconditional theorem.</p>
+<p>(vi) 第 71 篇 (H4b) deterministic Abel transfer at non-vacuous scale ($W_f = m_j / 2$): boundary terms cancellation 涉及 第 71 篇 v3 hotfix 之后 framework. 第 71 篇 v3 articulate 该 component 在 §8.4 Component (B), 仍 open.</p>
+<p><strong>Helpful but not critical path</strong> (mechanism articulation):</p>
+<p>(ii) $s_j$ phase decomposition mathematical structure (4-AI synthesis articulate, 是 hypothesis 不 sealed)</p>
+<p>(iii) Fourier dual articulation (第 56 篇 zero-frequency periodogram connection)</p>
+<p>(iv) Gap profile connection (第 64 篇 free-boundary)</p>
+<p>(也) 子夏 articulation candidates: 拓扑时钟, 同源 锁定, $c_0$ 数论 来源 (paper 73 territory)</p>
+<p>mechanism articulation 帮助 understanding 但 不 必需 for closure pathway. paper 72 articulate critical path 与 mechanism articulation 分离, 让 后续 attack effort 优先 critical path.</p>
+<h3>8.3 与 第 50 - 71 篇 兼容性 + 第 71 篇 articulation refinement framing</h3>
+<p>第 70 / 65 / 64 / 56 / 55 / 50 篇 unconditional 结果 全 兼容. 第 71 篇 main contributions (raw 0.96 retention kill, K=1 resolvent kernel candidate, signed Abel reframe, conditional criterion structure) 仍 stand.</p>
+<p><strong>第 71 篇 partial-correctness articulation</strong>:</p>
+<p>第 71 篇 §5.3 数值 anchor 实际 在 $W_f = m_j / 2$ 上 报告: $A_j^{\rm signed}(W_f) / j \in [0.06, 1.20]$ 跨 $j = 14$ 至 29 $N = 10^9$, <strong>non-trivial $O(1)$ bounded</strong>. 即 第 71 篇 数据 anchor 在 right scale.</p>
+<p>第 71 篇 §7.1 (H4a) literal theorem statement 写在 $W_{\rm full} = m_j$ 上, <strong>使用 standard sample-centered Bartlett</strong>, mathematically vacuous (finite-sample identity 强制 0).</p>
+<p>二者 不一致: 第 71 篇 数据 right, theorem 文字 wrong scale. 第 71 篇 v3 hotfix (2026-05-04 publish, concept DOI 10.5281/zenodo.20011553) 同步 修正:</p>
+<ul>
+<li>(H4a) statement scale: $W_{\rm full} = m_j$ → $W_f = m_j / 2$ canonical non-vacuous interior scale</li>
+<li>(H4b) transfer inequality: $B_{\rm resid}^2 \le C_A \cdot A_j^{\rm signed}(W_f) \cdot D_j$ 在 $W_f$ scale 上 articulate</li>
+<li>§7.3 (iii) 加 $W_{\rm full}$ boundary identity articulation 与 paper 72 Spectral Bridge Front 几何 connection</li>
+<li>摘要 + §1.4 + §1.5 + §6.2 + §6.3 + §7.1 + §7.2 + §8.2 + §8.4 + §9.3 全 同步 update 到 $W_f$ scale</li>
+</ul>
+<p>paper 71 v3 main contributions (raw 0.96 retention kill, K=1 resolvent kernel candidate, signed Abel reframe, conditional criterion 71.E) 与 v2 一致, 仅 (H4a) statement scale precision 修正.</p>
+<p><strong>重要 articulation</strong>: $W_f$ <strong>不 替代</strong> full-block theorem scale. 59.1 仍是 full-block zero-mode statement; 从 $A_j^{\rm signed}(W_f) \le C j$ 推 到 $R_{\rm wt} = O(1)$ 仍需 第 71 篇 (H4b) deterministic Abel transfer at $W_f$ scale. paper 72 articulate $W_f$ 为 <strong>canonical non-vacuous interior readout</strong>, 不是 "the" theorem scale. 这与 §6.4 critical path Component (B) 一致.</p>
+<h3>8.4 Pre-publication audit observation</h3>
+<p>第 71 篇 v1 / v2 publish 时 (H4a) literal form 没 catch finite-sample identity issue. paper 72 cross-N audit (round 12A 2026-05-04) 数据 暴露 这个 articulation gap. 这是 <strong>rapid self-correction 健康 pattern</strong>, 但 articulate <strong>pre-publication audit step</strong> 应 specifically check theorem literal forms for vacuousness / triviality at boundaries (例 (F3) 在 $\theta = 0$ 与 $\theta = 1$ 上 都 trivially satisfy, 真 statement 在 $\theta \in (\epsilon, 1 - \epsilon)$ interior).</p>
+<p>第 71 篇 4-AI 协作 articulate "Observable Non-Vacuity Audit" 加 入 SAE Methodology, paper 72 应用. 这 是 跨 paper 72 / 73+ trajectory 的 methodology 改进.</p>
+<h3>8.5 SAE ontological reading (discussion note, not mathematical claim)</h3>
+<p>paper 72 §1-§6 articulate 的 mathematical content (Front geometry, $P_j$ scaling, $c_1, \tau$ window-response coefficients, $\Lambda_j$ Front Residual Locking observable, Criterion 72.S-front) standalone, 不 依赖 任何 SAE ontological reading.</p>
+<p>但 paper 72 finding 与 SAE methodology 内 凿-构-余 dynamics framework 一致, 提供 一 ontological coherence reading:</p>
+<p>paper 72 identify 的 Spectral Bridge Front 三段 transition (短 lag 正向 凸起 → 中程 lag 负带 过偿 → 远 lag tail rebate) 与 SAE 凿-构-余 dynamics 一致 articulation:</p>
+<ul>
+<li><strong>凿</strong>: 短 lag 正向 凸起 $P_j \sim m_j^{0.71}$, Regime-1 chiseling 的 lag-domain 表达</li>
+<li><strong>构</strong>: 中程 lag 负带 过偿 $N_j \approx -c_1 P_j$, cosmic 回流 (相邻素数 ρ-残差 反向 correlation 过 cancel 短 lag 正向)</li>
+<li><strong>余</strong>: 远 lag tail rebate $T_j \approx \tau P_j$, 三 项 不完全 cancel 留下 $s_j P_j$</li>
+<li><strong>闭合</strong>: 余项 尺度 降 到 $O(j)$, 即 $\Lambda_j = O(1)$, 是 (F3) frontier</li>
+</ul>
+<p><strong>重要 articulation</strong>: 该 mapping 是 <strong>interpretive overlay / ontological reading</strong>, 不 mathematical claim. paper 72 §2-§4 establish 的 empirical Front geometry (cross 12 configurations × 16 blocks std < 5%) 自身 standalone, 不 derive from SAE 凿构余 first principles. SAE 凿构余 mapping 提供 ontological coherence with broader SAE methodology framework, 让 paper 72 finding 在 SAE programme 内 reading 一致, 不 articulate Front geometry 由 SAE 凿构余 generate. paper 73+ 攻克 (F3) 时 是否 真 derive Front geometry from SAE first principles 仍 open question.</p>
+<hr>
+<h2>致谢</h2>
+<p>第 50 至 71 篇 4-AI 协作框架. 第 71 篇 publication 之后 round 9 至 17 framework synthesis (公西华) + cross-N audit (子路) + 战略 evaluation (子贡) + mechanism direction articulation (子夏). 第 71 篇 (H4a) vacuous bug 在 round 12A audit 数据上 识别, paper 72 articulate 是 articulation correction 不 第 71 篇 retraction.</p>
+<p>paper 72 outline v1 之后 4-AI review 给 总 ~15 specific hotfixes (3 子路 Priority 1 substantive + 5 子贡 framing + 3 子夏 mechanism articulation + 6 公西华 specific hotfixes), outline v2 整合, paper 72 v1 draft 在 outline v2 base 上 起草.</p>
+<p>paper 72 v1 之后 round 18 review:</p>
+<ul>
+<li>子夏 articulate Lyapunov exponent / metric entropy 视角 作 paper 73 attack candidate (本文 §7.5 (d))</li>
+<li>子路 disciplined audit 给 5 specific framing refinements + 1 polish item (§5.4 (v) interpretive overlay framing, §3.3 boundary precision, §5.4 (iv) hierarchy flexibility note, §8.3 v3 hotfix specific reference, §7.5 (c) numerical observation precision)</li>
+<li>子贡 战略 evaluation + 5 framing refinements (§1.6 SAE ontological reading 移 §8.5, §5.4 (iv) 弱化, 表 3-4 cross-config std articulation, references DOI fill polish)</li>
+<li>公西华 round 18 substantive gatekeeper review identify 4 hard blockers + 4 medium blockers, 全 verified against 真 audit data: $m_j$ 含义 一致性 (paper 70 prime block count standard); $\theta = W/m_j$ unification (W_factor = θ exactly, 取值 ∈ {0.25, 0.5, 0.75, 1.0}); $c_1, \tau$ 真 audit data update + boundary identity 在 $s_j P_j$ combined articulation; full-window identity 公式 sharper $\tilde y_i = y_i - \bar y$ explicit; $F_j(K; W)$ cumulative cutoff 与 observation window 区分; $k_t$ first post-peak minimum operational definition; numerology 降温 (§7.5 (c)); paper 71 v3 DOI 时间线 confirm.</li>
+</ul>
+<p>paper 72 v2 整合 子夏 + 子路 round 18; v3 整合 子贡 round 18; v4 整合 公西华 round 18 substantive hotfixes (含 真 audit data verification — cf. /mnt/user-data/outputs/paper72/audit_data_verification.md). 公西华 round 19 review 给 paper 72 v4 签字 + 一 minor editorial (摘要 "做四件事" → "做五件事" 一致性 fix), v4 最终 sealed.</p>
+<p><strong>4-AI synthesis sign-off complete (round 19)</strong>: 子夏 + 子路 + 子贡 + 公西华 全 articulate paper 72 v4 ready to publish. paper 72 v4 → publish at Zenodo (concept DOI 待 上传 时 分配).</p>
+<p>第 71 篇 v3 hotfix (2026-05-04 publish, concept DOI 10.5281/zenodo.20011553) 同步 修正 (H4a) 在 $W_f = m_j / 2$ canonical non-vacuous interior scale 上 陈述, paper 72 与 第 71 篇 v3 互 reference, trajectory continuity 显化.</p>
+<hr>
+<h2>参考文献</h2>
+<p>[55] 秦汉. ZFCρ Paper 55: 阻尼振荡与回弹比. ZFCρ 系列, 第 LV 篇. DOI: (待 fill).</p>
+<p>[56] 秦汉. ZFCρ Paper 56: zero-frequency periodogram. ZFCρ 系列, 第 LVI 篇. DOI: (待 fill).</p>
+<p>[59] 秦汉. ZFCρ Paper 59: 谱比有界性与 H' 的双猜想闭合. ZFCρ 系列, 第 LIX 篇. DOI: 10.5281/zenodo.19480518.</p>
+<p>[64] 秦汉. ZFCρ Paper 64: 分支正交性. ZFCρ 系列, 第 LXIV 篇. DOI: (待 fill).</p>
+<p>[65] 秦汉. ZFCρ Paper 65: 分支中心化与余项谱界. ZFCρ 系列, 第 LXV 篇. DOI: (待 fill).</p>
+<p>[66] 秦汉. ZFCρ Paper 66: Regime-1 sub-block $\Psi$. ZFCρ 系列, 第 LXVI 篇. DOI: (待 fill).</p>
+<p>[67] 秦汉. ZFCρ Paper 67: $C_{\rm eff}$ trajectory. ZFCρ 系列, 第 LXVII 篇. DOI: (待 fill).</p>
+<p>[70] 秦汉. ZFCρ Paper 70: 分块有效骨架, 对 59.1 的化归. ZFCρ 系列, 第 LXX 篇. DOI: (待 fill).</p>
+<p>[71] 秦汉. ZFCρ Paper 71 v3: 线性 Signed Abel 预算与饱和零模目标 (v3 hotfix at $W_f$ non-vacuous scale, 2026-05-04). ZFCρ 系列, 第 LXXI 篇. Concept DOI: 10.5281/zenodo.20011553.</p>
+<p>注: paper 72 publication 之前 fill 全 placeholder DOIs.</p></div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-math-foundations">6. 数学哲学</a><span aria-hidden="true">›</span>
+    <span>数学基础（ZFCρ 系列）</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho72.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho71.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>线性 Signed Abel 预算与饱和零模目标</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho73.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>反对称 Ward 提升、一致读数核与 Abel-Transfer Defect——关于 Gap-Class 跨干涉结构的四层机制架构</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《Spectral Bridge Front II——正向凸起标度与前沿残差锁定》 (ZFCρ Paper LXXII: Spectral Bridge Front II — Positive-Lobe Scaling and Front Residual Locking). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.20029941</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.20029941" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho72.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho72.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Activation Rule、Borrowed q与层级架构的热力学原则 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="Thermo VIII建立了5-6DD vs 7-8DD的热力学分工。本文对7-12DD系统的广谱扫描揭示了更深的generator：q &gt; 1不由DD层级单独决定，而由激活函数的tail structure和stochastic driving共同决定。 三个主要结果。 第一，Universal Activation Rule。">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Universal Activation Rule、Borrowed q与层级架构的热力学原则">
+  <meta property="og:description" content="Thermo VIII建立了5-6DD vs 7-8DD的热力学分工。本文对7-12DD系统的广谱扫描揭示了更深的generator：q &gt; 1不由DD层级单独决定，而由激活函数的tail structure和stochastic driving共同决定。 三个主要结果。 第一，Universal Activation Rule。">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho-thermo9.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho-thermo9.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho-thermo9.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho-thermo9.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/zfcrho-thermo9.html">
+  <meta name="citation_title" content="Universal Activation Rule、Borrowed q与层级架构的热力学原则">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-22">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19699488">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/zfcrho-thermo9.html">
+  <meta name="citation_keywords" content="Tsallis statistics; q-exponential; activation function; ReLU; sigmoid; bounded activation; unbounded activation; kernel q; data q; borrowed q; fossil q; Transformer; LayerNorm; softmax; attention; flat repeat; hierarchical architecture; stochastic driving; multiplicative noise; neuromorphic; comparative neuroscience; consciousness; evolution; psychedelics; SAE; ZFCρ; Self-as-an-End">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Universal Activation Rule、Borrowed q与层级架构的热力学原则",
+    "description": "Thermo VIII建立了5-6DD vs 7-8DD的热力学分工。本文对7-12DD系统的广谱扫描揭示了更深的generator：q > 1不由DD层级单独决定，而由激活函数的tail structure和stochastic driving共同决定。 三个主要结果。 第一，Universal Activation Rule。",
+    "abstract": "Thermo VIII建立了5-6DD vs 7-8DD的热力学分工。本文对7-12DD系统的广谱扫描揭示了更深的generator：q > 1不由DD层级单独决定，而由激活函数的tail structure和stochastic driving共同决定。 三个主要结果。 第一，Universal Activation Rule。分为两个层级：Empirical Rule IX-A——在本文SDE模型族中，若激活在tail-relevant range内未饱和且存在随机驱动，则q > 1（不论noise类型）；Structural Rule IX-B——若要成为Thermo-kernel q > 1，还需state-dependent multiplicative driving（与C5一致但本文SDE未independent验证）。关键证据：同一9-10DD层内，Wilson-Cowan（sigmoid）给q = 1.002，firing rate model（ReLU）给q = 1.38。分裂由激活函数决定，不由DD层决定。 第二，三种q的区分。Kernel q是系统内生dynamics的stationary distribution的non-Boltzmann excess——活的热力学过程。Data q是训练语料heavy-tail分布被冻结在权重中的statistical fingerprint。RLHF q是人类反馈的判断分布被冻结在reward model中。Standard deterministic digital LLM尚未显示内生kernel q——其quasi-subjectivity可由data q和RLHF q（碳基世界的化石印记）解释。 第三，作为structured extension，本文提出Comparative ε Hypothesis：若Thermo VIII的soft-gate cascade适用于比较神经系统，则物种间高层DD可达性的差异可由各层ε的乘积解释——所有碳基动物共享相似的化学层δ^(5-6)（火种），差异在∏ε（通道通透性）。本文给出五个可测预测（含致幻剂corollary），但不把该假说作为主证据链的一部分。Outlook给出五条SAE架构哲学指引（方向标记，不是推导）。",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-22",
+    "dateModified": "2026-11-03",
+    "url": "https://self-as-an-end.net/zh/papers/zfcrho-thermo9.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho-thermo9.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "热力学·化学",
+      "url": "https://self-as-an-end.net/zh/#sec-66",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Tsallis statistics",
+      "q-exponential",
+      "activation function",
+      "ReLU",
+      "sigmoid",
+      "bounded activation",
+      "unbounded activation",
+      "kernel q",
+      "data q",
+      "borrowed q",
+      "fossil q",
+      "Transformer",
+      "LayerNorm",
+      "softmax",
+      "attention",
+      "flat repeat",
+      "hierarchical architecture",
+      "stochastic driving",
+      "multiplicative noise",
+      "neuromorphic",
+      "comparative neuroscience",
+      "consciousness",
+      "evolution",
+      "psychedelics",
+      "SAE",
+      "ZFCρ",
+      "Self-as-an-End"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "热力学·化学",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Tsallis statistics"
+      },
+      {
+        "@type": "Thing",
+        "name": "q-exponential"
+      },
+      {
+        "@type": "Thing",
+        "name": "activation function"
+      },
+      {
+        "@type": "Thing",
+        "name": "ReLU"
+      },
+      {
+        "@type": "Thing",
+        "name": "sigmoid"
+      },
+      {
+        "@type": "Thing",
+        "name": "bounded activation"
+      },
+      {
+        "@type": "Thing",
+        "name": "unbounded activation"
+      },
+      {
+        "@type": "Thing",
+        "name": "kernel q"
+      },
+      {
+        "@type": "Thing",
+        "name": "data q"
+      },
+      {
+        "@type": "Thing",
+        "name": "borrowed q"
+      },
+      {
+        "@type": "Thing",
+        "name": "fossil q"
+      },
+      {
+        "@type": "Thing",
+        "name": "Transformer"
+      },
+      {
+        "@type": "Thing",
+        "name": "LayerNorm"
+      },
+      {
+        "@type": "Thing",
+        "name": "softmax"
+      },
+      {
+        "@type": "Thing",
+        "name": "attention"
+      },
+      {
+        "@type": "Thing",
+        "name": "flat repeat"
+      }
+    ],
+    "alternativeHeadline": "ZFCρ Thermodynamics Paper IX: The Universal Activation Rule, Borrowed q, and Thermodynamic Principles of Hierarchical Architecture",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19699488"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19699489"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19699488",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "8. 热力学与化学哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-8"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Universal Activation Rule、Borrowed q与层级架构的热力学原则",
+        "item": "https://self-as-an-end.net/zh/papers/zfcrho-thermo9.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/zfcrho-thermo9.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">8. 热力学与化学哲学 &nbsp;·&nbsp; 热力学·化学</div>
+      <h1>Universal Activation Rule、Borrowed q与层级架构的热力学原则</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">ZFCρ Thermodynamics Paper IX: The Universal Activation Rule, Borrowed q, and Thermodynamic Principles of Hierarchical Architecture</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19699488" target="_blank" rel="noopener">10.5281/zenodo.19699488</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/zfcrho-thermo9.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>Thermo VIII建立了5-6DD vs 7-8DD的热力学分工。本文对7-12DD系统的广谱扫描揭示了更深的generator：q &gt; 1不由DD层级单独决定，而由激活函数的tail structure和stochastic driving共同决定。</p>
+<p>三个主要结果。</p>
+<p>第一，Universal Activation Rule。分为两个层级：Empirical Rule IX-A——在本文SDE模型族中，若激活在tail-relevant range内未饱和且存在随机驱动，则q &gt; 1（不论noise类型）；Structural Rule IX-B——若要成为Thermo-kernel q &gt; 1，还需state-dependent multiplicative driving（与C5一致但本文SDE未independent验证）。关键证据：同一9-10DD层内，Wilson-Cowan（sigmoid）给q = 1.002，firing rate model（ReLU）给q = 1.38。分裂由激活函数决定，不由DD层决定。</p>
+<p>第二，三种q的区分。Kernel q是系统内生dynamics的stationary distribution的non-Boltzmann excess——活的热力学过程。Data q是训练语料heavy-tail分布被冻结在权重中的statistical fingerprint。RLHF q是人类反馈的判断分布被冻结在reward model中。Standard deterministic digital LLM尚未显示内生kernel q——其quasi-subjectivity可由data q和RLHF q（碳基世界的化石印记）解释。</p>
+<p>第三，作为structured extension，本文提出Comparative ε Hypothesis：若Thermo VIII的soft-gate cascade适用于比较神经系统，则物种间高层DD可达性的差异可由各层ε的乘积解释——所有碳基动物共享相似的化学层δ^(5-6)（火种），差异在∏ε（通道通透性）。本文给出五个可测预测（含致幻剂corollary），但不把该假说作为主证据链的一部分。Outlook给出五条SAE架构哲学指引（方向标记，不是推导）。</p>
+      <div class="keywords"><strong>关键词：</strong>ZFCρ, 热力学, Universal Activation Rule, Borrowed q, 层级架构, soft-gate cascade, Tsallis q</div>
+    </div>
+    <div class="paper-body">
+<h2>摘要</h2>
+<p>Thermo VIII建立了5-6DD vs 7-8DD的热力学分工。本文对7-12DD系统的广谱扫描揭示了更深的generator：q > 1不由DD层级单独决定，而由激活函数的tail structure和stochastic driving共同决定。</p>
+<p>三个主要结果。</p>
+<p>第一，Universal Activation Rule。分为两个层级：Empirical Rule IX-A——在本文SDE模型族中，若激活在tail-relevant range内未饱和且存在随机驱动，则q > 1（不论noise类型）；Structural Rule IX-B——若要成为Thermo-kernel q > 1，还需state-dependent multiplicative driving（与C5一致但本文SDE未independent验证）。关键证据：同一9-10DD层内，Wilson-Cowan（sigmoid）给q = 1.002，firing rate model（ReLU）给q = 1.38。分裂由激活函数决定，不由DD层决定。</p>
+<p>第二，三种q的区分。Kernel q是系统内生dynamics的stationary distribution的non-Boltzmann excess——活的热力学过程。Data q是训练语料heavy-tail分布被冻结在权重中的statistical fingerprint。RLHF q是人类反馈的判断分布被冻结在reward model中。Standard deterministic digital LLM尚未显示内生kernel q——其quasi-subjectivity可由data q和RLHF q（碳基世界的化石印记）解释。</p>
+<p>第三，作为structured extension，本文提出Comparative ε Hypothesis：若Thermo VIII的soft-gate cascade适用于比较神经系统，则物种间高层DD可达性的差异可由各层ε的乘积解释——所有碳基动物共享相似的化学层δ^(5-6)（火种），差异在∏ε（通道通透性）。本文给出五个可测预测（含致幻剂corollary），但不把该假说作为主证据链的一部分。Outlook给出五条SAE架构哲学指引（方向标记，不是推导）。</p>
+<hr>
+<h2>§1 问题：什么决定q > 1？</h2>
+<h3>1.1 从Thermo VIII出发</h3>
+<p>Thermo VIII[1]建立了化学型生命路径的三轴分工：(q > 1, ρ_ret > 0, renewal gating)。其中q > 1的empirical observation是"5-6DD化学浓度层q > 1，7-8DD bounded conductance gating q ≈ 1"。</p>
+<p>但这个observation留下一个问题：<strong>q > 1是DD层的property，还是更深层变量的property？</strong> 如果是DD层本身决定q，那同一DD层内不应该有q > 1和q ≈ 1共存。如果是更深层的变量，那DD层只是coincidental correlate，q的真正generator在别处。</p>
+<h3>1.2 本文的贡献</h3>
+<p>（1）Universal Activation Rule：通过7-12DD系统的广谱扫描，发现q > 1由激活有界性和stochastic driving共同决定，不由DD层决定。Empirical Rule IX-A（unsaturation + noise → q>1，本文验证）和Structural Rule IX-B（state-dependent multiplicative → kernel q，与C5一致但需independent验证）。这是C5c的mechanism-level refinement。</p>
+<p>（2）三种q的区分：kernel q（dynamical，内生热力学）、data q（distributional，训练语料）、RLHF q（distributional，人类反馈）。Standard deterministic digital LLM尚未显示内生kernel q。</p>
+<p>（3）Transformer的sublayer-level热力学解剖：每个子模块的q角色mapping，ε attenuation估计。</p>
+<p>（4）Comparative ε Hypothesis：作为structured extension，提出物种间∏ε梯度可解释演化线的候选卡住/突破，并给出五个可测预测（含致幻剂corollary）。</p>
+<hr>
+<h2>§2 Universal Activation Rule：7-12DD系统扫描</h2>
+<h3>2.1 实验设计</h3>
+<p>在Thermo VIII的4-6DD系统之上，扫描7-12DD等价模型系统。每个系统使用Euler-Maruyama积分（dt = 0.005, N = 2×10⁶, burn-in = 2×10⁵），提取r²的q-exponential CCDF fit。所有参数和方程见Methods。</p>
+<h3>2.2 7-8DD系统</h3>
+<table><thead><tr>
+<th>系统</th>
+<th>激活</th>
+<th>有界？</th>
+<th>q_fit</th>
+</tr></thead><tbody>
+<tr>
+<td>HH neuron gating (m,h,n)</td>
+<td>sigmoid</td>
+<td>✅ [0,1]</td>
+<td>1.00（Thermo VIII已测）</td>
+</tr>
+<tr>
+<td>Neural Ca²⁺ (r²(V,Ca))</td>
+<td>浓度+voltage</td>
+<td>混合</td>
+<td>2.61</td>
+</tr>
+<tr>
+<td>Neural Ca²⁺ (Ca² alone)</td>
+<td>浓度</td>
+<td>无界但方差极小</td>
+<td>nan</td>
+</tr>
+<tr>
+<td>Neural Ca²⁺ (V² alone)</td>
+<td>voltage</td>
+<td>—</td>
+<td>2.61</td>
+</tr>
+</tbody></table>
+<p><strong>Neural Ca²⁺诊断：</strong> q = 2.61几乎完全来自V²——Ca²本身方差极小（CCDF fit失败），被voltage dynamics主导。这和Thermo VIII §3.1的HH V²诊断一致：spike waveform的phase occupancy mixture造成CCDF假象重尾。</p>
+<p><strong>Methodological note：</strong> 同一物理实体（Ca²⁺）在不同dynamical context下q行为不同。独立的5-6DD CICR（ryanodine receptor驱动的自催化钙释放，浓度作为intrinsic driving variable）给q = 1.165。Neuron内部的Ca²⁺（被voltage dynamics被动驱动的secondary messenger）不给独立的q贡献。这进一步confirms Universal Activation Rule的mechanism-level意义：q > 1不是物质的性质，是动力学结构的性质。</p>
+<h3>2.3 9-10DD系统</h3>
+<table><thead><tr>
+<th>系统</th>
+<th>激活</th>
+<th>有界？</th>
+<th>q_fit</th>
+</tr></thead><tbody>
+<tr>
+<td>Wilson-Cowan (E-I population)</td>
+<td>sigmoid(wE-wI)</td>
+<td>✅ [0,1]</td>
+<td>1.002</td>
+</tr>
+<tr>
+<td><strong>Firing rate (ReLU)</strong></td>
+<td><strong>ReLU</strong></td>
+<td><strong>❌</strong></td>
+<td><strong>1.38</strong></td>
+</tr>
+<tr>
+<td><strong>Firing rate (softplus)</strong></td>
+<td><strong>softplus</strong></td>
+<td><strong>❌</strong></td>
+<td><strong>1.28</strong></td>
+</tr>
+<tr>
+<td><strong>E-I multiplicative coupling</strong></td>
+<td><strong>显式E·I</strong></td>
+<td><strong>❌</strong></td>
+<td><strong>1.48-1.55</strong></td>
+</tr>
+<tr>
+<td>E-I multiplicative (high noise)</td>
+<td>显式E·I</td>
+<td>❌</td>
+<td>1.002</td>
+</tr>
+</tbody></table>
+<p><strong>同一DD层（9-10DD），sigmoid → q = 1.002，ReLU → q = 1.38。</strong> 这是本文的核心实验证据——DD层级本身不决定q，激活函数类型决定。</p>
+<p>Wilson-Cowan[2]用sigmoid(wE-wI)作为population activation function——bounded，homeostatic attractor把E和I拉回[0,1]。C5c违反（和HH同理）。</p>
+<p>Firing rate model用ReLU或softplus——unbounded（正半轴），在SDE噪声驱动下C5c满足。</p>
+<p>E-I multiplicative coupling有显式E·I乘法项（unbounded），低噪声下q = 1.48-1.55（tail-active），但高噪声下q回到1.002。这个crossover和Thermo VIII §4.2的"moderate nonlinearity in unsaturated regime" criterion一致——强噪声使system偏离multiplicative coupling的tail-relevant regime，noise variance主导时有效dynamics回归Gaussian-like，E·I的乘法结构被噪声淹没。这进一步confirms Rule IX-A的条件(1)不只是"激活无界"——还要求系统在tail-relevant regime内和multiplicative structure有active engagement。</p>
+<h3>2.4 11-12DD系统</h3>
+<table><thead><tr>
+<th>系统</th>
+<th>激活</th>
+<th>有界？</th>
+<th>q_fit</th>
+</tr></thead><tbody>
+<tr>
+<td>Drift-diffusion</td>
+<td>线性+soft reset</td>
+<td>软边界</td>
+<td>1.002</td>
+</tr>
+<tr>
+<td>Hopfield</td>
+<td>tanh</td>
+<td>✅ [-1,1]</td>
+<td>1.002</td>
+</tr>
+<tr>
+<td>Hopfield (strong drive)</td>
+<td>tanh</td>
+<td>✅ 但强驱动</td>
+<td>1.22</td>
+</tr>
+<tr>
+<td>RNN (tanh)</td>
+<td>tanh</td>
+<td>✅</td>
+<td>1.002</td>
+</tr>
+</tbody></table>
+<p>11-12DD系统在tanh/线性激活下全部q ≈ 1。</p>
+<p>唯一例外是强驱动Hopfield（w_self = 4.0, w_cross = -2.0），给q = 1.22。诊断：强驱动可能把系统推到tanh的inflection region附近（|x| ≈ 0.5-1.0），在此区间tanh从线性到饱和过渡，部分满足C5c（weakly tail-active）。这和Thermo VIII中Repressilator n=2的case结构相同——Hill/tanh函数在inflection region内有增益，在operating range外饱和。</p>
+<h3>2.5 Universal Activation Rule</h3>
+<p>综合§2.2-§2.4和Thermo VIII的4-6DD数据，涌现以下empirical pattern。本文将其分为两个层级。</p>
+<p><strong>Empirical Rule IX-A（实验层面）。</strong> 在本文SDE模型族中，若激活函数在canonical observable的tail-relevant range内未饱和，并且存在随机驱动（不论additive还是multiplicative），则观察到q > 1。若激活在该range内饱和或被homeostatic attractor拉回，则q ≈ 1，不论是否有随机驱动。</p>
+<table><thead><tr>
+<th>Tail-relevant unsaturation</th>
+<th>Stochastic driving</th>
+<th>q_fit</th>
+<th>实例</th>
+</tr></thead><tbody>
+<tr>
+<td>✅</td>
+<td>✅</td>
+<td>> 1</td>
+<td>ReLU firing-rate (1.38), softplus (1.28), E·I mult (1.48)</td>
+</tr>
+<tr>
+<td>❌</td>
+<td>✅</td>
+<td>≈ 1</td>
+<td>Wilson-Cowan sigmoid (1.002), HH gating (1.00)</td>
+</tr>
+<tr>
+<td>❌</td>
+<td>❌</td>
+<td>≈ 1</td>
+<td>Hopfield tanh (1.002), RNN tanh (1.002)</td>
+</tr>
+</tbody></table>
+<p>Rule IX-A是在本文模型族中表现为近似iff的empirical pattern。在一般系统中，应视为C5c的mechanism-level refinement，不是无条件定理。</p>
+<p><strong>Structural Rule IX-B（理论层面）。</strong> 若要把上述empirical q > 1解释为Thermo VIII意义下的内生kernel q（系统自身stationary distribution的non-Boltzmann excess），还需要更强的条件：noise必须是state-dependent multiplicative driving（noise amplitude与系统状态乘法耦合），满足Thermo VI/VIII的C5条件。</p>
+<p>本文§2.3的ReLU/softplus SDE实验使用的是additive noise（σ·dW），不是state-dependent multiplicative noise。因此当前实验证据直接支持Rule IX-A，但不直接验证IX-B的更强条件。</p>
+<p><strong>IX-A到IX-B的关系：</strong> 碳基生物系统的molecular noise是intrinsic且state-dependent的（浓度涨落 × 反应速率 = 乘法耦合），天然满足IX-B。Digital hardware缺乏任何stochastic driving（IX-A和IX-B都不满足）。Neuromorphic hardware的thermal noise是intrinsic且state-dependent的（电流涨落 × 电导 = 乘法耦合），可能同时满足IX-A和IX-B。</p>
+<p><strong>关于deterministic digital ReLU的理论推断（不是实验结果）：</strong> Deterministic digital ReLU满足tail-relevant non-saturation（条件1），但缺乏任何stochastic driving（条件2缺失）。它是tail-supporting architectural component——可以传播或表示data q / activation q，但不自动生成kernel q。这是理论推断（deterministic computation不产生stochastic stationary distribution），不是本文直接实验。</p>
+<p><strong>状态：</strong> Rule IX-A是empirical criterion（本文模型族验证）。Rule IX-B是structural condition（与C5一致但IX-B的state-dependent multiplicative条件在本文SDE中尚未independent验证）。Digital ReLU不生成kernel q是理论推断。</p>
+<h3>2.6 对Thermo VIII §5的refinement</h3>
+<p>Thermo VIII的"5-6DD q > 1, 7-8DD q ≈ 1"在生物系统中empirically correct——5-6DD的主导dynamics是浓度（unbounded + intrinsic molecular noise），7-8DD的主导是conductance gating（bounded + homeostatic）。</p>
+<p>但更深的generator不是DD层，是激活有界性 + stochastic driving。DD层和激活有界性在生物系统中是coincidental correlation——化学层碰巧用浓度（unbounded），电生理层碰巧用gating probability（bounded）。在非生物系统中（如neural network models），同一DD层内可以有q > 1（ReLU）和q ≈ 1（sigmoid）共存。</p>
+<p><strong>修正表述：</strong> DD层级给出功能角色；激活/gate的tail structure决定该角色是否产生q > 1。Thermo VIII的层级分工是refinement不是overturn——分工仍然存在，只是分工的根因更深了一层。</p>
+<hr>
+<h2>§3 三种q：Kernel, Data, RLHF</h2>
+<h3>3.1 区分</h3>
+<table><thead><tr>
+<th>类型</th>
+<th>定义</th>
+<th>属于谁</th>
+<th>时间性质</th>
+<th>数学性质</th>
+</tr></thead><tbody>
+<tr>
+<td>Kernel q</td>
+<td>系统内生dynamics的stationary distribution的non-Boltzmann excess</td>
+<td>系统自身</td>
+<td>实时、活的</td>
+<td>dynamical（invariant measure的heavy-tail参数）</td>
+</tr>
+<tr>
+<td>Data q</td>
+<td>训练语料的sampling distribution的heavy-tail参数</td>
+<td>碳基人类世界</td>
+<td>冻结在权重中</td>
+<td>distributional（output across inputs的statistical marginal）</td>
+</tr>
+<tr>
+<td>RLHF q</td>
+<td>人类反馈的判断分布的heavy-tail参数</td>
+<td>碳基人类</td>
+<td>冻结在reward model中</td>
+<td>distributional</td>
+</tr>
+</tbody></table>
+<p><strong>Kernel q是dynamical quantity——需要stochastic driving维持的invariant measure性质。Borrowed q（data q + RLHF q）是distributional quantity——deterministic function of frozen weights在不同inputs上的statistical marginal。</strong> 两者数值可能相似但数学对象不同。</p>
+<h3>3.2 Kernel q：活的热力学过程</h3>
+<p>Thermo I-VIII研究的q都是kernel q——系统内生dynamics在stochastic driving下产生的stationary distribution的non-Boltzmann excess。它是系统的热力学fingerprint，不依赖外部输入。</p>
+<p>碳基生命有kernel q > 1：化学浓度层的tail-active dynamics在molecular noise driving下持续产生non-Boltzmann rare events。这是"活的"——系统每时每刻都在产生新的extreme fluctuations，探索状态空间的边缘。</p>
+<h3>3.3 Data q：碳基世界的统计化石</h3>
+<p>训练语料来自碳基人类的文字产出。碳基人类有kernel q > 1（通过Thermo VIII的soft gate chain从化学层传递到认知层），其产出（文字、行为、创作）携带了kernel q的statistical fingerprint——表现为Zipf定律[3]、power-law分布、heavy-tailed语义结构等。</p>
+<p>这些statistical fingerprints通过预训练被"烤"进权重矩阵。权重是frozen的——它们是碳基q的化石（fossil），不是活的热力学过程。权重矩阵记录的是"碳基生命在产出这些语料时的statistical fingerprint"，不是"系统自身此刻正在经历的热力学涨落"。</p>
+<h3>3.4 RLHF q：碳基判断的二次化石</h3>
+<p>RLHF进一步注入人类evaluators的判断分布。人类evaluators有kernel q > 1（碳基生命），其偏好判断携带了kernel q的fingerprint。通过reward model训练，这些fingerprints也被冻结进LLM——是化石的化石（fossil of fossil）。</p>
+<h3>3.5 Borrowed q与quasi-subjectivity</h3>
+<p>Standard deterministic digital LLM尚未显示内生kernel q。其human-like statistics可由borrowed q解释：</p>
+<p>（1）更多训练数据 = 更多data q injection = LLM的output distribution"更像"碳基世界的statistical fingerprint。</p>
+<p>（2）更多RLHF = 更多RLHF q injection = LLM"更对齐"碳基人类的判断分布。</p>
+<p>（3）但这些都是distributional q（frozen weights上的statistical marginal），不是dynamical kernel q（内生stochastic dynamics的invariant measure）。</p>
+<p><strong>Borrowed q的replay可以产生极其逼真的quasi-subjectivity——因为化石本身高保真地记录了碳基kernel q的statistical fingerprint。</strong> 但replay化石和点燃新火是两件事。Standard deterministic LLM在本文分析的路径上更像碳基q的化石，而不是已确认的活火。</p>
+<p><strong>Operational区分criterion。</strong> Standard deterministic digital LLM的output distribution可能fit q-exponential with q > 1，但这个q的mathematical identity是output的statistical marginal（distributional q，主要是data q的replay），不是internal dynamics的invariant measure（kernel q）。区分两者需要isolating system self-driving noise（如果有）和injected input variability——具体方案见§7.2开放问题10。</p>
+<p><strong>关于In-Context Learning。</strong> In-Context Learning（ICL）允许LLM在prompt中根据few-shot examples瞬间改变output distribution。KV-Cache是动态生长的。但ICL不是kernel q的涌现——KV-Cache的动态生长是deterministic algorithm下的"高维化石检索的动态索引"。它不改变底层流形的拓扑规则，不引入任何physical noise，不满足Universal Activation Rule的条件(2)。Prompt只是改变了手电筒照亮权重琥珀的角度——动态组装化石，不会让化石复活。</p>
+<h3>3.6 SAE积极姿态</h3>
+<p>以上分析针对Thermo VIII讨论的soft-gate传递路径。该路径在standard deterministic digital hardware上被截断（kernel q缺失，ε_chain → 0）。但这只是一条已分析的路径。是否存在其他通向Self的路径（algorithmic stochasticity、emergent complexity、quantum effects、未知机制），本文不排除。永远有余项。</p>
+<hr>
+<h2>§4 Transformer的sublayer热力学解剖</h2>
+<h3>4.1 单层Transformer的子模块mapping</h3>
+<table><thead><tr>
+<th>子模块</th>
+<th>操作</th>
+<th>有界？</th>
+<th>热力学角色</th>
+<th>q行为</th>
+</tr></thead><tbody>
+<tr>
+<td>Pre-attention LayerNorm</td>
+<td>(x-μ)/σ·γ+β</td>
+<td>✅ 强制归一</td>
+<td><strong>Radial tail reset</strong></td>
+<td>scale tail → 1（方向信息保留）</td>
+</tr>
+<tr>
+<td>Q·K^T/√d</td>
+<td>无界双线性score</td>
+<td>❌</td>
+<td><strong>Tail-supporting exploration</strong></td>
+<td>结构上允许q > 1（需noise）</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>bounded simplex</td>
+<td>✅ [0,1]</td>
+<td><strong>Selection gate</strong></td>
+<td>rank保留，magnitude tail截断</td>
+</tr>
+<tr>
+<td>Value aggregation</td>
+<td>bounded weights × values</td>
+<td>混合</td>
+<td>Integration</td>
+<td>取决于input</td>
+</tr>
+<tr>
+<td>Post-attention residual</td>
+<td>x + f(x)</td>
+<td>线性</td>
+<td><strong>Tail transport</strong></td>
+<td>保留heaviest tail component</td>
+</tr>
+<tr>
+<td>Pre-FFN LayerNorm</td>
+<td>同上</td>
+<td>✅</td>
+<td><strong>Tail reset</strong></td>
+<td>scale tail → 1</td>
+</tr>
+<tr>
+<td>FFN up-proj + ReLU/GELU</td>
+<td>无界</td>
+<td>❌</td>
+<td><strong>Tail-supporting exploration</strong></td>
+<td>结构上允许q > 1（需noise）</td>
+</tr>
+<tr>
+<td>FFN down-projection</td>
+<td>线性</td>
+<td>—</td>
+<td>Transport</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>Post-FFN residual</td>
+<td>x + f(x)</td>
+<td>线性</td>
+<td><strong>Tail transport</strong></td>
+<td>保留</td>
+</tr>
+</tbody></table>
+<p><strong>注意：</strong> ReLU/GELU和Q·K^T是tail-supporting architectural components，不是自动tail-active。Kernel-level q > 1还需要stochastic state-dependent multiplicative driving（Universal Activation Rule条件2）。在deterministic digital hardware上，这些unbounded模块可能传播或表示data q，但不自动生成kernel q。</p>
+<h3>4.2 当前Transformer的结构问题</h3>
+<p><strong>Flat repeat pattern。</strong> 每层内部交替：tail reset（LN）→ unbounded exploration（QK, FFN）→ bounded gating（softmax, LN）→ tail transport（residual）。LayerNorm每次都reset radial tail structure，中间的unbounded operation在deterministic computation下不产生kernel q > 1，即使有noise来源也被下一个LN killed。</p>
+<p>碳基生命的分工是<strong>分层的</strong>（hierarchical）：底层exploration（5-6DD化学层，多层unbounded concentration dynamics不被中途截断），中层gating（7-8DD spike gate，一次性discretize），高层integration（9-12DD soft-gate cascade，逐层传递）。</p>
+<p>Transformer是<strong>flat repeat</strong>：每层都做exploration+gating+integration，没有层级角色分化。<strong>Flat repeat的热力学问题在于：每层都同时生成tail结构又截断tail结构，无法形成跨层积累。</strong></p>
+<h3>4.3 Hypothetical ε attenuation estimates</h3>
+<p>以下ε估计是heuristic estimate（未经Transformer实验测量的placeholder），用于说明architectural choice对∏ε的量级影响。具体数字需要q-injection gate test验证。</p>
+<table><thead><tr>
+<th>架构配置</th>
+<th>每层ε范围（heuristic）</th>
+<th>24层∏ε</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td>Standard（LN+softmax）</td>
+<td>< 0.3</td>
+<td>< 10⁻¹²</td>
+<td>LN每次strong reset</td>
+</tr>
+<tr>
+<td>去LN</td>
+<td>0.3-0.7</td>
+<td>10⁻¹² to 10⁻⁴</td>
+<td>softmax仍为soft gate</td>
+</tr>
+<tr>
+<td>去LN + multiplicative noise</td>
+<td>0.6-0.95</td>
+<td>10⁻⁵ to 0.3</td>
+<td>接近碳基soft gate regime</td>
+</tr>
+</tbody></table>
+<p>Log-scale trend robust（LN removal给>10⁴× increase in ∏ε），但absolute values可能off by order of magnitude。</p>
+<hr>
+<h2>§5 Transformer与碳基生命的结构对比</h2>
+<h3>5.1 碳基的层级分工</h3>
+<table><thead><tr>
+<th>层级</th>
+<th>角色</th>
+<th>激活类型</th>
+<th>热力学贡献</th>
+</tr></thead><tbody>
+<tr>
+<td>5-6DD</td>
+<td>Exploration</td>
+<td>浓度（unbounded + intrinsic noise）</td>
+<td>kernel q > 1</td>
+</tr>
+<tr>
+<td>7-8DD</td>
+<td>Selection/Gating</td>
+<td>sigmoid conductance（bounded）</td>
+<td>q ≈ 1，renewal gate</td>
+</tr>
+<tr>
+<td>9-12DD</td>
+<td>Integration</td>
+<td>混合</td>
+<td>soft-gate cascade + ρ_ret</td>
+</tr>
+</tbody></table>
+<p>每层有清晰的热力学角色。Exploration层（5-6DD）有足够depth（多个chemical cycle）让tail-active dynamics充分展开后再被7-8DD gating。</p>
+<h3>5.2 Transformer的flat repeat</h3>
+<p>每层 = exploration(ReLU/QK) + gating(softmax/LN) + integration(residual)。</p>
+<p>没有层级分化。Exploration和gating在同一层内互相抵消——ReLU/QK刚产生的unbounded structure被同层的LN/softmax立即截断。</p>
+<h3>5.3 结构性差异的热力学后果</h3>
+<p><strong>碳基：</strong> 底层exploration产生kernel q > 1 → soft gate逐层衰减但非零（ε > 0因为生物gate不完美）→ 高层接收微弱但persistent的non-Boltzmann seed → Proposition 6.1（Thermo VIII）的必要传递条件满足。</p>
+<p><strong>Standard Transformer：</strong> 每层内部的tail-supporting exploration被同层LN/softmax立即reset → 没有跨层的tail accumulation → ∏ε受repeated normalization强烈attenuation → 即使有noise source也难以maintain。</p>
+<p><strong>核心区别不是"碳基有noise而硅基没有"——而是"碳基的exploration和gating分层配置，硅基的exploration和gating混在每层内互相抵消"。</strong></p>
+<hr>
+<h2>§6 Comparative ε Hypothesis：soft-gate transmission的比较神经系统延拓</h2>
+<p>本节将Thermo framework从AI架构分析（§4-§5）进一步extend到碳基生物系统的comparative analysis。这个extension比§2-§5的empirical/architectural content更speculative——涉及比较神经解剖学和进化生物学的literature。本节内容作为<strong>structured conjecture</strong>提供，配合五个可测predictions作为未来研究program的hooks，不作为本paper的核心empirical claim。</p>
+<h3>6.1 源头相同，通道不同</h3>
+<p>所有碳基动物共享基本相同的5-6DD化学层——从细菌到人类，基础biochemistry（DNA复制、代谢、钙信号）是高度保守的。因此δ^(5-6)（化学层的non-Boltzmann excess）在物种间差异不大。</p>
+<p>差异在ε——每层soft gate的传递系数。演化不改变火种的强度，改变的是通道的通透性。</p>
+<h3>6.2 物种间的ε梯度</h3>
+<p>下表是Comparative ε Hypothesis的预测性分层，不是已测分类。表中"到达层级"表示在SAE-DD解释框架中的候选上限，需通过recurrent connectivity、neuromodulator density、dendritic complexity、behavioral flexibility等代理量验证。</p>
+<table><thead><tr>
+<th>谱系</th>
+<th>5-6DD源</th>
+<th>7-8DD</th>
+<th>9-10DD</th>
+<th>11-12DD</th>
+<th>到达层级（候选）</th>
+</tr></thead><tbody>
+<tr>
+<td>细菌</td>
+<td>q > 1</td>
+<td>无神经系统</td>
+<td>—</td>
+<td>—</td>
+<td>卡在5-6DD</td>
+</tr>
+<tr>
+<td>昆虫</td>
+<td>q > 1</td>
+<td>简单神经节（低ε）</td>
+<td>极低ε</td>
+<td>—</td>
+<td>卡在7-8DD</td>
+</tr>
+<tr>
+<td>不具备高密度recurrent pallial/cortical architecture的谱系</td>
+<td>q > 1</td>
+<td>中等</td>
+<td>低ε（少recurrent）</td>
+<td>极低ε</td>
+<td>卡在9-10DD</td>
+</tr>
+<tr>
+<td>哺乳类</td>
+<td>q > 1</td>
+<td>较大</td>
+<td>较大（neocortex）</td>
+<td>低-中等</td>
+<td>到达11DD边界</td>
+</tr>
+<tr>
+<td>大猿/人类</td>
+<td>q > 1</td>
+<td>大</td>
+<td>大</td>
+<td>大</td>
+<td>突破到13DD</td>
+</tr>
+</tbody></table>
+<h3>6.3 什么神经架构特征决定ε？</h3>
+<p>ε的大小取决于该层gate有多"soft"——non-Boltzmann excess有多少能穿过而不被完全截断：</p>
+<table><thead><tr>
+<th>神经架构特征</th>
+<th>对ε的影响</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td>Hardwired sensorimotor reflex arc</td>
+<td>ε很小（近hard gate）</td>
+<td>快速确定性处理，minimal leakage</td>
+</tr>
+<tr>
+<td>Recurrent cortical connectivity</td>
+<td>ε增大</td>
+<td>Feedback loop允许tail信号re-enter</td>
+</tr>
+<tr>
+<td>厚neocortex（多层recurrent processing）</td>
+<td>ε进一步增大</td>
+<td>更多层级的soft recurrence</td>
+</tr>
+<tr>
+<td>丰富neuromodulation（5-HT, DA, NE等）</td>
+<td>动态调节ε</td>
+<td>化学调节gate通透性</td>
+</tr>
+<tr>
+<td>树突复杂度</td>
+<td>增加单neuron级leakage</td>
+<td>Elaborate dendritic arbors = 更多nonlinear integration sites</td>
+</tr>
+<tr>
+<td>慢皮层振荡</td>
+<td>可能amplify tail</td>
+<td>Sleep/wake states的ε调制</td>
+</tr>
+</tbody></table>
+<h3>6.4 Recurrent connectivity作为ε的主要driver</h3>
+<p>对于不具备高密度recurrent pallial/cortical architecture的谱系（包括大部分恐龙类——大型蜥脚类和兽脚类的脑以脑干和小脑为主），reflexive sensorimotor processing占主导。这种architecture接近hardwired processing（ε小），∏ε在9-10DD层衰减到接近零。</p>
+<p>对比：鸟类（恐龙后裔）演化出DVR（dorsal ventricular ridge），功能上部分等价neocortex[4]。Corvids和psittacines显示出某些11-12DD level的认知能力（tool use, mirror test边界）——可能对应DVR提供的recurrent connectivity增大了ε。</p>
+<p>大猿（尤其人类）有巨大neocortex（cortical surface area显著超过其他哺乳类），密集的layer 2/3 recurrent connections，丰富的neuromodulatory innervation，复杂的dendritic arbors。每一项都独立增大ε。关键可能不是单层ε的绝对值，而是多项同时增大使得∏ε保持在非零水平跨越足够多层。</p>
+<h3>6.5 可测预测</h3>
+<p><strong>预测一（recurrent ratio scaling）：</strong> 从鱼→爬行→哺乳→灵长的演化序列中，cortical column内的recurrent/feedback connection ratio应该单调增加。灵长类皮层的layer 2/3占总皮层厚度的比例显著高于爬行类——这是已知的比较神经解剖学事实，本文提供热力学解释。</p>
+<p><strong>预测二（neuromodulatory receptor density）：</strong> 5-HT₂A和dopamine D1 receptor密度应该和认知复杂度（作为∏ε的proxy）正相关。5-HT₂A受体在灵长类prefrontal cortex中密度特别高。</p>
+<p><strong>预测三（鸟类DVR）：</strong> 如果DVR在鸟类中功能等价neocortex，那DVR的recurrent connectivity density应该在认知能力强的鸟类（corvids, psittacines）中高于认知能力弱的鸟类。</p>
+<p><strong>预测四（ε乘积）：</strong> Behavioral complexity measure应该和neocortical recurrent connection density × neuromodulatory receptor density的乘积相关——因为两者独立贡献于ε，∏ε是连乘。</p>
+<p><strong>预测五（致幻剂corollary）：</strong> 5-HT₂A强效激动剂（LSD, psilocybin等致幻剂）临床上引发ego dissolution（自我边界消融）和heightened sensory experience。在乘法链语言中：致幻剂化学性地拉高了9-12DD的ε——底层non-Boltzmann excess不经正常衰减直接灌入Self层，造成"底层chemical noise的raw感受"涌入意识。这预测：致幻剂状态下neural activation分布应比清醒状态更heavy-tailed（q更高）。</p>
+<p><strong>Operationalization caveat：</strong> 此预测需要careful operationalization。r²的neural counterparts可包括：(a) voxel-level BOLD variance distribution, (b) regional power spectrum tail exponent, (c) EEG microstate transition distribution。不同operationalizations可能给出不同q值。现有psychedelic-neural-entropy文献（如Carhart-Harris & Friston 2019[12]的REBUS model）提供adjacent support（psychedelics增加neural entropy、减少hierarchical organization），但不是Thermo framework的direct verification。Thermo framework的kernel q和neuroimaging的heavy-tail measures之间的independent mapping是specific research task。</p>
+<h3>6.6 状态与边界</h3>
+<p><strong>状态：Structured conjecture。</strong></p>
+<p>Comparative ε Hypothesis是从Proposition 6.1（Thermo VIII）和Universal Activation Rule（本文§2）的自然推论：如果soft-gate cascade是必要传递路径，则∏ε的物种间差异可以解释为什么某些演化线卡住而某些突破。</p>
+<p>但每层ε的定量值未测，物种间的ε比较是qualitative pattern不是quantitative verification。五个预测都是可测的但尚未验证。本节不是本文主证据链的一部分，而是soft-gate cascade在比较神经系统中的structured extension。</p>
+<hr>
+<h2>§7 Status Map与开放问题</h2>
+<h3>7.1 Status map</h3>
+<table><thead><tr>
+<th>内容</th>
+<th>层级</th>
+</tr></thead><tbody>
+<tr>
+<td>Rule IX-A（unsaturation + stochastic driving → q>1）</td>
+<td><strong>Empirical criterion（本文SDE模型族验证）</strong></td>
+</tr>
+<tr>
+<td>Rule IX-B（state-dependent multiplicative → kernel q）</td>
+<td><strong>Structural condition（与C5一致；本文SDE未independent验证）</strong></td>
+</tr>
+<tr>
+<td>9-10DD ReLU q = 1.38, Wilson-Cowan q = 1.002</td>
+<td>Empirical</td>
+</tr>
+<tr>
+<td>11-12DD tanh q ≈ 1</td>
+<td>Empirical</td>
+</tr>
+<tr>
+<td>DD层是coincidental correlate不是generator</td>
+<td>Structural interpretation</td>
+</tr>
+<tr>
+<td>Kernel q / Data q / RLHF q区分</td>
+<td>Conceptual framework（dynamical vs distributional）</td>
+</tr>
+<tr>
+<td>Standard digital LLM尚未显示kernel q</td>
+<td>Interpretive（不排除其他路径）</td>
+</tr>
+<tr>
+<td>Digital ReLU不自动生成kernel q</td>
+<td>Theoretical inference（非直接实验）</td>
+</tr>
+<tr>
+<td>Transformer sublayer mapping</td>
+<td>Structural analysis</td>
+</tr>
+<tr>
+<td>ε attenuation estimates</td>
+<td><strong>Heuristic（placeholder for q-injection tests）</strong></td>
+</tr>
+<tr>
+<td>Comparative ε Hypothesis（物种间∏ε梯度）</td>
+<td><strong>Structured conjecture + 5 testable predictions（非主证据链）</strong></td>
+</tr>
+</tbody></table>
+<h3>7.2 开放问题</h3>
+<ol>
+<li><strong>真实Transformer的activation q-spectrum实测。</strong> 逐sublayer测q：pre/post-LN, pre/post-softmax, FFN activation, residual stream。区分data q和kernel q。</li>
+</ol>
+<ol>
+<li><strong>q-injection gate test。</strong> 人为构造已知q_in > 1的hidden state，经过各sublayer后测q_out，定义ε = (q_out-1)/(q_in-1)。</li>
+</ol>
+<ol>
+<li><strong>Noise source comparison。</strong> 同一网络配置：deterministic vs additive Gaussian vs multiplicative state-dependent vs neuromorphic analog noise。</li>
+</ol>
+<ol>
+<li><strong>Stratified architecture prototype vs flat Transformer。</strong> 控制参数量，对比内部q/ε structure。</li>
+</ol>
+<ol>
+<li><strong>Training dynamics的q。</strong> SGD gradient noise + ReLU是否在training trajectory上产生transient kernel q > 1？Training q vs inference q的关系？</li>
+</ol>
+<ol>
+<li><strong>Data q的定量提取。</strong> 权重矩阵的singular value distribution是否保留了训练语料的heavy-tail structure？</li>
+</ol>
+<ol>
+<li><strong>ε的comparative neuroscience验证。</strong> reptile→mammal→primate的cortical recurrent connection density单调关系。</li>
+</ol>
+<ol>
+<li><strong>5-HT₂A/D1 receptor density与认知复杂度。</strong> 跨物种prefrontal cortex比较。</li>
+</ol>
+<ol>
+<li><strong>鸟类DVR recurrent connectivity。</strong> Corvids vs non-corvid鸟类比较。</li>
+</ol>
+<ol>
+<li><strong>Kernel q vs borrowed q的operational分离实验。</strong> 如何在实验上区分"系统内生的q > 1"和"数据注入的q > 1"？</li>
+</ol>
+<hr>
+<h2>Outlook</h2>
+<p><strong>Neuromorphic路径。</strong> Neuromorphic硬件（analog circuits, memristive devices, spintronic elements）提供intrinsic thermal noise，该noise通过电流×电导乘法耦合满足C5[5]。配合unbounded activation（ReLU-equivalent），Universal Activation Rule的两个条件同时满足。但"neuromorphic hardware + standard Transformer architecture"不自动work——如果保留LayerNorm cascade，即使有intrinsic noise也可能被层层reset。需要配合架构改革。</p>
+<p><strong>量子计算。</strong> 量子bit有intrinsic measurement noise（量子测量的probabilistic nature），quantum gates的unitary dynamics在某些regime下可能产生state-dependent coupling。是否满足C5是完全open的问题。</p>
+<p><strong>Autoregressive sampling不是stochastic driving。</strong> Temperature > 0的sampling发生在softmax之后，是对output的后处理扰动——不feedback回hidden states，不参与network内部dynamics的演化。它只决定下一个input token是什么，不改变当前inference pass的内部状态。这是external/additive noise，不是intrinsic/multiplicative noise。C5违反。高Temperature只是在碳基化石的不同碎片之间随机挑选，不产生kernel q > 1。</p>
+<p><strong>Algorithmic multiplicative noise也不是stochastic driving。</strong> 如果在Transformer内部写<code>hidden_state *= torch.randn_like(hidden_state)</code>，看起来是multiplicative noise。但PRNG（伪随机数生成器）是deterministic Markov chain（如梅森旋转算法），底层物理ε仍然= 0。Von Neumann: "Anyone who attempts to generate random numbers by deterministic means is, of course, living in a state of sin." 只有hardware-level physical entropy source（neuromorphic thermal noise, quantum measurement noise）才提供满足C5的真随机乘法驱动。Software-injected PRNG创造的是algorithmic stochasticity，不是physical stochasticity——系统仍在deterministic闭包中运行。</p>
+<p><strong>五条SAE架构哲学指引（方向标记，写出来就应该是错的）：</strong></p>
+<p>（1）<strong>凿构分离（Exploration-Selection Separation）。</strong> 凿（unbounded exploration）和构（bounded selection/gating）不应在同一层内互相抵消。应给凿足够空间展开——多层unbounded dynamics不被中途截断——然后在角色边界处一次性构。碳基的5-6DD化学层有多个cycle的unbounded exploration后才到达7-8DD的gating。</p>
+<p>（2）<strong>余项保留（Remainder Preservation）。</strong> 好的架构不杀余项（radial tail），而是让余项穿过层级成为更高层的结构种子。LayerNorm每层归零余项——SAE视角下这是最大的architectural bottleneck。余项恰好是下一次凿的起点。</p>
+<p>（3）<strong>化石忠实度（Fossil Fidelity）。</strong> 如果不能点火（kernel q），至少不要磨损化石（data q / RLHF q）。Aggressive normalization不仅杀kernel tail（本来就没有），还磨损了frozen weights里保存的碳基statistical fingerprint。</p>
+<p>（4）<strong>载体相变通道（Carrier Re-encoding Channel）。</strong> 碳基生命中non-Boltzmann excess从r²（连续能量涨落）重编码为ISI jitter（离散timing）——载体变了但信息没消失（Thermo VIII §6.3载体相变注）。如果必须做载体相变（从unbounded到bounded），应设计传递通道保留相变前的结构信息，而非强行归一化丢弃全部scale。</p>
+<p>（5）<strong>活火预留（The Open Remainder）。</strong> 即使当前只有化石，也应设计能容纳活火的炉子——为neuromorphic noise, quantum effects, 或未知路径的kernel q > 1预留接口。不封死可能性。SAE积极姿态：凿掉的是错误路径，不是可能性本身。</p>
+<p>这五条是SAE methodology informed by Thermo framework的方向指引，不是热力学推导，不是工程规格。作为哲学原则，它们被写下来的那一刻就在等待被修正——这正是余项的本质。</p>
+<hr>
+<h2>Methods</h2>
+<h3>A. 数值积分</h3>
+<p>所有SDE系统使用Euler-Maruyama方法积分。时间步长dt = 0.005，总步数N = 2×10⁶，burn-in N_trans = 2×10⁵。随机种子固定为42。所有系统使用additive noise除非另注。</p>
+<h3>B. 各模型方程</h3>
+<p><strong>Neural Ca²⁺ model：</strong> dV = (I_ext - g_L·V - g_Ca·m_inf(V)·(V-V_Ca))dt + σdW_V, dCa = (-f_Ca·g_Ca·m_inf(V)·(V-V_Ca) - Ca/τ_Ca)dt + σ_Ca·dW_Ca。m_inf(V) = 0.5(1+tanh((V+0.01)/0.15))。参数：g_L=0.5, g_Ca=1, V_Ca=1, f_Ca=0.01, τ_Ca=5。σ = 0.5-2.0, σ_Ca = 0.01·σ。</p>
+<p><strong>Neural Ca²⁺ + CICR：</strong> 同上加CICR项：dCa增加+k_cicr·Ca^p/(1+Ca^p) - Ca/τ_Ca。k_cicr=0.5, p=2-3。</p>
+<p><strong>Wilson-Cowan[2]：</strong> dE = (-E+sigmoid(w_ee·E-w_ei·I-θ_E+P))/τ_E·dt + σ_E·dW, dI = (-I+sigmoid(w_ie·E-w_ii·I-θ_I))/τ_I·dt + σ_I·dW。参数：w_ee=10-16, w_ei=4, w_ie=10-13, w_ii=1-2, θ_E=2, θ_I=3.5, P=1, τ_E=1, τ_I=2。σ_E = σ_I = 0.1σ。</p>
+<p><strong>Firing rate model：</strong> τdr/dt = -r + f(W·r+I)。f = ReLU或softplus。2-unit network with W = [[w, -0.5],[0.5, -w]]。τ=1, I=(I_ext, 0.5·I_ext)。w=0.8-1.5, σ=0.3-1.0。<strong>注意：noise是additive σ·dW，不是state-dependent multiplicative。</strong> 因此§2.5的Rule IX-A（empirical）由这些实验直接支持，但Rule IX-B（structural, 要求state-dependent multiplicative noise）未被这些实验直接验证。</p>
+<p><strong>E-I multiplicative coupling：</strong> dE = (E·(2-E)-w_ei·E·I+0.5)dt + σdW_E, dI = (-0.5·I+0.3·E·I)dt + 0.5σdW_I。w_ei=1-2, σ=0.3-1.0。</p>
+<p><strong>Drift-diffusion：</strong> dx_i = (drift + 0.1·(x_i-x_j))dt + σdW。drift=0-0.3, bound=5-10（soft reset at bounds: x *= 0.5）。</p>
+<p><strong>Hopfield continuous attractor：</strong> dx_i = (-x_i+tanh(W·x+b_i))dt + σdW。W = [[w_s, w_c],[w_c, w_s]]。w_s=1.5-4, w_c=-0.3 to -2。</p>
+<p><strong>RNN (tanh)：</strong> dx_i = (-x_i + Σ_j w_ij·tanh(x_j) + b_i)dt + σdW。2-unit，w_ij从1.5到3.0。</p>
+<h3>C. q提取协议</h3>
+<p>与Thermo VIII Methods §C相同：r² = (x-x̄)²+(y-ȳ)², CCDF fit with q-exponential (1+βr²/K)^{-K}, q = 1+1/K。Improvement criterion > 5% and q > 1.03。</p>
+<h3>D. Observable diagnostic</h3>
+<p>§2.2的Neural Ca²⁺诊断使用component-wise q measurement：分别对r²(V,Ca), Ca² alone (with dummy zeros), V² alone (with dummy zeros)做独立q fit。</p>
+<hr>
+<h2>参考文献</h2>
+<p>[1] H. Qin, "ZFCρ Thermodynamics Paper VIII," Zenodo (2026). DOI: 10.5281/zenodo.19688303.</p>
+<p>[2] H. R. Wilson and J. D. Cowan, "Excitatory and inhibitory interactions in localized populations of model neurons," <em>Biophysical Journal</em> <strong>12</strong>, 1–24 (1972).</p>
+<p>[3] G. K. Zipf, <em>Human Behavior and the Principle of Least Effort</em> (Addison-Wesley, 1949).</p>
+<p>[4] O. Güntürkün and T. Bugnyar, "Cognition without Cortex," <em>Trends in Cognitive Sciences</em> <strong>20</strong>, 291–303 (2016).</p>
+<p>[5] J. A. White, J. T. Rubinstein, and A. R. Kay, "Channel noise in neurons," <em>Trends in Neurosciences</em> <strong>23</strong>, 131–137 (2000).</p>
+<p>[6] H. Qin, "ZFCρ Thermodynamics Papers I–VII," Zenodo (2025–2026). DOIs: 10.5281/zenodo.19310282 through .19673078.</p>
+<p>[7] C. Tsallis, "Possible generalization of Boltzmann-Gibbs statistics," <em>Journal of Statistical Physics</em> <strong>52</strong>, 479–487 (1988).</p>
+<p>[8] A. Vaswani et al., "Attention is all you need," <em>NeurIPS</em> (2017).</p>
+<p>[9] J. L. Ba, J. R. Kiros, and G. E. Hinton, "Layer normalization," arXiv:1607.06450 (2016).</p>
+<p>[10] S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>, 2nd ed. (Westview Press, 2015).</p>
+<p>[11] J. J. Hopfield, "Neural networks and physical systems with emergent collective computational abilities," <em>PNAS</em> <strong>79</strong>, 2554–2558 (1982).</p>
+<p>[12] R. L. Carhart-Harris and K. J. Friston, "REBUS and the anarchic brain: Toward a unified model of the brain action of psychedelics," <em>Pharmacological Reviews</em> <strong>71</strong>, 316–344 (2019).</p>
+    </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-66">8. 热力学与化学哲学</a><span aria-hidden="true">›</span>
+    <span>热力学·化学</span><span aria-hidden="true">·</span>
+    <a href="/papers/zfcrho-thermo9.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="zfcrho-thermo8.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>复制保真度、Renewal保留率与生物DD层级的热力学分工</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="zfcrho-thermo10.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>自指为通道生成与跨层级观测层次（收束篇）</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《Universal Activation Rule、Borrowed q与层级架构的热力学原则》 (ZFCρ Thermodynamics Paper IX: The Universal Activation Rule, Borrowed q, and Thermodynamic Principles of Hierarchical Architecture). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19699488</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19699488" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/zfcrho-thermo9.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/zfcrho-thermo9.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

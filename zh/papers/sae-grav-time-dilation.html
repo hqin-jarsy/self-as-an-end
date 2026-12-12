@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 框架下的时间膨胀——因果细胞吞吐量推导 — 秦汉 (Han Qin)</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        tags: 'none'
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- SAE:machine-metadata:start -->
+  <meta name="sae:metadata_version" content="4">
+  <meta name="description" content="本文在 自为目的 (SAE) 框架下, 从时间四不得不与信息四不得不真先验出发, 加上 桥接公理 (信息获取上限与时间 tick 长度成正比) 与 Planck 绝对性, 推出引力时间膨胀的结构形式 $d\tau/dt = \delta_4^{1/d_\text{eff}}$, 其中 $d_\text{eff}$ 在 (2…">
+  <meta name="author" content="秦汉 (Han Qin)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="SAE 框架下的时间膨胀——因果细胞吞吐量推导">
+  <meta property="og:description" content="本文在 自为目的 (SAE) 框架下, 从时间四不得不与信息四不得不真先验出发, 加上 桥接公理 (信息获取上限与时间 tick 长度成正比) 与 Planck 绝对性, 推出引力时间膨胀的结构形式 $d\tau/dt = \delta_4^{1/d_\text{eff}}$, 其中 $d_\text{eff}$ 在 (2…">
+  <meta property="og:url" content="https://self-as-an-end.net/zh/papers/sae-grav-time-dilation.html">
+  <link rel="canonical" href="https://self-as-an-end.net/zh/papers/sae-grav-time-dilation.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/sae-grav-time-dilation.html">
+  <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/sae-grav-time-dilation.html">
+  <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/sae-grav-time-dilation.html">
+  <meta name="citation_title" content="SAE 框架下的时间膨胀——因果细胞吞吐量推导">
+  <meta name="citation_author" content="Qin, Han">
+  <meta name="citation_publication_date" content="2026-04-28">
+  <meta name="citation_language" content="zh">
+  <meta name="citation_doi" content="10.5281/zenodo.19836183">
+  <meta name="citation_pdf_url" content="https://zenodo.org/records/19836185/files/Gravitational%20Time%20Dilation%20in%20the%20SAE%20Framework.pdf?download=1">
+  <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/zh/papers/sae-grav-time-dilation.html">
+  <meta name="citation_keywords" content="Self-as-an-End; SAE; Gravitational time dilation; General relativity; Causal slots; Information wave; Engagement dimension; Strong-field gravity; Gravitational wave lensing; Schwarzschild metric; Planck substrate; Quantum gravity foundations; Theoretical physics">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SAE 框架下的时间膨胀——因果细胞吞吐量推导",
+    "description": "本文在 自为目的 (SAE) 框架下, 从时间四不得不与信息四不得不真先验出发, 加上 桥接公理 (信息获取上限与时间 tick 长度成正比) 与 Planck 绝对性, 推出引力时间膨胀的结构形式 $d\\tau/dt = \\delta_4^{1/d_\\text{eff}}$, 其中 $d_\\text{eff}$ 在 (2…",
+    "abstract": "本文在 自为目的 (SAE) 框架下, 从时间四不得不与信息四不得不真先验出发, 加上 桥接公理 (信息获取上限与时间 tick 长度成正比) 与 Planck 绝对性, 推出引力时间膨胀的结构形式 $d\\tau/dt = \\delta_4^{1/d_\\text{eff}}$, 其中 $d_\\text{eff}$ 在 (2, 3) 区间平滑变化. 弱场处 $d_\\text{eff} \\to 2$, 给出标准 GR 的 $\\sqrt{\\delta_4}$ 形式; 强场处 $d_\\text{eff} \\to 3^-$ 渐近 (受 Planck 下界约束永不达到). 推导链不是从纯真先验单步逼出, 而是在继承 SAE 既有 承诺 (3D 物理空间, 离散 mass cells 本体, $R(r)$ regime-dependent 等) 和 SAE 结构承诺 (信息波 absoluteness, 交换机制, engagement 维度) 之上, 给出 forced 的结构形式. 文章在 §6 给出每条 claim 的 epistemic 状态 map, 在 §7 严格区分哲学先验 scope 与物理后验 scope. 框架给出两条与标准 GR 区分的可证伪预测: (一) 强场时间膨胀偏离 $\\sqrt{\\delta_4}$, 当前各 regime 测量精度都不足以区分两者, 未来 ngEHT/BHEX, LISA, SKA pulsar timing 决定; (二) 引力波 (在 SAE 框架下 identify 为 4DD 信息波) 不被任何 质量分布 lensed, 当前 LIGO-Virgo-KAGRA GWTC-4.0 无 lensed 事件 检测与此一致, 未来更高精度探测器决定. 本文不预承诺具体 $\\delta_4(r)$ 函数形式或 $d_\\text{eff}(r)$ 插值曲线, 这些属于物理后验 scope 留待具体动力学. 本文锁定结构形式与渐近行为, 给出 SAE 相对论系列的奠基.",
+    "author": {
+      "@type": "Person",
+      "name": "Han Qin",
+      "alternateName": "秦汉",
+      "url": "https://self-as-an-end.net/about.html",
+      "sameAs": [
+        "https://orcid.org/0009-0009-9583-0018",
+        "https://philpeople.org/profiles/han-qin",
+        "https://www.linkedin.com/in/han-qin-jarsy/"
+      ]
+    },
+    "datePublished": "2026-04-28",
+    "dateModified": "2026-10-24",
+    "url": "https://self-as-an-end.net/zh/papers/sae-grav-time-dilation.html",
+    "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/sae-grav-time-dilation.html",
+    "isPartOf": {
+      "@type": "CreativeWorkSeries",
+      "name": "物理",
+      "url": "https://self-as-an-end.net/zh/#sec-physics",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Self-as-an-End 中文论文库",
+        "url": "https://self-as-an-end.net/zh/"
+      }
+    },
+    "keywords": [
+      "Self-as-an-End",
+      "SAE",
+      "Gravitational time dilation",
+      "General relativity",
+      "Causal slots",
+      "Information wave",
+      "Engagement dimension",
+      "Strong-field gravity",
+      "Gravitational wave lensing",
+      "Schwarzschild metric",
+      "Planck substrate",
+      "Quantum gravity foundations",
+      "Theoretical physics"
+    ],
+    "inLanguage": "zh-Hans",
+    "articleSection": "物理",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Gravitational time dilation"
+      },
+      {
+        "@type": "Thing",
+        "name": "General relativity"
+      },
+      {
+        "@type": "Thing",
+        "name": "Causal slots"
+      },
+      {
+        "@type": "Thing",
+        "name": "Information wave"
+      },
+      {
+        "@type": "Thing",
+        "name": "Engagement dimension"
+      },
+      {
+        "@type": "Thing",
+        "name": "Strong-field gravity"
+      },
+      {
+        "@type": "Thing",
+        "name": "Gravitational wave lensing"
+      },
+      {
+        "@type": "Thing",
+        "name": "Schwarzschild metric"
+      },
+      {
+        "@type": "Thing",
+        "name": "Planck substrate"
+      },
+      {
+        "@type": "Thing",
+        "name": "Quantum gravity foundations"
+      },
+      {
+        "@type": "Thing",
+        "name": "Theoretical physics"
+      }
+    ],
+    "alternativeHeadline": "Gravitational Time Dilation in the SAE Framework: Causal Cell Throughput Derivation",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19836183"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo version DOI",
+        "value": "10.5281/zenodo.19836185"
+      }
+    ],
+    "sameAs": "https://doi.org/10.5281/zenodo.19836183",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Zenodo",
+      "url": "https://zenodo.org"
+    },
+    "version": "1",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zenodo.org/records/19836185/files/Gravitational%20Time%20Dilation%20in%20the%20SAE%20Framework.pdf?download=1",
+      "encodingFormat": "application/pdf"
+    },
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Self-as-an-End 中文论文库",
+        "item": "https://self-as-an-end.net/zh/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "7. 物理哲学",
+        "item": "https://self-as-an-end.net/zh/#tier-7"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "SAE 框架下的时间膨胀——因果细胞吞吐量推导",
+        "item": "https://self-as-an-end.net/zh/papers/sae-grav-time-dilation.html"
+      }
+    ]
+  }
+  </script>
+  <!-- SAE:machine-metadata:end -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文</a>
+<header>
+  <div class="header-inner">
+    <a href="/zh/" class="site-title">Self-as-an-End</a>
+    <nav aria-label="主导航">
+      <a href="/zh/">中文论文库</a>
+      <a href="/guide.html">阅读导引</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/about.html">关于作者</a>
+      <a href="/papers/sae-grav-time-dilation.html" hreflang="en" lang="en">English</a>
+      <a href="/llms.txt" class="nav-ai">For AI</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <article class="paper-page">
+    <div class="paper-page-header">
+      <div class="series-label">7. 物理哲学 &nbsp;·&nbsp; 物理</div>
+      <h1>SAE 框架下的时间膨胀——因果细胞吞吐量推导</h1>
+      <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Gravitational Time Dilation in the SAE Framework: Causal Cell Throughput Derivation</div>
+      <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
+      <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19836183" target="_blank" rel="noopener">10.5281/zenodo.19836183</a> &nbsp;·&nbsp; CC BY 4.0</div>
+    </div>
+    <div class="lang-tabs" role="navigation" aria-label="语言版本切换">
+      <a class="lang-tab" href="/papers/sae-grav-time-dilation.html" hreflang="en" lang="en">EN</a>
+      <span class="lang-tab active" aria-current="page">中文</span>
+    </div>
+    <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>本文在 自为目的 (SAE) 框架下, 从时间四不得不与信息四不得不真先验出发, 加上 桥接公理 (信息获取上限与时间 tick 长度成正比) 与 Planck 绝对性, 推出引力时间膨胀的结构形式 $d\tau/dt = \delta_4^{1/d_\text{eff}}$, 其中 $d_\text{eff}$ 在 (2, 3) 区间平滑变化. 弱场处 $d_\text{eff} \to 2$, 给出标准 GR 的 $\sqrt{\delta_4}$ 形式; 强场处 $d_\text{eff} \to 3^-$ 渐近 (受 Planck 下界约束永不达到).</p>
+<p>推导链不是从纯真先验单步逼出, 而是在继承 SAE 既有 承诺 (3D 物理空间, 离散 mass cells 本体, $R(r)$ regime-dependent 等) 和 SAE 结构承诺 (信息波 absoluteness, 交换机制, engagement 维度) 之上, 给出 forced 的结构形式. 文章在 §6 给出每条 claim 的 epistemic 状态 map, 在 §7 严格区分哲学先验 scope 与物理后验 scope.</p>
+<p>框架给出两条与标准 GR 区分的可证伪预测: (一) 强场时间膨胀偏离 $\sqrt{\delta_4}$, 当前各 regime 测量精度都不足以区分两者, 未来 ngEHT/BHEX, LISA, SKA pulsar timing 决定; (二) 引力波 (在 SAE 框架下 identify 为 4DD 信息波) 不被任何 质量分布 lensed, 当前 LIGO-Virgo-KAGRA GWTC-4.0 无 lensed 事件 检测与此一致, 未来更高精度探测器决定.</p>
+<p>本文不预承诺具体 $\delta_4(r)$ 函数形式或 $d_\text{eff}(r)$ 插值曲线, 这些属于物理后验 scope 留待具体动力学. 本文锁定结构形式与渐近行为, 给出 SAE 相对论系列的奠基.</p>
+      <div class="keywords"><strong>关键词：</strong>SAE物理, 引力时间膨胀, 因果细胞吸吐量, Bridge公理, 真先验, 4DD reading机制, 广义相对论, Planck tick</div>
+    </div>
+    <div class="paper-body">
+<h2>摘要</h2>
+<p>本文在 自为目的 (SAE) 框架下, 从时间四不得不与信息四不得不真先验出发, 加上 桥接公理 (信息获取上限与时间 tick 长度成正比) 与 Planck 绝对性, 推出引力时间膨胀的结构形式 $d\tau/dt = \delta_4^{1/d_\text{eff}}$, 其中 $d_\text{eff}$ 在 (2, 3) 区间平滑变化. 弱场处 $d_\text{eff} \to 2$, 给出标准 GR 的 $\sqrt{\delta_4}$ 形式; 强场处 $d_\text{eff} \to 3^-$ 渐近 (受 Planck 下界约束永不达到).</p>
+<p>推导链不是从纯真先验单步逼出, 而是在继承 SAE 既有 承诺 (3D 物理空间, 离散 mass cells 本体, $R(r)$ regime-dependent 等) 和 SAE 结构承诺 (信息波 absoluteness, 交换机制, engagement 维度) 之上, 给出 forced 的结构形式. 文章在 §6 给出每条 claim 的 epistemic 状态 map, 在 §7 严格区分哲学先验 scope 与物理后验 scope.</p>
+<p>框架给出两条与标准 GR 区分的可证伪预测: (一) 强场时间膨胀偏离 $\sqrt{\delta_4}$, 当前各 regime 测量精度都不足以区分两者, 未来 ngEHT/BHEX, LISA, SKA pulsar timing 决定; (二) 引力波 (在 SAE 框架下 identify 为 4DD 信息波) 不被任何 质量分布 lensed, 当前 LIGO-Virgo-KAGRA GWTC-4.0 无 lensed 事件 检测与此一致, 未来更高精度探测器决定.</p>
+<p>本文不预承诺具体 $\delta_4(r)$ 函数形式或 $d_\text{eff}(r)$ 插值曲线, 这些属于物理后验 scope 留待具体动力学. 本文锁定结构形式与渐近行为, 给出 SAE 相对论系列的奠基.</p>
+<hr>
+<h2>§1 引言</h2>
+<p>爱因斯坦的广义相对论 (GR) 把引力解释为时空 metric 的 曲率, 通过 Einstein 方程 $G_{\mu\nu} = 8\pi T_{\mu\nu}/c^4$ 把物质分布与几何关联起来. 在 Schwarzschild 静态球对称真空解中, 引力时间膨胀采取严格的 $d\tau/dt = \sqrt{1 - 2GM/(rc^2)}$ 形式, 在所有 $r > r_s$ 区域都精确成立. 这个形式 在 弱场极限恢复 Newton 重力势导致的 $1 - GM/(rc^2)$ 时钟差, 在中等强场 binary pulsar 系统通过到 0.05% 精度, 在强场 LIGO ringdown 与 EHT BH shadow 测量中也与目前的几十百分号精度一致.</p>
+<p>但 GR 留下了一些未解的本体论问题. 时空到底是什么? Metric 扰动 为什么以 $c$ 传播? 为什么 $c$ 在所有 观察者 看来都相同? 引力 attractive nature (从 Einstein 方程 加 positive energy condition + Lorentzian signature jointly emerge, 而非 Einstein 方程 本身 force attractive) 的 substrate-level mechanism 是什么? 黑洞 信息 paradox 经 50 年 debate (Hawking 1974, Bekenstein 边界, AdS/CFT, entanglement islands 2019-2023, soft hair 2016+ 等多个 framework) 仍未 consensus resolution. 这些问题把 GR 描述为"成功但 incomplete" — 它给出 working 几何描述, 但 substrate 层的 ontological reading 不清楚.</p>
+<p>自为目的 (SAE) 框架 [秦汉, 多篇 2024-2026] 从一组完全不同的真先验出发: 时间四不得不 (离散, 有方向, 发展, 不可追问), 信息四不得不 (携带, 传播, 传播更远, 可读取), 加上 Planck 绝对性 与 DD 层级 hierarchy. SAE 既有论文 [Mass-Conv §3.5, 信息论 P1-P3, Paper 0] 已经在这些真先验上 derive 了 mass conservation 的 regime-dependent closure family ($E = pc$ 一次, $E^2 = p^2c^2 + m^2c^4$ 二次, $E^3 = p^3c^3 + m^3c^6 + I^3c^9$ 三次), 因果槽谱与 thermal floor minimum, 以及 gravity 作为 4DD 读取机制 的本体.</p>
+<p>本文在这些既有基础上, articulate <strong>引力时间膨胀</strong> 的结构形式. 不是另起 GR 的另一种 形式, 而是从 SAE 真先验出发的因果细胞吞吐推导 — 把 time = causal ticks counting (1D edge of $d_\text{eff}$D causal extent), gravity 作为 4DD 读取机制 改变 cell sizes, 时间膨胀作为 cell 穿越时间 比例的几何后果.</p>
+<p>具体推导给出:</p>
+<p>$$\frac{d\tau}{dt} = \delta_4^{1/d_\text{eff}}$$</p>
+<p>其中 $\delta_4 \in [0, 1]$ 是 闭合亏损 (substrate freedom 剩余), $d_\text{eff} \in (2, 3)$ 是 engagement 维度 (local gravitational reading 实际占用的 causal extent dimension). 弱场 ($\delta_4 \to 1$) 处 $d_\text{eff} \to 2$, 恢复 GR 的 $\sqrt{\delta_4}$ form. 强场 ($\delta_4 \to 0$) 处 $d_\text{eff} \to 3^-$ 渐近, 但永不达到 exact $1/3$ 因 Planck 下界. 平滑插值 between via partial absorption mechanism.</p>
+<p><strong>本文的核心 contribution</strong> 不是单步逼出这个形式 然后宣布完成. 是 articulate 一条<strong>结构承诺链</strong>:</p>
+<ul>
+<li>真先验 (§3 公理) 给 ontological foundation</li>
+<li>SAE 既有 承诺 (Mass-Conv, P3, Paper 0) 给 inherited 结构元素</li>
+<li>SAE 内部 结构承诺 (信息波 absoluteness, 交换机制, engagement 维度) bridge 公理 到 推导链</li>
+<li>物理后验 给具体 函数内容</li>
+</ul>
+<p>在这条链上, $\delta_4^{1/d_\text{eff}}$ form 是 forced; 但 forced <strong>within</strong> the chain, 不是 单从 §3 公理. 我们在 §6 给出每条 claim 的 epistemic 状态 map, 在 §7 严格区分哲学先验 scope 与物理后验 scope.</p>
+<p><strong>两条可证伪 区分性预测</strong> (§5):</p>
+<p><strong>(一) 强场时间膨胀偏离</strong>: 强场处 $d_\text{eff} > 2$ 给出 $\delta_4^{1/d_\text{eff}}$ deviation from GR 的严格 $\sqrt{\delta_4}$. 弱场两者 不可区分 在当前精度. 中场 binary pulsar 测试两者 兼容 因 $d_\text{eff}(\delta_4)$ 函数形式属物理后验. 强场 LIGO ringdown 与 EHT shadow 当前精度不足. 未来 ngEHT/BHEX 2-5%, LISA, SKA pulsar timing 可决定.</p>
+<p><strong>(二) 引力波 (= SAE 信息波) 不被 lensed</strong>: SAE 框架下引力波是 Planck 基底向因果槽 broadcast 的 4DD topological refresh command. Command propagation path 在 absolute Planck 基底, 不被 intervening 因果槽 distortion 影响 → no 透镜. 标准 GR 预测 引力波 universally weak lensed by 中间质量 distribution. 当前 LIGO-Virgo-KAGRA GWTC-4.0 无 lensed 事件 detection 与两者均 兼容 (宇宙稀疏, 当前精度 不足). 未来 LISA, Einstein Telescope, Cosmic Explorer 可决定.</p>
+<p><strong>重新 articulation, 不是 derivation of full GR</strong>: 本文位置 honest — SAE 相对论是 重新 articulation, 不是 first-principles derivation of GR. 几个 结构承诺 (discrete mass cells, 交换机制, engagement 维度 mapping, $\delta_4$-as-fraction identification) 不从 §3 公理 alone forced. 但每个 承诺 都跟 SAE 既有 framework coherent, 共同给出 unified picture of 引力时间膨胀. 重要 distinction: SAE 不 claim "已经超越 GR" — claim 是 "在另一组真先验上, 给出 alternative 结构 articulation, 可经经验测试区分".</p>
+<p>文章组织: §2 背景 简述 SAE 既有 framework, GR review. §3 真先验 articulation. §4 因果细胞吞吐推导链 (8 steps). §5 两条 区分性预测. §6 逐 claim 状态 map. §7 哲学先验 vs 物理后验 scope. §8 证伪路线图. §9 与 SAE 整体 framework 的连接. §10 结论.</p>
+<hr>
+<h2>§2 背景</h2>
+<h3>§2.1 SAE 框架既有 承诺</h3>
+<p>SAE (自为目的) 框架由秦汉在 2024-2026 年间 articulate, with foundational contributions and critical discussions 全程 from陈则思 [SAE Foundation Papers P1-P3, 多篇 application papers]. 核心立场: 把 self-preservation 作为目的 (而非 means) 作为最根本的 ontological 承诺, 从这个出发点 articulate 时空, 信息, 物质, 因果, 自由意志等 fundamental concepts.</p>
+<p>本文需要的 SAE 既有 承诺:</p>
+<p><strong>Mass-Conv §3.5 regime-dependent closure family</strong> [DOI 10.5281/zenodo.19510868]:</p>
+<ul>
+<li>2DD active: $E = pc$ (linear closure, 光波 regime)</li>
+<li>3DD active: $E^2 = p^2c^2 + m^2c^4$ (quadratic closure, Einstein massive particle regime)</li>
+<li>4DD active: $E^3 = p^3c^3 + m^3c^6 + I^3c^9$ (cubic closure, 信息 channel active regime)</li>
+</ul>
+<p>不同 DD layer active 给出不同 闭合方程. 标准物理 的 Einstein form 仅是 3DD active regime, 不是所有 regime 通用.</p>
+<p><strong>信息论 P3 因果槽 framework</strong> [秦汉, 2026]:</p>
+<ul>
+<li>Sub-causal Planck 基底 (基础 substrate granularity, $l_P \approx 1.6 \times 10^{-35}$ m)</li>
+<li>因果槽 (emergent above Planck level): substrate aggregation crossing 因果闭合 threshold</li>
+<li>因果槽 size spectrum 跟 local condition (temperature, mass density) 相关</li>
+<li>Thermal floor minimum: $R_\text{min}(T) = \hbar c/(2\pi k_B T)$</li>
+<li>液态水温区 ($T \approx 300$K) 给 $R_\text{min} \approx 1.2$ μm</li>
+</ul>
+<p><strong>Paper 0 读取机制</strong> [秦汉, 2025, DOI 10.5281/zenodo.19777880]:</p>
+<ul>
+<li>Gravity = 4DD 读取机制</li>
+<li>源质量 $M$ 发射信息波 (gravitational reading wave)</li>
+<li>信息波 reach 测试质量, 交换事件 triggers 空间响应 (引力吸引)</li>
+<li>Newton limit: 弱场 + small acceleration limit recovers Newton's $F = GMm/r^2$</li>
+</ul>
+<p><strong>物理基础篇 闭合方程</strong> [DOI 10.5281/zenodo.19361950]:</p>
+<ul>
+<li>闭合亏损 $\delta_4 = \Phi/R = (rc^2 - 2GM)/(rc^2) = 1 - 2GM/(rc^2)$</li>
+<li>$\delta_4 \in [0, 1]$ measures local 4DD substrate freedom 剩余</li>
+<li>弱场 $\delta_4 \to 1$: substrate freedom 充裕</li>
+<li>强场 $\delta_4 \to 0$ (toward 视界 horizon): substrate freedom 萎缩</li>
+</ul>
+<p><strong>Cosmo V 双 4DD conformal</strong> [DOI 10.5281/zenodo.19329771]:</p>
+<ul>
+<li>Universe 双 4DD structure (我们 frame ↔ opposite frame)</li>
+<li>4DD closure 是 top closure layer, no further active 层 above</li>
+<li>4DD content can degrade back to lower DD layers (extreme case: 黑洞 horizon collapse)</li>
+</ul>
+<p>这些既有 承诺 在本文不重新 derive — 作为 inherited 结构元素 直接调用. 读者可参考相应 papers.</p>
+<h3>§2.2 GR Time Dilation Review</h3>
+<p>标准 GR 的 Schwarzschild 静态球对称真空解给出:</p>
+<p>$$ds^2 = -\left(1 - \frac{2GM}{rc^2}\right) c^2 dt^2 + \left(1 - \frac{2GM}{rc^2}\right)^{-1} dr^2 + r^2 d\Omega^2$$</p>
+<p>时间膨胀对静态 observer:</p>
+<p>$$\frac{d\tau}{dt} = \sqrt{1 - \frac{2GM}{rc^2}} = \sqrt{\delta_4}$$</p>
+<p>这个形式 在 GR 框架下是<strong>严格</strong> Schwarzschild 解, 不是弱场近似. 弱场 expansion 给出:</p>
+<p>$$\frac{d\tau}{dt} \approx 1 - \frac{GM}{rc^2}$$</p>
+<p>匹配 Newton 引力势导致的 时钟差.</p>
+<p>实验 verification 概况:</p>
+<ul>
+<li>弱场 (GPS, 原子钟, 水星近日点进动): $10^{-15}$ absolute precision, GR holds.</li>
+<li>中场 (binary pulsar PSR J0737-3039A/B): 0.05% 精度 verification of post-Keplerian parameters.</li>
+<li>强场 (LIGO ringdown): 几十百分号精度, GR consistent.</li>
+<li>强场 (EHT BH shadow): 5-10% 精度, GR consistent.</li>
+<li>引力波 透镜: GWTC-4.0 (2026 Feb) 无 confirmed lensed 事件, GR 预测 weak 透镜 universal but currently undetectable due to 宇宙稀疏ness.</li>
+</ul>
+<p>GR 在所有测试 regime consistent. 但 GR 留下 deeper ontological 问题 unanswered (substrate, attractive direction, 信息 paradox 等).</p>
+<h3>§2.3 SAE Relativity Series Position</h3>
+<p>SAE 相对论系列 (本文为 Paper 1) 不<strong>取代</strong> GR. SAE 系列在另一组真先验 (时间四不得不, 信息四不得不, Planck 绝对性) 上 articulate 等价或扩展的物理 description.</p>
+<p><strong>Series 关系 to GR</strong>:</p>
+<ul>
+<li>弱场 ($d_\text{eff} \to 2$ regime): SAE 形式 $\sqrt{\delta_4}$ 与 GR 一致.</li>
+<li>中场: 两者一致 在当前精度内 (具体 deviation 物理后验 scope).</li>
+<li>强场 ($d_\text{eff} > 2$ regime): SAE 预测 deviation from GR 的严格 $\sqrt{\delta_4}$. SAE 提供 GR 在强场的 extension/modification — not claim "GR is approximation", 而是 "$d_\text{eff}$ 框架在强场 regime 提供 alternative articulation testable against GR".</li>
+</ul>
+<p><strong>本文 P1 scope</strong>: 锁定结构形式 + 渐近行为 + 证伪路线图. 不预承诺具体 $d_\text{eff}(r)$ 插值或具体 deviation magnitude — 这些属物理后验 scope, 留待 未来 paper 通过 SAE 具体动力学 决定.</p>
+<h3>§2.4 重要术语约定</h3>
+<p><strong>Tick</strong>: 时间基础 unit. Planck tick = $t_P$. Local context-dependent tick 可比 $t_P$ 长但不可短.</p>
+<p><strong>因果槽 (causal slot)</strong>: substrate aggregation crossing 因果闭合 threshold 的 空间单位. 信息论 P3 articulate. Size $R(r)$ 跟 local condition 相关.</p>
+<p><strong>Cell</strong>: 在本文 具体 指 质量聚合 的 discrete information-carrying unit at causal slot scale. Mass = $N$ cells.</p>
+<p><strong>$\delta_4$</strong>: 闭合亏损 = $1 - 2GM/(rc^2)$ for Schwarzschild. SAE 框架下 measure substrate freedom 剩余 at given location.</p>
+<p><strong>$d_\text{eff}$</strong>: engagement 维度. Local gravitational reading 实际占用的 causal extent dimension. $d_\text{eff} \in (2, 3)$, 弱场 trend 2, 强场 trend 3.</p>
+<p><strong>信息波</strong>: 4DD active wave carrying information. SAE 框架下 identified with 标准物理 的 引力波.</p>
+<p><strong>Planck 基底</strong>: sub-causal substrate granularity. 跨所有 all DD layers (1DD-4DD). 不被 mass distortion 影响.</p>
+<hr>
+<h2>§3 真先验 (公理基础)</h2>
+<h3>§3.1 时间四不得不</h3>
+<p>时间在 SAE 框架下由四个 "不得不" 结构承诺 定义.</p>
+<p>一，<strong>时间不得不离散</strong>: 基础 tick = Planck time $t_P$. 时间不是 连续参数, 是 离散 tick 事件 序列. Tick 不能短于 $t_P$. 在 标准物理 这对应 cosmological 因 minimum tick + minimum length + 普适速度限制 三者 联合承诺 给出 SR Lorentz 不变性 structure.</p>
+<p>二，<strong>时间不得不有方向</strong>: 时间有箭头. Tick 序列单向 forward. 这是 热力学箭头 of time 的 ontological grounding — 不是 emergent 统计属性, 是 基础承诺.</p>
+<p>三，<strong>时间不得不发展</strong>: 时间 progress, 不停滞. Each tick is forward progress, not repetition. 这区分时间 progression from 循环 recurrence 或 静态 block-time 视图.</p>
+<p>四，<strong>时间不得不无法被追问</strong>: 时间不可逆. 因果律 (cause 在 effect 之前) 不可 reverse traverse. 这给出 causal 闭合方向不对称性 的本体根源 — 信息一旦 closure 到上层, 不能 unfold 回下层.</p>
+<p>四个不得不与 SAE 混沌四定律 ("无", "非无", "无非无", "非无非非无") 形成 <strong>类比对应</strong> (不是 直接等同):</p>
+<ul>
+<li>"无" 给出 absence/gap concept (与之一致 discrete ticks 之间 gap)</li>
+<li>"非无" 给出 existence/presence (与之一致 each tick existing)</li>
+<li>"无非无" 给出 negation of static presence (与之一致 development)</li>
+<li>"非无非非无" 给出 deepest negation (与之一致 irreversibility)</li>
+</ul>
+<p>附加 承诺: 最小 tick = $t_P$ + 最小 length = $l_P$ + 普适速度限制 = $l_P/t_P = c$. 三者 联合承诺 对应 SR Lorentz 不变性 structure (我们在 §4.9 Step 8 将明确 acknowledge 这个 承诺 作为 事件计数协变性 的来源).</p>
+<p>Context-dependent local tick 可以比 $t_P$ 长 (N 个 Planck ticks aggregate into one context tick) 但永不短. 这个 context-dependent tick 概念 是 §4.5 Step 4 的 derivation 核心.</p>
+<h3>§3.2 信息四不得不</h3>
+<p>信息在 SAE 框架下由四个 "不得不" 结构承诺 定义.</p>
+<p>一，<strong>信息不得不携带信息</strong>: 1 bit minimum carrier. Below 1 bit 没有信息存在. 这个 承诺 对应 Landauer principle 与 量子信息论 的 minimum 载体 postulate.</p>
+<p>二，<strong>信息不得不传播</strong>: 信息 propagates. 不 stuck in place. 这是 "信息 not isolated to source" 的 承诺.</p>
+<p>三，<strong>信息不得不传播的更远</strong>: 信息 has 弥散倾向 (unbounded reach in principle, bounded by light cone but no inherent endpoint). 这跟第二的 distinction: 第二 commits "not stuck", 第三 commits "tendency to spread freely". Combined 承诺 给信息 free 向外传播 property.</p>
+<p>四，<strong>信息不得不可以被读取</strong>: 信息 can be read by其他 entity. Not isolated. 这跟 Paper 0 的 读取机制 相 connect — 信息 可被读取, gravity 作为读取过程 emerge from this 承诺.</p>
+<h3>§3.3 桥接公理</h3>
+<p><strong>信息获取上限与时间 tick 长度成正比例</strong>:</p>
+<p>$$\text{每 tick 信息处理上限} \propto \text{tick 长度}$$</p>
+<p>具体: tick 长 → per-tick 处理 more 信息. Tick 短 → per-tick 处理 less.</p>
+<p>这个 公理 是连接时间四不得不 (定义 tick 概念) 与信息四不得不 (定义 information capacity) 的关键 承诺. 它 force time 与 information capacity 之间 the linear proportionality, 不是 logarithmic, exponential 或 other 函数形式.</p>
+<p>桥接公理 在 §4.5 Step 4 直接给出 tick = $R(r)/c$ 的具体 form: 每 tick 吞吐能力 $\propto$ tick 长度, 而 tick 长度 = local cell 穿越时间 = $R(r)/c$ given Planck 绝对性 speed.</p>
+<h3>§3.4 DD 层级 + Planck 绝对性</h3>
+<p>继承 SAE 既有 承诺 (Mass-Conv §2.1, §3.1; 信息论 P3 §3.5):</p>
+<p><strong>DD layer hierarchy</strong>: 1DD-2DD-3DD-4DD active 层s, 每 layer 对应 specific operation:</p>
+<ul>
+<li>1DD (区分): 基础区分, 能级</li>
+<li>2DD (排斥): 线性加法, 动量载体</li>
+<li>3DD (绑定): 乘法绑定, 质量聚合</li>
+<li>4DD (闭合): closure, 信息层</li>
+</ul>
+<p>不同 layer active 给出不同 闭合方程 (Mass-Conv §3.5).</p>
+<p><strong>DD operation categorical 独立性</strong>: 各 layer 不 reducible to 其他 layers 的 simple combinations.</p>
+<p><strong>Planck 绝对性 承诺</strong>:</p>
+<ul>
+<li>$c = l_P/t_P$ universal DD breakthrough rate</li>
+<li>Planck cell size invariant (基础 substrate granularity)</li>
+<li>4DD top closure (no further active 层 above)</li>
+<li>Planck level 不被 mass distortion 影响 (基底 absolute)</li>
+</ul>
+<p><strong>4DD top closure</strong> 具体: 4DD active 层 是 top closure layer in SAE hierarchy. 没有 higher active 层 modifying 4DD content. 信息 在 4DD closure 后 不能 unfold 回 lower forms. 这个 承诺 在 §3.5 articulate 为 信息波 absoluteness.</p>
+<h3>§3.5 信息波绝对性 — 强结构承诺</h3>
+<p><strong>状态声明</strong>: 这是 bold 结构承诺. 不是 trivially derived from §3.1-§3.4. 我们 explicit articulate 其 承诺 状态 与 supporting arguments.</p>
+<p><strong>承诺内容</strong>:</p>
+<p>在 4DD 时空内, 能量 ($E$), 动量 ($p$), 质量 ($m$) 三者可以互相转换 (E-p-m equivalence per Mass-Conv quadratic closure). 三者都可以<strong>单向</strong>转换成信息波: $E \to I$, $p \to I$, $m \to I$. 没有反向: 信息不能 unfold 回 lower forms ($I \not\to E, p, m$). 三者都<strong>无法影响</strong>信息波 propagation.</p>
+<p>这是 闭合方向不对称性 — 信息一旦在 4DD 闭合形式, 不能被 lower forms (mass, momentum, light wave) modify.</p>
+<p><strong>identification 承诺</strong>: SAE framework identifies LIGO-detected 引力波 with 4DD 信息波 (gravitational reading wave). 这 identification 本身 是 框架解读承诺 — 标准物理 把 引力波 作为 时空 metric 扰动s, 不直接 share SAE 的 4DD 信息波 ontology. SAE 框架 commit: LIGO detects = 信息波.</p>
+<p><strong>支撑论证 1: SAE-internal coherence</strong>:</p>
+<p>信息波 absoluteness 与 Mass-Conv §3.5 4DD top closure layer 一致 — top layer 不被 lower layers modified.</p>
+<p>与 Cosmo V 双 4DD conformal structure 一致 — 4DD 是 universe top closure.</p>
+<p>与 Paper 0 读取机制 一致 — gravity 作为 4DD reading 是 active operation, 不被被读取者 reverse.</p>
+<p><strong>支撑论证 2: 通用 pattern across SAE 16DD 周期表 (类比 框架投射, not 严格 derivation)</strong>:</p>
+<p>每轮 (1-4DD, 5-8DD, 9-12DD, 13-16DD) 内部 same structure (步2 actor 推动 步3 layer; 步4 wave-form 读取 步3 layer absolutely):</p>
+<ul>
+<li>1-4DD (因果/先验): 光波 推动 mass; 信息波 读取 mass absolutely</li>
+<li>5-8DD (繁殖/生命): 自维持 推动 分化; 性信息波 读取 分化 absolutely</li>
+<li>9-12DD (预测/认知): 感知 推动 记忆; 预测波 读取 记忆 absolutely</li>
+<li>13-16DD (mutual?): 自意识 推动 不疑他者; 智信息波 读取 不疑他者 absolutely</li>
+</ul>
+<p><strong>honest scope 承认</strong>: 5-16DD wave behaviors (性信息波/预测波/智信息波) 是 SAE-internal 框架投射s, 没有 标准物理 analogs 或 经验验证. 跨轮 pattern 论证 <strong>relies on accepting</strong> all four wave types share same structural property — 即 framework 的<strong>理论美学</strong>, 不是 经验 pattern. 横向 通用 pattern provides framework-内部一致性 support (类比 hint 信息波 absoluteness 跟 SAE structural philosophy 一致), 不是 严格 derivation 或 外部证据. 4DD specific 承诺 (信息波 absoluteness) 实际 testability 依赖 §5.2 区分性预测 (无 GW 透镜).</p>
+<p><strong>双层基底 articulation</strong>:</p>
+<p>P3 已 articulate substrate two-layer structure:</p>
+<ul>
+<li><strong>Planck 基底</strong> (sub-causal substrate): absolute 不论 local conditions, $c = l_P/t_P$ 跨所有 all DD layers (1DD-4DD)</li>
+<li><strong>因果槽 level</strong> (emergent above Planck level): substrate aggregation spectrum, locally distorted by mass</li>
+</ul>
+<p><strong>信息波 propagation 具体 at Planck 基底 level</strong> — not affected by因果槽-level distortions including extreme cases (黑洞 horizon where 因果槽 cells reach 下界 $l_P$, but Planck 基底 itself unaffected).</p>
+<p><strong>悖论预防</strong>: 一种可能 paradox — mass changes 因果槽 cell size (Step 3); 信息波 propagation through changed cells should bend (波前倾斜 → 透镜). SAE counter (per §3.5 articulation): 信息波 propagates at Planck 基底 level, 不依赖 因果槽 cell geometry. 因果槽 level distortion 不 affect Planck 基底. (这点在 §5.2 详细 articulate including 子夏 articulation: 信息波 不是 entity wave, 是 Planck 基底 broadcast 的 4DD topological refresh command.)</p>
+<hr>
+<h2>§4 推导链 (在继承与结构承诺之上)</h2>
+<h3>§4.1 链概览</h3>
+<p>目标: derive 引力时间膨胀结构形式 $d\tau/dt = \delta_4^{1/d_\text{eff}}$ where $d_\text{eff} \in (2, 3)$.</p>
+<p><strong>Reframing</strong>: 不是 "pure 真先验 forced derivation". 是 "结构承诺链 yielding form $\delta_4^{1/d_\text{eff}}$ under inherited 后验 承诺 + SAE 结构承诺".</p>
+<p><strong>8 steps with explicit 状态</strong>:</p>
+<table><thead><tr>
+<th>Step</th>
+<th>内容</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>物理空间 3D</td>
+<td>后验 inheritance (SAE 既有 承诺)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mass 由 离散 cells 构成</td>
+<td>后验 inheritance (SAE 既有 承诺)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cell size $R(r)$ 跟 $\delta_4$ 相关</td>
+<td>后验 inheritance (SAE 既有 承诺)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tick 长度 = $R(r)/c$</td>
+<td>桥接公理 + Planck 绝对性 consequence given inherited "tick = signal traversal" identification</td>
+</tr>
+<tr>
+<td>5</td>
+<td>信息波-mass 交换机制</td>
+<td>具体 articulation chosen, alternative discrete-cell-兼容 mechanisms exist</td>
+</tr>
+<tr>
+<td>6</td>
+<td>engagement 维度 based on cell 吞吐能力</td>
+<td>Structural 承诺, 平滑插值 via partial absorption articulated (preliminary)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>$\delta_4 = (R/R_\infty)^{d_\text{eff}}$ 结构形式</td>
+<td>结构 identification with physical interpretation bridge</td>
+</tr>
+<tr>
+<td>8</td>
+<td>$d\tau/dt = R(r)/R_\infty$ via 事件计数协变性</td>
+<td>Inherits Lorentz-style 协变性承诺 from Planck 普适常数</td>
+</tr>
+</tbody></table>
+<p><strong>Honest 表述</strong>: form $\delta_4^{1/d_\text{eff}}$ emerges from 结构承诺链, 不是 single-step pure derivation. 真先验 (§3 公理) 给 ontological foundation; 后验 inheritance (Steps 1-3) 给 specific 结构元素 (3D space, 离散 cells, regime-dependent cell size); SAE 结构承诺 (Steps 5-7) bridge 公理 到 推导链; 物理后验 gives 函数内容.</p>
+<h3>§4.2 Step 1: 物理空间 3D</h3>
+<p><strong>SAE 既有 承诺</strong> identifies 3DD active regime 与 3D physical space.</p>
+<p><strong>理由</strong>: Mass-Conv §3.5 quadratic closure $E^2 = p^2c^2 + m^2c^4$ 在 3DD active regime 给 momentum $p$ as 3-component vector, 与 observed 3D physical space 对应. 但 "3DD = 乘法/绑定" 与 "3 个 orthogonal spatial directions" 之间的 mapping 是 SAE-internal <strong>identification 承诺</strong>, 不是 algebraic forced.</p>
+<p><strong>状态</strong>: 后验 inheritance, 不是 P1 derivation scope. 具体 identification 来自 SAE framework既有 承诺. 本文不重新 derive 这点 — 直接调用.</p>
+<h3>§4.3 Step 2: Mass 由 Discrete cells 构成</h3>
+<p><strong>SAE 既有 承诺</strong> treats mass as 信息聚合 of 离散 cells. 每 cell 对应 one Planck-scale 信息载体 (1 bit minimum).</p>
+<p><strong>理由</strong>: Planck 绝对性 给最小 length $l_P$ 与最小信息单位 1 bit. Mass 作为 信息聚合 与之一致 离散 cell ontology. 信息论 P3 因果槽 framework 给出 spectrum of cell sizes from $l_P$ up to thermal floor minimum.</p>
+<p><strong>Alternative reading</strong>: 标准量子 field theory 把 mass 作为 连续量子场 at scales > $l_P$, with $l_P$ as 分辨率界限 不是 ontological discrete cell aggregate. SAE 选 离散 cell 本体 — 这是 framework choice, 不 strictly forced from Planck 绝对性 alone.</p>
+<p><strong>状态</strong>: 后验 inheritance, 与 信息论 P3 因果槽 framework 一致. 具体 cell 结构与 下界 (cells $\geq l_P$) 来自 SAE 既有 structure. 本文不重新 derive.</p>
+<h3>§4.4 Step 3: Cell Size $R(r)$ 随 $\delta_4$ 变化</h3>
+<p><strong>SAE 既有 承诺</strong> (信息论 P3 因果槽谱): 局部 cell 大小 $R(r)$ 取决于 局部 substrate freedom 剩余 ($\delta_4$).</p>
+<p>具体:</p>
+<ul>
+<li>弱场 ($\delta_4 \to 1$, substrate freedom 充裕): $R \gg l_P$, cells 大稀疏</li>
+<li>强场 ($\delta_4 \to 0$, substrate freedom 萎缩): $R \to l_P$, cells 小紧密</li>
+<li>下界: $R \geq l_P$ universally (Planck 绝对性)</li>
+</ul>
+<p><strong>状态</strong>: 后验 inheritance. 与 P3 因果槽谱 framework + 物理基础篇 闭合方程 $\Phi = rc^2 - 2GM = 0$ 一致. 具体 functional dependence $R(\delta_4)$ 是物理后验 scope, P1 不预承诺具体 函数形式. 本文调用 monotonic $R(\delta_4)$ 与 下界 作为 继承承诺.</p>
+<h3>§4.5 Step 4: tick 长度 = $R(r)/c$</h3>
+<p><strong>桥接公理</strong> (§3.3): per-tick 信息获取上限 ∝ tick 长度.</p>
+<p><strong>Identification</strong>: tick 长度 = 信号穿越时间 of cell. 这个 identification 来自 SAE framework — tick 作为 "cell 更新事件", time 长度对应 signal 走过 cell 的时间.</p>
+<p><strong>Planck 绝对性</strong> (§3.4): $c = l_P/t_P$ universal DD breakthrough rate.</p>
+<p>由 桥接公理 + identification + Planck 绝对性:</p>
+<p>$$\text{Local tick 长度} = \frac{R(r)}{c}$$</p>
+<p>具体: signal at speed $c$ 走过 cell of size $R(r)$ takes time $R(r)/c$. 每 tick 吞吐能力 $\propto R(r)/c$ 直接 follow from 桥接公理.</p>
+<p><strong>状态</strong>: 桥接公理 + Planck 绝对性 的 代数后果 given inherited "tick = signal traversal" identification. "Tick = 信号穿越时间" itself 是 specific 结构 identification — 与 SAE-internal tick definition 一致. 这步 closest 到 forced 在 chain 中.</p>
+<h3>§4.6 Step 5: 信息波-mass 交换机制</h3>
+<p><strong>具体 articulation 选择</strong> (acknowledge alternatives within discrete-cells framework):</p>
+<p>Paper 0 establish: gravity = 4DD 读取机制. 源质量 $M$ 发射信息波 (radial outward).</p>
+<p><strong>交换机制 具体 articulation</strong>:</p>
+<ol>
+<li>信息波 reaches one mass cell at 朝源一侧 (位置 B)</li>
+<li>交换事件 发生:</li>
+</ol>
+<ul>
+<li>mass cell at B → 信息波 (向 outward propagating)</li>
+<li>信息波 incoming at B → mass cell (now at B's position)</li>
+</ul>
+<ol>
+<li>净效应: mass cell shifts toward source by one cell length</li>
+</ol>
+<p>每 交换事件 占用 time = $R(r)/c$ (signal travels $R$ at speed $c$).</p>
+<p><strong>Alternative discrete-cell-兼容 mechanisms 存在</strong>: polarization-induced motion (cell internal polarization causes drift), lattice rearrangement (cells rearrange without specific swap), absorb-emit (cell absorbs wave, re-emits later), 等. Swap 是其中一个 具体 articulation chosen for derivation framework. 不是 unique forced reading.</p>
+<p><strong>引力 attractive nature</strong>: 交换机制 几何 forced 后果. 信息波 reaches mass 朝源一侧 first (因 propagating outward from source), swap displaces mass cell to 朝源 position. 净空间位移 toward source. 这跟其他 alternative mechanisms 共享 attractive direction property given 朝源 波传播 geometry.</p>
+<p><strong>状态</strong>: Specific 结构 articulation chosen for derivation explicit 陈述. Alternative mechanisms exist within discrete-cells framework. 本文 articulate swap 作为 working 机制 for derivation purposes; 未来 paper 可探讨 alternative mechanisms 与 differing predictions.</p>
+<h3>§4.7 Step 6: 基于 cell 吞吐能力的 engagement 维度</h3>
+<p><strong>Definition (one-line ontology)</strong>: $d_\text{eff}$ 表示 local gravitational reading 实际占用的 causal extent dimension. 表面主导时 $d_\text{eff} \to 2$, 体积主导时 $d_\text{eff} \to 3$.</p>
+<p><strong>机制 articulation</strong>:</p>
+<p>桥接公理: cell 吞吐能力 $\propto$ cell size $R$.</p>
+<p><strong>弱场 (cells 大稀疏)</strong>: cell 吞吐能力 large. Single cell can absorb full 信息波 incoming wave at 前置接触. <strong>表面 engagement</strong> — 信息波 stops at 前置 cell. engagement 几何: 2D shell. $d_\text{eff} \to 2$ 渐近.</p>
+<p><strong>强场 (cells 小紧密 toward $l_P$)</strong>: cell 吞吐能力 small. Single cell cannot absorb full wave. Wave continues through multiple cells. <strong>体积 engagement</strong> — 信息波 penetrates 全程. engagement 几何: 3D volume. $d_\text{eff} \to 3^-$ 渐近 (永不达到 because Planck 下界 keeps cell 吞吐能力 finite).</p>
+<p><strong>平滑插值机制 (初步 articulation)</strong>:</p>
+<p>具体 mechanism for $d_\text{eff}$ 平滑插值 across $(2, 3)$:</p>
+<p>继承 P3 §3.3 percolation imagery — substrate aggregation crossing 因果闭合 threshold suggests continuous gradient picture. <strong>Partial absorption</strong>: 当 cell 吞吐能力 vs incoming wave energy 比例 continuously varies, fraction of wave absorbed by 前置 cell vs penetrating to deeper cells continuously interpolates between full surface absorption ($d_\text{eff} = 2$) 与 full bulk penetration ($d_\text{eff} = 3$).</p>
+<p><strong>机制具体性承认</strong>: 标准 percolation gives critical phenomena 具体 at threshold, 不直接 give 平滑插值 across full $d_\text{eff} \in (2,3)$ range. SAE-specific mechanism (partial absorption gives effective continuous fractional dimension across full range) 是 初步 articulation, 具体框架 待 future development.</p>
+<p>具体 函数形式 $d_\text{eff}(R/R_\infty)$ 仍属物理后验 scope. 当前 paper 锁定 结构形式 加 渐近s (2 弱场, 3 强场 never reach), without committing to 具体插值曲线.</p>
+<p><strong>信息波-specific note</strong>: 一种 alternative reading "wavelength >> cell size 自然 produce bulk effect 不论 capacity" 不 apply 因为 信息波 是 4DD 信息载体, 不是 oscillating wave with wavelength feature. Cell 吞吐能力 engagement uniquely determined by capacity vs energy ratio 在 SAE framework.</p>
+<p><strong>状态</strong>: Structural 承诺 with 平滑插值 mechanism articulated via partial absorption (preliminary). 具体 函数形式 物理后验 scope.</p>
+<h3>§4.8 Step 7: 因果范围标度</h3>
+<p>engagement 几何 determines $\delta_4$-with-cell-content-fraction identification:</p>
+<p>弱场 表面 engagement (2D shell): $\delta_4 = $ 表面积占比 $= (R/R_\infty)^2$.</p>
+<p>$R(r)/R_\infty = \sqrt{\delta_4}$.</p>
+<p>强场 体积 engagement (3D volume): $\delta_4 = $ 体积占比 $= (R/R_\infty)^3$.</p>
+<p>$R(r)/R_\infty = \delta_4^{1/3}$.</p>
+<p>General: $\delta_4 = (R/R_\infty)^{d_\text{eff}}$, hence $R(r)/R_\infty = \delta_4^{1/d_\text{eff}}$.</p>
+<p><strong>物理解读桥</strong>:</p>
+<p>$\delta_4$ 在物理基础篇 articulate 为 闭合亏损 from $\Phi = rc^2 - 2GM = 0$ — 物理 quantity 表征 4DD substrate freedom 剩余 at given location:</p>
+<ul>
+<li>弱场 ($\delta_4 \to 1$): substrate freedom 充裕</li>
+<li>强场 ($\delta_4 \to 0$): substrate freedom 萎缩</li>
+</ul>
+<p>cell 内容占比 (几何度量) relates to substrate freedom 通过:</p>
+<ul>
+<li>弱场 abundant substrate freedom → cells large + sparse → engagement at surface only (cells 外表 representing 可用 substrate)</li>
+<li>强场 dwindling substrate freedom → cells small + dense → engagement at volume (whole cell content needed to express remaining substrate)</li>
+</ul>
+<p><strong>identification 解读</strong>: $\delta_4$ measures substrate freedom 剩余; engagement 几何度量 (表面积占比 or 体积占比) measures <strong>how much</strong> of cell-content available for 信息波 读取交互. 两者 share same physical content — <strong>可用 substrate for 4DD 读取机制</strong> — measured at different geometric dimensionalities depending on regime.</p>
+<p><strong>状态</strong>: Identification not strictly forced from §3 公理, but physically motivated bridge between substrate freedom (闭合方程 reading) 与 engagement 几何度量 (cell 结构 reading). 具体 $\delta_4$ ↔ 物理 substrate freedom 的 具体函数形式 仍属物理后验 scope.</p>
+<h3>§4.9 Step 8: 时间膨胀 = $R/R_\infty$</h3>
+<p>Self at $r$ has tick = $R(r)/c$ (Step 4). Baseline observer at infinity has tick = $R_\infty/c$.</p>
+<p><strong>事件计数协变性</strong> 承诺: 相同物理事件 for all 观察者 (Lorentz-style 承诺 inherited from Planck universal $c, l_P, t_P$).</p>
+<p>For 共享物理事件计数:</p>
+<p>$$\frac{d\tau}{R/c} = \frac{dt}{R_\infty/c}$$</p>
+<p>$$\frac{d\tau}{dt} = \frac{R(r)}{R_\infty} = \delta_4^{1/d_\text{eff}}$$</p>
+<p><strong>Lorentz-style 承诺 致谢</strong>:</p>
+<p>Universal Planck constants $c, l_P, t_P$ across 观察者 implies certain Lorentz-style 不变性. 事件计数协变性 — 相同物理事件 for all 观察者 — is consequence of this Lorentz-style 承诺, <strong>not derived 单从 §3 公理</strong>. 标准 SR's Lorentz 不变性 is implicit consequence of SAE Planck 绝对性 承诺 加 普适常数 承诺.</p>
+<p>具体: 如果 minimum tick = $t_P$ 跨所有 all 观察者, minimum length = $l_P$ universal, 速度限制 $c = l_P/t_P$ universal, 这三者 jointly imply Lorentz transformation structure. SAE 真先验 implicitly 包含 Lorentz 不变性 通过这些 普适常数. Step 8 是 <strong>use of inherited Lorentz framework</strong>, 不是 derivation of Lorentz from time/info 真先验.</p>
+<p><strong>状态</strong>: Algebraic consequence given Planck 绝对性 + inherited Lorentz-style 协变性. 事件计数协变性 explicitly carries Lorentz 不变性 承诺, not derived 单从 §3 公理.</p>
+<h3>§4.10 链总结</h3>
+<p>$$\boxed{\frac{d\tau}{dt} = \delta_4^{1/d_\text{eff}}}$$</p>
+<p>with $d_\text{eff} \in (2, 3)$:</p>
+<ul>
+<li>弱场 渐近: $d_\text{eff} \to 2$, $d\tau/dt \to \sqrt{\delta_4}$ (匹配 标准 GR 弱场 Schwarzschild form)</li>
+<li>强场 渐近: $d_\text{eff} \to 3^-$, $d\tau/dt \to \delta_4^{1/3^+}$ (永不达到 exact $1/3$ due to Planck 下界)</li>
+<li>平滑插值 between (via partial absorption mechanism, preliminary)</li>
+</ul>
+<p><strong>Honest 表述 of derivation 状态</strong>:</p>
+<ul>
+<li><strong>真先验 (§3 公理)</strong> 给 ontological foundation: 时间四不得不, 信息四不得不, 桥接公理, Planck 绝对性, 信息波 absoluteness</li>
+<li><strong>后验 inheritance (Steps 1-3)</strong> gives specific 结构元素: 3D space, 离散 cells, regime-dependent cell size  </li>
+<li><strong>SAE 结构承诺 (Steps 5-7)</strong> bridge 公理 到 推导链: 交换机制, engagement 维度, $\delta_4$ identification</li>
+<li><strong>Lorentz-style 协变性承诺 (Step 8)</strong> inherited from Planck 普适常数</li>
+<li><strong>物理后验</strong> gives 函数内容 for $\delta_4(r)$, $d_\text{eff}(r)$, 数值量级</li>
+</ul>
+<p>Form $\delta_4^{1/d_\text{eff}}$ <strong>forced within SAE structural chain once 继承承诺 and 桥接 identification accepted</strong> — 不是 单从 §3 公理 forced. 但 structure 承诺 coherent with broader SAE framework (Mass-Conv, P3, Paper 0), 共同给出 unified picture of 引力时间膨胀.</p>
+<hr>
+<h2>§5 两条 distinguishing 预测</h2>
+<p>SAE 框架给出两条 区分性预测 vs 标准 GR. 都是 <strong>可区分的可证伪 claims</strong>, 不是 current empirical victories. 当前 observation 与两者都一致 SAE 与 标准 GR; 未来精度实验 decisive.</p>
+<h3>§5.1 强场时间膨胀偏离</h3>
+<p>标准 GR: $d\tau/dt = \sqrt{\delta_4}$ exact across all $r > r_s$ (Schwarzschild solution exact).</p>
+<p>SAE: $d\tau/dt = \delta_4^{1/d_\text{eff}}$. 强场处 $d_\text{eff}$ asymptotically approaches 3 (never reach).</p>
+<p><strong>SAE 立场 (softened)</strong>: SAE 提供 GR 在强场 regime 的 extension/modification. GR 的 $\sqrt{\delta_4}$ form 准确 corresponds to $d_\text{eff} = 2$ regime (弱场). SAE 预测 $d_\text{eff} > 2$ in 强场 gives deviation from $\sqrt{\delta_4}$.</p>
+<p>(避免 claim "GR is approximation"; frame as "extension/modification at 强场".)</p>
+<p><strong>discipline 注</strong>: 本文 <strong>不预承诺</strong> 具体偏离 magnitudes 或 specific $d_\text{eff}(r)$ interpolation curve. P1 strategy 锁定:</p>
+<ul>
+<li>结构形式 ($\delta_4^{1/d_\text{eff}}$)</li>
+<li>渐近s ($d_\text{eff} \to 2$ 弱场, $d_\text{eff} \to 3^-$ 强场 never reach)</li>
+<li>证伪路线图 (未来精度实验)</li>
+</ul>
+<p>具体 deviation curve 物理后验 scope 待 未来 paper.</p>
+<p><strong>实验现状</strong>:</p>
+<ul>
+<li>弱场 ($10^{-15}$ precision): SAE-GR predicted difference order magnitude estimable but P1 不 commit to specific value. 当前精度 不足以区分.</li>
+<li>中场 (binary pulsar 0.05% verification): SAE 在 this regime 的 deviation magnitude 是物理后验 scope. Various SAE-兼容 interpolation curves 与之一致 当前数据.</li>
+<li>强场 (LIGO ringdown ~tens of percent precision, EHT shadow ~5-10%): 与两者都一致.</li>
+</ul>
+<p><strong>未来 falsification</strong>: ngEHT/BHEX 2-5%, LISA, SKA pulsar timing 可能 distinguish 取决于 specific $d_\text{eff}(r)$ 函数形式.</p>
+<h3>§5.2 引力波绝对性 — 无透镜</h3>
+<p><strong>Distinguishing testable claim, not current empirical victory</strong>.</p>
+<p><strong>SAE prediction</strong>: 引力波 (identified as 4DD 信息波 per SAE framework) propagates absolutely. 不被任何 质量分布 lensed.</p>
+<p><strong>标准 GR prediction</strong>: 引力波 lensed by 中间质量 via 时空曲率. Weak 透镜 跨所有 宇宙级传播; strong 透镜 rare but expected at specific geometries.</p>
+<p><strong>identification 承诺</strong> (acknowledged): SAE 的 claim — LIGO-detected 引力波 correspond to SAE 信息波 — itself 是 框架解读承诺, not 标准物理 shared identification. SAE commits: LIGO detects = 信息波.</p>
+<p><strong>本体 refinement</strong>: 引力波 在 SAE framework <strong>不是</strong> "在因果槽中传播的实体波". 是 <strong>Planck 基底向因果槽 broadcast 的 size update command</strong> (4DD topological refresh command).</p>
+<p>具体:</p>
+<ul>
+<li><strong>Command broadcast path</strong>: 在 absolute Planck 基底 进行, 速率 $c = l_P/t_P$ universal, 路径 unaffected by intervening 因果槽-level distortions</li>
+<li><strong>Command execution</strong>: 在 因果槽 level 发生, wherever local mass present. 命令 reaches local 因果槽 → 局部 cells 执行 size update 命令 (Swap 机制 perturbation)</li>
+<li><strong>LIGO detection mechanism</strong>: 命令 reaches detector, local 因果槽 executes, detector arms stretch per local 因果槽 distortion. LIGO 测到 execution result, not propagation itself</li>
+</ul>
+<p><strong>无透镜与探测的协调</strong>:</p>
+<ul>
+<li>Command propagation 在 Planck 基底 → no path bending, no 透镜 全程 宇宙级传播</li>
+<li>Command execution 在 因果槽 level → wherever mass exists, local execution happens (including 中间 galaxies); 但 executions sprinkled along path 不 affect onward command propagation path</li>
+<li>Detection at any specific receiver 是 local execution result; 中间 galaxy执行 doesn't accumulate to bend command's onward path</li>
+</ul>
+<p><strong>Two-layer substrate addressing potential paradox</strong>:</p>
+<p>P3 已 articulate substrate two-layer structure (sub-causal Planck 基底 vs 因果槽 emergent above).</p>
+<p>如果 信息波 与 因果槽 完全 decoupled (没有 interaction at all), LIGO 怎么 detect? 如果 与 因果槽 coupled (能被 LIGO detect), 经过 中间 galaxy 时 因果槽-distortion 会不会 bend 信息波?</p>
+<p><strong>SAE 解局</strong> (per ontological refinement): 引力波 = 4DD topological refresh command. Command <strong>broadcast</strong> at Planck level (path absolute, no 透镜); command <strong>execution</strong> at 因果槽 level (wherever mass present, detectable). Two-layer ontology of "wave"itself:</p>
+<ul>
+<li>Path (Planck): absolute, undistorted</li>
+<li>Execution (因果槽): mass-coupled, detectable</li>
+</ul>
+<p>具体: 信息波 不是 entity wave 在 因果槽 上 oscillate. 是 Planck-level broadcast carrying 4DD instruction that <strong>triggers</strong> 因果槽 update wherever encountered. Path 不 bend (Planck 基底 absolute). Execution detectable (因果槽 update at receiver).</p>
+<p><strong>实验现状</strong>:</p>
+<ul>
+<li>LIGO-Virgo-KAGRA GWTC-4.0 (Feb 2026): "no evidence for strongly lensed gravitational-wave signals" across 390+ GW events.</li>
+<li><strong>Honest 表述</strong>: 当前 observation <strong>与两者都一致 标准 GR and SAE</strong> 在当前精度. 不是 "当前数据 supports SAE" — 标准 GR 也 predicts weak 透镜, but small enough not detected 在当前精度 (宇宙稀疏 enough).</li>
+</ul>
+<p><strong>未来 falsifiable distinguishing test</strong>:</p>
+<ul>
+<li>标准 GR: 未来精度 detectors (LISA, Einstein Telescope, Cosmic Explorer) reach 灵敏度 to detect weak 透镜 统计信号 predicted by 标准 GR. Detection refutes SAE.</li>
+<li>SAE: 持续 not detection despite reaching predicted 标准 GR 灵敏度 supports SAE.</li>
+</ul>
+<p><strong>当前 状态</strong>: distinguishing testable prediction, 决定性解决 requires 未来精度 detector observations.</p>
+<h3>§5.3 框架 implications 简注</h3>
+<p>SAE 的 信息波 absoluteness 承诺 可能 yield additional consequences related to 黑洞 physics, source threshold for gravity, 与 universal continuous 信息波 emission. <strong>These are framework implications awaiting careful articulation in 未来 papers — not established consequences in P1</strong>. 具体, claims about 黑洞 信息 paradox dissolution, mass 下界s, sub-μm gravity threshold, 与 universal emission mechanisms require dedicated development beyond current paper scope. Mentioned here to indicate framework's implication directions but not derived or established in this paper.</p>
+<hr>
+<h2>§6 逐条 claim 的状态映射</h2>
+<p>下表给出本文每条 claim 的 epistemic 状态:</p>
+<table><thead><tr>
+<th>Claim</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr>
+<td>时间四不得不 公理</td>
+<td>真先验 (axiomatic, 类比 mapping to 混沌四定律)</td>
+</tr>
+<tr>
+<td>信息四不得不 公理</td>
+<td>真先验 (axiomatic)</td>
+</tr>
+<tr>
+<td>桥接公理 (capacity ∝ tick)</td>
+<td>真先验 (axiomatic)</td>
+</tr>
+<tr>
+<td>DD 层级 hierarchy</td>
+<td>Inherited from Mass-Conv</td>
+</tr>
+<tr>
+<td>Planck 绝对性 ($c, l_P, t_P$ universal)</td>
+<td>真先验 (axiomatic) + Lorentz-style 协变性承诺</td>
+</tr>
+<tr>
+<td>信息波 absoluteness (闭合方向不对称性)</td>
+<td><strong>Bold 结构承诺</strong> — supported by 16DD 通用 pattern (类比), not 严格 derivation</td>
+</tr>
+<tr>
+<td>Two-layer substrate (Planck 基底 vs 因果槽)</td>
+<td>Inherited from P3</td>
+</tr>
+<tr>
+<td>GW = SAE 信息波 identification</td>
+<td><strong>框架解读承诺</strong>, not 标准物理 shared</td>
+</tr>
+<tr>
+<td>物理空间 3D</td>
+<td>后验 inheritance (Step 1)</td>
+</tr>
+<tr>
+<td>Mass 离散 cells</td>
+<td>后验 inheritance (Step 2)</td>
+</tr>
+<tr>
+<td>Cell size $R(r)$ functional dependence</td>
+<td>后验 inheritance (Step 3)</td>
+</tr>
+<tr>
+<td>Tick 长度 = $R(r)/c$</td>
+<td>桥接公理 + Planck 绝对性 consequence given "tick = signal traversal" identification (Step 4)</td>
+</tr>
+<tr>
+<td>信息波-mass 交换机制</td>
+<td>具体 articulation, alternative discrete-cell mechanisms exist (Step 5)</td>
+</tr>
+<tr>
+<td>engagement 维度 based on cell 吞吐能力</td>
+<td>Structural 承诺, 平滑插值 via partial absorption preliminary (Step 6)</td>
+</tr>
+<tr>
+<td>$\delta_4$-as-cell-content-fraction identification</td>
+<td>结构 identification with physical interpretation bridge (Step 7)</td>
+</tr>
+<tr>
+<td>事件计数协变性</td>
+<td>Lorentz-style 承诺 inherited from Planck 普适常数 (Step 8)</td>
+</tr>
+<tr>
+<td>$d\tau/dt = \delta_4^{1/d_\text{eff}}$ 结构形式</td>
+<td><strong>Forced within SAE structural chain once 继承承诺 and 桥接 identification accepted</strong> (not 单从 §3 公理)</td>
+</tr>
+<tr>
+<td>$d_\text{eff} \in (2, 3)$ range</td>
+<td>Forced within SAE structural chain consequence (not 单从 §3 公理)</td>
+</tr>
+<tr>
+<td>Specific $d_\text{eff}(r)$ interpolation</td>
+<td>物理后验 scope</td>
+</tr>
+<tr>
+<td>Specific $\delta_4(r)$ 函数形式</td>
+<td>物理后验 scope</td>
+</tr>
+<tr>
+<td>强场 deviation magnitude</td>
+<td>物理后验 scope</td>
+</tr>
+<tr>
+<td>Strong-field deviation existence</td>
+<td>前向猜想 欢迎证伪</td>
+</tr>
+<tr>
+<td>引力波 absoluteness</td>
+<td>Structural 承诺, 可区分的可证伪 claim</td>
+</tr>
+<tr>
+<td>No GW 透镜 prediction</td>
+<td>Distinguishing testable, 决定性解决 requires 未来精度</td>
+</tr>
+</tbody></table>
+<p><strong>状态映射 discipline</strong>: 不所有 "真先验" 的 claim 等价 forced. Some 来自 公理 直接 (e.g., 桥接公理). Some 来自 公理 + 结构承诺 (e.g., $d\tau/dt$ 结构形式). Reader 根据 状态 map 判断每条 claim 的 epistemic weight.</p>
+<hr>
+<h2>§7 真先验 vs 后验 scope (哲学承诺)</h2>
+<p><strong>结构形式 forced by SAE framework (公理 + 结构承诺 + 继承承诺 jointly)</strong>:</p>
+<ul>
+<li>$d\tau/dt$ takes form $\delta_4^{1/d_\text{eff}}$</li>
+<li>$d_\text{eff}$ smoothly varies between 2 and 3</li>
+<li>$d_\text{eff}$ never reaches exactly 3 (Planck 下界)</li>
+<li>弱场 渐近 $d_\text{eff} \to 2$</li>
+<li>强场 渐近 $d_\text{eff} \to 3^-$</li>
+<li>引力波 propagation absolute (testable distinguishing claim)</li>
+</ul>
+<p><strong>结构形式 NOT claim</strong>:</p>
+<ul>
+<li>具体 $\delta_4(r)$ 函数形式 (物理后验 scope)</li>
+<li>具体 $d_\text{eff}(r)$ interpolation curve (物理后验 scope)</li>
+<li>具体 数值 (物理后验 scope)</li>
+<li>具体 deviation magnitudes (物理后验 scope)</li>
+</ul>
+<p><strong>SAE 位置</strong>: SAE framework 公理 (§3) + SAE 既有 结构承诺 (§3.4 inheritance from Mass-Conv, P3, Paper 0) + inherited 后验 (Steps 1-3) jointly give 结构形式 predictions. 物理后验 gives 函数内容. 两层 scope 严格分离, 避免 reverse-engineering 嫌疑.</p>
+<p><strong>重新 articulation, 不是 derivation</strong>: 本文不 claim 单步逼出 GR. Claim 是 — 在 SAE 真先验 + 既有 承诺 基础上, articulate 一条 unified 结构图像 of 引力时间膨胀, 给出 testable 区分性预测 vs 标准 GR.</p>
+<hr>
+<h2>§8 证伪路线图</h2>
+<p>SAE 相对论框架 给出 testable 区分性预测. 本节 articulate 具体 experimental tests 与 quantitative thresholds for falsification.</p>
+<h3>§8.1 强场时间膨胀偏离的证伪路径</h3>
+<p><strong>当前 testing regime</strong>:</p>
+<p>弱场 ($\delta_4 \to 1$): 原子钟 comparisons, GPS, 水星近日点进动 给 $\sim 10^{-15}$ absolute precision. SAE-GR difference 在这个 regime 极小 ($d_\text{eff}$ near 2 渐近). 当前精度 不足以 distinguish 两者.</p>
+<p>中场 ($\delta_4 \sim 0.99$ neutron star surface, binary pulsar 系统): post-Keplerian parameters verified to 0.05% in PSR J0737-3039A/B 与其他 binary pulsar 系统. SAE 在 this regime 的 deviation magnitude 取决于 $d_\text{eff}(\delta_4)$ 具体 函数形式 (物理后验 scope). Various SAE-兼容 interpolation curves 与之一致 当前数据.</p>
+<p>强场 ($\delta_4 \sim 0.5-0.1$ near BH horizon):</p>
+<ul>
+<li>LIGO ringdown analysis (post-merger): currently ~tens of percent precision for Kerr quasinormal mode frequencies. SAE 与 GR 都 consistent.</li>
+<li>EHT BH shadow imaging (M87<em>, Sgr A</em>): currently 5-10% shadow shape precision. Both consistent.</li>
+</ul>
+<p><strong>未来精度测试路径</strong>:</p>
+<p><strong>ngEHT (next-generation Event Horizon Telescope) and BHEX (Black Hole Explorer)</strong>: target 2-5% precision shadow shape measurements. 如果 specific $d_\text{eff}(r)$ deviation magnitude in 强场 exceeds this threshold, distinguishing test possible. 时间表: 2030s onward.</p>
+<p><strong>LISA (Laser Interferometer Space Antenna)</strong>: space-based 引力波 detector launching ~2035. Target 强场 ringdown waveform precision improvements over current LIGO. SMBH ringdowns will provide 强场 testing.</p>
+<p><strong>SKA (Square Kilometre Array) pulsar timing</strong>: timing precision improvements 多 orders of magnitude over current. Especially pulsars near Sgr A* (galactic center 黑洞) provide strong-field testing窗口.</p>
+<p><strong>证伪阈值</strong>:</p>
+<ul>
+<li>如果 未来高精度强场观测稳定确认 exact $\sqrt{\delta_4}$ 且把允许的 $d_\text{eff}(r)$ 偏离压到 SAE 可容许区间之外, 则 SAE 强场偏离框架被证伪, GR 的 强场 exact form supported.</li>
+<li>如果 未来精度强场观测 detect $d\tau/dt$ deviation from $\sqrt{\delta_4}$ in 强场 regime: SAE 强场 prediction supported, GR 的 exact $\sqrt{\delta_4}$ refuted in 强场.</li>
+<li>中场 binary pulsar 未来精度 improvements (近 0.001% level) 可能 also distinguish if SAE 具体 $d_\text{eff}$ 函数形式 给 detectable deviation.</li>
+</ul>
+<p><strong>注</strong>: 具体 deviation magnitude 取决于 物理后验 $d_\text{eff}(r)$ 函数形式, 本文 不预承诺. P1 锁定 区分性预测 structural existence, 留待 未来 paper 通过 SAE 具体动力学 specify 具体 deviation curve.</p>
+<h3>§8.2 引力波透镜的证伪路径</h3>
+<p><strong>当前 observation 状态</strong>:</p>
+<p>LIGO-Virgo-KAGRA GWTC-4.0 (Feb 2026): 390+ GW events analyzed for 透镜 signatures. <strong>No statistically significant lensed 事件s detected</strong>.</p>
+<p>具体 检测方法 searched:</p>
+<ul>
+<li>Strong 透镜: temporally coincident multiple images of same event from different paths around massive lens. Not detected.</li>
+<li>Weak 透镜 magnification: 统计放大 distortion of waveform amplitude distributions. Not detected at current 灵敏度.</li>
+<li>Micro透镜: sub-Hertz frequency modulations from compact lens passing through wave path. Not detected.</li>
+</ul>
+<p>当前 observation <strong>与两者都一致 标准 GR and SAE</strong>:</p>
+<ul>
+<li>标准 GR: predicts weak 透镜 universal but rate of strongly lensed 事件s ~ $10^{-3}$ to $10^{-2}$ per year at current LIGO 灵敏度. 与未检测一致 so far.</li>
+<li>SAE: predicts strict zero 透镜, also 与未检测一致.</li>
+</ul>
+<p><strong>Future testing paths</strong>:</p>
+<p><strong>LIGO-Virgo-KAGRA O5-O6 runs</strong>: increased 灵敏度 (factor ~2-3 over O4), expected 检测率 increase. 统计样本 of 1000+ events expected by ~2030.</p>
+<p><strong>Cosmic Explorer (CE) and Einstein Telescope (ET)</strong>: third-generation ground-based detectors, factor 10x 灵敏度 over current LIGO. 检测率s 100,000+ events per year expected.</p>
+<p><strong>LISA</strong>: space-based, sensitive to lower frequencies ($\sim 10^{-4}$ to $10^{-1}$ Hz) probing supermassive 黑洞 mergers. Different 透镜 signatures from ground-based.</p>
+<p><strong>证伪阈值</strong>:</p>
+<ul>
+<li><strong>标准 GR 立场</strong>: 未来探测器 should observe lensed 事件s at predicted rates. 如果 reach predicted 灵敏度 与 样本量 足够 (estimate ~$10^4$ events at CE/ET 灵敏度) 不 detect lensed 事件s, <strong>GR 引力波 透镜 prediction challenged</strong>.</li>
+<li><strong>SAE 立场</strong>: 未来探测器 should observe <strong>zero</strong> lensed 事件s 不论 样本量 or 灵敏度. Any detected lensed 事件 refutes SAE 信息波 absoluteness.</li>
+<li><strong>决定性 test</strong>: CE/ET decade timeframe (2035-2040+) 应 reach 足够 灵敏度 与 样本量 to distinguish.</li>
+</ul>
+<h3>§8.3 综合路线图总结</h3>
+<table><thead><tr>
+<th>Test</th>
+<th>Current Precision</th>
+<th>Future Precision</th>
+<th>Decisive Decade</th>
+</tr></thead><tbody>
+<tr>
+<td>弱场 time dilation</td>
+<td>$10^{-15}$</td>
+<td>$\sim 10^{-18}$ 原子钟</td>
+<td>Possibly never (effect too small)</td>
+</tr>
+<tr>
+<td>中场 time dilation (binary pulsar)</td>
+<td>0.05%</td>
+<td>0.001% with SKA</td>
+<td>2030s</td>
+</tr>
+<tr>
+<td>强场 time dilation (BH shadow)</td>
+<td>5-10%</td>
+<td>2-5% ngEHT/BHEX</td>
+<td>2030s-2040s</td>
+</tr>
+<tr>
+<td>强场 time dilation (BH ringdown)</td>
+<td>几十%</td>
+<td>~percent LISA</td>
+<td>2035-2040s</td>
+</tr>
+<tr>
+<td>GW 透镜 (strong)</td>
+<td>Currently no detection</td>
+<td>$10^4$+ events CE/ET</td>
+<td>2035-2040s</td>
+</tr>
+<tr>
+<td>GW 透镜 (weak statistical)</td>
+<td>Below detection</td>
+<td>统计检测 at CE/ET</td>
+<td>2035-2040s</td>
+</tr>
+</tbody></table>
+<p>SAE 框架 在两条 区分性预测 都 testable within 接下来 1-2 decades. P1 不 commit 具体偏离 magnitudes, 但 articulate distinguishing 结构形式 与 证伪路线图 clear. 未来 papers 通过 SAE 具体动力学 或 phenomenological fits 决定具体 deviation curves与 testable predictions.</p>
+<hr>
+<h2>§9 与更广 SAE 框架的连接</h2>
+<h3>§9.1 在 SAE 整体框架中的位置</h3>
+<p>本文 (SAE Relativity Paper 1) 是 SAE 物理学 series 的 奠基 paper for relativity 子系列.</p>
+<p><strong>SAE 物理学 series 整体 structure</strong>:</p>
+<ul>
+<li>Foundation papers (P1-P3): SAE 真先验, ontological 承诺, philosophical articulation</li>
+<li>Mass-Conv: regime-dependent closure family ($E = pc$, $E^2 = ...$, $E^3 = ...$)</li>
+<li>信息论 P1-P3: substrate spectrum, 因果槽, thermal floor, percolation candidate</li>
+<li>物理基础篇: 闭合方程 $\Phi = rc^2 - 2GM = 0$, Newton limit 恢复</li>
+<li>Paper 0 (Four Forces): gravity = 4DD 读取机制, EM = 2DD交换, 等</li>
+<li>Cosmo V (双 4DD conformal): universe-scale structure, dark matter/energy SAE reading</li>
+<li>Mass series (P1+): mass spectrum, fine structure constant α extraction, three-generation theorem</li>
+</ul>
+<p><strong>本文 (Relativity P1) 在 series 中的位置</strong>:</p>
+<ul>
+<li>调用 Mass-Conv §3.5 regime-dependent closure family</li>
+<li>调用 信息论 P3 因果槽 framework + thermal floor</li>
+<li>调用 Paper 0 读取机制</li>
+<li>调用 物理基础篇 闭合方程</li>
+</ul>
+<p>P1 articulate 引力时间膨胀 作为 <strong>factor 4DD reading 的时间 readout</strong>. 这个 读取机制 跟 Paper 0 引力的 spatial readout 互补 — gravity 的 spatial effect (attraction) 与 temporal effect (time dilation) 同根同源 from same 交换机制.</p>
+<h3>§9.2 跨 paper 一致性</h3>
+<p><strong>与 Mass-Conv §3.5 的 regime change picture</strong>:</p>
+<ul>
+<li>弱场 ($d_\text{eff} \to 2$ regime): 对应 Mass-Conv 的 quadratic closure ($E^2 = p^2c^2 + m^2c^4$), Einstein massive particle regime. SAE 时间膨胀 form $\sqrt{\delta_4}$ 一致.</li>
+<li>强场 ($d_\text{eff} \to 3^-$ regime): 对应 Mass-Conv 的 cubic closure ($E^3 = p^3c^3 + m^3c^6 + I^3c^9$), 4DD active regime. SAE 时间膨胀 form 偏离 $\sqrt{\delta_4}$ toward $\delta_4^{1/3^+}$.</li>
+</ul>
+<p>Mass-Conv §3.5 already articulate "near horizon 4DD active dominates, quadratic Einstein form breaks down". P1 articulate 这个 breakdown 的具体 form for time dilation.</p>
+<p><strong>与 P3 因果槽 framework 的 connection</strong>:</p>
+<ul>
+<li>P3 articulate 因果槽 spectrum from $l_P$ up to thermal floor minimum. P1 调用 cell size $R(r) \in [l_P, R_\infty]$.</li>
+<li>P3 articulate sub-causal Planck 基底 vs 因果槽 emergent layer. P1 调用 two-layer substrate for 信息波 absoluteness articulation.</li>
+<li>P3 percolation candidate 给 §4.7 partial absorption 平滑插值 的 imagery (preliminary).</li>
+</ul>
+<p><strong>与 Paper 0 的 connection</strong>:</p>
+<ul>
+<li>Paper 0: gravity = 4DD 读取机制, 源质量 发射 信息波. P1 articulate 信息波-mass 交换机制 作为具体 读取动力学.</li>
+<li>Paper 0: Newton limit 恢复 from accumulated 交换事件s. P1 articulate 时间膨胀 同 Newton limit 一致 in 弱场.</li>
+</ul>
+<p><strong>与 Cosmo V 的 connection</strong>:</p>
+<ul>
+<li>Cosmo V: 双 4DD conformal structure, universe top closure layer. P1 调用 4DD top closure 作为 信息波 absoluteness 来源.</li>
+</ul>
+<p><strong>状态</strong>: P1 是 系列内 coherent extension, 不是 isolated paper. 与既有 papers 共享 SAE 结构承诺, 给出具体 application to 引力时间膨胀.</p>
+<h3>§9.3 系列后续扩展</h3>
+<p>P1 给 SAE Relativity series foundation. 未来 papers 可发展:</p>
+<p><strong>Relativity P2</strong>: SR (special relativity) articulation in SAE framework. Motion-induced time dilation $1/\gamma$ derivation, mass conservation, momentum-energy relations, 等. 加 与 P1 引力 time dilation 的 乘法组合 (motion + gravity combined).</p>
+<p><strong>Relativity P3</strong>: 具体 $d_\text{eff}(r)$ interpolation curve through SAE-具体动力学. 解决 P1 留为物理后验 scope 的 函数形式. Testable predictions for ngEHT/BHEX/LISA.</p>
+<p><strong>Relativity P4</strong>: 黑洞 physics in SAE framework. 信息 paradox dissolution (information never absorbed), evaporation 下界 at 因果球 scale, mass 下界. Detailed articulation of consequences mentioned in §5.3.</p>
+<p><strong>Relativity P5</strong>: cosmological perturbations, dark matter/energy SAE reading. 与 ... 连接 Cosmo V framework. 引力波 background expectations.</p>
+<p>每个后续 paper 在 P1 锁定的 结构形式 + scope-limited claims 之上 build, 不必 重新 derive 结构形式.</p>
+<hr>
+<h2>§10 结论</h2>
+<p>本文在 自为目的 (SAE) 框架下, 从时间四不得不 + 信息四不得不 + 桥接公理 + Planck 绝对性 真先验出发, 加上 SAE 既有 结构承诺 (Mass-Conv §3.5 regime-dependent closure family, 信息论 P3 因果槽 framework, Paper 0 读取机制), articulate 引力时间膨胀的结构形式:</p>
+<p>$$\frac{d\tau}{dt} = \delta_4^{1/d_\text{eff}}, \quad d_\text{eff} \in (2, 3)$$</p>
+<p><strong>关键 contribution</strong>:</p>
+<p>一，<strong>结构承诺链 articulation</strong>: form $\delta_4^{1/d_\text{eff}}$ 是 forced <strong>within</strong> SAE 结构承诺链 (真先验 + 既有 承诺 + 桥接 identification + Lorentz-style 协变性), 不是 单从 §3 公理 forced. §6 状态 map 给每条 claim 的 epistemic 状态. §7 严格区分哲学先验 scope 与物理后验 scope.</p>
+<p>二，<strong>engagement 维度 framework</strong>: $d_\text{eff} \in (2, 3)$ 作为 local gravitational reading 实际占用的 causal extent dimension. 弱场 表面 engagement (2D shell, $d_\text{eff} \to 2$), 强场 体积 engagement (3D volume, $d_\text{eff} \to 3^-$ never reach due to Planck 下界). 平滑插值 via partial absorption mechanism (初步 articulation).</p>
+<p>三，<strong>两条 distinguishing testable predictions</strong>:</p>
+<ul>
+<li>强场时间膨胀偏离 标准 GR 的 $\sqrt{\delta_4}$ form</li>
+<li>引力波 (= SAE 信息波) 不被 lensed by任何 质量分布</li>
+</ul>
+<p>两条 predictions 都是 <strong>可区分的可证伪 claims, not current empirical victories</strong>. 当前 observation 与两者都一致 SAE 与 标准 GR; 未来精度实验 (ngEHT/BHEX, LISA, SKA, Cosmic Explorer, Einstein Telescope) 决定. 证伪路线图 在 §8 详细 articulate.</p>
+<p>四，<strong>与更广 SAE 框架的一致性</strong>: 与 Mass-Conv regime change picture 一致, 与 信息论 P3 因果槽 framework 一致, 与 Paper 0 读取机制 一致, 与 Cosmo V 双 4DD structure 一致. P1 是 系列内 coherent extension, 不是 isolated paper.</p>
+<p><strong>Honest 表述</strong>: 本文是 SAE 相对论 重新 articulation, 不是 first-principles derivation of GR. 几个 结构承诺 (discrete mass cells, 交换机制, engagement 维度 mapping, $\delta_4$-as-fraction identification) 不从 §3 公理 alone forced. 但每个 承诺 都跟 SAE 既有 framework coherent, 共同给出 unified picture of 引力时间膨胀.</p>
+<p><strong>重要 distinction</strong>: SAE 不 claim "已经超越 GR". Claim 是 "在另一组真先验上, 给出 alternative 结构 articulation, 可经经验测试区分". GR 在 弱场 + 中场 regime 通过到极高精度, 与 SAE form 当前精度 不可区分. 强场 regime 当前 testing 精度 不足 distinguish — 未来精度实验 决定.</p>
+<p><strong>留待 未来 papers</strong>:</p>
+<ul>
+<li>具体 $d_\text{eff}(r)$ 函数形式 (物理后验 scope, P3 of series)</li>
+<li>SR motion time dilation articulation (P2 of series)</li>
+<li>黑洞 physics 详细 implications (信息 paradox, mass 下界, evaporation behavior — P4 of series)</li>
+<li>宇宙学 perturbations 与 dark matter/energy SAE reading (P5 of series)</li>
+<li>Sub-μm gravity threshold, universal continuous 信息波 emission, 等 framework implications mentioned in §5.3</li>
+</ul>
+<p>P1 锁定 SAE 相对论 series 的 foundational 结构形式 加 scope 加 证伪路线图. 后续 papers 在此基础上 develop 具体 dynamics 与 detailed predictions.</p>
+<hr>
+<h2>参考文献</h2>
+<p>[本文使用以下 SAE 既有 papers 作为基础. DOIs from Zenodo 系列.]</p>
+<ol>
+<li>秦汉 (2024). "SAE Foundation Paper I: 自为目的的本体论 articulation." DOI: 10.5281/zenodo.18528812.</li>
+</ol>
+<ol>
+<li>秦汉 (2024). "SAE Foundation Paper II." DOI: 10.5281/zenodo.18666588.</li>
+</ol>
+<ol>
+<li>秦汉 (2025). "SAE Foundation Paper III." DOI: 10.5281/zenodo.18727326.</li>
+</ol>
+<ol>
+<li>秦汉 (2026). "Mass-Conv: SAE 框架下质量守恒与 regime-dependent closure family (§3.5)." DOI: 10.5281/zenodo.19510868.</li>
+</ol>
+<ol>
+<li>秦汉 (2026). "SAE 信息论 P1: 信息真先验 articulation." DOI: 10.5281/zenodo.19740019.</li>
+</ol>
+<ol>
+<li>秦汉 (2026). "SAE 信息论 P2: 因果槽 framework." DOI: 10.5281/zenodo.19780314.</li>
+</ol>
+<ol>
+<li>秦汉 (2026). "SAE 信息论 P3: 因果槽谱与 thermal floor minimum." DOI: 10.5281/zenodo.19797456</li>
+</ol>
+<ol>
+<li>秦汉 (2025). "SAE Paper 0: Four Forces and Reading Mechanism." DOI: 10.5281/zenodo.19777880.</li>
+</ol>
+<ol>
+<li>秦汉 (2026). "SAE 物理基础篇: 闭合方程 $\Phi = rc^2 - 2GM = 0$." DOI: 10.5281/zenodo.19361950.</li>
+</ol>
+<ol>
+<li>秦汉 (2026). "SAE Cosmo V: 双 4DD conformal structure." DOI: 10.5281/zenodo.19329771.</li>
+</ol>
+<ol>
+<li>秦汉 (2026). "SAE Mass Series P1: $\alpha$ extraction at 0.152 ppb precision." DOI: 10.5281/zenodo.19476358</li>
+</ol>
+<p>[标准物理 references]</p>
+<ol>
+<li>Einstein, A. (1916). "Die Grundlage der allgemeinen Relativitätstheorie." Annalen der Physik 49, 769-822.</li>
+</ol>
+<ol>
+<li>Schwarzschild, K. (1916). "Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie." Sitzungsber. Preuss. Akad. Wiss., 189-196.</li>
+</ol>
+<ol>
+<li>Hawking, S. W. (1974). "黑洞 explosions?" Nature 248, 30-31.</li>
+</ol>
+<ol>
+<li>LIGO Scientific Collaboration, Virgo Collaboration, KAGRA Collaboration, Abac, A. G. et al. (2026). "GWTC-4.0: Searches for Gravitational-Wave Lensing Signatures." arXiv:2512.16347 [gr-qc]. (And accompanying GWTC-4.0 catalog: arXiv:2508.18082.)</li>
+</ol>
+<ol>
+<li>EHT Collaboration (2022). "First Sagittarius A* Event Horizon Telescope Results." Astrophysical Journal Letters 930, L12-L17.</li>
+</ol>
+<ol>
+<li>Kramer, M. et al. (2021). "Strong-field gravity tests with the double pulsar." Physical Review X 11, 041050.</li>
+</ol>
+<p>[本文为 SAE 相对论 series Paper 1. 后续 papers 引用本文 as 奠基结构 articulation.]</p>
+    </div>
+    </div>
+  </article>
+</main>
+<!-- SAE:paper-navigation:start -->
+<aside class="paper-navigation" aria-label="论文导航与引用">
+  <nav class="paper-breadcrumbs" aria-label="面包屑导航">
+    <a href="/zh/">中文论文库</a><span aria-hidden="true">›</span>
+    <a href="/zh/#sec-physics">7. 物理哲学</a><span aria-hidden="true">›</span>
+    <span>物理</span><span aria-hidden="true">·</span>
+    <a href="/papers/sae-grav-time-dilation.html" hreflang="en" lang="en">English Edition</a>
+  </nav>
+  <div class="paper-neighbors">
+    <a class="paper-neighbor paper-neighbor-previous" href="sae-four-forces-finale.html" rel="prev">
+      <span>← 系列上一篇</span>
+      <strong>力的语法：四力系列收束篇</strong>
+    </a>
+    <a class="paper-neighbor paper-neighbor-next" href="sae-relativity-p2.html" rel="next">
+      <span>→ 系列下一篇</span>
+      <strong>运动效应与引力效应的本体论统一：因果槽几何下的有效惯性</strong>
+    </a>
+  </div>
+  <details class="paper-citation">
+    <summary>引用本文 / Cite this paper</summary>
+    <p>秦汉 / Qin, Han (2026). 《SAE 框架下的时间膨胀——因果细胞吞吐量推导》 (Gravitational Time Dilation in the SAE Framework: Causal Cell Throughput Derivation). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.19836183</p>
+    <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.19836183" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/sae-grav-time-dilation.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/sae-grav-time-dilation.html" hreflang="en">English URL</a></p>
+  </details>
+  <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>
+</aside>
+<!-- SAE:paper-navigation:end -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 秦汉 (Han Qin) · CC BY 4.0</span>
+    <div class="footer-links">
+      <a href="/zh/">中文论文库</a>
+      <a href="/" hreflang="en" lang="en">English Library</a>
+      <a href="/framework.html">框架参考</a>
+      <a href="/llms.txt">AI 索引</a>
+      <a href="https://nondubito.net/" target="_blank" rel="noopener">散文 — Non Dubito</a>
+      <a href="/about.html">关于作者</a>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
