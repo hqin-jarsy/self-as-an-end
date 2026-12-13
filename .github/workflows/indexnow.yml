@@ -1,0 +1,35 @@
+name: IndexNow notification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      push_all:
+        description: "Submit all URLs in sitemap.xml"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Wait briefly for GitHub Pages deployment and submit changed URLs
+        run: |
+          sleep 30
+          if [ "${{ inputs.push_all }}" = "true" ]; then
+            python3 -B scripts/push_indexnow.py --all --wait-for-key 90
+          else
+            python3 -B scripts/push_indexnow.py --range "${{ github.event.before }}..${{ github.sha }}" --wait-for-key 90
+          fi
