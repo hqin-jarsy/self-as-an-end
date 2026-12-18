@@ -8,41 +8,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ρ-算术的项模型 — 数学基础（ZFCρ 系列） — 秦汉 (Han Qin)</title>
   <link rel="stylesheet" href="/style.css">
-  <style>
-    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
-    .zenodo-link:hover { background: #ebebeb; }
-    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
-    .series-nav a { color: #555; text-decoration: none; }
-    .series-nav a:hover { text-decoration: underline; }
-    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .thesis-box p { margin: 0; }
-    .math-formula { font-family: 'Courier New', Courier, monospace; font-size: 0.92rem; background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; overflow-x: auto; white-space: pre; line-height: 1.7; }
-    .appendix-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: #2c2c8c; text-transform: uppercase; margin-top: 2.5rem; }
-    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
-    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
-    .paper-body ul li { margin-bottom: 0.3rem; }
-    .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
-    .paper-body ol li { margin-bottom: 0.3rem; }
-    .struct-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
-    .struct-table th, .struct-table td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
-    .struct-table th { background: #f0f0f0; font-weight: 600; }
-    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
-    .key-line { background: #f8f8ff; border-left: 3px solid #888; padding: 0.7rem 1rem; margin: 1.2rem 0; font-style: italic; border-radius: 0 4px 4px 0; }
-    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0; }
-    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
-    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
-    .lang-content { display: none; }
-    .lang-content.active { display: block; }
-  </style>
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <!-- SAE:machine-metadata:start -->
   <meta name="sae:metadata_version" content="4">
-  <meta name="description" content="本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。 T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。">
+  <meta name="description" content="本文完成M3：定义ρ-算术的多排序一阶形式理论 $T_\rho$，并在ZFC内部构造其项模型。 $T_\rho$ 有三个排序：$\mathbf{H}$（历史项），$\mathbf{N}$（自然数），$\mathbf{W}$（代价值）。$\mathbf{N}$-sort满足PA。">
   <meta name="author" content="秦汉 (Han Qin)">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="ρ-算术的项模型 — 数学基础（ZFCρ 系列）">
-  <meta property="og:description" content="本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。 T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。">
+  <meta property="og:description" content="本文完成M3：定义ρ-算术的多排序一阶形式理论 $T_\rho$，并在ZFC内部构造其项模型。 $T_\rho$ 有三个排序：$\mathbf{H}$（历史项），$\mathbf{N}$（自然数），$\mathbf{W}$（代价值）。$\mathbf{N}$-sort满足PA。">
   <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho7.html">
   <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho7.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho7.html">
@@ -60,8 +36,8 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "ρ-算术的项模型",
-    "description": "本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。 T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。",
-    "abstract": "本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。 T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。W-sort的纯Σ_W-语言reduct是Presburger算术（完备，可判定），但整个T_ρ因包含N-sort的PA而不完备。val和ρ通过递归方程引入，在项模型中由初始代数泛性质唯一确定。T_ρ是可递归枚举的一阶理论。",
+    "description": "本文完成M3：定义ρ-算术的多排序一阶形式理论 $T_\\rho$，并在ZFC内部构造其项模型。 $T_\\rho$ 有三个排序：$\\mathbf{H}$（历史项），$\\mathbf{N}$（自然数），$\\mathbf{W}$（代价值）。$\\mathbf{N}$-sort满足PA。",
+    "abstract": "本文完成M3：定义ρ-算术的多排序一阶形式理论 $T_\\rho$，并在ZFC内部构造其项模型。 $T_\\rho$ 有三个排序：$\\mathbf{H}$（历史项），$\\mathbf{N}$（自然数），$\\mathbf{W}$（代价值）。$\\mathbf{N}$-sort满足PA。$\\mathbf{W}$-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积，不涉及乘法。$\\mathbf{W}$-sort的纯 $\\Sigma_W$-语言reduct是Presburger算术（完备，可判定），但整个 $T_\\rho$ 因包含 $\\mathbf{N}$-sort的PA而不完备。val和ρ通过递归方程引入，在项模型中由初始代数泛性质唯一确定。$T_\\rho$ 是可递归枚举的一阶理论。",
     "author": {
       "@type": "Person",
       "name": "Han Qin",
@@ -74,7 +50,7 @@
       ]
     },
     "datePublished": "2026-03-10",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-03-10",
     "url": "https://self-as-an-end.net/zh/papers/zfcrho7.html",
     "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho7.html",
     "isPartOf": {
@@ -226,200 +202,220 @@
     </div>
     <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
 <div class="abstract-box">
-    <div class="abstract-label">摘要</div>
-    <p>本文完成M3：定义ρ-算术的多排序一阶形式理论T_ρ，并在ZFC内部构造其项模型。</p>
-    <p>T_ρ有三个排序：H（历史项）、N（自然数）、W（代价值）。N-sort满足PA。W-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积。W-sort的纯Σ_W-语言reduct是Presburger算术（完备，可判定），但整个T_ρ因包含N-sort的PA而不完备。val和ρ通过递归方程引入，在项模型中由初始代数泛性质唯一确定。T_ρ是可递归枚举的一阶理论。</p>
-    <p>项模型：H = T_Σ（自由项代数），N = ℕ，W = ℕ。在项模型中（而非一般模型中），val的纤维Hist(n)可数无穷，紧凑子集Hist*(n)有限，紧凑化引理成立，ρ_E良定义。</p>
-  </div>
-
-  <div class="paper-body">
-
-  <h2>1. 设计原则</h2>
-
-  <h3>1.1 严格对齐ZFC</h3>
-
-  <p>所有公理模式和归纳原则都使用标准ZFC工具。不引入新的元理论框架。项模型M_c̄是ZFC内的具体集合论对象。</p>
-
-  <h3>1.2 理论与模型的分离</h3>
-
-  <p>第2–3节只给出形式理论T_ρ（公理和签名）。第4–5节构造项模型并验证公理满足性。第6节确定项模型内的纤维结构。这个分离确保了清晰性：形式理论先呈现，然后讨论其模型。</p>
-
-  <h3>1.3 三个排序，三个标准公理来源</h3>
-
-  <p><strong>H-sort：</strong>结构归纳模式（平行PA归纳）。<strong>N-sort：</strong>PA公理模式。<strong>W-sort：</strong>Presburger算术签名（无乘法）。W-sort的纯Σ_W-语言reduct是Presburger算术（完备，可判定），但整个T_ρ不完备。</p>
-
-  <h2>2. 形式语言</h2>
-
-  <h3>2.1 排序</h3>
-
-  <p>三个排序：H（历史）、N（数）、W（权/代价）。</p>
-
-  <h3>2.2 签名</h3>
-
-  <div class="math-formula">H-sort Σ_H: 0_H, succ, add, mul
-跨排序: val: H → N, ρ: H → W
-N-sort Σ_N: 0_N, S_N, +_N, ×_N, ≤_N
-W-sort Σ_W: 0_W, S_W, +_W, ≤_W
-W-sort常数: c_S, c_⊕, c_⊗</div>
-
-  <h3>2.3 语言可定义的导出符号</h3>
-
-  <p>≡_E（外延等式）和Hist(n)可在T_ρ的语言内定义（与模型无关）。Hist*(n)、ρ_E、ρ_val是第6节介绍的项模型对象。</p>
-
-  <h2>3. 形式理论T_ρ（公理）</h2>
-
-  <h3>3.1 H-sort公理（生成和结构归纳）</h3>
-
-  <p><strong>G5结构归纳模式：</strong>对于任何一阶公式φ(x, ȳ)及任意排序的参数：</p>
-
-  <div class="math-formula">∀ȳ[(φ(0_H,ȳ) ∧ ∀h(φ(h,ȳ)→φ(succ(h),ȳ))
-  ∧ ∀h₁h₂(φ(h₁,ȳ)∧φ(h₂,ȳ)→φ(add(h₁,h₂),ȳ))
-  ∧ ∀h₁h₂(φ(h₁,ȳ)∧φ(h₂,ȳ)→φ(mul(h₁,h₂),ȳ)))
-  → ∀x φ(x,ȳ)]</div>
-
-  <p><strong>G6：</strong>构造器单射性：succ(h₁) = succ(h₂) ⟹ h₁ = h₂，add和mul类似。</p>
-
-  <p><strong>G7：</strong>构造器不相交性：不同的构造器产生的项永不相等。</p>
-
-  <h3>3.2 N-sort公理</h3>
-
-  <p>标准Peano公理：零的存在、后继的单射性和非零返性、加法乘法的标准性质、N-sort归纳模式。</p>
-
-  <h3>3.3 W-sort公理（Presburger算术）</h3>
-
-  <p>Presburger签名：S_W(w) ≠ 0_W，S_W单射，+_W通过∃u(w+u=v)递归定义，≤_W通过同样方式定义，W-sort归纳模式。<strong>非零摩擦公理：</strong>c_S ≠ 0_W ∧ c_⊕ ≠ 0_W ∧ c_⊗ ≠ 0_W。注意：N有乘法（val(mul需要），W没有（ρ只用加法和常数）。</p>
-
-  <h3>3.4 跨排序递归方程</h3>
-
-  <div class="math-formula">val(0_H) = 0_N
-val(succ(h)) = S_N(val(h))
-val(add(h₁,h₂)) = val(h₁) +_N val(h₂)
-val(mul(h₁,h₂)) = val(h₁) ×_N val(h₂)
-
-ρ(0_H) = 0_W
-ρ(succ(h)) = ρ(h) +_W c_S
-ρ(add(h₁,h₂)) = ρ(h₁) +_W ρ(h₂) +_W c_⊕
-ρ(mul(h₁,h₂)) = ρ(h₁) +_W ρ(h₂) +_W c_⊗</div>
-
-  <h2>4. 项模型的构造</h2>
-
-  <h3>4.1 承载集</h3>
-
-  <p><strong>H-sort：</strong>T_Σ，自由Σ_H-项代数。在ZFC中，这是签名Σ_H上所有有限标记根树的集合，可数。</p>
-
-  <p><strong>N-sort：</strong>ℕ（ω），ZFC中的标准自然数。</p>
-
-  <p><strong>W-sort：</strong>ℕ（同一个ω，但语义角色不同：Presburger结构，无乘法）。</p>
-
-  <h3>4.2 参数化</h3>
-
-  <p>对任何(c_S, c_⊕, c_⊗) ∈ ℕ³且所有分量 > 0，项模型M_c̄存在。默认：c_S = 1, c_⊕ = 1, c_⊗ = 2。</p>
-
-  <h2>5. 公理满足性</h2>
-
-  <h3>5.1 H-sort</h3>
-
-  <p><strong>G5：</strong>通过T_Σ在ZFC中的最小性满足。T_Σ上的结构归纳源于T_Σ是包含0_H并在succ、add、mul下闭包的最小集合这一事实。</p>
-
-  <p><strong>G6–G7：</strong>自由代数的性质：不同的构造器产生语法上不同的项。</p>
-
-  <h3>5.2 N-sort和W-sort</h3>
-
-  <p>ℕ满足PA和Presburger公理（ZFC中的标准结果）。完整语言归纳模式通过ω的归纳性质验证。</p>
-
-  <h3>5.3 val和ρ——两个规范投影</h3>
-
-  <p><strong>定理（初始代数泛性）。</strong>T_Σ是初始Σ_H-代数。val: T_Σ → 𝔑是到N-sort代数的唯一Σ_H-同态（看作带Σ_H-结构的ℕ：0_N, S_N, +_N, ×_N）。ρ: T_Σ → A_c̄是到代价代数的唯一Σ_H-同态，其中A_c̄ = (ℕ; 0, x↦x+c_S, (x,y)↦x+y+c_⊕, (x,y)↦x+y+c_⊗)。</p>
-
-  <p><strong>证明思路：</strong>在T_Σ的树结构上递归定义val和ρ，自底向上。唯一性源于初始性。</p>
-
-  <p><strong>意义：</strong>val投影到外延值；ρ投影到操作代价。两者都是规范的，因为它们是从初始代数出发的唯一同态。</p>
-
-  <h3>5.4 项模型存在定理</h3>
-
-  <p><strong>定理。</strong>在ZFC中，对任何正整数参数(c_S, c_⊕, c_⊗)，M_c̄满足T_ρ的所有公理和方程。</p>
-
-  <h2>6. 项模型的纤维结构</h2>
-
-  <h3>6.1 Hist(n)可数无穷</h3>
-
-  <p><strong>定理。</strong>|Hist(n)| = ℵ₀（可数无穷）。</p>
-
-  <p><strong>可数性证明：</strong>Hist(n) ⊆ T_Σ。由于T_Σ可数（有限树编码到ℕ），Hist(n)可数。</p>
-
-  <p><strong>无穷性证明：</strong>定义单射f: ω → Hist(n)，f(k) = succ^k(h_n^std)，其中h_n^std是标准历史（n重后继嵌套）。由G6（后继单射性），f单射。由G2（后继闭包），所有f(k) ∈ Hist(n)。∎</p>
-
-  <h3>6.2 Hist*(n)有限</h3>
-
-  <p><strong>定义（紧凑）：</strong>历史项h是紧凑的，当且仅当h的任何子项都不是平凡操作（加零、乘一、乘零）。</p>
-
-  <p><strong>定义：</strong>Hist*(n) = {h ∈ Hist(n) : h是紧凑的}。</p>
-
-  <p><strong>定理。</strong>Hist*(n)非空且有限。</p>
-
-  <p><strong>证明（草图）：</strong>非空性：h_n^std是紧凑的。有限性：紧凑性要求每个add子项的val > 0，每个mul子项的val > 1（Paper 6 §2）。每个子项的val严格小于父项的val，所以树深度被n有界。有限深度 + 有限分支 ⟹ 有限集。∎</p>
-
-  <h3>6.3 紧凑化引理</h3>
-
-  <p><strong>定理。</strong>对每个h ∈ Hist(n)，存在h* ∈ Hist*(n)使得ρ(h*) ≤_W ρ(h)。</p>
-
-  <p><strong>证明：</strong>自底向上应用六条跨排序语义化简规则R₁–R₆直到不可再化（通过ℕ的良基性保证终止）：</p>
-
-  <div class="math-formula">R₁: add(t₁,t₂) → t₂ 当 val(t₁) = 0
-R₂: add(t₁,t₂) → t₁ 当 val(t₂) = 0
-R₃: mul(t₁,t₂) → t₂ 当 val(t₁) = 1
-R₄: mul(t₁,t₂) → t₁ 当 val(t₂) = 1
-R₅: mul(t₁,t₂) → 0_H 当 val(t₁) = 0
-R₆: mul(t₁,t₂) → 0_H 当 val(t₂) = 0</div>
-
-  <p>每条规则严格减小ρ（非零摩擦 + Presburger单调性）。结果h*是紧凑的。∎</p>
-
-  <p><strong>注：</strong>紧凑化证明存在性，不证明唯一性。succ(succ(0_H))和add(succ(0_H), succ(0_H))都在Hist*(2)中但互不相同。</p>
-
-  <h3>6.4 ρ_E和ρ_val（项模型对象）</h3>
-
-  <p><strong>定义：</strong></p>
-
-  <div class="math-formula">ρ_E(n) = min_{Hist*(n)} ρ</div>
-
-  <p>由Hist*(n)的有限性和非空性良定义（§6.2）。</p>
-
-  <p><strong>定理（紧凑化刻画）：</strong>由§6.3，ρ_E(n) = inf_{Hist(n)} ρ。可数无穷集Hist(n)的下确界等于其有限子集Hist*(n)的最小值。</p>
-
-  <p><strong>定义：</strong></p>
-
-  <div class="math-formula">ρ_val(h) = ρ(h) − ρ_E(val(h)) ≥ 0</div>
-
-  <p><strong>注：</strong>ρ_E和ρ_val是项模型对象；在一般T_ρ-模型中不保证存在（因为Hist(n)可能不有限）。</p>
-
-  <h2>7. 范畴性质</h2>
-
-  <p>T_Σ是初始Σ_H-代数。val和ρ是其两个规范投影（Σ_H-代数范畴中的泛态射）。这个范畴视角统一了它们的定义。</p>
-
-  <h2>8. Paper 5–6的导出定理</h2>
-
-  <h3>8.1 结构定理（所有参数）</h3>
-
-  <p>Paper 5：val满射、≡_E同余、T_Σ/≡_E ≅ 𝔑。Paper 6：ρ_E递推和δ单调性。</p>
-
-  <h3>8.2 默认参数（c_S=1, c_⊕=1, c_⊗=2）</h3>
-
-  <p><strong>加法支配引理：</strong>对所有n ≥ 2，加法路径被后继路径支配。</p>
-
-  <p><strong>素数不动点定理：</strong>若n是素数，则δ(n) = δ(n-1)。</p>
-
-  <p><strong>ρ_E递推：</strong>ρ_E(n) = min(ρ_E(n-1) + 1, min_{ab=n, a,b>1} (ρ_E(a) + ρ_E(b) + 2))。</p>
-
-  <h2>9. 开放问题</h2>
-
-  <ol>
-    <li>|Hist*(n)|的增长率。紧凑项在Hist(n)中的密度是多少？</li>
-    <li>完整的相对一致性形式化：Con(ZFC) ⇒ Con(T_ρ)——Paper 8涵盖。</li>
-    <li>T_ρ的非标准模型。非标准模型是否存在？它们的H-sort纤维是什么？</li>
-    <li>非初始代数模型中val/ρ的唯一性。在非标准模型中，val和ρ仍是唯一确定的吗？</li>
-    <li>从T_Σ到其他Σ_H-代数的同态。态射对的一般结构是什么？</li>
-  </ol>
-</div><!-- end lang-zh -->
+      <div class="abstract-label">摘要</div>
+      <p>本文完成M3：定义ρ-算术的多排序一阶形式理论 $T_\rho$，并在ZFC内部构造其项模型。</p>
+<p>$T_\rho$ 有三个排序：$\mathbf{H}$（历史项），$\mathbf{N}$（自然数），$\mathbf{W}$（代价值）。$\mathbf{N}$-sort满足PA。$\mathbf{W}$-sort的签名是Presburger算术签名（加法+序+归纳，无乘法）——代价的计算是纯加法的线性累积，不涉及乘法。$\mathbf{W}$-sort的纯 $\Sigma_W$-语言reduct是Presburger算术（完备，可判定），但整个 $T_\rho$ 因包含 $\mathbf{N}$-sort的PA而不完备。val和ρ通过递归方程引入，在项模型中由初始代数泛性质唯一确定。$T_\rho$ 是可递归枚举的一阶理论。</p>
+<p>项模型：$\mathbf{H} = T_\Sigma$（自由项代数），$\mathbf{N} = \mathbb{N}$，$\mathbf{W} = \mathbb{N}$。在项模型中（而非一般模型中），val的纤维 $\text{Hist}(n)$ 可数无穷，紧凑子集 $\text{Hist}^*(n)$ 有限，紧凑化引理成立，$\rho_E$ 良定义。</p>
+    </div>
+    <div class="paper-body"><h2>核心设计原则</h2>
+<ol>
+<li>
+<p><strong>严格对标ZFC。</strong> 所有公理模式和归纳原理使用标准手段。不发明新逻辑工具。</p>
+</li>
+<li>
+<p><strong>理论与模型分层。</strong> §2-3只给形式理论 $T_\rho$。§4-5在ZFC内构造项模型并验证公理。§6在项模型中建立纤维结构。两层不混写。</p>
+</li>
+<li>
+<p><strong>三排序，三套标准公理。</strong> $\mathbf{H}$-sort：结构归纳公理模式（原创，对标PA归纳）。$\mathbf{N}$-sort：PA公理模式。$\mathbf{W}$-sort：Presburger算术签名（加法+序+归纳，无乘法）。$\mathbf{W}$-sort的纯 $\Sigma_W$-语言reduct是Presburger算术（完备，可判定），但整个 $T_\rho$（含跨排序函数）不是。</p>
+</li>
+</ol>
+<hr>
+<h2>1. 引言</h2>
+<h3>1.1 为什么需要模型</h3>
+<p>公理系统需要模型来保证语义一致性。本文在ZFC内部构造ρ-算术的项模型。</p>
+<h3>1.2 形式语言</h3>
+<p>ρ-算术涉及三种对象（历史项、自然数、代价值），形式化为多排序一阶理论。</p>
+<h3>1.3 范围</h3>
+<p>本文只构造项模型并验证公理。非标准模型分析和相对一致性形式化属于M4（Paper 8）。</p>
+<hr>
+<h2>2. 形式语言 【定义】</h2>
+<h3>2.1 排序</h3>
+<p>$\mathbf{H}$（历史），$\mathbf{N}$（数），$\mathbf{W}$（权重）。</p>
+<h3>2.2 签名</h3>
+<p><strong>$\mathbf{H}$-sort签名 $\Sigma_H$：</strong>
+$\mathbf{0}_H: \to \mathbf{H}$，$\text{succ}: \mathbf{H} \to \mathbf{H}$，$\text{add}: \mathbf{H}^2 \to \mathbf{H}$，$\text{mul}: \mathbf{H}^2 \to \mathbf{H}$。</p>
+<p>（多排序签名中，封闭性由签名天然保证。）</p>
+<p><strong>跨排序：</strong>
+$\text{val}: \mathbf{H} \to \mathbf{N}$，$\rho: \mathbf{H} \to \mathbf{W}$。</p>
+<p><strong>$\mathbf{N}$-sort签名 $\Sigma_N$：</strong>
+$0_N, S_N, +_N, \times_N, \leq_N$。</p>
+<p><strong>$\mathbf{W}$-sort签名 $\Sigma_W$（无乘法）：</strong>
+$0_W, S_W, +_W, \leq_W$。</p>
+<p><strong>$\mathbf{W}$-sort常量：</strong>
+$c_S, c_\oplus, c_\otimes: \to \mathbf{W}$。</p>
+<h3>2.3 语言内可定义的派生符号</h3>
+<p>以下概念可在 $T_\rho$ 的语言内定义（不依赖特定模型）：</p>
+<p>$\equiv_E$（外延等式）：$h_1 \equiv_E h_2 \overset{\text{def}}{=} \text{val}(h_1) =_N \text{val}(h_2)$。</p>
+<p>$\text{Hist}(n)$：$\{h \in \mathbf{H} : \text{val}(h) =_N n\}$（val的纤维）。</p>
+<p><strong>注。</strong> $\text{Hist}^*(n)$（紧凑项）、$\rho_E(n)$（最小代价）、$\rho_{\text{val}}(h)$（投影代价）是项模型中的派生对象，依赖项模型的额外性质（有限性、$\mathbf{W}$的良基性），不在此处定义。它们在§6引入。</p>
+<hr>
+<h2>3. 形式理论 $T_\rho$ 【公理】</h2>
+<p><em>本节只给形式理论。不指定任何具体模型。</em></p>
+<h3>3.1 $\mathbf{H}$-sort公理</h3>
+<p><strong>G5（结构归纳公理模式）：</strong> 对每个一阶公式 $\varphi(x, \bar{y})$（$x$ 是 $\mathbf{H}$-sort变量，$\bar{y}$ 是任意排序的参数变量）：</p>
+<p>$$\forall \bar{y}\;\left[\left(\varphi(\mathbf{0}_H, \bar{y}) \;\wedge\; \forall h(\varphi(h,\bar{y}) \to \varphi(\text{succ}(h),\bar{y})) \;\wedge\; \forall h_1 h_2(\varphi(h_1,\bar{y}) \wedge \varphi(h_2,\bar{y}) \to \varphi(\text{add}(h_1,h_2),\bar{y})) \;\wedge\; \forall h_1 h_2(\varphi(h_1,\bar{y}) \wedge \varphi(h_2,\bar{y}) \to \varphi(\text{mul}(h_1,h_2),\bar{y}))\right) \;\to\; \forall x\,\varphi(x,\bar{y})\right]$$</p>
+<p>公理模式。$\bar{y}$ 可含任意排序的变量（但 $\mathbf{H}$-sort的生成不依赖 $\mathbf{N}$ 或 $\mathbf{W}$——参数只出现在性质φ中，不出现在构造器中）。</p>
+<p><strong>G6（构造器单射性）：</strong></p>
+<p>$$\text{succ}(h_1) =_H \text{succ}(h_2) \to h_1 =_H h_2$$
+$$\text{add}(h_1,h_2) =_H \text{add}(h_3,h_4) \to h_1 =_H h_3 \wedge h_2 =_H h_4$$
+$$\text{mul}(h_1,h_2) =_H \text{mul}(h_3,h_4) \to h_1 =_H h_3 \wedge h_2 =_H h_4$$</p>
+<p><strong>G7（构造器不相交性）：</strong></p>
+<p>$$\mathbf{0}_H \neq_H \text{succ}(h), \quad \mathbf{0}_H \neq_H \text{add}(h_1,h_2), \quad \mathbf{0}_H \neq_H \text{mul}(h_1,h_2)$$
+$$\text{succ}(h) \neq_H \text{add}(h_1,h_2), \quad \text{succ}(h) \neq_H \text{mul}(h_1,h_2)$$
+$$\text{add}(h_1,h_2) \neq_H \text{mul}(h_3,h_4)$$</p>
+<h3>3.2 $\mathbf{N}$-sort公理</h3>
+<p>标准PA公理（含 $\mathbf{N}$-sort归纳公理模式，参数可含任意排序变量）。</p>
+<h3>3.3 $\mathbf{W}$-sort公理</h3>
+<p><strong>Presburger算术公理（PA去掉乘法）：</strong></p>
+<ul>
+<li>$S_W(w) \neq_W 0_W$</li>
+<li>$S_W$ 单射</li>
+<li>$+_W$ 的标准递归定义公理（$w +_W 0_W = w$，$w +_W S_W(v) = S_W(w +_W v)$）</li>
+<li>$\leq_W$ 的标准定义（$w \leq_W v \iff \exists u\, (w +_W u =_W v)$）</li>
+<li>$\mathbf{W}$-sort归纳公理模式（对每个一阶公式 $\psi(w, \bar{z})$）</li>
+</ul>
+<p>$\mathbf{W}$-sort没有乘法。代价的计算是纯加法的线性累积，不需要乘法。</p>
+<p><strong>关于Presburger的精确边界。</strong> §3.3列出的 $\mathbf{W}$-sort公理（后继、加法、序、归纳模式），如果限定归纳公式只使用纯 $\Sigma_W$ 符号（不引用val, ρ或其他排序的变量），就恰好构成标准的Presburger算术——它是完备且可判定的独立公理子系统。但在 $T_\rho$ 全理论中，$\mathbf{W}$-sort归纳公理模式允许公式引用跨排序函数（val, ρ），因此全理论 $T_\rho$ 不继承Presburger的完备性或可判定性。本文不断言 $T_\rho$ 对纯 $\Sigma_W$-语言是Presburger算术的保守扩张（这是一个需要另证的命题）。</p>
+<p>$\mathbf{W}$-sort不引入乘法的原因是：ρ方程只使用加法和常量，乘法对代价计算无用；去掉乘法使得独立的纯代价层公理子系统保持在可判定片段内。</p>
+<p><strong>非零摩擦公理：</strong> $c_S \neq_W 0_W \wedge c_\oplus \neq_W 0_W \wedge c_\otimes \neq_W 0_W$。</p>
+<p><strong>注。</strong> $\mathbf{N}$-sort（PA）和 $\mathbf{W}$-sort（Presburger）的公理结构不同。N有乘法，W没有。这不是偶然——外延值的计算需要乘法（val(mul(h₁,h₂)) = val(h₁) ×_N val(h₂)），代价值的计算不需要（ρ只用加法和常量）。</p>
+<h3>3.4 跨排序递归方程</h3>
+<p><strong>val方程：</strong></p>
+<p>$$\text{val}(\mathbf{0}_H) = 0_N, \quad \text{val}(\text{succ}(h)) = S_N(\text{val}(h))$$
+$$\text{val}(\text{add}(h_1,h_2)) = \text{val}(h_1) +_N \text{val}(h_2), \quad \text{val}(\text{mul}(h_1,h_2)) = \text{val}(h_1) \times_N \text{val}(h_2)$$</p>
+<p><strong>ρ方程：</strong></p>
+<p>$$\rho(\mathbf{0}_H) = 0_W, \quad \rho(\text{succ}(h)) = \rho(h) +_W c_S$$
+$$\rho(\text{add}(h_1,h_2)) = \rho(h_1) +_W \rho(h_2) +_W c_\oplus, \quad \rho(\text{mul}(h_1,h_2)) = \rho(h_1) +_W \rho(h_2) +_W c_\otimes$$</p>
+<p><strong>地位：</strong> 这些是 $T_\rho$ 的公理方程。在项模型中由初始代数唯一确定（§5.3）。在一般模型中唯一性是开放问题（§9.4）。</p>
+<hr>
+<h2>4. 项模型的构造 【构造】</h2>
+<p><em>本节在ZFC内部构造 $T_\rho$ 的一个具体模型。</em></p>
+<h3>4.1 载体集</h3>
+<p><strong>$\mathbf{H}$-sort：</strong> $H = T_\Sigma$——$\Sigma_H$上的自由项代数。ZFC中编码为有限有标签有根树：$\mathbf{0} \mapsto \langle 0 \rangle$，$\text{succ}(h) \mapsto \langle 1, h \rangle$，$\text{add}(h_1,h_2) \mapsto \langle 2, h_1, h_2 \rangle$，$\text{mul}(h_1,h_2) \mapsto \langle 3, h_1, h_2 \rangle$。$T_\Sigma$ 是由此编码的 $\omega$-递归定义的可数集合。</p>
+<p><strong>$\mathbf{N}$-sort：</strong> $N = \mathbb{N}$（ZFC中的 $\omega$）。</p>
+<p><strong>$\mathbf{W}$-sort：</strong> $W = \mathbb{N}$（同一个 $\omega$，语义角色不同）。</p>
+<h3>4.2 运算与常量</h3>
+<p>$\mathbf{H}$-sort：构造器本身。$\mathbf{N}$-sort：标准自然数运算。$\mathbf{W}$-sort：标准自然数加法、后继、序（无乘法——Presburger结构）。</p>
+<p>val和ρ由§3.4的递归方程在 $T_\Sigma$ 上通过结构递归唯一确定。</p>
+<h3>4.3 参数化</h3>
+<p>对任意 $(c_S, c_\oplus, c_\otimes) \in \mathbb{N}^3$（$c_S, c_\oplus, c_\otimes &gt; 0$），项模型 $\mathcal{M}_{\bar{c}}$ 存在。</p>
+<p>默认参数：$c_S = 1, c_\oplus = 1, c_\otimes = 2$。</p>
+<hr>
+<h2>5. 公理满足性 【定理】</h2>
+<p><em>本节的所有定理在元理论ZFC中陈述与证明。它们断言的是项模型 $\mathcal{M}_{\bar{c}}$ 满足 $T_\rho$ 公理（$\mathcal{M}_{\bar{c}} \models T_\rho$），不是 $T_\rho$ 自身推导出的结论。</em></p>
+<p><strong>跨排序等式同余。</strong> 在项模型中，$h_1 =_H h_2 \implies \text{val}(h_1) =_N \text{val}(h_2)$ 且 $h_1 =_H h_2 \implies \rho(h_1) =_W \rho(h_2)$。这是val和ρ作为函数的基本性质，在ZFC中对任何函数自动成立。（在 $T_\rho$ 的形式理论层，跨排序函数的等式同余性是多排序一阶逻辑的标准等式公理的一部分。）</p>
+<h3>5.1 $\mathbf{H}$-sort</h3>
+<p><strong>G5（归纳公理模式）：</strong> 对任意一阶 $\varphi(x, \bar{y})$ 和固定参数值 $\bar{y}_0$，设 $S = \{h \in T_\Sigma : \varphi(h, \bar{y}_0)\}$。若 $S$ 对四构造器封闭，则 $T_\Sigma \subseteq S$。证明：$T_\Sigma$ 在ZFC中被构造为满足构造器封闭的最小集合。ZFC的 $\in$-归纳保证：任何满足封闭条件的集合都包含 $T_\Sigma$。因此对每条G5实例，$T_\Sigma$ 都满足。</p>
+<p><strong>G6-G7：</strong> 自由项代数中，不同构造器产生不同的树编码（根标签不同或子树不同）。由ZFC中有序对的性质直接验证。</p>
+<h3>5.2 $\mathbf{N}$-sort和$\mathbf{W}$-sort</h3>
+<p>$\mathbb{N}$（$\omega$）是PA的标准模型——满足PA的所有公理，包括归纳模式的每条实例。</p>
+<p>$\mathbb{N}$（作为Presburger结构）满足Presburger算术的所有公理（加法、后继、序、归纳模式）。</p>
+<p><strong>关于跨排序归纳模式的验证。</strong> $T_\rho$ 中 $\mathbf{N}$-sort和 $\mathbf{W}$-sort的归纳公理模式允许公式 $\varphi(n, \bar{a})$ 或 $\psi(w, \bar{a})$ 包含跨排序函数（val, ρ）和任意排序的参数。这比纯PA语言或纯Presburger语言更强。但在项模型中，每个这样的公式 $\varphi(n, \bar{a}_0)$（固定参数 $\bar{a}_0$ 后）在 $\mathbb{N}$ 上定义一个确定的子集 $S = \{n \in \mathbb{N} : \mathcal{M}_{\bar{c}} \models \varphi(n, \bar{a}_0)\}$。由于 $\mathbb{N}$ 是ZFC中的标准自然数（$\omega$），对 $\omega$ 的任何子集，如果它包含0且对后继封闭则等于 $\omega$——这是ZFC中 $\omega$ 的归纳性质（$\in$-归纳的标准推论），不依赖公式的语言复杂度。因此，项模型满足 $\mathbf{N}$-sort和 $\mathbf{W}$-sort归纳模式的每一条实例，包括含跨排序函数的实例。</p>
+<p>非零摩擦：对任意正整数参数 $c_S, c_\oplus, c_\otimes &gt; 0$，$c_S \neq 0, c_\oplus \neq 0, c_\otimes \neq 0$ 在 $\mathbb{N}$ 中成立。</p>
+<h3>5.3 val和ρ——两个规范投影</h3>
+<p><strong>定理。</strong> 在项模型中，val和ρ由§3.4的递归方程唯一确定。</p>
+<p><strong>证明。</strong> $T_\Sigma$ 是 $\Sigma_H$-初始代数：对任何 $\Sigma_H$-代数 $\mathcal{A}$，存在唯一 $\Sigma_H$-同态 $T_\Sigma \to \mathcal{A}$。</p>
+<p><strong>val：</strong> 将 $\mathfrak{N} = (\mathbb{N}, 0, S, +, \times)$ 视为 $\Sigma_H$-代数（$\mathbf{0}_H \mapsto 0$，succ $\mapsto S$，add $\mapsto +$，mul $\mapsto \times$）。由初始代数泛性质，存在唯一 $\Sigma_H$-同态 val: $T_\Sigma \to \mathfrak{N}$，恰好满足val方程。</p>
+<p><strong>ρ：</strong> 定义代价代数：</p>
+<p>$$\mathcal{A}_{\bar{c}} = (\mathbb{N};\; 0,\; s(x) = x + c_S,\; a(x,y) = x + y + c_\oplus,\; m(x,y) = x + y + c_\otimes)$$</p>
+<p>$\mathcal{A}_{\bar{c}}$ 是 $\Sigma_H$-代数。由初始代数泛性质，存在唯一 $\Sigma_H$-同态 ρ: $T_\Sigma \to \mathcal{A}_{\bar{c}}$，恰好满足ρ方程。∎</p>
+<p><strong>意义。</strong> val和ρ是 $T_\Sigma$ 作为 $\Sigma_H$-初始代数到两个不同 $\Sigma_H$-代数的唯一同态——两个规范投影。val投影到外延值（丢弃历史），ρ投影到操作代价（丢弃外延值）。唯一性来自同一个数学原理。</p>
+<h3>5.4 项模型存在性定理</h3>
+<p><strong>定理。</strong> 在ZFC中，对任意正整数参数 $(c_S, c_\oplus, c_\otimes) \in \mathbb{N}^3$（$&gt; 0$），存在多排序结构 $\mathcal{M}_{\bar{c}} = (T_\Sigma, \mathbb{N}, \mathbb{N}; \ldots)$ 满足 $T_\rho$ 的全部公理和方程。∎</p>
+<hr>
+<h2>6. 项模型的纤维结构 【定理】</h2>
+<p><em>本节的所有结果在项模型 $\mathcal{M}_{\bar{c}}$ 中成立。它们依赖项模型的具体性质（$\mathbf{W} = \mathbb{N}$ 的良基性、$T_\Sigma$ 中项的有限深度），不是一般 $T_\rho$-模型的定理。</em></p>
+<h3>6.1 $\text{Hist}(n)$ 可数无穷</h3>
+<p><strong>定理。</strong> 对所有 $n \geq 0$，$|\text{Hist}(n)| = \aleph_0$。</p>
+<p><strong>证明。</strong></p>
+<p>至多可数：$\text{Hist}(n) \subseteq T_\Sigma$，$T_\Sigma$ 是有限有标签树的集合，可数。</p>
+<p>无穷：构造注入 $f: \omega \to \text{Hist}(n)$。固定 $h_n^{\text{std}} \in \text{Hist}(n)$（$n$次succ嵌套）。定义：</p>
+<p>$$f(0) = h_n^{\text{std}}, \quad f(k+1) = \text{add}(\mathbf{0}_H, f(k))$$</p>
+<p>每个 $f(k)$ 的val为 $0 + \text{val}(f(k-1)) = \ldots = n$，因此 $f(k) \in \text{Hist}(n)$。</p>
+<p>$f$ 是单射：$f(k+1) = \text{add}(\mathbf{0}_H, f(k))$ 的根标签是add，而 $f(0) = h_n^{\text{std}}$ 的根标签是succ（$n \geq 1$时）或 $\mathbf{0}$（$n=0$时）。由G7，$f(1) \neq f(0)$。由G6（add单射），$f(k+1) = f(j+1)$ 蕴含 $f(k) = f(j)$。因此 $f$ 是单射。</p>
+<p>$|\text{Hist}(n)| \geq \aleph_0$，合起来 $|\text{Hist}(n)| = \aleph_0$。∎</p>
+<h3>6.2 紧凑项与 $\text{Hist}^*(n)$</h3>
+<p><strong>定义（项模型中）。</strong> 历史项 $h \in T_\Sigma$ 是紧凑的，当且仅当 $h$ 的任何子项都不是平凡操作（加零：val子项 $= 0$；乘一：val子项 $= 1$；含零乘法：val子项 $= 0$）。</p>
+<p>$$\text{Hist}^*(n) = \{h \in \text{Hist}(n) : h \text{ 是紧凑的}\}$$</p>
+<p><strong>定理。</strong> 对所有 $n \geq 0$，$\text{Hist}^*(n)$ 是有限集。</p>
+<p><strong>证明。</strong> 对 $n$ 做强归纳。</p>
+<p>$n = 0$：$\text{Hist}^*(0) = \{\mathbf{0}_H\}$。证明：succ(h')的val = val(h')+1 ≥ 1 &gt; 0，不在Hist(0)中。add(h₁,h₂)的紧凑性要求val(h₁)&gt;0且val(h₂)&gt;0，但val(h₁)+val(h₂) ≥ 2 &gt; 0，不在Hist(0)中。mul类似。因此Hist*(0)中唯一的项是$\mathbf{0}_H$。有限。</p>
+<p>$n &gt; 0$：$\text{Hist}^*(n)$ 中的项按根分三类：</p>
+<p><strong>succ分支：</strong> $\text{succ}(h')$，$h' \in \text{Hist}^*(n-1)$。由归纳假设有限。贡献 $|\text{Hist}^*(n-1)|$ 个。</p>
+<p><strong>add分支：</strong> $\text{add}(h_1, h_2)$，$\text{val}(h_1) = a &gt; 0$，$\text{val}(h_2) = b &gt; 0$，$a+b=n$。分拆 $(a,b)$ 至多 $n-1$ 种。每种 $|\text{Hist}^*(a)| \times |\text{Hist}^*(b)|$ 个（归纳假设有限）。有限。</p>
+<p><strong>mul分支：</strong> $\text{mul}(h_1, h_2)$，$\text{val}(h_1) = a &gt; 1$，$\text{val}(h_2) = b &gt; 1$，$ab=n$。因子对有限。每种有限。有限。</p>
+<p>三个分支的有限并有限。∎</p>
+<h3>6.3 紧凑化引理</h3>
+<p><strong>引理。</strong> 对每个 $h \in \text{Hist}(n)$，存在 $h^* \in \text{Hist}^*(n)$ 使得 $\rho(h^*) \leq_W \rho(h)$。</p>
+<p><strong>证明。</strong></p>
+<p><strong>步骤一：跨排序语义规约规则。</strong> 定义六条规约规则，在任意上下文 $C[\cdot]$ 中自底向上应用。条件依赖子项的val值（跨排序语义判断，非纯语法匹配）：</p>
+<p>$R_1$: $C[\text{add}(t_1, t_2)] \to C[t_2]$，条件 $\text{val}(t_1) = 0$
+$R_2$: $C[\text{add}(t_1, t_2)] \to C[t_1]$，条件 $\text{val}(t_2) = 0$
+$R_3$: $C[\text{mul}(t_1, t_2)] \to C[t_2]$，条件 $\text{val}(t_1) = 1$
+$R_4$: $C[\text{mul}(t_1, t_2)] \to C[t_1]$，条件 $\text{val}(t_2) = 1$
+$R_5$: $C[\text{mul}(t_1, t_2)] \to C[\mathbf{0}_H]$，条件 $\text{val}(t_1) = 0$
+$R_6$: $C[\text{mul}(t_1, t_2)] \to C[\mathbf{0}_H]$，条件 $\text{val}(t_2) = 0$</p>
+<p><strong>步骤二：val不变性。</strong></p>
+<p><strong>小引理（上下文val保持）。</strong> 若重写规则在子项位置把 $t$ 替换为 $t'$ 且 $\text{val}(t') = \text{val}(t)$，则在任意上下文 $C[\cdot]$ 中，$\text{val}(C[t']) = \text{val}(C[t])$。</p>
+<p>证明：对上下文 $C$ 做结构归纳。若 $C = [\cdot]$（空上下文），结论直接成立。若 $C = \text{succ}(C')$，则 $\text{val}(\text{succ}(C'[t'])) = S_N(\text{val}(C'[t']))$。由归纳假设 $\text{val}(C'[t']) = \text{val}(C'[t])$，结论成立。add和mul情况类似（val的递归定义保证组合性）。∎</p>
+<p><strong>步骤三：ρ严格递减。</strong></p>
+<p><strong>小引理（上下文ρ严格递减传播）。</strong> 若重写规则在子项位置把 $t$ 替换为 $t'$ 且 $\rho(t') &lt;_W \rho(t)$，则在任意上下文 $C[\cdot]$ 中，$\rho(C[t']) &lt;_W \rho(C[t])$。</p>
+<p>证明：对上下文 $C$ 做结构归纳。若 $C = [\cdot]$，直接成立。若 $C = \text{succ}(C')$，则 $\rho(\text{succ}(C'[t'])) = \rho(C'[t']) +_W c_S$。由归纳假设 $\rho(C'[t']) &lt;_W \rho(C'[t])$，由Presburger算术中 $a &lt;_W b \implies a +_W c &lt;_W b +_W c$ 的严格单调性，结论成立。add和mul情况类似。∎</p>
+<p>每条规则在应用位置使ρ严格减少。例如 $R_1$：$\rho(\text{add}(t_1, t_2)) = \rho(t_1) +_W \rho(t_2) +_W c_\oplus &gt;_W \rho(t_2)$（因为 $\rho(t_1) +_W c_\oplus &gt;_W 0_W$——由非零摩擦 $c_\oplus \neq 0_W$ 和 $a + b \geq b$, $a &gt; 0 \implies a + b &gt; b$）。由上下文ρ传播引理，局部严格递减传播为整体严格递减。</p>
+<p><strong>步骤四：终止性。</strong> 每次规约ρ严格减少。在项模型中 $\mathbf{W} = \mathbb{N}$，$(\mathbb{N}, \leq)$ 是良基的（ZFC中的标准事实）。严格递减链不能无穷。有限步终止。</p>
+<p><strong>注。</strong> 终止性依赖项模型中 $\mathbf{W} = \mathbb{N}$ 的良基性——这是ZFC中的元性质，不是 $T_\rho$ 的一阶定理。</p>
+<p><strong>步骤五：正规形 = 紧凑。</strong></p>
+<p><strong>小引理。</strong> $h$ 无 $R_1$-$R_6$ redex $\iff$ $h$ 是紧凑项。</p>
+<p>证明：$R_1$-$R_6$ 的redex条件恰好覆盖紧凑性定义中三类平凡操作的否定。$R_1/R_2$检测val=0的add子项，$R_3/R_4$检测val=1的mul子项，$R_5/R_6$检测val=0的mul子项。无redex $\iff$ 无平凡操作子项 $\iff$ 紧凑。∎</p>
+<p><strong>注。</strong> 紧凑化引理只断言存在性（存在 $h^* \in \text{Hist}^*(n)$ 使得 $\rho(h^*) \leq \rho(h)$），不断言正规形的唯一性。同一个val纤维中可以有多个不同的紧凑项（例如 $\text{succ}(\text{succ}(\mathbf{0}_H))$ 和 $\text{add}(\text{succ}(\mathbf{0}_H), \text{succ}(\mathbf{0}_H))$ 都是 $\text{Hist}^*(2)$ 中的紧凑项）。</p>
+<p>∎</p>
+<h3>6.4 $\rho_E$ 和 $\rho_{\text{val}}$（项模型中的派生对象）</h3>
+<p><strong>定义（项模型中）。</strong></p>
+<p>$$\rho_E(n) = \min_{h \in \text{Hist}^*(n)} \rho(h)$$</p>
+<p>良定义性：$\text{Hist}^*(n)$ 非空（$h_n^{\text{std}} \in \text{Hist}^*(n)$）且有限（§6.2），$\mathbb{N}$ 上有限非空集的最小值存在。</p>
+<p><strong>推论。</strong> 由紧凑化引理，$\rho_E(n) = \inf_{h \in \text{Hist}(n)} \rho(h)$。</p>
+<p><strong>定义。</strong> $\rho_{\text{val}}(h) = \rho(h) -_W \rho_E(\text{val}(h))$。</p>
+<p>由紧凑化引理，$\rho(h) \geq_W \rho_E(\text{val}(h))$，因此 $\rho_{\text{val}}(h) \geq_W 0_W$。（$-_W$ 在 $\mathbb{N}$ 上对 $\rho(h) \geq \rho_E$ 的情况良定义。）</p>
+<p><strong>注。</strong> $\rho_E$ 和 $\rho_{\text{val}}$ 是项模型中的对象。它们的良定义性依赖 $\text{Hist}^*(n)$ 的有限性和 $\mathbb{N}$ 的良基性。在 $T_\rho$ 的一般模型中，这些性质不保证成立。</p>
+<hr>
+<h2>7. 范畴性质 【讨论】</h2>
+<h3>7.1 $T_\Sigma$ 是 $\Sigma_H$-初始代数</h3>
+<p>对任何 $\Sigma_H$-代数 $\mathcal{A}$，存在唯一 $\Sigma_H$-同态 $T_\Sigma \to \mathcal{A}$。</p>
+<h3>7.2 val和ρ——两个规范投影</h3>
+<p>val: $T_\Sigma \to \mathfrak{N}$ 和 ρ: $T_\Sigma \to \mathcal{A}_{\bar{c}}$ 是初始代数到两个不同 $\Sigma_H$-代数的唯一同态。val投影到外延值，ρ投影到操作代价。</p>
+<h3>7.3 术语</h3>
+<p>"项模型"而非"标准模型"，避免与PA的 $\mathfrak{N}$ 混淆。</p>
+<hr>
+<h2>8. Paper 5-6的导出定理 【备注】</h2>
+<p>以下定理在Paper 5-6中证明，在项模型中成立：</p>
+<p><strong>结构性（所有参数）：</strong> val满射，$\equiv_E$ 是同余，$T_\Sigma / \equiv_E \cong \mathfrak{N}$。</p>
+<p><strong>默认参数（$c_S=1, c_\oplus=1, c_\otimes=2$）：</strong> 加法支配引理，素数不动点定理，$\rho_E$ 递推公式。</p>
+<hr>
+<h2>9. 开放问题</h2>
+<ol>
+<li>$|\text{Hist}^*(n)|$ 增长率。</li>
+<li>M4形式化：§5.4已在ZFC中构造项模型并验证公理满足性，这给出了 $T_\rho$ 相对一致性的语义事实。M4（Paper 8）将把这一语义见证整理成完全形式化、证明论显式的相对一致性证明：$\text{Con}(\text{ZFC}) \implies \text{Con}(T_\rho)$。</li>
+<li>一阶 $T_\rho$ 的非标准模型：$\mathbf{H}$-sort和 $\mathbf{W}$-sort中可能包含非标准元素。ρ在非标准模型中的行为。</li>
+<li>§3.4的递归方程在非初始代数模型中是否唯一确定val和ρ。</li>
+<li>$T_\Sigma$ 到其他 $\Sigma_H$-代数的同态。</li>
+</ol>
+<hr>
+<h2>参考文献</h2>
+<ol>
+<li>Han Qin, "On the Remainder of Choice," 2026. DOI: 10.5281/zenodo.18914682</li>
+<li>Han Qin, "The Quantitative Identity of the Remainder," 2026. DOI: 10.5281/zenodo.18927658</li>
+<li>Han Qin, "ρ-Conservation," 2026. DOI: 10.5281/zenodo.18929819</li>
+<li>Han Qin, "A Draft Term Model for ρ-Arithmetic," 2026. DOI: 10.5281/zenodo.18930810</li>
+<li>Han Qin, "Generation Axioms and Structural Induction," 2026. DOI: 10.5281/zenodo.18934515</li>
+<li>Han Qin, "Recursive Definition of ρ and Expression Compression Complexity," 2026. DOI: 10.5281/zenodo.18934531</li>
+<li>Burris, S. and Sankappanavar, H.P. <em>A Course in Universal Algebra.</em> Springer-Verlag, 1981.</li>
+<li>Enderton, H.B. <em>A Mathematical Introduction to Logic.</em> 2nd ed. Academic Press, 2001.</li>
+<li>Presburger, M. "Über die Vollständigkeit eines gewissen Systems der Arithmetik ganzer Zahlen." <em>Comptes Rendus du I Congrès des Mathématiciens des Pays Slaves</em> (1929): 92–101.</li>
+</ol>
+<hr>
+<p><em>ZFCρ系列 Paper 1-6: DOIs同前</em>
+<em>Paper 7: The Term Model of ρ-Arithmetic (本文)</em>
+<em>Paper 8: Relative Consistency (forthcoming, M4)</em></p></div>
     </div>
   </article>
 </main>

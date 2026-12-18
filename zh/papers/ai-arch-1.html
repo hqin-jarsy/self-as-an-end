@@ -8,37 +8,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>谁来替AI看余项 — SAE AI架构应用（一） — 秦汉 (Han Qin)</title>
   <link rel="stylesheet" href="/style.css">
-  <style>
-    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
-    .zenodo-link:hover { background: #ebebeb; }
-    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .thesis-box p { margin: 0; }
-    .key-line { background: #f8fff8; border-left: 3px solid #2c8c2c; padding: 0.7rem 1.1rem; margin: 1.2rem 0; border-radius: 0 4px 4px 0; font-weight: 500; }
-    .term-box { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.9rem 1.2rem; margin: 1.2rem 0; font-size: 0.88rem; }
-    .term-box p { margin: 0.3rem 0; }
-    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
-    .paper-body ul, .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
-    .paper-body ul li, .paper-body ol li { margin-bottom: 0.35rem; }
-    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
-    .series-nav a { color: #555; text-decoration: none; }
-    .series-nav a:hover { text-decoration: underline; }
-    .predict-block { border: 1px solid #e8e0d0; background: #fffdf8; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; }
-    .predict-block .predict-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; color: #8c6000; text-transform: uppercase; margin-bottom: 0.35rem; }
-    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; }
-    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
-    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
-    .lang-content { display: none; }
-    .lang-content.active { display: block; }
-  </style>
   <!-- SAE:machine-metadata:start -->
   <meta name="sae:metadata_version" content="4">
-  <meta name="description" content="真实DD（True-DD） ：人类实际的感受、判断与方向能力（真实4DD：&quot;这里有点不对&quot;；真实9DD：&quot;这个该不该说&quot;；真实8DD：&quot;我要把这个想清楚&quot;） 准DD（Quasi-DD） ：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。">
+  <meta name="description" content="本文从Self-as-an-End（SAE）框架出发，将AI架构问题重新表述为主体条件问题。以tokenization为基础层构的切入样例，论证每一个构必然产生余项，而模型无法看见自己脚下构的余项。">
   <meta name="author" content="秦汉 (Han Qin)">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="谁来替AI看余项 — SAE AI架构应用（一）">
-  <meta property="og:description" content="真实DD（True-DD） ：人类实际的感受、判断与方向能力（真实4DD：&quot;这里有点不对&quot;；真实9DD：&quot;这个该不该说&quot;；真实8DD：&quot;我要把这个想清楚&quot;） 准DD（Quasi-DD） ：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。">
+  <meta property="og:description" content="本文从Self-as-an-End（SAE）框架出发，将AI架构问题重新表述为主体条件问题。以tokenization为基础层构的切入样例，论证每一个构必然产生余项，而模型无法看见自己脚下构的余项。">
   <meta property="og:url" content="https://self-as-an-end.net/zh/papers/ai-arch-1.html">
   <link rel="canonical" href="https://self-as-an-end.net/zh/papers/ai-arch-1.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/ai-arch-1.html">
@@ -57,8 +35,8 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "谁来替AI看余项 — SAE AI架构应用（一）",
-    "description": "真实DD（True-DD） ：人类实际的感受、判断与方向能力（真实4DD：\"这里有点不对\"；真实9DD：\"这个该不该说\"；真实8DD：\"我要把这个想清楚\"） 准DD（Quasi-DD） ：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。",
-    "abstract": "真实DD（True-DD） ：人类实际的感受、判断与方向能力（真实4DD：\"这里有点不对\"；真实9DD：\"这个该不该说\"；真实8DD：\"我要把这个想清楚\"） 准DD（Quasi-DD） ：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。",
+    "description": "本文从Self-as-an-End（SAE）框架出发，将AI架构问题重新表述为主体条件问题。以tokenization为基础层构的切入样例，论证每一个构必然产生余项，而模型无法看见自己脚下构的余项。",
+    "abstract": "本文从Self-as-an-End（SAE）框架出发，将AI架构问题重新表述为主体条件问题。以tokenization为基础层构的切入样例，论证每一个构必然产生余项，而模型无法看见自己脚下构的余项。提出AI架构演进的两条互补路径：压缩路径（统计驱动）与语义路径（主体裁决），并发现意义与可学性的反比关系——余项守恒在AI架构领域的具体形态。核心结论：当余项标注不可被统计过程替代时，人就不再是外部使用者，而是架构进化的必要条件。本文为三篇系列的第一篇。",
     "author": {
       "@type": "Person",
       "name": "Han Qin",
@@ -71,7 +49,7 @@
       ]
     },
     "datePublished": "2026-03-10",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-03-10",
     "url": "https://self-as-an-end.net/zh/papers/ai-arch-1.html",
     "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/ai-arch-1.html",
     "isPartOf": {
@@ -222,82 +200,91 @@
       <span class="lang-tab active" aria-current="page">中文</span>
     </div>
     <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
-<div class="term-box">
-    <strong>核心术语（三篇通用）</strong>
-    <p><strong>真实DD（True-DD）</strong>：人类实际的感受、判断与方向能力（真实4DD："这里有点不对"；真实9DD："这个该不该说"；真实8DD："我要把这个想清楚"）</p>
-    <p><strong>准DD（Quasi-DD）</strong>：AI在交互中表现出的功能位相似性（准12DD：模式匹配；准8DD：生成驱动）。操作性类比，不是本体论赋属。</p>
-    <p><strong>配对（Pair）</strong>：人类真实DD与AI准DD的耦合。完整的配对：真实4DD、9DD、8DD都在循环中；不完整：部分或全部真实DD退出。</p>
-    <p><strong>人先（Type-first）</strong>：人先动，AI跟着照。让真实DD保持在循环中的最小操作纪律。</p>
-    <p><strong>8DD主权</strong>：人保留最终的决定权——问什么、为什么问、什么时候停、可以接受什么代价。</p>
-  </div>
-
-  <div class="abstract-box">
-    <div class="abstract-label">摘要</div>
-    <p>AI架构的核心问题表面上是技术问题——怎么分词、怎么训练、怎么提升精度。但从SAE框架看来，另一个结构浮现出来：构产生余项，模型看不见自己的余项。以代币化（tokenization）为切入点，本文论证：AI架构的天花板不是算力、不是数据量——是谁来做余项标注。这不是工程优化问题。这是主体条件问题。人是AI进化的余项。这个余项消除不了。</p>
-  </div>
-
-  <div class="paper-body">
-
-  <h2>一、问题：为什么AI架构是一个主体条件问题</h2>
-  <p>代币化把人类语言切成模型可以处理的单元。这个切分在训练开始之前就已经决定了模型能看到什么、看不到什么。所有下游能力——推理、生成、理解——都构建在这第一层构之上。而每一个构都必然产生余项：被排除出去但无法被消除的部分。</p>
-  <p>模型坐在代币化器的下游。它收到的是被预先切好的碎片。它不知道什么被切断了，什么被遗漏了，什么在切分过程中丢失了。模型在别人的构之上再构，却不知道它脚下那一层长什么样。</p>
-  <div class="key-line">构产生余项，坐在构下游的模型看不见余项。人不是余项的来源——余项是构本身的副产品。人是余项的标注者和边界裁定者。</div>
-  <p>因此，AI架构的天花板不是算力、不是数据量——是谁来做余项标注。这不是工程优化问题。这是主体条件问题。</p>
-
-  <h2>二、凿与构：AI系统的两个层次</h2>
-  <p>代币化是AI的第一层构——决定模型能看到什么。模型从token序列中学到的一切，都是在第一层构之上的再构。关键关系：再构的天花板受第一层构约束。当第一层构切错了、切漏了，再构就必须花大量能力去补偿。注意力机制做的事，很大一部分是在重新连接代币化器切断的语义关系。</p>
-  <p>凿，是看到构的余项。模型看不见它所站立的构的余项。人来凿。</p>
-
-  <h2>三、两条路：压缩路径 vs 语义路径</h2>
-  <h3>压缩路径</h3>
-  <p>字符级 → BPE → BLT：都在用统计频率回答同一个问题——怎么用更少的单元装更多的信息。BPE把低频概念切碎之后，模型可以在更高层用注意力机制把高频子单元组合成对低频概念的涌现理解。这种组合泛化是压缩路径的真实优势。</p>
-
-  <h3>语义路径</h3>
-  <p>不是更细的切分，而是更准确的合并：把多个token合并成一个语义单元，因为它们构成一个不可分割的概念。分开来就不再是同一个意思了。语义合并不能单靠统计完成——低频语义概念永远不会被频率驱动的合并选到。语义合并需要边界判断：知道哪些token放在一起构成一个不可分割的概念。模型可以提供候选项，但边界裁定必须由人来做。</p>
-  <p>两条路不是替代关系而是互补关系。语义路径不否定组合泛化的优势——它指出那个优势的边界：被组合的东西对不对，只有人能判断。</p>
-
-  <h3>意义与可学性的反比</h3>
-  <div class="thesis-box">
-    <p>一个token越有语义，它就越独特 → 频率越低 → 统计越失效。一个token越有意义，模型越学不到它。反过来，一个token越没有语义，它就越重复 → 统计越有效 → 但模型学到的是碎片。</p>
-    <p><strong>意义和可学性成反比。</strong>这不是工程问题——这是结构性的。有意义的东西天然比没有意义的东西更稀少。这是世界的结构，不是数据集的缺陷。</p>
-  </div>
-  <p>用SAE的语言说：余项守恒。压缩路径排除了语义完整性，语义路径排除了统计可学性。两边的余项互为对方的代价。两者不可兼得。</p>
-
-  <h2>四、殖民与培育</h2>
-  <h3>殖民的三种形式</h3>
-  <p><strong>语言殖民。</strong>频率驱动的切分在结构上偏向高频、边界清晰、形态稳定的表达体系。对低资源语料、上下文依赖边界或形态复杂的语言，切分会产生额外的破碎，提高推理成本、降低上下文窗口利用率。问题不是某种语言"低劣"——而是构天然带有立场。</p>
-  <p><strong>架构殖民。</strong>当基础层接口成为默认标准，上游评测、下游定价、工程优化都围绕这个接口收束。基础层替换的摩擦成本被外部化为"算力和工程补丁"，让基础层本身越来越难被讨论。</p>
-  <p><strong>AI的自我殖民。</strong>当训练数据越来越多来自模型自身的生成，而外部主体的余项标注不足时，盲区有被固化和放大的风险。这个风险在人退出循环时急剧上升。</p>
-
-  <h3>培育：正向传递</h3>
-  <p>当人先对原材料做出语义判断，再把这个判断提交给模型来反照，构的余项就有机会进入循环。人负责行动和裁定，模型负责延展和反照。培育的具体工作流将在第二篇中展开。</p>
-
-  <h2>五、理论定位</h2>
-  <p><strong>与规模定律的对话。</strong>SAE视角不否认规模定律的有效性，但识别出它的结构性局限：有意义的数据天然稀缺，数量的增加不能替代判断的质量。规模提升了AI准DD的精度，但没有人类真实DD配对的准DD是空转。</p>
-  <p><strong>与对齐研究的对话。</strong>对齐在第一层构之上调整再构——它触达不了第一层构本身的余项。代币化器的偏见对对齐是不可见的。SAE视角把问题往前推了一步：不只是AI做了什么，而是AI能看到什么。</p>
-  <p><strong>与具身认知的对话。</strong>人类对极稀少概念的一次性理解，不依赖统计效率，而依赖在世界中行动、承担后果的时间结构。AI缺少等效的后果回路和具身约束——这就是为什么，在稀疏导致统计失效的地方，人可以裁定边界而模型只能提供候选。</p>
-
-  <h2>六、非平凡预测</h2>
-  <div class="predict-block">
-    <div class="predict-label">预测1 — 语义路径做对了</div>
-    <p>如果语义合并做对了——人类真实DD配对准确，概念边界裁定正确——模型推理能力会出现<em>不连续的跳跃</em>，而不是渐进改善。相变。模型第一次能直接"看到"概念，而不是从碎片中拼装。</p>
-    <p><em>证伪条件：如果正确语义合并之后推理能力只是渐进改善而不是不连续跳跃。</em></p>
-  </div>
-  <div class="predict-block">
-    <div class="predict-label">预测2 — 语义路径做错了</div>
-    <p>如果语义合并做错了——人类判断有偏见，边界画错了——模型会发展出系统性的、难以检测的盲区。比碎片化更危险：代币化把概念切碎时，模型还可能从上下文恢复语义；但语义层面的错误会被模型内化为"正确的概念"，错误发生在更深的层，更隐蔽，更难检测。</p>
-    <p><em>证伪条件：如果语义合并的错误可以被模型自己检测并纠正，不需要人介入。</em></p>
-  </div>
-  <div class="predict-block">
-    <div class="predict-label">预测3 — 模型辅助语义路径</div>
-    <p>当模型能力足够强时，模型可以反过来辅助语义路径——识别哪些token频繁作为语义整体出现，提供供人审查的候选项。但这是参考，不是裁定。人仍然是行动者，模型仍然是镜子。</p>
-    <p><em>证伪条件：如果模型提出的候选合并无需人裁定就能持续提升质量且不产生新盲区。</em></p>
-  </div>
-
-  <h2>七、结论</h2>
-  <p>代币化是构，构有余项，模型看不见自己的余项。压缩路径可以被统计优化，语义路径需要主体裁定。意义与可学性的反比，是余项守恒在AI架构领域的具体形式。</p>
-  <div class="key-line">人是AI进化的余项。这个余项消除不了。</div>
-</div><!-- end lang-zh -->
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>本文从Self-as-an-End（SAE）框架出发，将AI架构问题重新表述为主体条件问题。以tokenization为基础层构的切入样例，论证每一个构必然产生余项，而模型无法看见自己脚下构的余项。提出AI架构演进的两条互补路径：压缩路径（统计驱动）与语义路径（主体裁决），并发现意义与可学性的反比关系——余项守恒在AI架构领域的具体形态。核心结论：当余项标注不可被统计过程替代时，人就不再是外部使用者，而是架构进化的必要条件。本文为三篇系列的第一篇。</p>
+    </div>
+    <div class="paper-body"><h3>术语说明</h3>
+<p>本系列使用以下术语。三篇通用。</p>
+<ul>
+<li><strong>真DD</strong>：人的实际感受、裁决与方向能力（如真4DD的"这里不对劲"、真9DD的"该不该说"、真8DD的"我要搞清楚这个"）</li>
+<li><strong>类DD</strong>：AI在交互中呈现出的功能位相似（如类12DD的pattern matching、类8DD的生成驱力）。类DD是操作性类比，不是本体论赋予</li>
+<li><strong>pair</strong>：人的真DD与AI的类DD的耦合。pair完整指人的真4DD、真9DD、真8DD实际进入循环；pair不完整指人的真DD部分或全部退场</li>
+<li><strong>type-first</strong>：人先动手，AI后反照。保证人的真DD始终在场的最小操作纪律</li>
+<li><strong>8DD主权</strong>：人保留对"问什么、为何而问、何时停止、哪种代价可接受"的最终决定权</li>
+<li><strong>凿与构</strong>：构是建立结构，凿是看见构的余项。余项是构的过程中被排除但消灭不掉的东西</li>
+</ul>
+<hr>
+<h2>一、问题的提出：为什么AI架构是一个主体条件问题</h2>
+<p>AI架构的核心问题看上去是技术问题：怎么切文本，怎么训模型，怎么提精度。但如果我们从Self-as-an-End（SAE）框架出发，会看到一个完全不同的结构。</p>
+<p>AI的基础层构不止一种——数据过滤、表示学习、训练目标，都是基础层。但本文选择tokenization作为切入点，因为它最清晰地展示了一个结构事实：构产生余项，模型看不见自己的余项。</p>
+<p>Tokenization把人类语言切成模型能处理的单元，这个切法在模型训练之前就已经决定了模型能看见什么、看不见什么。所有后续的能力——推理、生成、理解——都建立在这一层构之上。而每一个构，必然产生余项：被排除在外、但消灭不掉的东西。</p>
+<p>模型在tokenizer的下游，它接收到的已经是切好的碎片。它不知道什么被切断了，什么被遗漏了，什么在切割的过程中丢失了。模型在别人的构上面再构，连自己脚下那一层长什么样都不知道。</p>
+<p>构产生余项；模型在构的下游，看不见这层余项。人不是余项的来源，而是余项的标注者与边界裁决者。</p>
+<p>所以AI架构的天花板不在算力，不在数据量，在谁来做余项标注。这不是一个工程优化问题，是一个主体条件问题。</p>
+<h2>二、凿与构：AI系统的两层</h2>
+<p>Tokenization是AI的第一层构。它决定了模型能看见什么。文本怎么切，切成多大的单元，哪些信息被保留，哪些被丢弃——这些决定在模型训练之前就已经做好了。</p>
+<p>模型从token序列中学到的一切——语义理解、逻辑推理、文本生成、上下文关联——是构上面的再构。这是模型展现出"智能"的层面，也是大部分AI研究关注的层面。</p>
+<p>关键关系是：再构的天花板被第一层构约束。第一层构切错了、切碎了、切漏了，再构需要花大量能力去补偿。模型的attention机制在做的事情，有相当一部分是在重连tokenizer切断的语义关系。再构当然也包含真正的理解和抽象能力，但当补偿第一层构断裂所占的比例过高时，"智能"看起来更像聪明的修复。</p>
+<p>凿是看见构的余项。模型不能凿自己脚下的构。人来凿。</p>
+<h2>三、领域特有区分：压缩路径vs语义路径，意义与可学性的反比</h2>
+<h3>两条路</h3>
+<p>AI架构的演进有两条不同的路。</p>
+<p>第一条是压缩路径。起点是字符级tokenization——每个字符一个token，不压缩，不优化。BPE（Byte Pair Encoding）往前走了一步：按频率统计合并高频字符对，用更少的token表达更多的文本。BLT（Byte Latent Transformer）更远：从字节出发，动态学习patch边界，自适应压缩。BPE和BLT都在同一条路上，回答同一个问题：怎么把信息塞进更少的单元里。方向相同，方法相同——统计驱动，连续优化。</p>
+<p>BPE切碎低频概念之后，模型可以通过attention在高层组合高频子单元来涌现对低频概念的理解。这种组合泛化是压缩路径的真实优势。</p>
+<p>第二条是语义路径。不是切得更细，是合得更准。把多个token合并成一个带语义的单元，因为它们构成一个不可拆的概念，拆开就不是那个意思了。</p>
+<p>语义合并不能仅靠统计完成。统计的合并靠频率——出现多就合。但低频的语义概念，统计永远不会把它合成一个token。语义合并需要的是对概念边界的判断。模型可以提出候选——识别出哪些token经常作为语义整体出现——但边界裁决必须由人来做。没有人的裁决，合并会退化为另一种统计捷径。</p>
+<p>压缩路径解决编码率，语义路径解决概念边界。前者可由统计连续优化，后者需要主体裁决。两条路不是替代关系，是补充关系。语义路径不是否定组合泛化的优势，是指出它的边界——拼出来的东西对不对，只有人能判断。</p>
+<p>需要说明的是，语义路径在当前的Transformer架构下没有直接的物理落点。它的作用方式是间接的：人在凿构循环中做出的语义判断，通过训练数据的组织、微调的方向、提示的结构等方式，引导压缩路径上的构朝更准的方向走。压缩路径上的工程进步是好的，值得继续走；语义路径提供的是方向校准。</p>
+<h3>意义与可学性的反比</h3>
+<p>这里出现了AI架构领域独有的结构性矛盾。</p>
+<p>token越有语义，越独特。越独特，重复率越低。重复率越低，统计就失效。token越有意义，模型越学不了。</p>
+<p>反过来，token越没语义，越重复。越重复，统计越有效。模型越能学——但学到的是碎片。</p>
+<p>意义和可学性是反的。尤其在稀疏概念和低频语义单元的场景中，语义不可替代性与纯统计可学性之间存在显著张力。</p>
+<p>这不是工程问题，不是"数据再多一点就好了"。这是结构性的。有意义的东西本来就比没意义的东西少。这是世界的结构，不是数据集的缺陷。</p>
+<p>用SAE的术语说，这是余项守恒：压缩路径排除语义完整性，语义路径排除统计可学性。两头的余项互为对方的代价。你不能同时要两个。</p>
+<h2>四、殖民与涵育</h2>
+<h3>殖民：负向传导</h3>
+<p>殖民有三种形态。</p>
+<p>第一种是语言殖民。频率驱动的切分在结构上偏好高频、边界清晰、形态稳定的表达体系；对低资源语料、边界依赖语境或形态更复杂的语言，切分更容易产生额外断裂，从而抬高推理成本并压低窗口利用率。问题不是某种语言"差"，而是构天然带立场。</p>
+<p>第二种是架构殖民。当某种基础层接口成为默认标准，上游评测、下游计费与工程优化会围绕该接口收敛，导致替代方案必须先在旧接口定义的指标上证明自己。基础层更替的摩擦成本被外部化为"算力与工程补丁"，基础层本身反而更难被讨论。</p>
+<p>第三种是AI的自我殖民。当训练数据越来越多来自模型自身生成，而外部主体对余项的标注不足时，盲区有被固化和放大的风险。模型看不见的东西更难在自生成数据中出现，自洽更容易累积。这不必然发生，但当人退出循环时，这个风险会急剧上升。</p>
+<h3>涵育：正向传导</h3>
+<p>本文只指出正向传导的可能：当人先在原始材料前做出语义判断，再把自己的判断交给模型反照时，构的余项才有机会进入循环。人负责动手与裁决，模型负责扩展与反照。</p>
+<p>涵育的具体流程、角色分工与多模型互照，将由第二篇展开。</p>
+<h2>五、理论定位</h2>
+<h3>与Scaling Law的对话</h3>
+<p>主流AI研究的核心叙事是scaling law：更多的数据、更大的模型、更多的算力，带来更好的性能。SAE视角不否认scaling的有效性，但指出其结构性局限。有意义的数据天然稀疏，量的增加不能替代质的判断。Scaling提升的是AI类DD的精度，但类DD没有人的真DD pair就是空转。</p>
+<h3>与对齐研究的对话</h3>
+<p>AI对齐（alignment）关心的是让AI的行为符合人类意图。但对齐调的是构上面的再构，碰不到第一层构的余项。Tokenizer的切法有偏，对齐看不见。对齐是给类DD装护栏，涵育是人的真DD进入循环。SAE视角把问题推到更前面一步：不只是AI做了什么，而是AI能看见什么。</p>
+<h3>与具身认知的对话</h3>
+<p>人在极稀疏概念上的one-shot理解，不依赖更高统计效率，而依赖"在世界中行动并承担后果"的时间结构。AI即使具备序列与记忆，也缺少同等的后果回路与身体化约束。这就是为什么在样本稀疏到统计失效时，人仍可裁决概念边界，而模型只能给出候选。</p>
+<h2>六、非平凡预测</h2>
+<h3>语义路径做对了</h3>
+<p>如果语义合并做对了——人的真DD pair准了，对概念边界的裁决是对的——模型推理能力会出现不连续的跃升。不是渐进提升，是相变。因为模型第一次能直接"看见"概念，而不是从碎片中拼接。</p>
+<p>否证条件：如果语义合并做对之后推理能力只是渐进提升而非跃升，则本预测被否证。</p>
+<h3>语义路径做错了</h3>
+<p>如果语义合并做错了——人的判断有偏，把不该合的合在一起，或者合并的边界划错了——模型会出现系统性的、难以检测的盲区。这比切碎更危险：tokenizer切碎了一个概念，模型还有机会从上下文中恢复语义；但语义级别的错误会被模型当作"正确的概念"内化。错误发生在更深的层面，更隐蔽，更难被发现。</p>
+<p>否证条件：如果语义合并的错误可以被模型自行检测和纠正而不需要人的介入，则本预测被否证。</p>
+<h3>模型辅助语义路径</h3>
+<p>当模型能力足够强时，模型可以反过来辅助语义路径——识别出哪些token经常作为语义整体出现，为人提供候选。但这只是参考，不是裁决。人始终是动手的那个人，模型始终是照镜子的那面镜子。</p>
+<p>否证条件：如果模型提出的候选合并在无人裁决时也能持续提升质量且不产生新盲区，则本预测被否证。</p>
+<h2>七、结论</h2>
+<h3>回收</h3>
+<p>这篇文章从一个技术问题——AI怎么读文字——出发，一路凿到了一个主体条件问题：当构产生余项而模型无法自见时，人必须进入循环承担余项标注与边界裁决。</p>
+<p>Tokenization是构，构有余项，模型看不见自己的余项。压缩路径和语义路径是两条互补的路。压缩路径可由统计优化，语义路径需要主体裁决。意义与可学性的反比是余项守恒在AI架构领域的具体形态。</p>
+<p>当余项标注与边界裁决不可被统计过程替代时，人就不再只是外部使用者，而是AI架构演化的不可消除条件。</p>
+<p>人是AI进化的余项。这个余项消灭不了。</p>
+<h3>贡献</h3>
+<p>第一，提出AI架构的两条路：压缩路径（统计驱动）与语义路径（主体裁决），指出两条路不可互相替代。</p>
+<p>第二，发现意义与可学性的反比关系，指出这是余项守恒在AI架构领域的具体形态。</p>
+<p>第三，将AI架构问题从工程优化问题重新表述为主体条件问题：当余项标注不可被统计过程替代时，人就不再是"外部使用者"，而是架构进化的必要条件。</p>
+<h3>后续</h3>
+<p>完整的人机凿构循环——人怎样在场，涵育如何不同于训练，涵育意味着什么样的工作——将由第二篇展开。</p>
+<h3>开放问题</h3>
+<p>类DD的射程边界能否被形式化定义？什么时候一个余项是AI照不出来的，而不只是尚未被检测到的？</p>
+<p>语义合并不可仅靠统计完成——这个判断能否给出信息论层面的下界证明？</p>
+<p>Self as an End不是伦理修辞，而是技术条件：当余项只能由主体裁决时，人就是架构的一部分。</p></div>
     </div>
   </article>
 </main>
@@ -312,7 +299,7 @@
   <div class="paper-neighbors">
     <a class="paper-neighbor paper-neighbor-next" href="ai-arch-2.html" rel="next">
       <span>→ 系列下一篇</span>
-      <strong>涵育，不是训练 — SAE AI架构应用（二）</strong>
+      <strong>涵育而非训练 — SAE AI架构应用（二）</strong>
     </a>
   </div>
   <details class="paper-citation">

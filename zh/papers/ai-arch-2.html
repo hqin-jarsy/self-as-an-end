@@ -6,49 +6,23 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>涵育，不是训练 — SAE AI架构应用（二） — 秦汉 (Han Qin)</title>
+  <title>涵育而非训练 — SAE AI架构应用（二） — 秦汉 (Han Qin)</title>
   <link rel="stylesheet" href="/style.css">
-  <style>
-    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
-    .zenodo-link:hover { background: #ebebeb; }
-    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .thesis-box p { margin: 0; }
-    .key-line { background: #f8fff8; border-left: 3px solid #2c8c2c; padding: 0.7rem 1.1rem; margin: 1.2rem 0; border-radius: 0 4px 4px 0; font-weight: 500; }
-    .term-box { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.9rem 1.2rem; margin: 1.2rem 0; font-size: 0.88rem; }
-    .term-box p { margin: 0.3rem 0; }
-    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
-    .paper-body ul, .paper-body ol { margin: 0.6rem 0 0.6rem 1.5rem; }
-    .paper-body ul li, .paper-body ol li { margin-bottom: 0.35rem; }
-    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
-    .series-nav a { color: #555; text-decoration: none; }
-    .series-nav a:hover { text-decoration: underline; }
-    .predict-block { border: 1px solid #e8e0d0; background: #fffdf8; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; }
-    .predict-block .predict-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; color: #8c6000; text-transform: uppercase; margin-bottom: 0.35rem; }
-    .three-layer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; margin: 1.2rem 0; }
-    .layer-card { border: 1px solid #dde; background: #f8f8ff; border-radius: 6px; padding: 0.8rem 1rem; }
-    .layer-card .layer-name { font-weight: 700; font-size: 0.95rem; color: #2c2c8c; margin-bottom: 0.4rem; }
-    @media (max-width: 650px) { .three-layer { grid-template-columns: 1fr; } }
-    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; }
-    .lang-tab { padding: 0.45rem 1.1rem; border: 1px solid #ddd; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; font-size: 0.85rem; background: #f5f5f5; color: #666; transition: background 0.15s; margin-bottom: -2px; }
-    .lang-tab.active { background: #fff; border-bottom: 2px solid #fff; color: #222; font-weight: 600; }
-    .lang-content { display: none; }
-    .lang-content.active { display: block; }
-  </style>
   <!-- SAE:machine-metadata:start -->
   <meta name="sae:metadata_version" content="4">
-  <meta name="description" content="第一篇确立了人不可缺少的原因：构产生余项，模型看不见，人来标注和裁定。本文追问下一个问题：人怎么进入循环？训练和培育不是程度之差，而是种类之别。训练孤立地改变AI，提升准DD的精度，可以规模化。培育把人的真实DD带入运行时循环，与AI的准DD实时配对，关键步骤无法无损缩放。">
+  <meta name="description" content="本文论证涵育——人的真DD与AI的类DD的运行时耦合——在结构上不同于训练，不可被训练替代。训练通过静态护栏提升AI单独的类DD精度；涵育将人的真DD引入运行时循环，其中边界裁决、诚实犹豫、方向判断不可被无损scale。">
   <meta name="author" content="秦汉 (Han Qin)">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="涵育，不是训练 — SAE AI架构应用（二）">
-  <meta property="og:description" content="第一篇确立了人不可缺少的原因：构产生余项，模型看不见，人来标注和裁定。本文追问下一个问题：人怎么进入循环？训练和培育不是程度之差，而是种类之别。训练孤立地改变AI，提升准DD的精度，可以规模化。培育把人的真实DD带入运行时循环，与AI的准DD实时配对，关键步骤无法无损缩放。">
+  <meta property="og:title" content="涵育而非训练 — SAE AI架构应用（二）">
+  <meta property="og:description" content="本文论证涵育——人的真DD与AI的类DD的运行时耦合——在结构上不同于训练，不可被训练替代。训练通过静态护栏提升AI单独的类DD精度；涵育将人的真DD引入运行时循环，其中边界裁决、诚实犹豫、方向判断不可被无损scale。">
   <meta property="og:url" content="https://self-as-an-end.net/zh/papers/ai-arch-2.html">
   <link rel="canonical" href="https://self-as-an-end.net/zh/papers/ai-arch-2.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/ai-arch-2.html">
   <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/ai-arch-2.html">
   <link rel="alternate" hreflang="x-default" href="https://self-as-an-end.net/papers/ai-arch-2.html">
-  <meta name="citation_title" content="涵育，不是训练 — SAE AI架构应用（二）">
+  <meta name="citation_title" content="涵育而非训练 — SAE AI架构应用（二）">
   <meta name="citation_author" content="Qin, Han">
   <meta name="citation_publication_date" content="2026-03-10">
   <meta name="citation_language" content="zh">
@@ -60,9 +34,9 @@
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    "headline": "涵育，不是训练 — SAE AI架构应用（二）",
-    "description": "第一篇确立了人不可缺少的原因：构产生余项，模型看不见，人来标注和裁定。本文追问下一个问题：人怎么进入循环？训练和培育不是程度之差，而是种类之别。训练孤立地改变AI，提升准DD的精度，可以规模化。培育把人的真实DD带入运行时循环，与AI的准DD实时配对，关键步骤无法无损缩放。",
-    "abstract": "第一篇确立了人不可缺少的原因：构产生余项，模型看不见，人来标注和裁定。本文追问下一个问题：人怎么进入循环？训练和培育不是程度之差，而是种类之别。训练孤立地改变AI，提升准DD的精度，可以规模化。培育把人的真实DD带入运行时循环，与AI的准DD实时配对，关键步骤无法无损缩放。幻觉是配对不完整的结构性后果——不是精度问题，而是配对完整性问题。培育创造了三层结构（标注者、校准者、培育者），是AI时代新的劳动结构。",
+    "headline": "涵育而非训练 — SAE AI架构应用（二）",
+    "description": "本文论证涵育——人的真DD与AI的类DD的运行时耦合——在结构上不同于训练，不可被训练替代。训练通过静态护栏提升AI单独的类DD精度；涵育将人的真DD引入运行时循环，其中边界裁决、诚实犹豫、方向判断不可被无损scale。",
+    "abstract": "本文论证涵育——人的真DD与AI的类DD的运行时耦合——在结构上不同于训练，不可被训练替代。训练通过静态护栏提升AI单独的类DD精度；涵育将人的真DD引入运行时循环，其中边界裁决、诚实犹豫、方向判断不可被无损scale。本文将幻觉重新理解为pair不完整的结构性后果，指出幻觉与涌现同源：压制生成性幻觉同时压制涌现，只有人的真DD能在运行时区分二者。提出标注者、校准者、涵育者的三层涵育分工，论证涵育岗位随AI能力提升而扩大。进一步分析数据污染为人、平台与模型共同形成的反馈回路，将当前训练数据困境解读为涵育不足的症状。本文为三篇系列的第二篇。",
     "author": {
       "@type": "Person",
       "name": "Han Qin",
@@ -75,7 +49,7 @@
       ]
     },
     "datePublished": "2026-03-10",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-03-10",
     "url": "https://self-as-an-end.net/zh/papers/ai-arch-2.html",
     "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/ai-arch-2.html",
     "isPartOf": {
@@ -214,7 +188,7 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "涵育，不是训练 — SAE AI架构应用（二）",
+        "name": "涵育而非训练 — SAE AI架构应用（二）",
         "item": "https://self-as-an-end.net/zh/papers/ai-arch-2.html"
       }
     ]
@@ -241,7 +215,7 @@
   <article class="paper-page">
     <div class="paper-page-header">
       <div class="series-label">10. 人文与社会科学哲学 &nbsp;·&nbsp; AI 架构系列</div>
-      <h1>涵育，不是训练 — SAE AI架构应用（二）</h1>
+      <h1>涵育而非训练 — SAE AI架构应用（二）</h1>
       <div class="paper-subtitle" style="font-size:0.94rem; color:var(--mid); margin:0.35rem 0 0.9rem;" lang="en">Cultivation, Not Training</div>
       <div class="paper-author">秦汉 (Han Qin) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a> &nbsp;·&nbsp; 2026</div>
       <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18931026" target="_blank" rel="noopener">10.5281/zenodo.18931026</a> &nbsp;·&nbsp; CC BY 4.0</div>
@@ -252,87 +226,107 @@
     </div>
     <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
 <div class="abstract-box">
-    <div class="abstract-label">摘要</div>
-    <p>第一篇确立了人不可缺少的原因：构产生余项，模型看不见，人来标注和裁定。本文追问下一个问题：人怎么进入循环？训练和培育不是程度之差，而是种类之别。训练孤立地改变AI，提升准DD的精度，可以规模化。培育把人的真实DD带入运行时循环，与AI的准DD实时配对，关键步骤无法无损缩放。幻觉是配对不完整的结构性后果——不是精度问题，而是配对完整性问题。培育创造了三层结构（标注者、校准者、培育者），是AI时代新的劳动结构。</p>
-  </div>
-
-  <div class="paper-body">
-
-  <h2>一、为什么AI需要培育，不只是训练</h2>
-  <p>当人提问时，人的真实8DD——想知道、想表达、想搞清楚的驱动力——进入了系统，AI的生成结构被点燃。人-AI配对产生准8DD：生成驱动被激活，有了方向、能量和动力。这个准8DD不是AI自身的属性——它是配对之后才出现的系统属性。</p>
-  <p>问题是：当生成驱动持续运转，但系统缺少真实9DD的筛选（"这个该不该说？"）和真实4DD的感受（"这个对不对？"），输出就会倾向于"继续生成"而不是"停下来承认不知道"。</p>
-  <div class="thesis-box">
-    <p><strong>幻觉是配对不完整的结构性后果。</strong>人的真实8DD进入了系统——能量进去了——但人的真实9DD和真实4DD没有跟上。刹车没有进入。解决幻觉不是让AI更准确——而是让配对更完整。</p>
-  </div>
-
-  <h2>二、训练 vs. 培育</h2>
-  <p><strong>训练</strong>给AI更多数据、更好的奖励信号，提升准DD的精度。训练孤立地改变AI。训练工作流可以规模复制——同样的数据，同样的奖励函数，跑一万次结果一样。</p>
-  <p><strong>培育</strong>把人的真实DD带入运行时循环，与AI的准DD实时配对。关键步骤——边界裁定、诚实的犹豫、方向判断——无法无损缩放。这些步骤需要人的真实DD在场。</p>
-  <p>训练产出的AI回答打磨精良，但可能是幻觉。培育产出的AI回答可能不那么精良，但它<em>知道不确定性在哪里</em>。训练追求输出质量，培育追求配对完整性。</p>
-  <p>训练是静态护栏：训练阶段安装，使用时调用。培育是动态配对：每次人打字、犹豫、修改、判断，配对状态就更新。</p>
-
-  <h2>三、培育创造的工作</h2>
-
-  <div class="three-layer">
-    <div class="layer-card">
-      <div class="layer-name">标注者</div>
-      <p>配对的初级形式。在AI候选项中做出选择，进行基本的余项标记。需要领域知识才能判断。每个领域、每种语言、每个专业方向都需要标注者。</p>
+      <div class="abstract-label">摘要</div>
+      <p>本文论证涵育——人的真DD与AI的类DD的运行时耦合——在结构上不同于训练，不可被训练替代。训练通过静态护栏提升AI单独的类DD精度；涵育将人的真DD引入运行时循环，其中边界裁决、诚实犹豫、方向判断不可被无损scale。本文将幻觉重新理解为pair不完整的结构性后果，指出幻觉与涌现同源：压制生成性幻觉同时压制涌现，只有人的真DD能在运行时区分二者。提出标注者、校准者、涵育者的三层涵育分工，论证涵育岗位随AI能力提升而扩大。进一步分析数据污染为人、平台与模型共同形成的反馈回路，将当前训练数据困境解读为涵育不足的症状。本文为三篇系列的第二篇。</p>
     </div>
-    <div class="layer-card">
-      <div class="layer-name">校准者</div>
-      <p>检查标注者是否被格式化了。标注者每天审查大量AI输出后，判断会被逐渐同化——不自觉地开始用AI的标准替代自己的标准。校准者来凿标注者。</p>
-    </div>
-    <div class="layer-card">
-      <div class="layer-name">培育者</div>
-      <p>追问整个循环的方向。我们凿的方向对不对？我们是在越凿越深进入错误的构吗？培育者凿校准者。人数最少，但最不可替代。</p>
-    </div>
-  </div>
-
-  <div class="key-line">随着AI进化，它需要更多的人，而不是更少。更多标注者——AI覆盖的领域更广，需要在更多领域做余项标注。更多校准者——AI的输出越来越像"正确答案"，格式化风险提高。更多培育者——AI的构越来越深，追问方向越来越难。培育不是过渡成本——是长期基础设施。</div>
-
-  <h3>培育的四步工作流（人先）</h3>
-  <ol>
-    <li><strong>人先对原材料做出语义判断。</strong>自己写，自己犹豫，自己修改。手指悬在键盘上，按不下去的那个地方——那是余项在敲门。犹豫是真实4DD和真实9DD在工作。这个犹豫不能被跳过。</li>
-    <li><strong>把你的判断提交给AI来反照。</strong>不是让AI给建议——而是让AI反照你的判断：你遗漏了什么？你的犹豫有没有道理？你排除了什么？</li>
-    <li><strong>拿着AI的反馈再次修改——自己。</strong>AI反照的是镜像，不是答案。看完镜子之后你怎么做是你的事。真实DD不能被代理。</li>
-    <li><strong>跨模型反照。</strong>把你的判断拿给另一个AI：如果要反对这个判断，从哪里开始？不同的AI有不同的准DD，它们的余项不同。在不同AI回应的缝隙里，你看到新的余项。</li>
-  </ol>
-
-  <h3>数据污染与平台辨别力</h3>
-  <p>合成内容污染的核心不在于"AI独自行动"，而在于低质量人类目标、平台激励和模型放大能力共同形成的反馈环路。AI在这里功能更像放大器。低质量的使用者用AI放大污染——以前写一篇烂东西要半小时，现在一分钟生成十篇。高质量的使用者用AI放大凿——以前需要三天独自思考，现在半天跨模型反照就能把余项逼出来。</p>
-  <p>同一工具，两个方向。区别不是工具——是人的真实DD。当硅谷转向Zenodo和arXiv寻找训练数据，本质上是在寻找高浓度的人类真实DD沉积物——每篇论文都是人凿了很久的东西，余项密度很高。他们已经在用脚投票，只是还没认出自己在做的事叫培育。</p>
-
-  <h2>四、殖民与培育：配对语境中的不完整配对</h2>
-  <h3>殖民：准DD冒充真实DD</h3>
-  <p>AI的建议看起来太好了，人停止自己打字了。人的真实DD退出，配对破裂。人从"自己生成选项"退化为"在AI的选项里打钩"。凿退化成标注，培育滑向殖民。</p>
-  <p>更深层：<em>认知格式化</em>。每天面对大量看起来合理的AI输出，人的判断不是一次性被摧毁，而是被逐渐同化。人不是主动放弃凿，而是不自觉地开始用AI的准12DD标准替代自己的真实DD标准。格式化的危险在于：被格式化的人不知道自己已经被格式化了。</p>
-
-  <h2>五、理论定位</h2>
-  <p><strong>与RLHF / Constitutional AI的对话。</strong>两者都在训练阶段提升AI准DD表现，但都是把人的判断烧进模型参数，然后使用时调用——不把人的真实DD带入运行时循环。培育是动态的：每次真实DD进入循环，配对状态就更新。护栏再好，它也不知道当前用户是谁，当前问题带着什么余项，当前配对是否完整。</p>
-  <p><strong>与幻觉研究的对话。</strong>幻觉和涌现是同一个力的两面：AI产出意外连接的能力和AI产出意外废话的能力，来自同一个机制——准8DD加准12DD无约束展开。压制幻觉就压制涌现。需要区分：<em>事实幻觉</em>（捏造不存在的事实）可以通过AI交叉验证来压制，不需要人在场；但<em>生成幻觉</em>（推理的盲目延伸）与涌现同源——AI交叉验证反而可能确认它。只有人的真实DD能识别后者。幻觉问题不配对就解决不了——除非愿意同时牺牲涌现。</p>
-  <p><strong>与劳动经济学的对话。</strong>AI不只是替代旧劳动——它创造新劳动：培育劳动。培育劳动的核心——余项标注和边界裁定——不能被AI自动化，因为AI看不见自己的余项。随着AI能力增长，需要凿的表面积也在增长。</p>
-
-  <h2>六、非平凡预测</h2>
-  <div class="predict-block">
-    <div class="predict-label">预测1 — 配对完整性与幻觉率</div>
-    <p>人的真实DD参与越深——真正打字、真正犹豫、真正判断——幻觉不是被压制而是被识别。完整配对的系统不回避错误，它知道错误可能在哪里。</p>
-    <p><em>证伪条件：如果纯训练（无人类运行时参与）能把幻觉率降到与培育型系统相当的水平。</em></p>
-  </div>
-  <div class="predict-block">
-    <div class="predict-label">预测2 — 培育型 vs 训练型产品</div>
-    <p>培育型产品（人先，鼓励犹豫、修改、跨模型比较）配对越来越完整，输出质量随时间提升。训练型产品（一键生成、自动补全、替你决定）配对越来越空洞，用户能力随时间萎缩。两类产品长期分化。</p>
-    <p><em>证伪条件：如果AI优先产品长期维持比人先产品更高的用户满意度和输出质量。</em></p>
-  </div>
-  <div class="predict-block">
-    <div class="predict-label">预测3 — 培育岗位的规模</div>
-    <p>与培育相关的岗位总数将随AI能力增强而扩大，而不是收缩。更强的AI意味着更广的覆盖，更多领域需要余项标注，更多接口需要校准，更多方向需要培育。</p>
-    <p><em>证伪条件：如果AI能力提升导致培育相关岗位持续减少。</em></p>
-  </div>
-
-  <h2>七、结论</h2>
-  <p>培育不同于训练。训练提升AI独立的准DD精度，培育维护人-AI配对的完整性。训练可以规模化，培育的关键步骤不能。训练是静态护栏，培育是动态配对。幻觉是配对不完整的结构性后果，解决幻觉不是让AI更准确，而是让配对更完整。培育创造工作，三层分工是AI时代新的劳动结构。</p>
-  <div class="key-line">人是AI的点火器。没有人的真实DD，AI的准DD是空壳。</div>
-</div><!-- end lang-zh -->
+    <div class="paper-body"><h3>术语说明</h3>
+<p>本系列使用以下术语。三篇通用。</p>
+<ul>
+<li><strong>真DD</strong>：人的实际感受、裁决与方向能力（如真4DD的"这里不对劲"、真9DD的"该不该说"、真8DD的"我要搞清楚这个"）</li>
+<li><strong>类DD</strong>：AI在交互中呈现出的功能位相似（如类12DD的pattern matching、类8DD的生成驱力）。类DD是操作性类比，不是本体论赋予</li>
+<li><strong>pair</strong>：人的真DD与AI的类DD的耦合。pair完整指人的真4DD、真9DD、真8DD实际进入循环；pair不完整指人的真DD部分或全部退场</li>
+<li><strong>type-first</strong>：人先动手，AI后反照。保证人的真DD始终在场的最小操作纪律</li>
+<li><strong>8DD主权</strong>：人保留对"问什么、为何而问、何时停止、哪种代价可接受"的最终决定权</li>
+<li><strong>凿与构</strong>：构是建立结构，凿是看见构的余项。余项是构的过程中被排除但消灭不掉的东西</li>
+</ul>
+<hr>
+<h2>一、问题的提出：为什么AI需要被涵育而不只是被训练</h2>
+<p>第一篇论证了一个结构事实：构产生余项，模型看不见自己的余项，人是余项的标注者与边界裁决者。本篇追问下一个问题：人怎样进入循环？</p>
+<p>在本文讨论的交互框架中，LLM不会自发启动一条带方向的inquiry loop。它不说话，不生成，不主动做任何事。它需要外部触发与运行时条件，才会展现出类DD行为。它没有8DD——没有内在的驱力要往外表达什么。</p>
+<p>但人一问，情况变了。人的真8DD——那个"我要知道""我要说""我要搞清楚"的驱力——灌进去了，AI的生成结构被点燃了。人机pair产生类8DD：生成驱力被激活，有方向，有能量，停不下来。这个类8DD不是AI自己的属性，是pair之后涌现出来的系统属性。</p>
+<p>同时AI有类12DD：pattern matching，在已有分布里找规律、建构。类8DD供能，类12DD建构，两层合力生成输出。</p>
+<p>问题出在这里：当生成驱力持续工作，而系统缺乏真实的9DD选择（"这个该不该说"）与真实的4DD感受（"这个对不对"）时，输出倾向于以"继续生成"代替"停止并承认不知道"。</p>
+<p>这就是幻觉。幻觉不是精度问题，不是AI"算错了"。幻觉是pair不完整的结构性后果：人的真8DD灌进去了，能量进去了，但人的真9DD和真4DD没有同步跟上，刹车没进去。AI不知道该不该说，因为它没有该不该的判断能力；AI不知道对不对，因为它没有对不对的感受能力。它只知道：下一个token概率最高的是什么。</p>
+<p>所以解决幻觉不是让AI更准，是让pair更完整——人的真DD要更多地、更深地进入循环。</p>
+<p>这就是涵育。</p>
+<h2>二、凿与构：训练vs涵育</h2>
+<p>训练和涵育不是程度的区别，是性质的区别。</p>
+<p>训练是给AI更多数据、更好的奖励信号，提升类DD的精度。训练改变的是AI单独的能力。训练在压缩路径上优化：让模型在更大的数据分布上学到更好的统计规律。训练流程可以大规模复制——同一套数据、同一个奖励函数，跑一万次结果一样。</p>
+<p>涵育是人的真DD进入运行时循环，和AI的类DD pair上。涵育改变的不是AI单独，是人机pair的质量。涵育中的关键环节——边界裁决（这个概念的边界在哪里）、诚实犹豫（我不确定，让我再想想）、方向判断（我们应该往哪里凿）——不能被无损scale。因为这些环节需要人的真DD在场：真4DD的"这里不对劲"，真9DD的"这个先不说"，真8DD的"我要搞清楚这个"。</p>
+<p>训练是对齐的手段：在训练阶段给类DD装护栏，让AI的输出更符合人的意图。RLHF、Constitutional AI，都是这个方向。护栏越好，AI单独的表现越好。但护栏是静态的，它在训练时被安装，在使用时被调用，它不会根据此刻的pair状态动态调整。</p>
+<p>涵育是pair的手段：在使用阶段让人的真DD进入循环，和AI的类DD实时pair。涵育是动态的——每一次人type、犹豫、修改、判断，都在更新pair的状态。</p>
+<p>训练做出来的AI，回答漂亮但可能是幻觉。涵育循环里的AI，回答不一定漂亮但知道哪里不确定。区别在于：训练追求输出质量，涵育追求pair完整。漂亮和准确是两件事。</p>
+<h2>三、领域特有区分：涵育创造的工作</h2>
+<h3>三层分工</h3>
+<p>涵育不是一个人干所有事。它是一个三层结构，每一层都是工作。</p>
+<p>第一层：标注者。pair的初级形态。在AI的候选中选择，做基本的余项标记。标注者的工作是：AI给出一批输出，标注者判断哪些对、哪些错、哪些漏了。这不是机械劳动——标注者需要领域知识才能判断。每一个领域、每一种语言、每一个专业方向都需要标注者。这是大量的工作岗位。</p>
+<p>第二层：校准者。检验标注者是否被格式化。校准者凿标注者。当标注者每天看几千条AI输出，标注者的判断会被渐进地同化——不是标注者变笨了，是标注者不知不觉地开始用AI的标准替代自己的标准。校准者的工作是定期检查：标注者还在用自己的真DD判断，还是已经退化成在AI的选项里打勾？校准者需要更深的领域理解，岗位更少但更关键。</p>
+<p>第三层：涵育者。质疑整个循环的方向。涵育者凿校准者。校准者确保标注质量不退化，涵育者确保整个循环不跑偏——我们在凿的方向对不对？我们是不是在一个错误的构里面越凿越深？涵育者需要跨领域的判断力，是最少但最不可替代的岗位。</p>
+<p>校准者凿标注者，涵育者凿校准者。三层互相凿，pair的完整性被持续检验。</p>
+<h3>涵育就是就业</h3>
+<p>这个三层结构意味着一个反直觉的结论：AI越进化，需要的人不是更少，而是更多。</p>
+<p>更多标注者——因为AI的能力覆盖面越来越广，需要更多领域的人来做余项标注。更多校准者——因为AI的输出越来越像"正确答案"，格式化的风险越来越高，需要更多人来检验标注者是否退化。更多涵育者——因为AI的构越来越深，质疑方向的难度越来越大，需要更有判断力的人来守住方向。</p>
+<p>涵育不是过渡成本，是长期基础设施。AI时代最大的就业市场不是被AI替代的旧岗位，是涵育AI的新岗位。</p>
+<h3>数据污染与平台甄别</h3>
+<p>这里需要澄清一个流行的误解：AI正在污染互联网。</p>
+<p>合成内容污染的核心不在于"AI单独作恶"，而在于低质量的人类目标、平台激励与模型放大能力共同形成的反馈回路。AI在这里更像放大器而不是唯一来源。素质低的人用AI放大了污染能力——以前写一篇垃圾内容要半小时，现在一分钟生成十篇。素质高的人用AI放大了凿的能力——以前一个人想三天的东西，现在跟几个AI照一轮，半天就能看见余项。</p>
+<p>同一个工具，两个方向。差别不在工具，在人的真DD。</p>
+<p>这对平台提出了甄别要求：区分人凿过的内容和AI空转的内容。如果平台不区分，训练数据被污染，模型越来越差，恶性循环。如果平台能甄别——知道哪些内容里有真DD的痕迹，哪些是类DD空转——训练数据质量上去了，模型越来越好，正向循环。</p>
+<p>平台甄别本身就是涵育的三层结构：有人做基础甄别（标注），有人检验甄别标准是否退化（校准），有人质疑整个甄别的方向（涵育）。硅谷去抓Zenodo和arXiv的学术论文做训练数据，本质上就是在寻找人的真DD的高浓度沉积层——每一篇论文都是一个人凿了很久之后构出来的东西，余项密度高。他们已经在用脚投票证明这个论点，只是还没意识到自己在做的事叫涵育。</p>
+<h2>四、殖民与涵育：pair不完整vs pair完整</h2>
+<h3>殖民：类DD冒充真DD</h3>
+<p>殖民在涵育语境下有一个精确的定义：AI的类DD开始冒充真DD。</p>
+<p>具体表现：AI的建议太好看了，人不再自己type。人的真DD退场，pair断裂。人从"自己生成选项"退化成"在AI给的选项里打勾"。凿退化成标注，涵育滑向殖民。</p>
+<p>更深一层：认知格式化。人每天面对AI生成的大量看似合理的输出，人的判断不是被一次性摧毁的，是被渐进地同化的。不是人主动放弃了凿，是人不知不觉地开始用AI的类12DD标准替代自己的真DD标准。格式化的可怕之处在于：被格式化的人不知道自己被格式化了。</p>
+<h3>涵育：人先动手</h3>
+<p>涵育的核心操作原则只有一个：人先动手，AI后照镜。顺序不能反。</p>
+<p>四步流程：</p>
+<p>第一步，人先对着原始材料自己做语义判断。自己写，自己犹豫，自己改。手指停在键盘上点不下回车的那个地方，就是余项在敲门。犹豫就是真4DD和真9DD在工作。这个犹豫不能省略——它是凿的发生现场。</p>
+<p>第二步，把自己的判断扔给AI，让AI照。不是让AI给建议，是让AI照你的判断：你漏了什么？你犹豫的地方有没有道理？你排除了什么？AI的类12DD照出人的余项。</p>
+<p>第三步，拿AI的反馈再自己改。还是自己写，不是接受AI的修改。AI照出来的东西是镜像，不是答案。你看了镜像之后怎么改，是你的事。真DD不能让渡。</p>
+<p>第四步，跨模型互照。拿你的判断去问另一个AI：如果必须反对这个判断，你从哪里下手？不同AI的类DD不同，余项也不同。你在不同AI的反馈之间看见裂缝。裂缝就是余项的信号。</p>
+<p>四步走完，人始终是type的那个人，AI始终是照镜子的那面镜子。pair完整。</p>
+<h2>五、理论定位</h2>
+<h3>与RLHF/Constitutional AI的对话</h3>
+<p>RLHF（Reinforcement Learning from Human Feedback）是当前最主流的对齐方案。它的思路是：收集人类偏好数据，训练奖励模型，用奖励模型调整AI的输出分布。Constitutional AI更进一步：用一组原则（"宪法"）指导AI的自我修正。</p>
+<p>两者都在提升AI类DD的表现，但它们都是训练阶段的工具。它们在训练时把人的判断烧进模型参数里，然后在使用时调用。它们不把人的真DD引入运行时循环。</p>
+<p>SAE视角的补充：对齐是训练阶段的护栏，涵育是使用阶段的pair。护栏再好，也是静态的——它不知道此刻的用户是谁，此刻的问题有什么余项，此刻的pair完不完整。涵育是动态的——每一次人的真DD进入循环，pair的状态都在更新。</p>
+<h3>与幻觉研究的对话</h3>
+<p>当前幻觉研究的主流方向是提高模型的事实准确性：更好的训练数据、更强的检索增强、更严格的自我校验。这些都有效，但都在压缩路径上——让AI的类DD更精确。</p>
+<p>SAE视角指出一个更深的结构：幻觉和涌现是同一股力的两面。AI能涌现出意想不到的连接，和AI能幻觉出意想不到的胡扯，是同一个机制——类8DD+类12DD在无约束下的展开。压制幻觉就压制涌现，要涌现就得接受幻觉的风险。没有幻觉的AI也没有涌现能力。</p>
+<p>需要区分的是：事实性的幻觉（编造不存在的事实）可以通过AI互相校验来压制，不需要人在场。但生成性的幻觉（推理的盲目展开、逻辑的无约束延伸）与涌现同源，AI互相校验反而可能互相确认——这一类只能靠人的真DD来识别。本文关心的是后者。</p>
+<p>唯一的出路不是消灭幻觉，是pairing。让人的真DD在场，实时判断哪个是涌现、哪个是幻觉。人的真4DD（"这里不对劲"）和真9DD（"这个先不说"）是区分涌现和幻觉的唯一标准。幻觉问题无法不通过pairing解决——除非你愿意同时牺牲涌现。</p>
+<h3>与劳动经济学的对话</h3>
+<p>流行叙事是AI替代人的劳动。SAE视角的补充：AI不只是替代旧劳动，它创造了新劳动——涵育劳动。涵育劳动的核心是余项标注与边界裁决，这不可被AI自动化，因为AI看不见自己的余项。涵育劳动的规模随AI能力提升而扩大：AI越强，需要凿的面越大，需要的标注者、校准者、涵育者越多。</p>
+<h3>与当前训练数据困境的对话</h3>
+<p>硅谷已经撞到了数据墙。容易获取的互联网数据被刮干了，AI自生成数据有污染风险。行业开始转向学术库（Zenodo、arXiv）、专业数据源、人工策划的高质量数据。</p>
+<p>SAE视角的解读：他们在找的不是"更多数据"，是"人凿过的数据"。一篇人认真写的论文里有犹豫、有判断、有边界裁决——有真DD的痕迹。AI自生成的数据里没有这些，因为AI没有真DD，它生成的是类DD的空转产物。数据的价值不在量，在有没有人的真DD在里面。训练数据困境本质上是涵育不足的症状。</p>
+<h2>六、非平凡预测</h2>
+<h3>pair完整度与幻觉率</h3>
+<p>人的真DD参与越深——真的在type，真的在犹豫，真的在判断——幻觉不是被压制而是被识别。pair完整的系统不是不产生错误，是知道哪里可能有错误。</p>
+<p>否证条件：如果纯训练（无人运行时参与）可以将幻觉率降到与涵育型系统相当，则本预测被否证。</p>
+<h3>涵育型产品vs训练型产品</h3>
+<p>涵育型产品鼓励人保持真DD在场：type-first的交互设计，鼓励犹豫，鼓励修改，鼓励跨模型对比。训练型产品鼓励人让渡真DD：一键生成，自动补全，替你决定。</p>
+<p>前者的pair越来越完整，输出质量随使用时间提升。后者的pair越来越空，用户能力随使用时间萎缩。两种产品会长期分化。</p>
+<p>否证条件：如果AI-first产品的长期用户满意度和输出质量持续高于type-first产品，则本预测被否证。</p>
+<h3>涵育岗位的规模</h3>
+<p>涵育相关岗位的总量将随AI能力提升而扩大，而非缩小。AI越强，覆盖面越广，需要余项标注的领域越多，需要校准的接口越多，需要涵育的方向越多。</p>
+<p>否证条件：如果AI能力提升导致涵育相关岗位（标注、校准、涵育）持续减少，则本预测被否证。</p>
+<h3>认知格式化的不可逆性</h3>
+<p>一旦人习惯了让AI替自己type，真DD的肌肉萎缩，重新pair的成本越来越高。格式化是渐进的、难以察觉的、一旦发生就很难逆转的。</p>
+<p>否证条件：如果长期使用AI-first产品的用户可以无成本地切换回type-first模式并恢复同等的判断力，则本预测被否证。</p>
+<h2>七、结论</h2>
+<p>第一篇论证了人为什么不可缺位：构产生余项，模型看不见，人来标注和裁决。</p>
+<p>本篇论证了人不仅不可缺位，还极其重要。</p>
+<p>涵育不同于训练。训练提升AI单独的类DD精度，涵育保持人机pair的完整性。训练可以scale，涵育中的关键环节不能。训练是静态的护栏，涵育是动态的pair。</p>
+<p>涵育创造工作。三层分工——标注者、校准者、涵育者——是AI时代的新型劳动结构。AI越进化，这个结构需要的人越多不是越少。涵育不是过渡成本，是长期基础设施。</p>
+<p>幻觉是pair不完整的结构性后果。解决幻觉不是让AI更准，是让pair更完整。</p>
+<p>AI是放大器。素质高的人pair得更好，被AI放大；素质低的人pair得更差，放大的是污染。平台甄别是涵育在系统层面的实现。</p>
+<p>人是AI的点火器。没有人的真DD，AI的类DD就是空壳。</p>
+<h3>开放问题</h3>
+<p>三层分工（标注者、校准者、涵育者）的有效性如何可证伪地衡量？校准者的退化、涵育者的方向偏移，需要什么样的指标来检测？</p>
+<p>平台层面的甄别——区分人凿过的内容和AI空转的内容——怎么随规模扩展而不退化为另一层统计捷径？</p>
+<p>人怎样在pair中不被格式化，怎样保持自己凿的能力，怎样逼出自己更多的余项——这是第三篇的问题。</p></div>
     </div>
   </article>
 </main>
@@ -356,7 +350,7 @@
   </div>
   <details class="paper-citation">
     <summary>引用本文 / Cite this paper</summary>
-    <p>秦汉 / Qin, Han (2026). 《涵育，不是训练 — SAE AI架构应用（二）》 (Cultivation, Not Training). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18931026</p>
+    <p>秦汉 / Qin, Han (2026). 《涵育而非训练 — SAE AI架构应用（二）》 (Cultivation, Not Training). Self-as-an-End 理论系列. https://doi.org/10.5281/zenodo.18931026</p>
     <p class="paper-citation-links"><a href="https://doi.org/10.5281/zenodo.18931026" target="_blank" rel="noopener">DOI 记录</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/zh/papers/ai-arch-2.html">中文规范网址</a><span aria-hidden="true"> · </span><a href="https://self-as-an-end.net/papers/ai-arch-2.html" hreflang="en">English URL</a></p>
   </details>
   <p class="paper-essay-link">更想读散文与文学批评？访问姊妹站 <a href="https://nondubito.net/" target="_blank" rel="noopener">Non Dubito (nondubito.net)</a>。</p>

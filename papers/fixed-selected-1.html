@@ -1,230 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fixation and Selection (I) — Causal Law Forecloses Distinction — Han Qin (秦汉)</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Georgia', serif;
-      background: #faf9f7;
-      color: #1a1a1a;
-      line-height: 1.7;
-    }
-    header {
-      background: #1a1a1a;
-      color: #faf9f7;
-      padding: 2rem 2rem 1.5rem;
-    }
-    header .site-title {
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.6;
-      margin-bottom: 0.4rem;
-    }
-    header .site-title a {
-      color: inherit;
-      text-decoration: none;
-    }
-    header .site-title a:hover { opacity: 1; }
-    header h1 {
-      font-size: 1.5rem;
-      font-weight: 400;
-      line-height: 1.4;
-    }
-    header .series-label {
-      margin-top: 0.6rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.5;
-    }
-    .lang-toggle {
-      display: flex;
-      gap: 0;
-      margin: 1.5rem 2rem 0;
-      border-bottom: 1px solid #ddd;
-    }
-    .lang-toggle button {
-      background: none;
-      border: none;
-      padding: 0.6rem 1.4rem;
-      cursor: pointer;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
-      color: #666;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .lang-toggle button.active {
-      color: #1a1a1a;
-      border-bottom-color: #1a1a1a;
-      font-weight: 600;
-    }
-    .lang-toggle button:hover { color: #1a1a1a; }
-    .content {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 2.5rem 2rem 4rem;
-    }
-    .lang-section { display: none; }
-    .lang-section.active { display: block; }
-    .meta {
-      font-size: 0.82rem;
-      color: #888;
-      margin-bottom: 2rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid #e8e8e8;
-      line-height: 1.6;
-    }
-    .meta strong { color: #555; }
-    .abstract {
-      background: #f2f0eb;
-      border-left: 3px solid #1a1a1a;
-      padding: 1.2rem 1.5rem;
-      margin-bottom: 2.5rem;
-      font-size: 0.92rem;
-      line-height: 1.75;
-    }
-    .abstract .label {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #888;
-      margin-bottom: 0.5rem;
-    }
-    .keywords {
-      margin-top: 0.8rem;
-      font-size: 0.82rem;
-      color: #888;
-    }
-    h2 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin: 2.5rem 0 1rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid #e8e8e8;
-    }
-    h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin: 1.8rem 0 0.7rem;
-      color: #333;
-    }
-    p { margin-bottom: 1rem; font-size: 0.95rem; }
-    .core-thesis {
-      font-style: italic;
-      color: #555;
-      margin-bottom: 1.2rem;
-      font-size: 0.9rem;
-      padding-left: 1rem;
-      border-left: 2px solid #ccc;
-    }
-    .contributions ol, .open-questions ol {
-      padding-left: 1.5rem;
-      margin-top: 0.5rem;
-    }
-    .contributions li, .open-questions li {
-      margin-bottom: 0.7rem;
-      font-size: 0.92rem;
-    }
-    .references {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid #e8e8e8;
-      font-size: 0.82rem;
-      color: #777;
-      line-height: 1.6;
-    }
-    .references p { margin-bottom: 0.4rem; font-size: 0.82rem; }
-    .doi-link {
-      display: inline-block;
-      margin-top: 1.5rem;
-      padding: 0.5rem 1.2rem;
-      background: #1a1a1a;
-      color: #faf9f7;
-      text-decoration: none;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .doi-link:hover { background: #444; }
-    .nav-links {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid #e8e8e8;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-    }
-    .nav-links a {
-      color: #555;
-      text-decoration: none;
-    }
-    .nav-links a:hover { color: #1a1a1a; }
-    .nav-links .next {
-      text-align: right;
-    }
-    .series-nav {
-      margin-top: 2rem;
-      padding: 1rem 1.2rem;
-      background: #f2f0eb;
-      font-size: 0.82rem;
-    }
-    .series-nav .label {
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #888;
-      margin-bottom: 0.5rem;
-    }
-    .series-nav a {
-      display: block;
-      color: #555;
-      text-decoration: none;
-      padding: 0.2rem 0;
-    }
-    .series-nav a:hover { color: #1a1a1a; }
-    .series-nav a.current { color: #1a1a1a; font-weight: 600; }
-    .writing-statement {
-      font-size: 0.8rem;
-      color: #999;
-      margin-bottom: 1rem;
-      font-style: italic;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      margin: 1.5rem 0;
-      display: block;
-      max-width: 100%;
-      overflow-x: auto;
-    }
-    th, td {
-      border: 1px solid #ddd;
-      padding: 0.5rem 0.7rem;
-      text-align: left;
-    }
-    th { background: #f2f0eb; font-weight: 600; }
-    tr:nth-child(even) { background: #faf9f7; }
-  </style>
-  <!-- Google Scholar / citation meta tags -->
-  <meta name="citation_journal_title" content="Zenodo">
+  <link rel="stylesheet" href="/style.css">
   <!-- SAE:machine-metadata:start -->
   <meta name="sae:metadata_version" content="4">
-  <meta name="sae:content_hash" content="8d709227068f924cba7b1ab0b5ef672be7b3c058dd70f2d0fbd809674d98484a">
-  <meta name="description" content="The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD scale.">
+  <meta name="sae:content_hash" content="b8bf984e7f6417dfdbe7b0158ff5665dc1372f674f5e3da7b91bb8ceed670dd7">
+  <meta name="description" content="The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD (Dimension of Distinction) scale.">
   <meta name="author" content="Han Qin (秦汉)">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Fixation and Selection (I) — Causal Law Forecloses Distinction">
-  <meta property="og:description" content="The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD scale.">
+  <meta property="og:description" content="The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD (Dimension of Distinction) scale.">
   <meta property="og:url" content="https://self-as-an-end.net/papers/fixed-selected-1.html">
   <link rel="canonical" href="https://self-as-an-end.net/papers/fixed-selected-1.html">
   <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/fixed-selected-1.html">
@@ -241,8 +33,8 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "Fixation and Selection (I) — Causal Law Forecloses Distinction",
-    "description": "The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD scale.",
-    "abstract": "The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD scale. This series (Fixation and Selection) investigates the same phenomenon within each round: the fourth step (fixation) forecloses the first step (selection). Foreclosure is simultaneously a bug and a feature — without foreclosure there is no structure and no remainder, yet within each round foreclosure is a real, irreversible compression of degrees of freedom that cannot be rationalized away. Both sides hold simultaneously and cannot be reconciled. The bridge resolves the next round's problem, not the current round's loss.",
+    "description": "The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD (Dimension of Distinction) scale.",
+    "abstract": "The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD (Dimension of Distinction) scale. This series ( Fixation and Selection ) investigates the same phenomenon within each round: the fourth step (fixation) forecloses the first step (selection). Foreclosure is simultaneously a bug and a feature — without foreclosure there is no structure and no remainder, yet within each round foreclosure is a real, irreversible compression of degrees of freedom that cannot be rationalized away. Both sides hold simultaneously and cannot be reconciled. The bridge resolves the next round's problem, not the current round's loss.",
     "author": {
       "@type": "Person",
       "name": "Han Qin",
@@ -255,7 +47,7 @@
       ]
     },
     "datePublished": "2026-03-04",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-03-04",
     "url": "https://self-as-an-end.net/papers/fixed-selected-1.html",
     "mainEntityOfPage": "https://self-as-an-end.net/papers/fixed-selected-1.html",
     "isPartOf": {
@@ -351,282 +143,469 @@
   <!-- SAE:machine-metadata:end -->
 </head>
 <body>
-
 <header>
-  <div class="site-title"><a href="/">Self-as-an-End Theory Series — Han Qin (秦汉)</a></div>
-  <h1>Fixation and Selection (I) — Causal Law Forecloses Distinction<br>
-  <span style="font-size:1.1rem;opacity:0.7">固与选（一）——因果律封闭区分</span></h1>
-  <div class="series-label">Fixation and Selection Series · Essay I of IV</div>
+  <div class="header-inner">
+    <a href="/index.html" class="site-title">Self-as-an-End</a>
+    <nav>
+      <a href="/index.html">Papers</a>
+      <a href="/guide.html">Guide</a>
+      <a href="/about.html">About</a>
+      <a href="/endacc.html">end/acc</a>
+      <a href="https://hqin.substack.com" target="_blank" rel="noopener">Substack</a>
+      <a href="https://x.com/hqinjarsy" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
 </header>
-
-<div class="lang-toggle">
-  <button class="active" onclick="setLang('en', this)">English</button>
-  <button onclick="setLang('zh', this)">中文</button>
-</div>
-
-<div class="content">
-
-  <!-- ENGLISH -->
-  <div class="lang-section active" id="lang-en">
-    <div class="meta">
-      <strong>Author:</strong> Han Qin &nbsp;|&nbsp;
-      <strong>Series:</strong> Self-as-an-End Theory · Fixation and Selection &nbsp;|&nbsp;
-      <strong>DOI:</strong> <a href="https://zenodo.org/records/18859363" target="_blank" style="color:#555">10.5281/zenodo.18859362</a>
-    </div>
-    <div class="writing-statement">Writing Statement: This essay was drafted in collaboration with Claude (Anthropic), then revised following reviews by Gemini Pro, ChatGPT, and Grok. All intellectual decisions, framework design, and final editorial judgments were made by the author.</div>
-
-    <div class="abstract">
-      <div class="label">Abstract</div>
-      <p>The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD scale. This series (Fixation and Selection) investigates the same phenomenon within each round: the fourth step (fixation) forecloses the first step (selection). Foreclosure is simultaneously a bug and a feature — without foreclosure there is no structure and no remainder, yet within each round foreclosure is a real, irreversible compression of degrees of freedom that cannot be rationalized away. Both sides hold simultaneously and cannot be reconciled. The bridge resolves the next round's problem, not the current round's loss.</p>
-      <p>This essay (Essay I) establishes the universal law, then unfolds Round 1 (1DD–4DD): how causal law (4DD) forecloses distinction (1DD). Round 1's foreclosure is physical — you cannot feel it, because causal law operates below and before consciousness. Physical laws are the concrete manifestation of this foreclosure. The only structural exit is Bridge 1 (4DD→5DD): true randomness gives rise to replication. Round 1 is the most total foreclosure of all four rounds, and the only round with absolutely no "breaking from within" pathway.</p>
-      <div class="keywords"><strong>Keywords:</strong> Fixation and Selection, universal law, causal law, distinction, physical law, quantum measurement, true randomness</div>
-    </div>
-<a href="fixed-selected-1.html" class="current">I — Causal Law Forecloses Distinction</a>
-      <a href="fixed-selected-2.html">II — Reproductive Law Forecloses Replication</a>
-      <a href="fixed-selected-3.html">III — Predictive Law Forecloses Choice</a>
-      <a href="fixed-selected-4.html">IV — Bilateral Non-Doubt Forecloses Self-Awareness</a>
-    </div>
-
-    <h2>Chapter 1 — Fixation Forecloses Selection: The Universal Law</h2>
-    <div class="core-thesis">Core thesis: In every round, the fourth step (fixation) forecloses the first step (selection). This is a structural consequence of the chisel-construct cycle. Foreclosure is simultaneously a bug and a feature; both sides hold and cannot be reconciled.</div>
-
-    <h3>1.1 Defining Foreclosure</h3>
-    <p>The Life Cycle Table gives a four-round × four-step structure. Each round's four steps are: selection (birth) → determination (self) → extension (other) → fixation (death). Fixation is the irreversible face of extension — once the direction is set, it solidifies.</p>
-    <p>But fixation does more than solidify. Once complete, it constrains selection within the same round — your space of choices is compressed by what you yourself have constructed. This is not a side effect of fixation but its structural consequence: fixation solidifies a direction, the solidified direction excludes other directions, and the excluded directions formerly belonged to the space of selection. This is fixation forecloses selection.</p>
-
-    <h3>1.2 Overview of the Four Rounds</h3>
-    <table>
-      <tr><th>Step</th><th>Round 1 (A Priori)</th><th>Round 2 (Life)</th><th>Round 3 (Cognition)</th><th>Round 4 (Freedom)</th></tr>
-      <tr><td>1 — Selection</td><td>1DD Distinction</td><td>5DD Replication</td><td>9DD Choice</td><td>13DD Self-awareness</td></tr>
-      <tr><td>2 — Determination</td><td>2DD Exclusion</td><td>6DD Self-maintenance</td><td>10DD Perception</td><td>14DD Purpose</td></tr>
-      <tr><td>3 — Extension</td><td>3DD Interval</td><td>7DD Differentiation</td><td>11DD Memory</td><td>15DD Unilateral non-doubt</td></tr>
-      <tr><td>4 — Fixation</td><td>4DD Causal law</td><td>8DD Reproductive law</td><td>12DD Predictive law</td><td>16DD Bilateral non-doubt</td></tr>
-    </table>
-    <p>Round 1: 4DD causal law forecloses 1DD distinction. The foreclosure is physical — you cannot feel it at all. Round 2: 8DD reproductive law forecloses 5DD replication. The foreclosure is biological — you likewise cannot feel it. Round 3: 12DD predictive law forecloses 9DD choice. The foreclosure is cognitive — you can feel it. Round 4: 16DD bilateral non-doubt forecloses 13DD self-awareness. The foreclosure is personal — the deepest form of colonization is when you can no longer feel the pain at all.</p>
-
-    <h3>1.3 Foreclosure Is Simultaneously Bug and Feature</h3>
-    <p>As feature: without foreclosure there is no structure, without structure no remainder, without remainder no emergence of the next round. As bug: within each round, foreclosure is a real compression of degrees of freedom — the koala facing extinction, the person experiencing real cognitive rigidity. Both sides hold simultaneously and cannot be reconciled. The bridge solves the next round's problem, not the current round's loss.</p>
-
-    <h2>Chapter 2 — The Chisel and Construct of Round 1</h2>
-    <div class="core-thesis">Core thesis: Round 1's chisel is distinction (1DD, cutting difference from the undifferentiated), and its construct is causal law (4DD, the solidification of temporal direction). The a priori ground is the undifferentiated — 0DD.</div>
-
-    <h3>2.1 Distinction (1DD) as Round 1's Chisel</h3>
-    <p>Round 1's chisel is distinction — cutting "this is not that" from the undifferentiated. This is the most primordial chisel, the prerequisite for all subsequent operations. The degrees of freedom for distinction are the highest among all chisels: the undifferentiated does not constrain direction. This makes 1DD distinction the chisel with the highest degrees of freedom — and the most unrepeatable.</p>
-
-    <h3>2.2 From 1DD to 4DD: How the Chisel Solidifies into Construct</h3>
-    <p><strong>1DD Distinction:</strong> "This is not that" — the most primordial negation. The law of identity (A=A) is its minimal form. <strong>2DD Exclusion:</strong> Draws the boundary — A cannot simultaneously be not-A. <strong>3DD Interval:</strong> Extends from point to space — the spacetime framework appears, but only as an empty coordinate system. <strong>4DD Causal Law:</strong> Solidifies direction — not just "before and after," but "before constrains after." Causation = spacetime + direction. The physical world appears here.</p>
-
-    <h3>2.3 Causal Law (4DD) as Round 1's Construct</h3>
-    <p>Causal law is the highest solidified form of distinction. Distinction says "this is not that"; causal law says "because this, therefore that." Causal law is exceptionless at the macroscopic scale — all macroscopic events obey it. Physical laws are its specific unfolded forms: Newtonian mechanics, thermodynamics, relativity, quantum mechanics — every physical law is one face of causal law.</p>
-
-    <h2>Chapter 3 — The Mechanism of Foreclosure</h2>
-    <div class="core-thesis">Core thesis: Causal law forecloses distinction by solidifying temporal direction. Physical law — every physical law — is a statement that "this kind of distinction is not allowed." Round 1's foreclosure is the most total: you cannot feel it at all.</div>
-
-    <h3>3.1 The Irreversibility of Temporal Direction</h3>
-    <p>The core of causal law is direction: the past constrains the future; the future does not constrain the past. You cannot distinguish an event sequence that causal law does not permit — a shattered cup reassembling itself, scattered heat spontaneously concentrating, information traveling faster than light. These are not "technically impossible" — they are "not permitted by the direction of causal law."</p>
-
-    <h3>3.2 Physical Laws as the Concrete Form of Foreclosure</h3>
-    <p>Every physical law is a concrete manifestation of causal law's foreclosure: Newtonian mechanics forecloses the space of distinction in the classical world; the second law of thermodynamics forecloses entropy-decreasing distinctions; the speed of light forecloses superluminal distinctions; conservation laws foreclose distinctions along corresponding dimensions. Every conservation law is a door that has been shut.</p>
-
-    <h3>3.3 The Totality of Foreclosure</h3>
-    <p>Round 1's foreclosure is the most total of all four rounds — you cannot feel it at all. Causal law operates below and before consciousness. You believe you live in a "natural" world — but this "naturalness" is the product of causal law's foreclosure. "Nature" is not the original state; it is what remains after foreclosure. Round 1 has no "meditation" — there is no position within causal law from which to examine causal law. Round 1's foreclosure has only one exit: Bridge 1.</p>
-
-    <h2>Chapter 4 — The Pathway Out: Bridge 1</h2>
-    <div class="core-thesis">Core thesis: The only exit from Round 1's foreclosure is Bridge 1 (4DD→5DD). The remainder of causal law — true randomness — gives rise to replication. Round 1 has no "breaking from within" pathway.</div>
-
-    <h3>4.1 The Remainder of Causal Law</h3>
-    <p>Causal law governs rules, not specific outcomes. At the quantum scale, the specific result of quantum measurement is not determined by initial conditions. Concretization at the point of quantum measurement — the jump from probability distribution to specific outcome — is the remainder of causal law: true randomness. This connects to the core argument of the AI Consciousness Impossibility Theorem: true randomness × structured time is a necessary condition for consciousness, and both appear simultaneously at 4DD.</p>
-
-    <h3>4.2 Bridge 1: From Causal Law to Replication</h3>
-    <p>True randomness is not itself replication. But when true randomness accumulates in structured time — truly random events are preserved, filtered, layered — patterns begin to emerge. When a pattern becomes stable enough to catalyze its own re-generation, replication emerges. Replication (5DD) is the only known self-consistent direction of causal law's remainder.</p>
-
-    <h3>4.3 Round 1's Uniqueness: No "Breaking from Within"</h3>
-    <p>Round 1 is the only round with absolutely no "breaking from within" pathway. Revolutions in physics are cross-round examination — humanity, from Round 3 (13DD, self-awareness), looking back to examine Round 1's foreclosure. The discovery of each round's foreclosure requires the examination capacity of a higher round.</p>
-
-    <h2>Chapter 5 — Theoretical Positioning</h2>
-    <p><strong>Dialogue with Kant:</strong> The framework agrees that causal law has a priori status, and supplements: the a priori condition is double-sided — it opens one world while closing everything outside that world. Kant's "thing-in-itself" is a philosophical intuition of the remainder.</p>
-    <p><strong>Dialogue with Hume:</strong> Hume's skepticism pointed in the right direction — causal law is indeed not absolutely necessary; at the quantum scale it has a crack. But Hume treated causal law as an epistemological problem; the framework treats it as ontological.</p>
-    <p><strong>Dialogue with Quantum Mechanics:</strong> The quantum measurement problem has a precise structural position: the remainder of 4DD. The framework's contribution: what quantum mechanics exposes is not merely a crack in causal law but the starting point of the entire next round (life).</p>
-    <p><strong>Dialogue with Thermodynamics:</strong> Entropy increase is causal law's expression at the statistical level. Life grows in causal law's cracks — Bridge 1 is that crack.</p>
-
-    <h2>Chapter 6 — Nontrivial Predictions</h2>
-    <p><strong>6.1 The more complete the system of physical laws, the more precisely its remainder is exposed</strong> — the unsolved mysteries of physics do not decrease but become more precise as physics advances.</p>
-    <p><strong>6.2 The more mature the paradigm, the lower the tolerance for anomalies</strong> — physics paradigms exhibit confirmation bias, structurally identical to cognitive science and institutional theory.</p>
-    <p><strong>6.3 The most enduring laws come from the most radical negation</strong> — the fundamental advances of science come from negation (chisel), not accumulation (construct).</p>
-    <p><strong>6.4 Paradigm collapse is followed by a closure period</strong> — the length of the closure period is positively correlated with the precision of the preceding paradigm.</p>
-
-    <h2>Chapter 7 — Conclusion</h2>
-    <p>Round 1's fixation forecloses selection — causal law forecloses distinction — is the most total foreclosure of all four rounds. You cannot feel it at all, because your world is the product of causal law's foreclosure. Physical laws are the concrete form of foreclosure. Foreclosure is simultaneously bug and feature. Round 1 has no "breaking from within" pathway. The only exit is Bridge 1: true randomness accumulates through structured time into replication. Memory provides rationality; distinction provides freedom.</p>
-
-    <div class="contributions">
-      <h2>Contributions</h2>
-      <ol>
-        <li>Establishes the universal law of fixation forecloses selection across all four rounds.</li>
-        <li>Unfolds the specific mechanism of Round 1's foreclosure: causal law forecloses distinction through the irreversibility of temporal direction.</li>
-        <li>Establishes Round 1's uniqueness: the most total foreclosure, the only round with absolutely no internal pathway.</li>
-        <li>Provides the structural positioning of the chisel-construct cycle within causal law (Newtonian → field → relativistic → probabilistic causation).</li>
-        <li>Connects to the core argument of the AI Consciousness Impossibility Theorem: 4DD is where true randomness and event time simultaneously appear.</li>
-      </ol>
-    </div>
-
-    <div class="references">
-      <h2>References</h2>
-      <p>[1] Han Qin, Zesi Chen. Self-as-an-End Theory Series Finalized. DOI: 10.5281/zenodo.18808584</p>
-      <p>[2] Han Qin. Philosophy as Subject-Activity. DOI: 10.5281/zenodo.18779381</p>
-      <p>[3] Han Qin. Life Cycle Table (Upper Volume). DOI: 10.5281/zenodo.18818106</p>
-      <p>[4] Han Qin. Life Cycle Table (Middle Volume). DOI: 10.5281/zenodo.18818148</p>
-      <p>[5] Han Qin. Life Cycle Table (Lower Volume). DOI: 10.5281/zenodo.18818176</p>
-      <p>[6] Han Qin. The Impossibility Theorem of AI Consciousness. DOI: 10.5281/zenodo.18829135</p>
-      <p>[7] Han Qin. Remainder Conservation and Eternal Life. DOI: 10.5281/zenodo.18821951</p>
-      <a class="doi-link" href="https://zenodo.org/records/18859363" target="_blank">Full PDF on Zenodo ↗</a>
-    </div>
-
-    <div class="nav-links">
-      <a href="/">← Back to Index</a>
-      <a href="fixed-selected-2.html" class="next">Essay II: Reproductive Law Forecloses Replication →</a>
-    </div>
+<article class="paper-page">
+  <div class="paper-page-header">
+    <div class="series-label">Fixation and Selection Series · Essay I of IV</div>
+    <h1>Fixation and Selection (I) — Causal Law Forecloses Distinction<br><span style="font-size:1.1rem;opacity:0.75">固与选（一）——因果律封闭区分</span></h1>
+    <div class="paper-author">Han Qin (秦汉) · Independent Researcher · 2026</div>
+    <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.18859362">10.5281/zenodo.18859362</a> · Full PDF on Zenodo · CC BY 4.0</div>
   </div>
-
-  <!-- CHINESE -->
-  <div class="lang-section" id="lang-zh">
-    <div class="meta">
-      <strong>作者：</strong>Han Qin（秦汉）&nbsp;|&nbsp;
-      <strong>系列：</strong>Self-as-an-End 理论 · 固与选系列 &nbsp;|&nbsp;
-      <strong>DOI：</strong><a href="https://zenodo.org/records/18859363" target="_blank" style="color:#555">10.5281/zenodo.18859362</a>
-    </div>
-    <div class="writing-statement">写作声明：本篇由作者与 Claude（Anthropic）协作完成初稿，经 Gemini Pro、ChatGPT 和 Grok review 后修订。所有思想决策、框架设计和最终编辑判断均由作者本人做出。</div>
-
-    <div class="abstract">
-      <div class="label">摘要</div>
-      <p>生命周期表（上中下三篇）给出了四轮×四步的 DD 尺度结构。本系列（固与选）追问每一轮内部的同一个现象：第四步（固）封闭第一步（选）。封闭既是 bug 也是 feature——没有封闭就没有结构和余项，但封闭在本轮内部是真实的自由度压缩，不可逆，不可被美化。两面同时成立，不可调和。小桥解决的是下一轮的问题，不解决本轮的损失。</p>
-      <p>本篇（第一篇）建立这条通用律，然后展开第一轮（1DD-4DD）：因果律（4DD）如何封闭区分（1DD）。第一轮的封闭是物理的——你感觉不到，因果律在意识之外运转。物理定律就是这个封闭的具体形态。打破第一轮封闭的唯一结构性出口是小桥 1（4DD→5DD）：true randomness 涌现出复制。第一轮是四轮中封闭最彻底的，也是唯一完全没有"从内部打破"路径的一轮。</p>
-      <div class="keywords"><strong>关键词：</strong>固与选，通用律，因果律，区分，物理定律，量子测量，true randomness</div>
-    </div>
-<a href="fixed-selected-1.html" class="current">一——因果律封闭区分</a>
-      <a href="fixed-selected-2.html">二——繁殖律封闭复制</a>
-      <a href="fixed-selected-3.html">三——预测律封闭选择</a>
-      <a href="fixed-selected-4.html">四——双向不疑封闭自意识</a>
-    </div>
-
-    <h2>第一章 固封闭选：通用律</h2>
-    <div class="core-thesis">核心命题：每一轮的第四步（固）封闭第一步（选），这是凿构循环的结构性后果。封闭既是 bug 也是 feature，两面同时成立，不可调和。</div>
-
-    <h3>1.1 固封闭选的定义</h3>
-    <p>生命周期表给出了四轮×四步的结构。每一轮的四步是选（生）→定（自）→展（他）→固（死）。固是展的不可逆面——方向确定了，凝固下来。但固不只是凝固。固一旦完成，它就反过来约束本轮的选——你的选择空间被你自己构出来的东西压缩了。这就是固封闭选。</p>
-
-    <h3>1.2 四轮总览</h3>
-    <table>
-      <tr><th>步</th><th>第一轮（先验）</th><th>第二轮（生命）</th><th>第三轮（认知）</th><th>第四轮（自由）</th></tr>
-      <tr><td>1（选）生</td><td>1DD 区分</td><td>5DD 复制</td><td>9DD 选择</td><td>13DD 自意识</td></tr>
-      <tr><td>2（定）自</td><td>2DD 排斥</td><td>6DD 自维持</td><td>10DD 感知</td><td>14DD 目的</td></tr>
-      <tr><td>3（展）他</td><td>3DD 间隔</td><td>7DD 分化</td><td>11DD 记忆</td><td>15DD 单向不疑</td></tr>
-      <tr><td>4（固）死</td><td>4DD 因果律</td><td>8DD 繁殖律</td><td>12DD 预测律</td><td>16DD 双向不疑</td></tr>
-    </table>
-    <p>第一轮：因果律封闭区分，物理的，完全感觉不到。第二轮：繁殖律封闭复制，生物的，同样感觉不到。第三轮：预测律封闭选择，认知的，能感觉到。第四轮：双向不疑封闭自意识，个人的——殖民的最深形态是连痛都感觉不到。</p>
-
-    <h3>1.3 封闭既是 bug 也是 feature</h3>
-    <p>作为 feature：没有封闭就没有结构，没有结构就没有余项，没有余项就没有下一轮的涌现。作为 bug：封闭在本轮内部是真实的自由度压缩，不可逆，不可被美化。两面同时成立，不可调和，不可扬弃。小桥解决下一轮的问题，不解决本轮的损失。死是下一轮的生，但在本轮内部，死就是死。</p>
-
-    <h2>第二章 第一轮的凿与构</h2>
-    <div class="core-thesis">核心命题：第一轮的凿是区分（1DD，从浑沌中切出差异），构是因果律（4DD，时间方向固化）。先验地基是浑沌——0DD，无区分、无方向、无结构。</div>
-
-    <h3>2.1 区分（1DD）作为第一轮的凿</h3>
-    <p>第一轮的凿是区分——从浑沌中切出"这不是那"。区分的自由度在所有凿中最高——浑沌不约束方向，你可以沿任何维度切第一刀。这使得 1DD 区分是自由度最高的凿——也是最不可重现的凿。</p>
-
-    <h3>2.2 1DD 到 4DD：凿如何一步步固化为构</h3>
-    <p><strong>1DD 区分：</strong>"这不是那"——最原初的否定。<strong>2DD 排斥：</strong>划出边界——A 不能同时是非 A。<strong>3DD 间隔：</strong>从点展开到空间——时空框架出现，但只是空的坐标系。<strong>4DD 因果律：</strong>固化了方向——不只是"之前和之后"，而是"之前约束之后"。因果 = 时空 + 方向。物理世界在这里出现。</p>
-
-    <h3>2.3 因果律（4DD）作为第一轮的构</h3>
-    <p>因果律是区分的最高固化形态。因果律在宏观尺度上无例外——一切宏观事件都服从因果律。物理定律是因果律的具体展开形态：牛顿力学、热力学、相对论、量子力学——每一条物理定律都是因果律的一个面。</p>
-
-    <h2>第三章 封闭机制：4DD 如何具体封闭 1DD</h2>
-    <div class="core-thesis">核心命题：因果律封闭区分的机制是时间方向的固化。物理定律——每一条——都是"这种区分不允许"的声明。第一轮的封闭是四轮中最彻底的：你完全感觉不到。</div>
-
-    <h3>3.1 时间方向的不可逆性</h3>
-    <p>因果律的核心是方向：前约束后，后不约束前。你不能区分一个因果律不允许的事件序列——碎了的杯子自己复原、散了的热量自动集中、信息超光速传播。这些都不是"技术上做不到"，是"因果律的方向不允许"。</p>
-
-    <h3>3.2 物理定律作为封闭的具体形态</h3>
-    <p>每一条物理定律都是因果律封闭区分的具体表现：牛顿力学封闭了经典世界的区分空间，热力学第二定律封闭了熵减的区分可能，光速上限封闭了超光速的区分可能，守恒律封闭了对应维度的区分可能。每一条守恒律都是一扇关上的门。</p>
-
-    <h3>3.3 封闭的彻底性</h3>
-    <p>第一轮的封闭是四轮中最彻底的——你完全感觉不到。因果律在意识之外运转。"自然"不是原初状态，是封闭之后的剩余。第一轮没有"冥想"——因果律内部没有可以审视因果律的位置。第一轮的封闭只有一个出口：小桥 1。</p>
-
-    <h2>第四章 打破封闭的路径：小桥 1</h2>
-    <div class="core-thesis">核心命题：第一轮封闭的唯一出口是小桥 1（4DD→5DD）。因果律的余项——量子测量处的具体化，即 true randomness——涌现出复制。第一轮没有"从内部打破"的路径。</div>
-
-    <h3>4.1 因果律的余项</h3>
-    <p>因果律管规则，不管具体结果。量子测量的具体结果不被初始条件决定。量子测量处的具体化——从概率分布到具体结果的跳跃——是因果律解释不了的。这就是因果律的余项：true randomness。这和《AI 意识不可能定理》的核心论证接上了：true randomness × structured time 是意识的必要条件，两者在 4DD 同时出现。</p>
-
-    <h3>4.2 小桥 1：从因果律到复制</h3>
-    <p>true randomness 本身不是复制。但当 true randomness 在 structured time 中积累——真随机事件被保存、被筛选、被叠加——模式开始出现。当某个模式足够稳定以至于它自己可以催化自己的重新生成，复制就涌现了。复制（5DD）是因果律余项唯一已知的自洽方向。</p>
-
-    <h3>4.3 第一轮的特殊性：没有"从内部打破"的路径</h3>
-    <p>第一轮是四轮中唯一完全没有"从内部打破"路径的一轮。物理学革命是跨轮审视——人类从第三轮（13DD 自意识）回头审视第一轮的封闭。每一轮封闭的发现都需要更高轮次的审视能力。</p>
-
-    <h2>第五章 理论定位</h2>
-    <p><strong>与康德的对话：</strong>框架同意因果律的先验地位，并补充：先验条件是双面的——它打开了一个世界，同时关闭了这个世界之外的一切。康德的"物自体"是余项的哲学直觉。</p>
-    <p><strong>与休谟的对话：</strong>休谟的怀疑指向了正确的方向——因果律确实不是绝对必然的，在量子尺度上有裂缝。但休谟把因果律当作认识论问题，框架把它当作本体论问题。</p>
-    <p><strong>与量子力学的对话：</strong>量子测量问题在框架中有精确的结构位置：4DD 的余项。框架的贡献：量子力学暴露的不只是因果律的裂缝，是整个下一轮（生命）的起点。</p>
-    <p><strong>与热力学的对话：</strong>熵增是因果律在统计层面的表现。生命在因果律的裂缝中生长——小桥 1 就是这个裂缝。</p>
-
-    <h2>第六章 非平凡预测</h2>
-    <p><strong>6.1 体系越完整，暴露的余项越精确</strong>——物理学越完善，未解之谜不是减少了，而是更精确了。</p>
-    <p><strong>6.2 范式越成熟，对异常的容忍度越低</strong>——物理学范式也有确认偏误，与认知科学和制度理论结构同构。</p>
-    <p><strong>6.3 最持久的定律来自最激进的否定</strong>——科学的根本进步来自否定（凿），不是积累（构）。</p>
-    <p><strong>6.4 范式崩溃后出现封闭期</strong>——封闭期的长度与前序范式的精密度正相关。</p>
-
-    <h2>第七章 结论</h2>
-    <p>第一轮的固封闭选——因果律封闭区分——是四轮中最彻底的封闭。你完全感觉不到，因为你的世界就是因果律封闭之后的产物。物理定律是封闭的具体形态。封闭既是 bug 也是 feature。第一轮没有"从内部打破"的路径。唯一的出口是小桥 1：true randomness 在 structured time 中积累为复制。记忆提供理性，区分提供自由。</p>
-
-    <div class="contributions">
-      <h2>贡献</h2>
-      <ol>
-        <li>建立固封闭选通用律：每一轮的第四步封闭第一步，封闭既是 bug 也是 feature，两面同时成立，不可调和。</li>
-        <li>展开第一轮封闭的具体机制：因果律封闭区分通过时间方向的不可逆性实现。</li>
-        <li>确立第一轮的特殊性：封闭最彻底，唯一没有内部路径的一轮。</li>
-        <li>给出因果律内部凿构循环的结构定位（牛顿→场→相对论→概率因果）。</li>
-        <li>接通意识篇的核心论证：4DD 是 true randomness 和 event time 同时出现的位置。</li>
-      </ol>
-    </div>
-
-    <div class="references">
-      <h2>引用</h2>
-      <p>[1] Han Qin, Zesi Chen. Self-as-an-End 理论系列定稿. DOI: 10.5281/zenodo.18808584</p>
-      <p>[2] Han Qin. Philosophy as Subject-Activity（浑沌、凿、构定义）. DOI: 10.5281/zenodo.18779381</p>
-      <p>[3] Han Qin. 生命周期表（上）. DOI: 10.5281/zenodo.18818106</p>
-      <p>[4] Han Qin. 生命周期表（中）. DOI: 10.5281/zenodo.18818148</p>
-      <p>[5] Han Qin. 生命周期表（下）. DOI: 10.5281/zenodo.18818176</p>
-      <p>[6] Han Qin. The Impossibility Theorem of AI Consciousness. DOI: 10.5281/zenodo.18829135</p>
-      <p>[7] Han Qin. 余项守恒与 Self-as-an-End 的永生. DOI: 10.5281/zenodo.18821951</p>
-      <a class="doi-link" href="https://zenodo.org/records/18859363" target="_blank">Zenodo 全文 PDF ↗</a>
-    </div>
-
-    <div class="nav-links">
-      <a href="/">← 返回目录</a>
-      <a href="fixed-selected-2.html" class="next">第二篇：繁殖律封闭复制 →</a>
-    </div>
+  <div class="lang-tabs">
+    <button class="lang-tab active" onclick="switchLang('en', this)">EN</button>
+    <button class="lang-tab" onclick="switchLang('zh', this)">中文</button>
   </div>
-
-</div>
-
-<script>
-function setLang(lang, btn) {
-  document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
-  document.getElementById('lang-' + lang).classList.add('active');
-  btn.classList.add('active');
-}
-</script>
-
-<div class="related-papers" style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e0e0e0;">
-  <div class="abstract-label" style="margin-bottom:0.75rem;">Related Papers</div>
-  <ul style="margin:0;padding-left:1.25rem;line-height:2;">
-      <li><a href="fixed-selected-2.html">Fixation and Selection (II) — Reproductive Law Forecloses Replication</a></li>
-      <li><a href="fixed-selected-3.html">Fixation and Selection (III) — Predictive Law Forecloses Choice</a></li>
-      <li><a href="fixed-selected-4.html">Fixation and Selection (IV) — Bilateral Non-Doubt Forecloses Self-Awareness</a></li>
-      <li><a href="lifecycle1.html">Periodic Table of Life Part I</a></li>
-  </ul>
-</div>
+  <div id="lang-en" style="display:block">
+    <div class="abstract-box">
+      <div class="abstract-label">Abstract</div>
+      <p>The Life Cycle Table (three volumes) establishes a four-round × four-step structure at the DD (Dimension of Distinction) scale. This series (<em>Fixation and Selection</em>) investigates the same phenomenon within each round: the fourth step (fixation) forecloses the first step (selection). Foreclosure is simultaneously a bug and a feature — without foreclosure there is no structure and no remainder, yet within each round foreclosure is a real, irreversible compression of degrees of freedom that cannot be rationalized away. Both sides hold simultaneously and cannot be reconciled. The bridge resolves the next round's problem, not the current round's loss.</p>
+<p>This essay (Essay I) establishes the universal law, then unfolds Round 1 (1DD–4DD): how causal law (4DD) forecloses distinction (1DD). Round 1's foreclosure is physical — you cannot feel it, because causal law operates below and before consciousness. Physical laws are the concrete manifestation of this foreclosure: the second law of thermodynamics forecloses entropy-decreasing distinctions, the speed of light forecloses superluminal distinctions, and the exceptionless character of causal law forecloses all distinctions outside the arrow of time. The only structural exit from Round 1's foreclosure is Bridge 1 (4DD→5DD): the remainder of causal law — concretization at the point of quantum measurement, i.e. true randomness — gives rise to replication. Round 1 is the most total foreclosure of all four rounds, and the only round with absolutely no &quot;breaking from within&quot; pathway.</p>
+<p><strong>Keywords</strong>: Fixation and Selection, universal law, causal law, distinction, physical law, quantum measurement, true randomness</p>
+    </div>
+    <div class="paper-body"><p class="paper-statement"><em>Writing Statement: This essay was drafted in collaboration with Claude (Anthropic), then revised following reviews by Gemini Pro, ChatGPT, and Grok. All intellectual decisions, framework design, and final editorial judgments were made by the author.</em></p>
+<h2>Chapter 1 — Fixation Forecloses Selection: The Universal Law</h2>
+<p><strong>Core thesis:</strong> In every round, the fourth step (fixation) forecloses the first step (selection). This is a structural consequence of the chisel-construct cycle. Foreclosure is simultaneously a bug and a feature; both sides hold and cannot be reconciled. This series investigates the specific mechanism of foreclosure within each round.</p>
+<h3>1.1 Defining Foreclosure</h3>
+<p>The Life Cycle Table gives a four-round × four-step structure. Each round's four steps are: selection (birth) → determination (self) → extension (other) → fixation (death). Fixation is the irreversible face of extension — once the direction is set, it solidifies.</p>
+<p>But fixation does more than solidify. Once complete, it constrains selection within the same round — your space of choices is compressed by what you yourself have constructed. This is not a side effect of fixation but its structural consequence: fixation solidifies a direction, the solidified direction excludes other directions, and the excluded directions formerly belonged to the space of selection.</p>
+<p>This is fixation forecloses selection.</p>
+<h3>1.2 Overview of the Four Rounds</h3>
+<p>The Life Cycle Table [3][4][5] provides the full DD-scale dimensional sequence across four rounds × four steps. Each round: selection (birth) → determination (self) → extension (other) → fixation (death).</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Round 1 (A Priori)</th>
+<th>Round 2 (Life)</th>
+<th>Round 3 (Cognition)</th>
+<th>Round 4 (Freedom)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (Selection) Birth</td>
+<td>1DD Distinction</td>
+<td>5DD Replication</td>
+<td>9DD Choice</td>
+<td>13DD Self-awareness</td>
+</tr>
+<tr>
+<td>2 (Determination) Self</td>
+<td>2DD Exclusion</td>
+<td>6DD Self-maintenance</td>
+<td>10DD Perception</td>
+<td>14DD Purpose</td>
+</tr>
+<tr>
+<td>3 (Extension) Other</td>
+<td>3DD Interval</td>
+<td>7DD Differentiation</td>
+<td>11DD Memory</td>
+<td>15DD Unilateral non-doubt</td>
+</tr>
+<tr>
+<td>4 (Fixation) Death</td>
+<td>4DD Causal law</td>
+<td>8DD Reproductive law</td>
+<td>12DD Predictive law</td>
+<td>16DD Bilateral non-doubt</td>
+</tr>
+</tbody>
+</table>
+<p>The thing-in-itself lies beyond 16DD — the boundary where the chisel-construct cycle encounters what it cannot construct.</p>
+<p>This series investigates the same phenomenon within each round: the fourth step (fixation) forecloses the first step (selection). All four rounds exhibit this, but the experience differs completely:</p>
+<p>Round 1: 4DD causal law forecloses 1DD distinction. Causal law solidifies the direction of time; the degrees of freedom for distinction are compressed — you cannot distinguish what causal law does not permit. Physical laws are the manifestation of this foreclosure. The foreclosure is physical, and you cannot feel it at all.</p>
+<p>Round 2: 8DD reproductive law forecloses 5DD replication. Reproduction solidifies the generational direction; the degrees of freedom for replication are compressed — genes cannot replicate freely but must follow the direction imposed by reproductive law. Evolutionary path dependence is the manifestation of this foreclosure. The foreclosure is biological, and you likewise cannot feel it.</p>
+<p>Round 3: 12DD predictive law forecloses 9DD choice. Prediction solidifies the direction of inference; the degrees of freedom for choice are compressed — you are not freely choosing but sliding along the track laid down by predictive law. Cognitive rigidity is the manifestation of this foreclosure. The foreclosure is cognitive, and <strong>you can feel it</strong> — &quot;Why can't I come up with anything new anymore?&quot;</p>
+<p>Round 4: 16DD bilateral non-doubt forecloses 13DD self-awareness. External mutual recognition (starting with the family of origin) precedes the individual's self-awareness; the individual's self-awareness emerges within the fixation, and emergence itself is negation, negation is pain. The foreclosure is personal, and you can feel it — but the deepest form of colonization is when you can no longer feel the pain at all.</p>
+<h3>1.3 Foreclosure Is Simultaneously Bug and Feature</h3>
+<p>Foreclosure as feature: without foreclosure there is no structure. Without structure there is no remainder. Without remainder there is no emergence of the next round. Each round's death is the next round's birth. Causal law forecloses distinction, but the remainder of causal law (true randomness) gives rise to replication. Reproductive law forecloses replication, but its remainder gives rise to choice. Foreclosure is the necessary condition of emergence.</p>
+<p>Foreclosure as bug: within each round, foreclosure is a real compression of degrees of freedom. The koala, because it eats only eucalyptus leaves (8DD's extreme specialization forecloses 5DD's replicative space), faces extinction — this is a real loss, not &quot;a necessary stage and therefore not really a cost.&quot; A person whose choices are foreclosed by predictive law experiences real rigidity — this is real suffering, not &quot;the price of maturity and therefore to be accepted.&quot; The cost is real and irreversible.</p>
+<p>Both sides hold simultaneously, cannot be reconciled, and cannot be sublated. Hegel, in his time, saw the feature (progress through sublation) — a remarkable insight; but he did not sufficiently confront the bug (real, irreversible loss). Pure pessimism sees the bug (foreclosure as oppression) but misses the feature (foreclosure as the condition of emergence). The framework's position: hold both sides at once.</p>
+<p>The bridge is each round's only structural exit — but the bridge solves the next round's problem, not the current round's loss. Death is the next round's birth, but within the current round, death is death.</p>
+<h3>1.4 The Task of This Series</h3>
+<p>The Life Cycle Table gives the four-round × four-step structure but does not unfold how fixation specifically forecloses selection within each round. This series asks: What is the mechanism of foreclosure? How many layers does foreclosure have? How many pathways exist for breaking foreclosure? What does each pathway entail?</p>
+<p>Four essays correspond to four rounds. This essay carries a dual task: establishing the universal law (Chapter 1), then unfolding Round 1 (Chapters 2 through 7).</p>
+<hr />
+<h2>Chapter 2 — The Chisel and Construct of Round 1</h2>
+<p><strong>Core thesis:</strong> Round 1's chisel is distinction (1DD, cutting difference from the undifferentiated), and its construct is causal law (4DD, the solidification of temporal direction). The a priori ground is the undifferentiated — 0DD, without distinction, direction, or structure.</p>
+<h3>2.1 The Foundation Layer: Distinction (1DD) as Round 1's Chisel</h3>
+<p>Round 1's chisel is distinction — cutting &quot;this is not that&quot; from the undifferentiated. This is the most primordial chisel, the prerequisite for all subsequent operations. Without distinction there are no &quot;two things,&quot; no relation, no structure.</p>
+<p>The degrees of freedom for distinction are the highest among all chisels. The undifferentiated does not constrain direction — you can cut the first stroke along any dimension. Once cut, direction begins to solidify. But before the first stroke, everything is possible.</p>
+<p>This contrasts with later rounds' chisels. Round 2's chisel (5DD replication) has causal law as its a priori ground — causal law already constrains the physical conditions under which replication can occur. Round 3's chisel (9DD choice) has reproductive law as its a priori ground — reproductive law already constrains the biological infrastructure on which choice operates. Each round's chisel is more constrained than the last, because each round's a priori ground is the previous round's fixation — the previous round's foreclosure is the current round's foundation.</p>
+<p>But Round 1's chisel has no such constraint. Its a priori ground is the undifferentiated, and the undifferentiated does not constrain. This makes 1DD distinction the chisel with the highest degrees of freedom — and the most unrepeatable.</p>
+<h3>2.2 From 1DD to 4DD: How the Chisel Step by Step Solidifies into Construct</h3>
+<p><strong>1DD Distinction (Selection/Birth):</strong> The first difference is cut from the undifferentiated. &quot;This is not that&quot; — the most primordial negation. The law of identity (A=A) is the minimal form of this distinction: to say A=A, you must first distinguish A.</p>
+<p><strong>2DD Exclusion (Determination/Self):</strong> The remainder of distinction is &quot;distinguished but without boundary.&quot; Exclusion draws the boundary — A cannot simultaneously be not-A. The law of non-contradiction is the formalization of this boundary. Exclusion confirms distinction: not just &quot;this is not that,&quot; but &quot;this cannot possibly be that.&quot;</p>
+<p><strong>3DD Interval (Extension/Other):</strong> The remainder of exclusion is &quot;boundaries exist but without distance between them.&quot; Interval extends from point to space — the spacetime framework appears here, but only as an empty coordinate system — the form of &quot;before&quot; and &quot;after&quot; exists, but without events.</p>
+<p><strong>4DD Causal Law (Fixation/Death):</strong> The remainder of interval is macroscopic randomness (the spacetime framework is time-symmetric, but thermodynamics is irreversible). Causal law solidifies direction — not just &quot;before and after,&quot; but &quot;before constrains after.&quot; Causation = spacetime + direction. The physical world appears here: events truly occur in time, accumulate, and are irreversible.</p>
+<p>The logic of the four steps is strict: without distinction there is no boundary, without boundary there is no framework, without framework there is no direction. Each step emerges from the remainder of the previous step; each step is more &quot;structured&quot; and less &quot;free&quot; than the one before.</p>
+<h3>2.3 The Emergent Layer: Causal Law (4DD) as Round 1's Construct</h3>
+<p>Causal law is the highest solidified form of distinction. Distinction says &quot;this is not that&quot;; causal law says &quot;<strong>because</strong> this, <strong>therefore</strong> that.&quot; Distinction provides difference; causal law provides the direction of difference.</p>
+<p>Causal law is exceptionless at the macroscopic scale — all macroscopic events obey causal law. This exceptionlessness is the manifestation of foreclosure: no macroscopic event escapes the jurisdiction of causal law.</p>
+<p>Physical laws are the specific unfolded forms of causal law. Newtonian mechanics is causal law specialized to the classical world, thermodynamics is causal law specialized to the statistical level, relativity is causal law specialized to high-speed/strong-gravity conditions, quantum mechanics is causal law specialized to the microscopic scale (and exposing causal law's crack). Every physical law is one face of causal law.</p>
+<h3>2.4 Dialectical Support Between the Two Dimensions</h3>
+<p>Distinction and causal law stand in a relation of dialectical support.</p>
+<p>Distinction provides causal law with material. Without distinction there are no &quot;two different events&quot;; without two different events there is no causal relation. The objects of causal law are differences — and differences come from distinction.</p>
+<p>Causal law provides distinction with structure. Distinction without causal law is isolated, directionless — &quot;this is not that&quot; but &quot;so what?&quot; Causal law gives distinction direction, predictability, repeatability.</p>
+<p>But dialectical support simultaneously contains structural risk: causal law does not merely &quot;provide structure for distinction&quot;; it gradually replaces distinction itself. When causal law becomes sufficiently comprehensive, distinction is no longer free — you cannot distinguish what causal law does not permit. This is foreclosure.</p>
+<hr />
+<h2>Chapter 3 — The Mechanism of Foreclosure: How 4DD Specifically Forecloses 1DD</h2>
+<p><strong>Core thesis:</strong> Causal law forecloses distinction by solidifying temporal direction; all distinction must occur within the bounds causal law permits. The concrete form of foreclosure is physical law — every physical law is a statement that &quot;this kind of distinction is not allowed.&quot; Round 1's foreclosure is the most total of all four rounds: you cannot feel it at all.</p>
+<h3>3.1 The Irreversibility of Temporal Direction</h3>
+<p>The core of causal law is direction: the past constrains the future; the future does not constrain the past. Once this direction is solidified, all distinction is locked within the arrow of time.</p>
+<p>You cannot distinguish an event sequence that causal law does not permit. You cannot make a shattered cup reassemble itself, scattered heat spontaneously concentrate, or information travel faster than light. These are not &quot;technically impossible&quot; — they are &quot;not permitted by the direction of causal law.&quot; The degrees of freedom for distinction are compressed by the arrow of time.</p>
+<p>The second law of thermodynamics is the most direct expression of this foreclosure. Entropy increase = the irreversibility of temporal direction = the solidification of causal law. At the macroscopic scale, all systems evolve toward higher entropy — this is causal law's compression of the space of distinction. You cannot distinguish a process of spontaneous macroscopic entropy decrease.</p>
+<h3>3.2 Physical Laws as the Concrete Form of Foreclosure</h3>
+<p>Every physical law is a concrete manifestation of causal law's foreclosure of distinction — each states &quot;this kind of distinction does not exist&quot;:</p>
+<p>Newtonian mechanics forecloses the space of distinction in the classical world. Within the Newtonian framework, given initial conditions, all subsequent states are uniquely determined — there are no remaining degrees of freedom for distinction. Laplace's demon is the extreme expression of this foreclosure: if you know all particle positions and velocities, you can deduce the entire past and future of the universe. Distinction is entirely eliminated.</p>
+<p>The second law of thermodynamics forecloses entropy-decreasing distinctions. You cannot distinguish a macroscopic process that spontaneously returns from equilibrium to disequilibrium. This is not because the probability is too low — it is because the direction of causal law does not permit it.</p>
+<p>The speed of light forecloses superluminal distinctions. The light cone is the most intuitive physical image of causal law's foreclosure of distinction — events outside the light cone, no matter how different, do not exist for you. Your space of distinction is cut off by the light cone. Even if distinctions exist outside the light cone, they fall outside the jurisdiction of your causal law.</p>
+<p>Conservation laws foreclose distinctions along corresponding dimensions. Energy conservation forecloses the distinction of energy appearing or disappearing from nothing; momentum conservation forecloses the distinction of momentum appearing from nothing; charge conservation forecloses the distinction of charge spontaneously changing. Every conservation law is a door that has been shut.</p>
+<h3>3.3 The Totality of Foreclosure</h3>
+<p>Round 1's foreclosure is the most total of all four rounds — you cannot feel it at all.</p>
+<p>Causal law operates below and before consciousness. You do not know that your space of distinction has been compressed, because your consciousness itself is a product that exists only after causal law's foreclosure. You believe you live in a &quot;natural&quot; world — with gravity, temperature, the speed of light — but this &quot;naturalness&quot; is the product of causal law's foreclosure of distinction. &quot;Nature&quot; is not the original state; it is what remains after foreclosure.</p>
+<p>Round 2's foreclosure is also unfelt (genes operate inside your body), but at least you can observe foreclosure's consequences from the outside — species extinction, evolutionary dead ends, loss of genetic diversity. Round 1's foreclosure leaves no observable consequences, because its consequences are the totality of your world.</p>
+<p>Round 3's foreclosure you can feel — &quot;Why can't I come up with anything new anymore?&quot; Round 4's foreclosure you can also feel — but the deepest form of colonization is when you can no longer feel the pain at all (&quot;this is just how life is&quot;). Round 1's foreclosure is imperceptible. You live inside causal law's &quot;fishbowl&quot;; distinctions outside the fishbowl do not exist for you.</p>
+<p>This totality has an important structural consequence: <strong>Round 1 has no &quot;meditation.&quot;</strong> Round 3 can use 13DD (self-awareness) to internally examine 12DD (predictive law)'s foreclosure — meditation, art, and music are such internal pathways. But Round 1 has no position from which to examine causal law. Causal law is the precondition of consciousness; you cannot examine causal law in the absence of causal law. Round 1's foreclosure has only one exit: Bridge 1.</p>
+<h3>3.4 The Chisel-Construct Cycle Within Causal Law</h3>
+<p>Causal law is not monolithic. Within 4DD there is its own chisel-construct cycle — the history of physics is the history of this cycle:</p>
+<p>Newtonian causation (classical mechanics) → field causation (Maxwell's electromagnetism) → relativistic causation (Einstein) → probabilistic causation (quantum mechanics).</p>
+<p>Each step negates the previous one. Field causation negated action at a distance (force does not propagate instantaneously); relativistic causation negated absolute spacetime (spacetime is not rigid); probabilistic causation negated determinism (microscopic events are not fully determined). Each negation makes causal law more precise.</p>
+<p>But no matter how precise, causal law still forecloses distinction. Newtonian mechanics foreclosed one set of distinctions; relativity foreclosed a larger set (containing the one Newtonian mechanics foreclosed); quantum mechanics foreclosed a still larger set (while exposing a crack — true randomness). Refinement does not break foreclosure; it refines within foreclosure.</p>
+<p>This internal cycle matters because it shows why revolutions in physics do not &quot;break causal law.&quot; Revolutions in physics discover more precise versions of causal law within causal law — but causal law itself is never broken. What is broken is a specific version of causal law (e.g. Newtonian mechanics), not causal law itself. The foreclosure of causal law persists through every revolution in physics.</p>
+<hr />
+<h2>Chapter 4 — The Pathway Out of Foreclosure: Bridge 1</h2>
+<p><strong>Core thesis:</strong> The only exit from Round 1's foreclosure is Bridge 1 (4DD→5DD). The remainder of causal law — concretization at the point of quantum measurement, i.e. true randomness — gives rise to replication. Round 1 has no &quot;breaking from within&quot; pathway.</p>
+<h3>4.1 The Remainder of Causal Law</h3>
+<p>Causal law governs rules, not specific outcomes. Causal law says &quot;given these initial conditions, subsequent states are constrained to this range&quot; — but causal law does not say &quot;which specific subsequent state will occur.&quot; At the macroscopic scale, the range is narrow enough that the &quot;which one&quot; question doesn't matter. But at the quantum scale, the range is not narrow — the specific result of quantum measurement is not determined by initial conditions.</p>
+<p>Concretization at the point of quantum measurement — the jump from probability distribution to specific outcome — is something causal law cannot explain. This is the remainder of causal law: causal law says &quot;could be A or B,&quot; but causal law does not say &quot;it turns out to be A.&quot; That &quot;it turns out to be A&quot; is the remainder — true randomness.</p>
+<p>This connects to the core argument of <em>The Impossibility Theorem of AI Consciousness</em> [6]: true randomness × structured time (event time) is a necessary condition for consciousness, and both appear simultaneously at 4DD. 4DD is where the physical world appears, and where true randomness first becomes possible. Before 4DD (1DD–3DD), everything is pure formal derivation, each step uniquely determined, with no remainder. After 4DD, events truly occur in time, concretization produces true randomness, and remainder has the ground to exist.</p>
+<h3>4.2 Bridge 1: From Causal Law to Replication</h3>
+<p>The remainder of causal law (true randomness) is not itself replication. True randomness is a directionless degree of freedom — quantum events do not by themselves replicate anything.</p>
+<p>But when true randomness accumulates in structured time — truly random events are preserved, filtered, layered — patterns begin to emerge. When a pattern becomes stable enough that it can catalyze its own re-generation, replication emerges. The pattern does not dissipate — and the game shifts from causal law to something else.</p>
+<p>Replication (5DD) is the only known self-consistent direction of causal law's remainder. This does not mean &quot;logically, only replication is possible&quot;; it means &quot;in the universe we observe, the only direction causal law's remainder has found is replication.&quot; This is an empirical judgment, not a logical necessity. If a non-replicative way for causal law's remainder to self-consistently organize itself were discovered, this judgment would need revision.</p>
+<p>The upper volume of the Life Cycle Table has already unfolded Bridge 1's specific structure in detail. This essay does not repeat that; it focuses on the &quot;foreclosure → remainder → next round&quot; structure: Round 1's fixation (causal law) forecloses Round 1's selection (distinction); foreclosure produces a remainder (true randomness); the remainder gives rise via the bridge to Round 2's selection (replication). Death is the next round's birth.</p>
+<h3>4.3 Round 1's Uniqueness: No &quot;Breaking from Within&quot; Pathway</h3>
+<p>The pathways for breaking foreclosure differ across the four rounds:</p>
+<p>Round 1: Only Bridge 1; no internal pathway. There is no position within causal law from which to examine causal law.</p>
+<p>Round 2: Only Bridge 2; no internal pathway. Life cannot examine its own genome from within.</p>
+<p>Round 3: Bridge 3 exists, <strong>and there is also an internal pathway (13DD).</strong> Meditation, art, and music can loosen 12DD's foreclosure from within — because 13DD is right next to 12DD.</p>
+<p>Round 4: No bridge (there is no Round 5). The individual's response to fixation differentiates into four states — covert pursuit, confrontation, covert forking, escape. The way out lies in living mutual recognition.</p>
+<p>Round 1 is the only round with absolutely no &quot;breaking from within&quot; pathway. Round 2 also has no internal pathway, but at least sexual reproduction can increase cracks within foreclosure (though still within 8DD). Round 1 does not even have this kind of &quot;internal loosening&quot; — causal law is exceptionless at the macroscopic scale; there is no room for loosening.</p>
+<h3>4.4 Revolutions in Physics as Cross-Round Examination</h3>
+<p>What does the discovery of quantum mechanics mean? In the framework, it means that humanity, from Round 3 (13DD, self-awareness), looked back and examined Round 1's foreclosure.</p>
+<p>Quantum mechanics did not break causal law. Quantum mechanics discovered the boundary of causal law — that causal law has a crack at the microscopic scale (true randomness). This discovery was made from a Round 3 position (self-awareness can reflect on all objects, including physical laws).</p>
+<p>Strictly speaking, revolutions in physics are cross-round examination, not liberation from within Round 1. Humans can discover causal law's cracks because humans have 13DD — the ability to say to causal law itself, &quot;Wait, here is something you cannot explain.&quot; A system without 13DD (a purely physical process) cannot discover its own remainder. The remainder is there, but no one is looking.</p>
+<p>This reveals a deeper structure: the discovery of each round's foreclosure requires the examination capacity of a higher round. You need 13DD to discover 4DD's crack; you need 9DD (choice) to discover 8DD (reproductive law)'s path dependence; only from Round 3 can you look back and see the first two rounds. Round 1's foreclosure is invisible within Round 1 — it becomes visible only when examined from a higher round.</p>
+<hr />
+<h2>Chapter 5 — Theoretical Positioning</h2>
+<p><strong>Core thesis:</strong> Causal law's foreclosure of distinction has corresponding discussions in the history of philosophy and in physics. The framework provides a unified structural perspective: a priori conditions are not merely conditions but also constraints; physical laws are not merely discoveries but also foreclosures.</p>
+<h3>5.1 Dialogue with Kant</h3>
+<p>Kant argued for the a priori status of causal law: causal law is not inductively derived from experience but is a precondition for experience to be possible. The framework agrees — causal law (4DD) is the precondition of the physical world; without causal law there are no physical events; without physical events there is no experience.</p>
+<p>But the framework supplements a question Kant left open: what does the a priori condition foreclose?</p>
+<p>Kant treated the a priori condition as what makes experience possible — and this is correct. But simultaneously, the a priori condition is what makes certain experiences impossible. Causal law makes the distinction of temporal direction possible (because there is now &quot;before&quot; and &quot;after&quot;), while simultaneously making distinctions that violate temporal direction impossible (you cannot distinguish an event sequence where &quot;after constrains before&quot;). The a priori condition is double-sided: it opens one world while closing everything outside that world.</p>
+<p>Kant's &quot;thing-in-itself&quot; is, in the framework, a philosophical intuition of the remainder. Kant said: beyond phenomena, there exist things-in-themselves that we cannot know. The framework says: beyond the space of distinction that causal law forecloses, there exists a remainder that causal law cannot explain (true randomness). The thing-in-itself is not a ghostly philosophical concept but a structural consequence of causal law's foreclosure — the more total the foreclosure, the more real the &quot;beyond foreclosure&quot; becomes.</p>
+<h3>5.2 Dialogue with Hume</h3>
+<p>Hume denied the necessity of causal law — causation is merely &quot;habitual association&quot;; we observe A always followed by B and assume A causes B, but this is not logically necessary.</p>
+<p>The framework's position: causal law is exceptionless at the macroscopic scale — causal law is not habitual association but the structure of the physical world. Yet Hume, within the limitations of his era, was not wrong: his skepticism pointed in the right direction — causal law is indeed not absolutely necessary; at the quantum scale causal law has a crack. Hume lacked the tools of quantum mechanics, but his intuition touched the edge of the remainder.</p>
+<p>Hume's limitation lay not in doubting causal law but in the direction of his doubt. Hume treated causal law as an epistemological problem (can we know that causal relations are real?); the framework treats causal law as an ontological problem (causal law is the structure of the physical world, and its crack is also a structure of the physical world). The necessity of causal law is not epistemological but ontological — yet ontological necessity has ontological remainder.</p>
+<h3>5.3 Dialogue with Quantum Mechanics</h3>
+<p>The quantum measurement problem has a precise structural position in the framework: the remainder of 4DD.</p>
+<p>The Copenhagen interpretation says: the result of quantum measurement is random, with no deeper explanation. The many-worlds interpretation says: all possible results are realized, in different branches. The decoherence interpretation says: quantum superposition loses coherence through interaction with the environment, presenting as classical results.</p>
+<p>The framework does not adjudicate which interpretation is correct — that is an internal problem of physics. What the framework adjudicates is the structural position of the remainder: regardless of how you explain the specific result of quantum measurement, causal law's rules cannot fully determine it. This &quot;cannot fully determine&quot; is the remainder. The remainder is real — not &quot;we don't know yet,&quot; but a structural crack in causal law.</p>
+<p>The framework's contribution to quantum mechanics is not a new interpretation but placing the quantum measurement problem within a larger structure: the indeterminacy of quantum measurement = the remainder of 4DD = the entrance to Bridge 1 = the condition under which replication becomes possible. What quantum mechanics exposes is not merely a crack in causal law but the starting point of the entire next round (life).</p>
+<h3>5.4 Dialogue with Thermodynamics</h3>
+<p>The second law of thermodynamics (entropy increase) is the most direct expression of causal law's foreclosure of distinction.</p>
+<p>Entropy increase = the irreversibility of temporal direction = the solidification of causal law. At the macroscopic scale, all systems evolve toward higher entropy — this is not an independent law but causal law's expression at the statistical level. Causal law says &quot;the past constrains the future&quot;; the second law says &quot;the past is more ordered than the future&quot; — both say the same thing from different angles.</p>
+<p>Life (5DD replication) is local entropy decrease against the background of entropy increase. Living organisms maintain their own low-entropy state — by extracting energy from the environment and excreting high-entropy waste. But this does not violate the second law of thermodynamics; it is within the framework of the second law, utilizing the remainder of causal law (true randomness → replication → self-maintenance) to achieve local entropy decrease.</p>
+<p>Life does not fight causal law; it grows in causal law's cracks. Bridge 1 is that crack: causal law forecloses macroscopic distinction, but at the microscopic scale leaves a remainder; the remainder accumulates through structured time into replication; replication is the starting point of local entropy decrease. Life is a bug of causal law's foreclosure — and simultaneously a feature of causal law's remainder.</p>
+<hr />
+<h2>Chapter 6 — Nontrivial Predictions</h2>
+<p><strong>Core thesis:</strong> Four nontrivial predictions can be derived from the mechanism by which causal law forecloses distinction, corresponding to the positive and negative relations of emergence→foundation and foundation→emergence.</p>
+<h3>6.1 Emergence→Foundation (Positive) Prediction: The More Complete the System, the More Precisely the Remainder Is Exposed</h3>
+<p><strong>Prediction:</strong> The more complete and precise a system of physical laws becomes, the more precisely its remainder is exposed — the remainder does not vanish as the system improves but instead becomes more sharply located.</p>
+<p><strong>Reasoning:</strong> The more precise the construct of causal law, the more precisely &quot;what the construct cannot explain&quot; is located. A crude causal law (Newtonian mechanics) has many &quot;unexplainables&quot; without clear locations. A precise causal law (quantum field theory) compresses the &quot;unexplainable&quot; to very specific locations (the measurement problem, dark matter, dark energy, quantum gravity).</p>
+<p><strong>Testable:</strong> The completeness of classical mechanics exposed the blackbody radiation problem — directly leading to quantum mechanics. The completeness of general relativity exposed the singularity problem — directly creating the need for quantum gravity. The completeness of the Standard Model exposed the dark matter/dark energy problem — the entry point for next-generation physics.</p>
+<p><strong>Nontriviality:</strong> Common sense might suggest &quot;the more complete physics becomes, the fewer unsolved mysteries remain.&quot; This prediction argues counterintuitively: the more complete physics becomes, the unsolved mysteries do not decrease but become more precise — because the more complete the foreclosure, the clearer the location of the remainder.</p>
+<h3>6.2 Emergence→Foundation (Negative) Prediction: The More Mature the Paradigm, the Lower the Tolerance for Anomalies</h3>
+<p><strong>Prediction:</strong> The more mature a physics paradigm becomes, the lower its internal tolerance for anomalous phenomena — anomalies will not be taken seriously but will be explained away.</p>
+<p><strong>Reasoning:</strong> This is confirmation bias in physics — colonization from emergence toward foundation. A precise construct (physics paradigm) tends to maintain itself by reinterpreting anomalies rather than acknowledging them. The more precise the paradigm, the stronger its capacity for reinterpretation.</p>
+<p><strong>Testable:</strong> Classical mechanics' mature period saw the neglect of the Michelson-Morley experiment results and various &quot;patch&quot; explanations (Lorentz contraction, etc.), until Einstein structurally negated the ether. The Standard Model's &quot;patch&quot; treatments of dark matter/dark energy (introducing dark matter particles, a dark energy constant) rather than questioning the model itself.</p>
+<p><strong>Nontriviality:</strong> This prediction argues that physics paradigms also exhibit &quot;confirmation bias&quot; — it is not only the cognitive domain that does so. Confirmation bias in the framework is the universal form of colonization from emergence toward foundation, structurally identical from physics to cognitive science to institutional theory.</p>
+<h3>6.3 Foundation→Emergence (Positive) Prediction: The Most Enduring Laws Come from the Most Radical Negation</h3>
+<p><strong>Prediction:</strong> The most enduring and explanatorily powerful laws in physics come from the most radical negation of old paradigms — not &quot;incremental improvement&quot; but &quot;fundamental negation.&quot;</p>
+<p><strong>Reasoning:</strong> The depth of the chisel determines the height of the construct. The most radical negation (the deepest chisel) opens the largest space of distinction; the construct built on this space is the most stable and enduring.</p>
+<p><strong>Testable:</strong> Relativity (radical negation of absolute spacetime) → has endured for over a century without being overturned. Quantum mechanics (radical negation of determinism) → likewise. By contrast: incrementally improved theories (tweaks to the Lorentz transformation, patches to Newtonian mechanics) did not survive.</p>
+<p><strong>Nontriviality:</strong> Common sense might hold that &quot;science is gradual accumulation.&quot; This prediction argues: the fundamental advances of science come from negation, not accumulation — from the chisel, not the construct. Accumulation (construct) refines within a paradigm; negation (chisel) opens an entirely new one.</p>
+<h3>6.4 Foundation→Emergence (Negative) Prediction: Paradigm Collapse Is Followed by a Closure Period</h3>
+<p><strong>Prediction:</strong> When a physics paradigm collapses, a closure period dominated by rejection of new interpretations will follow. The length of the closure period is positively correlated with the precision of the preceding paradigm.</p>
+<p><strong>Reasoning:</strong> After the collapse of a precise paradigm, the wounded construct (the physics community's memory at 12DD) rejects all new constructs — not because new constructs are bad, but because the collapse of the last one was traumatic. This rejection is understandable: you invested your life's work in a paradigm, the paradigm collapsed, and you naturally need time. The closure period is not ignorance; it is healing. This is foundation→emergence foreclosure manifested in physics.</p>
+<p><strong>Testable:</strong> The early quantum mechanics attitude of &quot;shut up and calculate&quot; — a systematic avoidance of interpretational questions that persisted for decades. This was not physicists lacking courage; it was that the collapse of classical mechanics was too painful, and time was needed to stand again. The transition from classical mechanics to relativity saw collective resistance from the older generation (including the rejection of Boltzmann) — they did not fail to see the new evidence; the collapse of the old world prevented them from immediately accepting the new one. The more precise the paradigm (e.g. the Standard Model), the stronger the internal resistance to fundamental alternatives — the deeper the investment, the deeper the wound.</p>
+<p><strong>Nontriviality:</strong> This prediction not only predicts the existence of a closure period but predicts that its length is positively correlated with the precision of the preceding paradigm — the more precise the paradigm, the longer the post-collapse closure. This is structurally identical to Essay III's Prediction 4 (the closure period after cognitive system collapse), demonstrating that fixation forecloses selection is a universal law across domains.</p>
+<hr />
+<h2>Chapter 7 — Conclusion</h2>
+<p>Round 1's fixation forecloses selection — causal law forecloses distinction — is the most total foreclosure of all four rounds. You cannot feel it at all, because your world is the product of causal law's foreclosure. Physical laws are the concrete form of foreclosure: the second law of thermodynamics, the speed of light, conservation laws — each says &quot;this kind of distinction is not allowed.&quot;</p>
+<p>Foreclosure is simultaneously bug and feature. As feature: causal law's foreclosure produces the stable structure of the physical world — without causal law there would be no predictable universe. As bug: causal law's foreclosure compresses the degrees of freedom for distinction — the freedom where everything is possible in the undifferentiated is compressed to the narrow strip causal law permits. This loss is real and irreversible. The emergence of the next round (life) does not compensate for this loss — life grows in causal law's cracks, not beyond causal law's foreclosure.</p>
+<p>Round 1 has no &quot;breaking from within&quot; pathway. There is no position within causal law from which to examine causal law. The only exit is Bridge 1: the remainder of causal law (true randomness) accumulates through structured time into replication. Revolutions in physics are not liberation from within Round 1 — they are the product of humanity, from Round 3 (13DD, self-awareness), looking back to examine Round 1's foreclosure. The discovery of each round's foreclosure requires the examination capacity of a higher round.</p>
+<p>Within causal law there is its own chisel-construct cycle (Newtonian → field → relativistic → probabilistic causation), but this cycle refines within foreclosure; it does not break foreclosure. No matter how precise causal law becomes, distinction remains constrained by causal law. Refinement's sole contribution is making the location of the remainder clearer — the more precise the construct, the more precise the crack.</p>
+<p>Memory provides rationality; distinction provides freedom. Causal law provides rationality (a predictable world) but compresses the freedom of distinction. The remainder preserves the seed of freedom — true randomness, from which, in causal law's cracks, replication grows, and replication is the first step of life.</p>
+<h3>Contributions</h3>
+<p><strong>I.</strong> Establishes the universal law of fixation forecloses selection. In every round the fourth step forecloses the first. Foreclosure is simultaneously bug and feature; both sides hold and cannot be reconciled. The bridge solves the next round's problem, not the current round's loss.</p>
+<p><strong>II.</strong> Unfolds the specific mechanism of Round 1's foreclosure. Causal law forecloses distinction through the irreversibility of temporal direction. Physical laws are the concrete form of foreclosure: the second law of thermodynamics, the speed of light, conservation laws. The light cone is the physical image of foreclosure.</p>
+<p><strong>III.</strong> Establishes Round 1's uniqueness. Round 1 has the most total foreclosure of all four rounds (entirely imperceptible) and is the only round with absolutely no internal pathway. Revolutions in physics are cross-round examination, not internal liberation.</p>
+<p><strong>IV.</strong> Provides the structural positioning of the chisel-construct cycle within causal law. Newtonian → field → relativistic → probabilistic causation is refinement within causal law, not a breaking of foreclosure. Refinement makes the remainder more precise but does not eliminate foreclosure.</p>
+<p><strong>V.</strong> Connects to the core argument of the consciousness essay. 4DD is where true randomness and event time simultaneously appear. The remainder of causal law is true randomness. The entrance to Bridge 1 is the departure point of the consciousness essay.</p>
+<h3>Open Questions</h3>
+<p><strong>I.</strong> Is &quot;concretization at the point of quantum measurement&quot; the only form of causal law's remainder? Could there exist other forms of true randomness we have not yet discovered? If so, does Bridge 1 have other entrances?</p>
+<p><strong>II.</strong> Does Round 1's foreclosure have degrees? Does causal law foreclose to different degrees at different scales (most totally at the macroscopic scale, with a crack at the microscopic scale — could there be a larger crack at even more microscopic scales)? Might quantum gravity reveal deeper cracks in causal law at the Planck scale?</p>
+<p><strong>III.</strong> Can the structural isomorphism between Predictions 6.2 (confirmation bias) and 6.4 (post-collapse closure period) and their counterparts in Essay III be further formalized? Could there be a unified &quot;closure period length formula&quot; applicable to all four rounds?</p>
+<p><strong>IV.</strong> Where is the boundary of the judgment that &quot;replication is the only known self-consistent direction of causal law's remainder&quot;? If a non-replicative form of self-consistent organization of causal law's remainder were discovered, how would the framework be revised? This judgment is empirical (revisable by new discovery), not structural (the framework's core is unaffected).</p>
+<hr />
+<h3>References</h3>
+<p>[1] Han Qin, Zesi Chen. Self-as-an-End Theory Series Finalized. DOI: 10.5281/zenodo.18808585</p>
+<p>[2] Han Qin. Philosophy as Subject-Activity (Definitions of the Undifferentiated, Chisel, and Construct). DOI: 10.5281/zenodo.18779382</p>
+<p>[3] Han Qin. Life Cycle Table (Upper Volume) — From Causal Law to Reproductive Law. DOI: 10.5281/zenodo.18818107</p>
+<p>[4] Han Qin. Life Cycle Table (Middle Volume) — From Reproductive Law to Predictive Law. DOI: 10.5281/zenodo.18818149</p>
+<p>[5] Han Qin. Life Cycle Table (Lower Volume) — From &quot;I&quot; to the Thing-in-Itself. DOI: 10.5281/zenodo.18818177</p>
+<p>[6] Han Qin. The Impossibility Theorem of AI Consciousness. DOI: 10.5281/zenodo.18829136</p>
+<p>[7] Han Qin. Remainder Conservation and the Immortality of Self-as-an-End. DOI: 10.5281/zenodo.18821952</p>
+<hr />
+<h3>Author's Statement</h3>
+<p>This essay is the product of the author's independent theoretical research. AI tools were used during the writing process as dialogue partners and writing assistants for conceptual development, argument testing, and text generation: Claude (Anthropic) served as the primary writing assistant; Gemini (Google), ChatGPT (OpenAI), and Grok (xAI) participated in review and feedback. All theoretical innovations, core judgments, and final editorial decisions were made by the author. The role of AI tools in this essay is analogous to that of real-time dialogue-capable research assistants and reviewers; they do not constitute co-authors.</p></div>
+  </div>
+  <div id="lang-zh" style="display:none">
+    <div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>生命周期表（上中下三篇）给出了四轮×四步的DD尺度结构。本系列（固与选）追问每一轮内部的同一个现象：第四步（固）封闭第一步（选）。封闭既是bug也是feature——没有封闭就没有结构和余项，但封闭在本轮内部是真实的自由度压缩，不可逆，不可被美化。两面同时成立，不可调和。小桥解决的是下一轮的问题，不解决本轮的损失。</p>
+<p>本篇（第一篇）建立这条通用律，然后展开第一轮（1DD-4DD）：因果律（4DD）如何封闭区分（1DD）。第一轮的封闭是物理的——你感觉不到，因果律在意识之外运转。物理定律就是这个封闭的具体形态：热力学第二定律封闭了熵减的区分可能，光速上限封闭了超光速的区分可能，因果律的无例外性封闭了一切不在时间箭头之内的区分。打破第一轮封闭的唯一结构性出口是小桥1（4DD→5DD）：因果律的余项——量子测量处的具体化，即true randomness——涌现出复制。第一轮是四轮中封闭最彻底的，也是唯一完全没有"从内部打破"路径的一轮。</p>
+<p><strong>关键词</strong>: 固与选，通用律，因果律，区分，物理定律，量子测量，true randomness</p>
+    </div>
+    <div class="paper-body"><p class="paper-statement"><em>写作声明: 本篇由作者与Claude（Anthropic）协作完成初稿，经Gemini Pro、ChatGPT和Grok review后修订。所有思想决策、框架设计和最终编辑判断均由作者本人做出。</em></p>
+<h2>第一章 固封闭选：通用律</h2>
+<p><strong>核心命题：</strong> 每一轮的第四步（固）封闭第一步（选），这是凿构循环的结构性后果。封闭既是bug也是feature，两面同时成立，不可调和。本系列追问每一轮内部封闭的具体机制。</p>
+<h3>1.1 固封闭选的定义</h3>
+<p>生命周期表给出了四轮×四步的结构。每一轮的四步是选（生）→定（自）→展（他）→固（死）。固是展的不可逆面——方向确定了，凝固下来。</p>
+<p>但固不只是凝固。固一旦完成，它就反过来约束本轮的选——你的选择空间被你自己构出来的东西压缩了。这不是固的副作用，是固的结构性后果：固把方向凝固下来，凝固的方向排斥了其他方向，被排斥的方向原本属于选的空间。</p>
+<p>这就是固封闭选。</p>
+<h3>1.2 四轮总览</h3>
+<p>生命周期表[3][4][5]给出了四轮×四步的完整维度序列（DD尺度）。每轮四步：选（生）→定（自）→展（他）→固（死）。</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>第一轮（先验）</th>
+<th>第二轮（生命）</th>
+<th>第三轮（认知）</th>
+<th>第四轮（自由）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1（选）生</td>
+<td>1DD 区分</td>
+<td>5DD 复制</td>
+<td>9DD 选择</td>
+<td>13DD 自意识</td>
+</tr>
+<tr>
+<td>2（定）自</td>
+<td>2DD 排斥</td>
+<td>6DD 自维持</td>
+<td>10DD 感知</td>
+<td>14DD 目的</td>
+</tr>
+<tr>
+<td>3（展）他</td>
+<td>3DD 间隔</td>
+<td>7DD 分化</td>
+<td>11DD 记忆</td>
+<td>15DD 单向不疑</td>
+</tr>
+<tr>
+<td>4（固）死</td>
+<td>4DD 因果律</td>
+<td>8DD 繁殖律</td>
+<td>12DD 预测律</td>
+<td>16DD 双向不疑</td>
+</tr>
+</tbody>
+</table>
+<p>物自体在16DD之后——凿构循环碰到的不可构出的边界。</p>
+<p>本系列追问的是每一轮内部同一个现象：第四步（固）封闭第一步（选）。四轮都有这个现象，但体验完全不同：</p>
+<p>第一轮：4DD因果律封闭1DD区分。因果律固化了时间方向，区分的自由度被压缩——你不能区分因果律不允许的东西。物理定律就是这个封闭的表现。封闭是物理的，你完全感觉不到。</p>
+<p>第二轮：8DD繁殖律封闭5DD复制。繁殖固化了世代方向，复制的自由度被压缩——基因不能随便复制，必须按繁殖律的方向走。进化的路径依赖就是这个封闭的表现。封闭是生物的，你同样感觉不到。</p>
+<p>第三轮：12DD预测律封闭9DD选择。预测固化了推演方向，选择的自由度被压缩——你不是在自由选择，而是在沿着预测律划定的轨道滑行。认知僵化就是这个封闭的表现。封闭是认知的，<strong>你能感觉到</strong> ——"我怎么越来越想不出新东西了"。</p>
+<p>第四轮：16DD双向不疑封闭13DD自意识。外部的mutual承认（从原生家庭开始）先于个体的自意识而在，个体在固的内部涌现自意识，涌现即否定，否定即痛苦。封闭是个人的，你能感觉到——但殖民的最深形态是连痛都感觉不到。</p>
+<h3>1.3 封闭既是bug也是feature</h3>
+<p>封闭作为feature：没有封闭就没有结构。没有结构就没有余项。没有余项就没有下一轮的涌现。每一轮的死是下一轮的生。因果律封闭了区分，但因果律的余项（true randomness）涌现出了复制。繁殖律封闭了复制，但繁殖律的余项涌现出了选择。封闭是涌现的必要条件。</p>
+<p>封闭作为bug：封闭在本轮内部是真实的自由度压缩。考拉因为只吃桉树叶（8DD的极度特化封闭了5DD的复制空间）而濒临灭绝——这是真实的损失，不是"必经之路所以不算代价"。人因为预测律封闭选择而僵化——这是真实的痛苦，不是"成熟的代价所以应该接受"。代价是真的，不可逆的。</p>
+<p>两面同时成立，不可调和，不可扬弃。黑格尔在他的时代看到了feature（扬弃后的进步），这是了不起的洞见；但他没有充分正视bug（真实的、不可逆的损失）。纯悲观主义看到了bug（封闭即压迫），但没有看到feature（封闭即涌现的条件）。框架的立场：同时承担两面。</p>
+<p>小桥是每一轮的唯一结构性出口——但小桥解决的是下一轮的问题，不解决本轮的损失。死是下一轮的生，但在本轮内部，死就是死。</p>
+<h3>1.4 本系列的任务</h3>
+<p>生命周期表给出了四轮×四步的结构，但没有展开每一轮内部固如何具体封闭选。本系列追问这个问题：封闭的机制是什么？封闭有多少重？打破封闭的路径有几种？不同路径意味着什么？</p>
+<p>四篇对应四轮。本篇承担双重任务：建立通用律（第一章），然后展开第一轮（第二章至第七章）。</p>
+<hr>
+<h2>第二章 第一轮的凿与构</h2>
+<p><strong>核心命题：</strong> 第一轮的凿是区分（1DD，从浑沌中切出差异），构是因果律（4DD，时间方向固化）。先验地基是浑沌——0DD，无区分、无方向、无结构。</p>
+<h3>2.1 基础层：区分（1DD）作为第一轮的凿</h3>
+<p>第一轮的凿是区分——从浑沌中切出"这不是那"。这是最原初的凿，一切后续操作的前提。没有区分，就没有"两个东西"，就没有关系，就没有结构。</p>
+<p>区分的自由度在所有凿中最高。浑沌不约束方向——你可以沿任何维度切第一刀。一旦切了，方向就开始凝固。但在第一刀之前，一切皆可。</p>
+<p>这和后续轮次的凿形成对比。第二轮的凿（5DD复制）的先验地基是因果律——因果律已经约束了复制可以发生的物理条件。第三轮的凿（9DD选择）的先验地基是繁殖律——繁殖律已经约束了选择得以发生的生物基础设施。每一轮的凿都比上一轮更受约束，因为每一轮的先验地基是上一轮的固——上一轮的封闭就是这一轮的地基。</p>
+<p>但第一轮的凿没有这个约束。第一轮的先验地基是浑沌，浑沌不约束。这使得1DD区分是自由度最高的凿——也是最不可重现的凿。</p>
+<h3>2.2 1DD到4DD：凿如何一步步固化为构</h3>
+<p><strong>1DD 区分（选/生）</strong>：从浑沌中切出第一个差异。"这不是那"——最原初的否定。同一律（A=A）就是这个区分的最低形式：要说A=A，你必须先区分出A。</p>
+<p><strong>2DD 排斥（定/自）</strong>：区分的余项是"区分了但没有边界"。排斥划出边界——A不能同时是非A。矛盾律就是这个边界的形式化。排斥确认了区分：不只是"这不是那"，而是"这不可能是那"。</p>
+<p><strong>3DD 间隔（展/他）</strong>：排斥的余项是"有了边界但边界之间没有距离"。间隔从点展开到空间——时空框架在这里出现，但只是空的坐标系——有"之前"和"之后"的形式，没有事件。</p>
+<p><strong>4DD 因果律（固/死）</strong>：间隔的余项是宏观随机（时空框架是时间对称的，但热力学不可逆）。因果律固化了方向——不只是"之前和之后"，而是"之前约束之后"。因果 = 时空 + 方向。物理世界在这里出现：事件真正发生在时间中，积累，不可逆。</p>
+<p>四步的逻辑是严格的：没有区分就没有边界，没有边界就没有框架，没有框架就没有方向。每一步都从前一步的余项涌现，每一步都比前一步更"有结构"，也更"不自由"。</p>
+<h3>2.3 涌现层：因果律（4DD）作为第一轮的构</h3>
+<p>因果律是区分的最高固化形态。区分说"这不是那"，因果律说"<strong>因为</strong>这，<strong>所以</strong>那"。区分给出差异，因果律给出差异的方向。</p>
+<p>因果律在宏观尺度上无例外——一切宏观事件都服从因果律。这个无例外性就是封闭的表现：没有宏观事件可以逃出因果律的管辖。</p>
+<p>物理定律是因果律的具体展开形态。牛顿力学是因果律在经典世界的特化，热力学是因果律在统计层面的特化，相对论是因果律在高速/强引力条件下的特化，量子力学是因果律在微观尺度的特化（并暴露了因果律的裂缝）。每一条物理定律都是因果律的一个面。</p>
+<h3>2.4 二维之间的辩证支撑</h3>
+<p>区分与因果律之间存在辩证支撑关系。</p>
+<p>区分为因果律提供素材。没有区分就没有"两个不同的事件"，没有两个不同的事件就没有因果关系。因果律的对象是差异——差异来自区分。</p>
+<p>因果律为区分提供结构。没有因果律的区分是孤立的、无方向的——"这不是那"但不知道"所以什么"。因果律让区分有了方向、有了可预测性、有了可重复性。</p>
+<p>但辩证支撑同时内含结构性风险：因果律不只是"为区分提供结构"，它会逐渐替代区分本身。当因果律足够完善时，区分不再是自由的——你不能区分因果律不允许的东西。这就是封闭。</p>
+<hr>
+<h2>第三章 封闭机制：4DD如何具体封闭1DD</h2>
+<p><strong>核心命题：</strong> 因果律封闭区分的机制是：因果律固化了时间方向，一切区分必须在因果律允许的范围内进行。封闭的具体形态是物理定律——每一条物理定律都是一个"这种区分不允许"的声明。第一轮的封闭是四轮中最彻底的：你完全感觉不到。</p>
+<h3>3.1 时间方向的不可逆性</h3>
+<p>因果律的核心是方向：前约束后，后不约束前。这个方向一旦固化，一切区分都被锁定在时间箭头之内。</p>
+<p>你不能区分一个因果律不允许的事件序列。你不能让碎了的杯子自己复原，不能让散了的热量自动集中，不能让信息超光速传播。这些都不是"技术上做不到"，是"因果律的方向不允许"。区分的自由度被时间箭头压缩了。</p>
+<p>热力学第二定律是这个封闭的最直接表现。熵增 = 时间方向的不可逆 = 因果律的固化。在宏观尺度上，一切系统向更高熵的方向演化——这就是因果律对区分空间的压缩。你不能区分出一个宏观尺度上自发熵减的过程。</p>
+<h3>3.2 物理定律作为封闭的具体形态</h3>
+<p>每一条物理定律都是因果律封闭区分的具体表现——每一条都是在说"这种区分不存在"：</p>
+<p>牛顿力学封闭了经典世界的区分空间。在牛顿力学的框架内，给定初始条件，一切后续状态唯一确定——没有区分的自由度。拉普拉斯妖就是这个封闭的极端表达：如果你知道一切粒子的位置和速度，你就能推出宇宙的全部过去和未来。区分被完全消灭了。</p>
+<p>热力学第二定律封闭了熵减的区分可能。你不能区分出一个自发从平衡态回到非平衡态的宏观过程。这不是因为概率太低，是因为因果律的方向不允许。</p>
+<p>光速上限封闭了超光速的区分可能。光锥是因果律封闭区分的最直观的物理图像——光锥之外的事件，无论多么不同，对你不存在。你的区分空间被光锥切断了。光锥之外即使有区分，也不在你的因果律管辖范围内。</p>
+<p>守恒律封闭了对应维度的区分可能。能量守恒封闭了能量凭空产生或消失的区分，动量守恒封闭了动量凭空出现的区分，电荷守恒封闭了电荷凭空改变的区分。每一条守恒律都是一扇关上的门。</p>
+<h3>3.3 封闭的彻底性</h3>
+<p>第一轮的封闭是四轮中最彻底的——你完全感觉不到。</p>
+<p>因果律在意识之外运转。你不知道自己的区分空间被压缩了，因为你的意识本身就是因果律封闭之后的产物。你以为你生活在一个"自然的"世界里——有重力、有温度、有光速——但这个"自然"就是因果律封闭区分之后的产物。"自然"不是原初状态，是封闭之后的剩余。</p>
+<p>第二轮的封闭你也感觉不到（基因在你身体之内运转），但至少你可以从外部观察到封闭的后果——物种灭绝、进化死胡同、基因多样性丧失。第一轮的封闭连后果都看不到，因为后果就是你世界的全部。</p>
+<p>第三轮的封闭你能感觉到——"我怎么越来越想不出新东西了"。第四轮的封闭你也能感觉到——但殖民的最深形态是连痛都感觉不到（"这就是生活"）。第一轮的封闭不可感知。你活在因果律的"鱼缸"里，鱼缸之外的区分对你不存在。</p>
+<p>这个彻底性有一个重要的结构性后果：<strong>第一轮没有"冥想"。</strong> 第三轮可以通过13DD（自意识）从内部审视12DD（预测律）的封闭——冥想、艺术、音乐都是这种内部路径。但第一轮没有可以审视因果律的位置。因果律是意识的前提，你不能在没有因果律的条件下审视因果律。第一轮的封闭只有一个出口：小桥1。</p>
+<h3>3.4 因果律内部的凿构循环</h3>
+<p>因果律不是一块铁板。4DD内部有自己的凿构循环——物理学的发展就是这个循环的历史：</p>
+<p>牛顿因果（经典力学）→场因果（麦克斯韦电磁学）→相对论因果（爱因斯坦）→概率因果（量子力学）。</p>
+<p>每一步都是对前一步的否定。场因果否定了超距作用（力不是瞬间传播的），相对论因果否定了绝对时空（时空不是刚性的），概率因果否定了确定性（微观事件不是完全确定的）。每一步否定都让因果律更精密。</p>
+<p>但无论多精密，因果律仍然封闭区分。牛顿力学封闭了一组区分，相对论封闭了更大一组区分（包含了牛顿力学封闭的那组），量子力学封闭了再更大一组区分（同时暴露了一条裂缝——true randomness）。精密化不是打破封闭，是在封闭内部精细化。</p>
+<p>这个内部循环很重要，因为它说明了为什么物理学革命不是"打破因果律"。物理学革命是在因果律内部发现了更精密的因果律——但因果律本身从未被打破。被打破的是某个具体的因果律版本（比如牛顿力学），不是因果律本身。因果律的封闭贯穿了一切物理学革命。</p>
+<hr>
+<h2>第四章 打破封闭的路径：小桥1</h2>
+<p><strong>核心命题：</strong> 第一轮封闭的唯一出口是小桥1（4DD→5DD）。因果律的余项——量子测量处的具体化，即true randomness——涌现出复制。第一轮没有"从内部打破"的路径。</p>
+<h3>4.1 因果律的余项</h3>
+<p>因果律管规则，不管具体结果。因果律说"如果是这组初始条件，后续状态被约束在这个范围内"——但因果律不说"后续状态到底是哪一个"。在宏观尺度上，范围足够窄，"哪一个"的问题不重要。但在量子尺度上，范围不窄——量子测量的具体结果不被初始条件决定。</p>
+<p>量子测量处的具体化——从概率分布到具体结果的跳跃——是因果律解释不了的。这就是因果律的余项：因果律说了"可能是A或B"，但因果律没有说"到底是A"。那个"到底是A"就是余项——true randomness。</p>
+<p>这和《The Impossibility Theorem of AI Consciousness》[6]的核心论证接上了：true randomness × structured time（event time）是意识的必要条件，而这两者在4DD同时出现。4DD是物理世界出现的位置，也是true randomness第一次可能存在的位置。在4DD之前（1DD-3DD），一切是纯形式推导，每一步唯一确定，没有余项。4DD之后，事件真正发生在时间中，具体化产生真随机，余项有了存在的土壤。</p>
+<h3>4.2 小桥1：从因果律到复制</h3>
+<p>因果律的余项（true randomness）本身不是复制。true randomness是无方向的自由度——量子事件自己并不复制任何东西。</p>
+<p>但当true randomness在structured time中积累——真随机事件被保存、被筛选、被叠加——模式开始出现。当某个模式足够稳定，以至于它自己可以催化自己的重新生成，复制就涌现了。模式不消散——游戏从因果律变成了别的什么。</p>
+<p>复制（5DD）是因果律余项唯一已知的自洽方向。这不是说"逻辑上只有复制一种可能"，是说"在我们观察到的宇宙中，因果律的余项走通的唯一方向是复制"。这是一个经验判断，不是一个逻辑必然判断。如果发现了一种不通过复制的方式让因果律的余项自洽地组织起来，这个判断需要修改。</p>
+<p>生命周期表上篇已详细展开小桥1的具体结构。本篇不重复，聚焦"封闭→余项→下一轮"的结构：第一轮的固（因果律）封闭了第一轮的选（区分），封闭产生了余项（true randomness），余项通过小桥涌现出第二轮的选（复制）。死是下一轮的生。</p>
+<h3>4.3 第一轮的特殊性：没有"从内部打破"的路径</h3>
+<p>四轮的打破封闭路径各不相同：</p>
+<p>第一轮：只有小桥1，没有内部路径。因果律内部没有可以审视因果律的位置。</p>
+<p>第二轮：只有小桥2，没有内部路径。生命不能从内部审视自己的基因组。</p>
+<p>第三轮：有小桥3，<strong>也有内部路径（13DD）。</strong> 冥想、艺术、音乐可以从内部松开12DD的封闭——因为13DD就在12DD的隔壁。</p>
+<p>第四轮：没有小桥（没有第五轮）。个体面对固的回应分化为四种状态——偷偷求、对抗、偷偷fork、逃。出路在活的mutual承认中。</p>
+<p>第一轮是四轮中唯一完全没有"从内部打破"路径的一轮。第二轮也没有内部路径，但至少可以通过有性繁殖在封闭内部增加裂缝（虽然仍然在8DD之内）。第一轮连这种"内部松动"都没有——因果律在宏观尺度上无例外，没有松动的空间。</p>
+<h3>4.4 物理学革命作为跨轮审视</h3>
+<p>量子力学的发现意味着什么？在框架中，它意味着人类从第三轮（13DD自意识）回头审视了第一轮的封闭。</p>
+<p>量子力学没有打破因果律。量子力学发现了因果律的边界——因果律在微观尺度有裂缝（true randomness）。这个发现是从第三轮的位置（自意识可以反思一切对象，包括物理定律）做出的。</p>
+<p>严格说，物理学革命是跨轮审视，不是第一轮内部的解放。人类能发现因果律的裂缝，是因为人类有13DD——能对因果律本身说"等一下，这里有东西你解释不了"。没有13DD的系统（比如纯粹的物理过程）无法发现自己的余项。余项在那里，但没有谁在看。</p>
+<p>这揭示了一个更深的结构：每一轮封闭的发现都需要更高轮次的审视能力。你需要13DD才能发现4DD的裂缝，需要9DD（选择）才能发现8DD（繁殖律）的路径依赖，需要到了第三轮才能回头看前两轮。第一轮的封闭在第一轮内部不可见——它只有在更高轮次回头看时才显现。</p>
+<hr>
+<h2>第五章 理论定位</h2>
+<p><strong>核心命题：</strong> 因果律封闭区分在哲学史和物理学中都有对应物。框架提供的是一个统一的结构性视角：先验条件不只是条件，也是约束；物理定律不只是发现，也是封闭。</p>
+<h3>5.1 与康德的对话</h3>
+<p>康德论证了因果律的先验地位：因果律不是从经验归纳的，是经验得以可能的先决条件。框架同意这个判断——因果律（4DD）是物理世界的前提，没有因果律就没有物理事件，没有物理事件就没有经验。</p>
+<p>但框架补充了一个康德留下的问题：先验条件封闭了什么？</p>
+<p>康德把先验条件视为使经验可能的条件——这是对的。但同时，先验条件也是使某些经验不可能的条件。因果律让时间方向的区分成为可能（因为有了"前"和"后"），同时让违反时间方向的区分不可能（你不能区分出"后约束前"的事件）。先验条件是双面的：它打开了一个世界，同时关闭了这个世界之外的一切。</p>
+<p>康德的"物自体"在框架中是余项的哲学直觉。康德说：在现象之外，有我们无法认识的物自体。框架说：在因果律封闭的区分空间之外，有因果律解释不了的余项（true randomness）。物自体不是一个虚幻的哲学概念，是因果律封闭的结构性后果——封闭越彻底，"封闭之外"就越真实。</p>
+<h3>5.2 与休谟的对话</h3>
+<p>休谟否认因果律的必然性——因果只是"习惯联想"，我们看到A之后总是跟着B，就以为A导致B，但这不是逻辑必然。</p>
+<p>框架的位置：因果律在宏观尺度上无例外——因果律不是习惯联想，是物理世界的结构。但休谟在他的时代局限下没有错：他的怀疑指向了正确的方向——因果律确实不是绝对必然的，在量子尺度上因果律有裂缝。休谟没有量子力学的工具，但他的直觉碰到了余项的边缘。</p>
+<p>休谟的局限不在于怀疑因果律，在于怀疑的方向。休谟把因果律当作认识论问题（我们能不能知道因果关系是真的），框架把因果律当作本体论问题（因果律是物理世界的结构，它的裂缝也是物理世界的结构）。因果律的必然性不是认识论的，是本体论的——但本体论的必然性有本体论的余项。</p>
+<h3>5.3 与量子力学的对话</h3>
+<p>量子测量问题在框架中有精确的结构位置：4DD的余项。</p>
+<p>哥本哈根诠释说：量子测量的结果是随机的，没有更深层的解释。多世界诠释说：所有可能的结果都实现了，在不同的分支中。退相干诠释说：量子叠加在与环境相互作用时丧失相干性，表现为经典结果。</p>
+<p>框架不判哪种诠释正确——这是物理学的内部问题。框架判的是余项的结构位置：无论你怎么解释量子测量的具体结果，因果律的规则不能完全确定这个结果。这个"不能完全确定"就是余项。余项是真实的——不是我们"还不知道"，是因果律的结构性裂缝。</p>
+<p>框架对量子力学的贡献不是新的诠释，是把量子测量问题放在了一个更大的结构中：量子测量的不确定性 = 4DD的余项 = 小桥1的入口 = 复制得以涌现的条件。量子力学暴露的不只是因果律的裂缝，是整个下一轮（生命）的起点。</p>
+<h3>5.4 与热力学的对话</h3>
+<p>热力学第二定律（熵增）是因果律封闭区分的最直接表现。</p>
+<p>熵增 = 时间方向的不可逆 = 因果律的固化。在宏观尺度上，一切系统朝着更高熵的方向演化——这不是一条独立的定律，是因果律在统计层面的表现。因果律说"前约束后"，热力学第二定律说"前比后更有序"——两者说的是同一件事的不同侧面。</p>
+<p>生命（5DD复制）是熵增背景下的局部逆熵。生命体维持自身的低熵状态——通过从环境中提取能量、排出高熵废物。但这不是违反热力学第二定律，是在热力学第二定律的框架内，利用因果律的余项（true randomness → 复制 → 自维持）实现局部的熵减。</p>
+<p>生命不是对抗因果律，是在因果律的裂缝中生长。小桥1就是这个裂缝：因果律封闭了宏观区分，但在微观尺度留下了余项，余项通过structured time积累成复制，复制是局部逆熵的起点。生命是因果律封闭的bug——同时也是因果律余项的feature。</p>
+<hr>
+<h2>第六章 非平凡预测</h2>
+<p><strong>核心命题：</strong> 从因果律封闭区分的机制中可以推出四个非平凡预测，分别对应涌现→基础和基础→涌现的正面与负面关系。</p>
+<h3>6.1 涌现→基础（正面）预测：体系越完整，暴露的余项越精确</h3>
+<p><strong>预测：</strong> 物理定律体系越完整，暴露的余项越精确——余项不会随着体系完善而消失，反而会更清晰地被定位。</p>
+<p><strong>推理：</strong> 因果律的构越精密，"构解释不了的部分"就越被精确定位。粗糙的因果律（牛顿力学）有很多"解释不了"但不知道具体在哪。精密的因果律（量子场论）把"解释不了的"压缩到了非常具体的位置（测量问题、暗物质、暗能量、量子引力）。</p>
+<p><strong>可检验：</strong> 经典力学的完整性暴露了黑体辐射问题——直接导向量子力学。广义相对论的完整性暴露了奇点问题——直接导向量子引力的需求。标准模型的完整性暴露了暗物质/暗能量问题——下一代物理学的入口。</p>
+<p><strong>非平凡性：</strong> 常识可能认为"物理学越完善，未解之谜越少"。本预测反直觉地论证：物理学越完善，未解之谜不是减少了，而是更精确了——因为封闭越完整，余项的位置就越清楚。</p>
+<h3>6.2 涌现→基础（负面）预测：范式越成熟，对异常的容忍度越低</h3>
+<p><strong>预测：</strong> 物理学范式越成熟，范式内部对异常现象的容忍度越低——异常不会被认真对待，而是被解释掉。</p>
+<p><strong>推理：</strong> 这是确认偏误在物理学中的表现——涌现→基础殖民。精密的构（物理范式）倾向于维护自身，通过重新解释异常而不是承认异常。范式越精密，重新解释的能力越强。</p>
+<p><strong>可检验：</strong> 经典力学成熟期对以太漂移实验结果的忽视和各种"补丁"解释（洛伦兹收缩等），直到爱因斯坦从结构层面否定了以太。标准模型对暗物质/暗能量的"补丁式"处理（引入暗物质粒子、暗能量常数），而非质疑模型本身。</p>
+<p><strong>非平凡性：</strong> 本预测论证的是物理学范式也有"确认偏误"——并非只有认知领域才有。确认偏误在框架中是涌现→基础殖民的通用形态，从物理学到认知科学到制度理论，结构相同。</p>
+<h3>6.3 基础→涌现（正面）预测：最持久的定律来自最激进的否定</h3>
+<p><strong>预测：</strong> 物理学中最持久、最有解释力的定律来自对旧范式的最激进否定——不是"渐进改良"，而是"根本否定"。</p>
+<p><strong>推理：</strong> 凿的深度决定构的高度。最激进的否定（最深的凿）切出最大的区分空间，在这个空间上建立的构最稳定、最持久。</p>
+<p><strong>可检验：</strong> 相对论（对绝对时空的激进否定）→持续影响超过一个世纪，没有被推翻。量子力学（对确定性的激进否定）→同上。与之对比：渐进改良型理论（对洛伦兹变换的微调、对牛顿力学的修补）都没有存活。</p>
+<p><strong>非平凡性：</strong> 常识可能认为"科学是渐进积累的"。本预测论证：科学的根本进步来自否定，不是积累——来自凿，不是构。积累（构）在范式内部精细化，否定（凿）打开全新的范式。</p>
+<h3>6.4 基础→涌现（负面）预测：范式崩溃后出现封闭期</h3>
+<p><strong>预测：</strong> 当一个物理学范式崩溃时，会出现一个以拒绝新诠释为主的封闭期。封闭期的长度与前序范式的精密度正相关。</p>
+<p><strong>推理：</strong> 精密的范式崩溃后，受伤的构（12DD的物理学共同体记忆）拒绝一切新的构——不是因为新构不好，而是因为上一次构的崩溃造成了创伤。这种拒绝是可以理解的：你把一生的心血投入一个范式，范式崩了，你当然需要时间。封闭期不是愚昧，是愈合。这是基础→涌现封闭在物理学中的表现。</p>
+<p><strong>可检验：</strong> 量子力学早期的"闭嘴算就是了"（shut up and calculate）态度——对诠释问题的系统性回避，持续了数十年。这不是物理学家不够勇敢，是经典力学的崩溃太痛了，需要时间重新站起来。经典力学向相对论的转型中，老一代物理学家的集体抵抗（包括对玻尔兹曼的排斥）——他们不是看不见新证据，是旧世界的崩塌让他们无法立刻接受新世界。范式越精密（如标准模型），内部对根本性替代方案的抵触越强——投入越深，伤口越大。</p>
+<p><strong>非平凡性：</strong> 本预测不仅预测封闭期的存在，还预测封闭期的长度与前序范式的精密度正相关——范式越精密，崩溃后封闭越长。这与第三篇预测四（认知体系崩溃后的封闭期）结构完全同构，证明固封闭选是跨领域的通用律。</p>
+<hr>
+<h2>第七章 结论</h2>
+<p>第一轮的固封闭选——因果律封闭区分——是四轮中最彻底的封闭。你完全感觉不到，因为你的世界就是因果律封闭之后的产物。物理定律是封闭的具体形态：热力学第二定律、光速上限、守恒律，每一条都在说"这种区分不允许"。</p>
+<p>封闭既是bug也是feature。作为feature：因果律的封闭产生了物理世界的稳定结构——没有因果律就没有可预测的宇宙。作为bug：因果律的封闭压缩了区分的自由度——浑沌中一切皆可的自由被压缩为因果律允许的那一小片。这个损失是真实的、不可逆的。下一轮（生命）的涌现不补偿这个损失——生命在因果律的裂缝中生长，不在因果律的封闭之外。</p>
+<p>第一轮没有"从内部打破"的路径。因果律内部没有可以审视因果律的位置。唯一的出口是小桥1：因果律的余项（true randomness）在structured time中积累为复制。物理学革命不是第一轮内部的解放——是人类从第三轮（13DD自意识）回头审视第一轮封闭的产物。每一轮封闭的发现都需要更高轮次的审视能力。</p>
+<p>因果律内部有自己的凿构循环（牛顿→场→相对论→概率因果），但这个循环是在封闭内部精细化，不是打破封闭。无论因果律多精密，区分仍然被因果律约束。精密化的唯一贡献是让余项的位置更清楚——构越精密，裂缝越精确。</p>
+<p>记忆提供理性，区分提供自由。因果律提供了理性（可预测的世界），但压缩了区分的自由。余项保住了自由的种子——true randomness，从因果律的裂缝中长出了复制，复制是生命的第一步。</p>
+<h3>贡献</h3>
+<p><strong>一、</strong> 建立固封闭选通用律。每一轮的第四步封闭第一步。封闭既是bug也是feature，两面同时成立，不可调和。小桥解决下一轮的问题，不解决本轮的损失。</p>
+<p><strong>二、</strong> 展开第一轮封闭的具体机制。因果律封闭区分通过时间方向的不可逆性实现。物理定律是封闭的具体形态：热力学第二定律、光速上限、守恒律。光锥是封闭的物理图像。</p>
+<p><strong>三、</strong> 确立第一轮的特殊性。第一轮是四轮中封闭最彻底的（完全不可感知），也是唯一完全没有内部路径的一轮。物理学革命是跨轮审视，不是内部解放。</p>
+<p><strong>四、</strong> 给出因果律内部凿构循环的结构定位。牛顿→场→相对论→概率因果是因果律内部的精细化，不是打破封闭。精细化让余项更精确，但不消灭封闭。</p>
+<p><strong>五、</strong> 接通意识篇的核心论证。4DD是true randomness和event time同时出现的位置。因果律的余项就是true randomness。小桥1的入口就是意识篇的出发点。</p>
+<h3>开放问题</h3>
+<p><strong>一、</strong> 因果律的余项是否只有"量子测量处的具体化"一种形态？是否存在我们尚未发现的其他形态的true randomness？如果存在，小桥1是否有其他入口？</p>
+<p><strong>二、</strong> 第一轮的封闭是否有程度？因果律是否在不同尺度上封闭程度不同（宏观尺度最彻底，微观尺度有裂缝，更微观尺度是否有更大的裂缝）？量子引力是否会揭示因果律在普朗克尺度的更深裂缝？</p>
+<p><strong>三、</strong> 非平凡预测6.2（确认偏误）和6.4（范式崩溃后的封闭期）与第三篇对应预测的结构同构是否可以进一步形式化？是否存在一个统一的"封闭期长度公式"适用于所有四轮？</p>
+<p><strong>四、</strong> "复制是因果律余项唯一已知的自洽方向"这个判断的边界在哪？如果发现了非复制型的因果律余项自洽组织形式，框架如何修改？这个判断是经验判断（可被新发现修改），不是结构判断（框架核心不受影响）。</p>
+<hr>
+<h3>引用</h3>
+<p>[1] Han Qin, Zesi Chen. Self-as-an-End理论系列定稿. DOI: 10.5281/zenodo.18808585</p>
+<p>[2] Han Qin. Philosophy as Subject-Activity（浑沌、凿、构定义）. DOI: 10.5281/zenodo.18779382</p>
+<p>[3] Han Qin. 生命周期表（上）——从因果律到繁殖律. DOI: 10.5281/zenodo.18818107</p>
+<p>[4] Han Qin. 生命周期表（中）——从繁殖律到预测律. DOI: 10.5281/zenodo.18818149</p>
+<p>[5] Han Qin. 生命周期表（下）——从"我"到物自体. DOI: 10.5281/zenodo.18818177</p>
+<p>[6] Han Qin. The Impossibility Theorem of AI Consciousness. DOI: 10.5281/zenodo.18829136</p>
+<p>[7] Han Qin. 余项守恒与Self-as-an-End的永生. DOI: 10.5281/zenodo.18821952</p>
+<hr>
+<h3>作者声明</h3>
+<p>本文是作者独立的理论研究成果。写作过程中使用了AI工具作为对话伙伴和写作辅助，用于概念推敲、论证检验和文本生成：Claude（Anthropic）负责主要写作辅助，Gemini（Google）、ChatGPT（OpenAI）和Grok（xAI）参与了论文审阅和反馈。所有理论创新、核心判断和最终文本的取舍由作者本人完成。AI工具在本文中的角色相当于可以实时对话的研究助手和审稿人，不构成共同作者。</p></div>
+  </div>
+</article>
 <!-- SAE:paper-navigation:start -->
 <aside class="paper-navigation" aria-label="Paper navigation and citation">
   <nav class="paper-breadcrumbs" aria-label="Breadcrumb">
@@ -651,10 +630,24 @@ function setLang(lang, btn) {
 <!-- SAE:paper-navigation:end -->
 <footer>
   <div class="footer-inner">
-    <span>© 2026 Han Qin · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+    <span>© 2026 Han Qin (秦汉) · CC BY 4.0</span>
+    <span><a href="mailto:hqin@self-as-an-end.net">hqin@self-as-an-end.net</a></span>
   </div>
 </footer>
-
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+function switchLang(lang, tab) {
+  ['lang-en','lang-zh'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.lang-tab').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  var target = document.getElementById('lang-' + lang);
+  if (target) target.style.display = 'block';
+  tab.classList.add('active');
+}
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script>
 </body>
 </html>

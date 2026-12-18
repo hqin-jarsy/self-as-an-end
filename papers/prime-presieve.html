@@ -4,64 +4,21 @@
   <meta charset="UTF-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Why Primes Have No Shortcuts: An O(1) Prime Pre-Sieve from Precomputed ρ_E Tables — Han Qin (秦汉)</title>
-  <meta name="keywords" content="ZFCρ, integer complexity, prime sieve, successor dominance, absolute zero, Omega phase transition, three temperatures, local convexity">
-  <link rel="stylesheet" href="../style.css">
-  <meta name="citation_journal_title" content="Zenodo">
-  <style>
-    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
-    .zenodo-link:hover { background: #ebebeb; }
-    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
-    .series-nav a { color: #555; text-decoration: none; }
-    .series-nav a:hover { text-decoration: underline; }
-    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .thesis-box p { margin: 0; }
-    .thesis-box p + p { margin-top: 0.5rem; }
-    .milestone-box { background: #f4fbf4; border-left: 3px solid #2a7a2a; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .milestone-box p { margin: 0; }
-    .milestone-box p + p { margin-top: 0.5rem; }
-    .warning-box { background: #fff8f0; border-left: 3px solid #cc6600; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .warning-box p { margin: 0; }
-    .proof-box { background: #f0f4ff; border: 1px solid #c8d4f0; border-radius: 4px; padding: 0.9rem 1.2rem; margin: 1rem 0; }
-    .proof-box p { margin: 0; }
-    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
-    .abstract-box { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 5px; padding: 1.1rem 1.3rem; margin-bottom: 1.8rem; }
-    .abstract-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
-    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
-    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
-    .paper-body ul li { margin-bottom: 0.3rem; }
-    table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem 0; font-size: 0.88rem; }
-    th { background: #f0f0f0; font-weight: 600; text-align: left; padding: 0.45rem 0.7rem; border: 1px solid #ddd; }
-    td { padding: 0.4rem 0.7rem; border: 1px solid #ddd; vertical-align: top; }
-    tr:nth-child(even) td { background: #fafafa; }
-  </style>
-  <script>
-    function switchLang(lang) {
-      document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.lang-tab').forEach(el => el.classList.remove('active'));
-      document.getElementById('content-' + lang).classList.add('active');
-      document.querySelector('.lang-tab[data-lang="' + lang + '"]').classList.add('active');
-    }
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous"></script>
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$']], tags: 'none' },
-      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
-    };
-  </script>
+  <script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], tags: 'none' }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] } };</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/style.css">
   <!-- SAE:machine-metadata:start -->
   <meta name="sae:metadata_version" content="4">
-  <meta name="sae:content_hash" content="061bc2033f85016d1651a2cf05f53a2c9f79c3a5225aabba2df5fd9437bdbeff">
-  <meta name="description" content="This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity \(\rho_E\) (the Successor Dominance Lemma ): in the \(\rho_E\) dynamic program…">
+  <meta name="sae:content_hash" content="fb80eee5412127e98c0518c8e9b39e894d6d2aade08bb5f5864d15124ce16299">
+  <meta name="description" content="This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity ρ_E (the Successor Dominance Lemma): in the ρ_E dynamic program…">
   <meta name="author" content="Han Qin (秦汉)">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Why Primes Have No Shortcuts: An O(1) Prime Pre-Sieve from Precomputed ρ_E Tables">
-  <meta property="og:description" content="This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity \(\rho_E\) (the Successor Dominance Lemma ): in the \(\rho_E\) dynamic program…">
+  <meta property="og:description" content="This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity ρ_E (the Successor Dominance Lemma): in the ρ_E dynamic program…">
   <meta property="og:url" content="https://self-as-an-end.net/papers/prime-presieve.html">
   <link rel="canonical" href="https://self-as-an-end.net/papers/prime-presieve.html">
   <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/prime-presieve.html">
@@ -73,14 +30,14 @@
   <meta name="citation_doi" content="10.5281/zenodo.19246377">
   <meta name="citation_pdf_url" content="https://zenodo.org/records/19246378/files/Why%20Primes%20Have%20No%20Shortcuts.pdf?download=1">
   <meta name="citation_abstract_html_url" content="https://self-as-an-end.net/papers/prime-presieve.html">
-  <meta name="citation_keywords" content="ZFCρ; integer complexity; prime sieve; successor dominance; absolute zero; Omega phase transition; three temperatures; local convexity; Self-as-an-End; SAE">
+  <meta name="citation_keywords" content="Self-as-an-End; SAE">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "Why Primes Have No Shortcuts: An O(1) Prime Pre-Sieve from Precomputed ρ_E Tables",
-    "description": "This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity \\(\\rho_E\\) (the Successor Dominance Lemma ): in the \\(\\rho_E\\) dynamic program…",
-    "abstract": "This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity \\(\\rho_E\\) (the Successor Dominance Lemma ): in the \\(\\rho_E\\) dynamic program, every prime's optimal representation is determined by the successor path (+1); multiplicative forward propagation never reaches a prime. Equivalently, primes are zero-indegree source nodes in the multiplicative directed graph defined by \\(\\rho_E\\) — they radiate outward (their multiples receive propagation) but receive no multiplicative information themselves. This is the precise formalization of what the ZFCρ framework calls \"absolute zero.\"",
+    "description": "This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity ρ_E (the Successor Dominance Lemma): in the ρ_E dynamic program…",
+    "abstract": "This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity ρ_E (the Successor Dominance Lemma): in the ρ_E dynamic program, every prime's optimal representation is determined by the successor path (+1); multiplicative forward propagation never reaches a prime. Equivalently, primes are zero-indegree source nodes in the multiplicative directed graph defined by ρ_E — they radiate outward (their multiples receive propagation) but receive no multiplicative information themselves. This is the precise formalization of what the ZFCρ framework calls \"absolute zero.\"",
     "author": {
       "@type": "Person",
       "name": "Han Qin",
@@ -93,7 +50,7 @@
       ]
     },
     "datePublished": "2026-03-27",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-03-27",
     "url": "https://self-as-an-end.net/papers/prime-presieve.html",
     "mainEntityOfPage": "https://self-as-an-end.net/papers/prime-presieve.html",
     "isPartOf": {
@@ -107,14 +64,6 @@
       }
     },
     "keywords": [
-      "ZFCρ",
-      "integer complexity",
-      "prime sieve",
-      "successor dominance",
-      "absolute zero",
-      "Omega phase transition",
-      "three temperatures",
-      "local convexity",
       "Self-as-an-End",
       "SAE"
     ],
@@ -123,40 +72,6 @@
       "zh-Hans"
     ],
     "articleSection": "Mathematical Foundations",
-    "about": [
-      {
-        "@type": "Thing",
-        "name": "ZFCρ"
-      },
-      {
-        "@type": "Thing",
-        "name": "integer complexity"
-      },
-      {
-        "@type": "Thing",
-        "name": "prime sieve"
-      },
-      {
-        "@type": "Thing",
-        "name": "successor dominance"
-      },
-      {
-        "@type": "Thing",
-        "name": "absolute zero"
-      },
-      {
-        "@type": "Thing",
-        "name": "Omega phase transition"
-      },
-      {
-        "@type": "Thing",
-        "name": "three temperatures"
-      },
-      {
-        "@type": "Thing",
-        "name": "local convexity"
-      }
-    ],
     "alternativeHeadline": "为什么素数算不出捷径：基于预计算 ρ_E 表的 O(1) 素性预筛",
     "identifier": [
       {
@@ -214,12 +129,12 @@
   <!-- SAE:machine-metadata:end -->
 </head>
 <body>
-
 <header>
   <div class="header-inner">
     <a href="/index.html" class="site-title">Self-as-an-End</a>
     <nav>
       <a href="/index.html">Papers</a>
+      <a href="/guide.html">Guide</a>
       <a href="/about.html">About</a>
       <a href="/endacc.html">end/acc</a>
       <a href="https://hqin.substack.com" target="_blank" rel="noopener">Substack</a>
@@ -227,468 +142,1014 @@
     </nav>
   </div>
 </header>
-
-<main class="paper-container">
-
+<article class="paper-page">
+  <div class="paper-page-header">
+    <div class="series-label">ZFCρ Applied Paper</div>
+    <h1>Why Primes Have No Shortcuts: An O(1) Prime Pre-Sieve from Precomputed ρ_E Tables<br><span style="font-size:1.1rem;opacity:0.75">为什么素数算不出捷径：基于预计算 ρ_E 表的 O(1) 素性预筛</span></h1>
+    <div class="paper-author">Han Qin (秦汉) · Independent Researcher · 2026</div>
+    <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19246377">10.5281/zenodo.19246377</a> · Full PDF on Zenodo · CC BY 4.0</div>
+  </div>
   <div class="lang-tabs">
-    <button class="lang-tab active" data-lang="en" onclick="switchLang('en')">EN</button>
-    <button class="lang-tab" data-lang="zh" onclick="switchLang('zh')">中文</button>
+    <button class="lang-tab active" onclick="switchLang('en', this)">EN</button>
+    <button class="lang-tab" onclick="switchLang('zh', this)">中文</button>
   </div>
-
-  <!-- ============================================================ ENGLISH ============================================================ -->
-  <div id="content-en" class="lang-content active">
-    <div class="paper-header">
-      <div class="paper-series">ZFCρ Applied Paper</div>
-      <h1 class="paper-title">Why Primes Have No Shortcuts: An O(1) Prime Pre-Sieve from Precomputed ρ<sub>E</sub> Tables</h1>
-      <div class="paper-authors">Han Qin (秦汉) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a></div>
-      <a href="https://doi.org/10.5281/zenodo.19246377" target="_blank" rel="noopener" class="zenodo-link">
-        DOI: 10.5281/zenodo.19246377
-      </a>
+  <div id="lang-en" style="display:block">
+    <div class="abstract-box">
+      <div class="abstract-label">Abstract</div>
+      <p>This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity ρ_E (the Successor Dominance Lemma): in the ρ_E dynamic program, every prime's optimal representation is determined by the successor path (+1); multiplicative forward propagation never reaches a prime. Equivalently, primes are zero-indegree source nodes in the multiplicative directed graph defined by ρ_E — they radiate outward (their multiples receive propagation) but receive no multiplicative information themselves. This is the precise formalization of what the ZFCρ framework calls &quot;absolute zero.&quot;</p>
+<p>From this lemma we obtain a table-side screening predicate: given a precomputed ρ_E table, check whether ρ_E(n) = ρ_E(n-1) + 1 for each candidate n (O(1) lookup). Failure implies n is composite. This is not a standalone primality algorithm, but a free byproduct of an existing table. Experiments at scale 10^10 confirm the pre-sieve stably eliminates approximately 59.5% of the search space with 100% recall.</p>
+<p>The real value of this trivial theorem lies in its byproducts — three previously invisible structural constants, seen together for the first time: the elimination rate converges to ~59.5%; the fraction of &quot;reverse-temperature primes&quot; satisfying ρ_E(p+1) &gt; ρ_E(p) stabilizes at ~10.9%; and the local convexity h(n), averaged by Ω layer, decreases strictly monotonically across the tested range, with a zero crossing that stabilizes at Ω ≈ 4 for N = 10^10, consistent with the Ω = 3→4 self-organization phase boundary identified in the main ZFCρ series. Together, these transform &quot;absolute zero / warm composites / hot composites&quot; and the &quot;Ω = 3→4 phase transition&quot; from terminology into a data-backed framework application.</p>
     </div>
-
-    <div class="paper-body">
-
-      <div class="abstract-box">
-        <div class="abstract-label">Abstract</div>
-        <p>This is an applied paper in the ZFCρ series. We prove a structural theorem on integer complexity \(\rho_E\) (the <strong>Successor Dominance Lemma</strong>): in the \(\rho_E\) dynamic program, every prime's optimal representation is determined by the successor path (+1); multiplicative forward propagation never reaches a prime. Equivalently, primes are zero-indegree source nodes in the multiplicative directed graph defined by \(\rho_E\) — they radiate outward (their multiples receive propagation) but receive no multiplicative information themselves. This is the precise formalization of what the ZFCρ framework calls "absolute zero."</p>
-        <p>From this lemma we obtain a table-side screening predicate: given a precomputed \(\rho_E\) table, check whether \(\rho_E(n) = \rho_E(n-1) + 1\) for each candidate \(n\) (O(1) lookup). Failure implies \(n\) is composite. Experiments at scale \(10^{10}\) confirm the pre-sieve stably eliminates approximately <strong>59.5%</strong> of the search space with 100% recall.</p>
-        <p>The real value of this trivial theorem lies in its byproducts — three previously invisible structural constants: the elimination rate converges to ~59.5%; the fraction of "reverse-temperature primes" satisfying \(\rho_E(p+1) > \rho_E(p)\) stabilizes at ~10.9%; and the local convexity \(h(n)\), averaged by Ω layer, has a zero crossing that stabilizes at Ω ≈ 4 for \(N = 10^{10}\), consistent with the Ω = 3→4 self-organization phase boundary identified in the main ZFCρ series.</p>
-      </div>
-
-      <h2>§0 Relationship to the Main ZFCρ Series</h2>
-      <p>The ZFCρ paper series (Papers 1–42) builds a number-theoretic framework centered on integer complexity ρ. This paper departs from two main-line conclusions:</p>
-      <p>(1) Paper 41 defines primes as "absolute zero" in the multiplicative network. This paper formalizes that intuition as a provable theorem.</p>
-      <p>(2) Papers 33–42 establish Ω = 3→4 as the critical boundary of self-organization. This paper provides an independent numerical verification of that phase transition via the zero crossing of \(h(\Omega)\).</p>
-
-      <h2>§1 The ρ<sub>E</sub> Dynamic Program</h2>
-
-      <h3>1.1 Definition</h3>
-      <p>The \(\rho_E\) DP executes in order \(n = 2, 3, 4, \ldots\):</p>
-      <p><strong>Base cases:</strong> \(\rho_E(0) = 0\), \(\rho_E(1) = 0\)</p>
-      <div class="proof-box">
-        <p>$$\rho_E(n) = \min\bigl(\underbrace{\rho_E(n-1) + 1}_{\text{successor path}}, \;\; \underbrace{M(n)}_{\text{multiplicative path}}\bigr)$$</p>
-        <p>$$M(n) = \min_{a \cdot b = n,\; 2 \leq a \leq b} \bigl(\rho_E(a) + \rho_E(b) + 2\bigr)$$</p>
-        <p>When \(n\) has no nontrivial factor pair with \(2 \leq a \leq b\), we set \(M(n) = +\infty\).</p>
-      </div>
-
-      <h3>1.2 Semantics of the Two Paths</h3>
-      <p>The <em>successor path</em> is unconditionally available for all \(n \geq 2\), at cost +1. The <em>multiplicative path</em> corresponds to factorization \(n = a \times b\), at cost \(\rho_E(a) + \rho_E(b) + 2\), available only when \(n\) has a nontrivial factorization.</p>
-
-      <h3>1.3 Successor Difference</h3>
-      <p>Define \(\delta(n) = \rho_E(n) - \rho_E(n-1)\). From the DP structure: \(\delta(n) \leq 1\) for all \(n \geq 2\). When \(\delta(n) = 1\), the successor path is optimal. When \(\delta(n) \leq 0\), the multiplicative path is strictly better.</p>
-
-      <h2>§2 The Successor Dominance Lemma</h2>
-
-      <h3>2.1 Statement</h3>
-      <div class="thesis-box">
-        <p><strong>Lemma (Successor Dominance at Primes).</strong> For every prime \(p \geq 2\):</p>
-        <p>$$\rho_E(p) = \rho_E(p-1) + 1$$</p>
-        <p>Equivalently, \(\delta(p) = 1\).</p>
-      </div>
-
-      <h3>2.2 Proof</h3>
-      <p><strong>Upper bound.</strong> By the DP definition, \(\rho_E(n) \leq \rho_E(n-1) + 1\) for all \(n \geq 2\). Hence \(\delta(p) \leq 1\).</p>
-      <p><strong>Lower bound.</strong> \(M(p)\) requires the existence of \(a, b \geq 2\) with \(a \cdot b = p\). Since \(p\) is prime, no such pair exists. Therefore \(M(p) = +\infty\).</p>
-      <p>It follows that \(\rho_E(p) = \min(\rho_E(p-1) + 1, +\infty) = \rho_E(p-1) + 1\). \(\blacksquare\)</p>
-      <p>In graph-theoretic terms: primes are zero-indegree source nodes in the multiplicative directed graph defined by \(\rho_E\). No multiplicative edge points to them.</p>
-      <p><em>On the triviality of the proof.</em> This proof takes three lines, and that is itself part of the conclusion. The weight of this paper lies not in the proof's difficulty, but in the computational application and structural constants it reveals.</p>
-
-      <h3>2.3 Corollaries</h3>
-      <p><strong>Corollary 1 (Necessary condition for composites).</strong> For \(n \geq 2\): if \(\delta(n) \leq 0\), then \(n\) is composite. (Sufficient but not necessary criterion for compositeness.)</p>
-      <p><strong>Corollary 2 (Pre-sieve).</strong> Given a \(\rho_E\) table, primes can only occur at positions where \(\delta(n) = 1\). All positions with \(\delta(n) \leq 0\) can be excluded without further primality testing.</p>
-
-      <h2>§3 The Pre-Sieve Algorithm</h2>
-
-      <h3>3.1 Description</h3>
-      <p><strong>Input:</strong> A precomputed \(\rho_E\) table (for \(n \leq N\)) and a set of candidate integers \(S \subseteq \{2, \ldots, N\}\).</p>
-      <p><strong>Pre-sieve step:</strong> For each \(n \in S\), check whether \(\rho_E(n) = \rho_E(n-1) + 1\) holds (O(1) array access). If not (\(\delta(n) \leq 0\)): remove from candidates. If yes: retain as prime candidate.</p>
-      <p><strong>Follow-up:</strong> Run deterministic primality test (e.g. Miller–Rabin or AKS) on the retained set.</p>
-
-      <h3>3.2 Guarantees</h3>
-      <p><strong>Recall = 100%:</strong> No prime is ever discarded. <strong>No false negatives:</strong> Every removed \(n\) is genuinely composite.</p>
-      <p>The only cost is false positives: some composites satisfy \(\delta(n) = 1\) and are retained. Their proportion is analyzed in §4.</p>
-
-      <h3>3.3 Positioning and Significance</h3>
-      <p>This pre-sieve differs fundamentally from existing sieves (Eratosthenes, Miller–Rabin, AKS): (1) it is a <em>byproduct of structural analysis</em>, not a purpose-built sieving tool — zero marginal cost given an existing \(\rho_E\) table; (2) it answers <em>why</em>, not just <em>which</em> — primes remain in the candidate set because they have no incoming edges in the multiplicative network; (3) its output includes previously unknown structural constants invisible to classical sieves.</p>
-      <p>More precisely, this paper's algorithmic contribution is a <strong>table-side screening predicate</strong> — a criterion attached to an existing data table — not a standalone primality algorithm.</p>
-
-      <h2>§4 Experimental Results</h2>
-
-      <h3>4.1 Experimental Design</h3>
-      <p>The \(\rho_E\) table was precomputed to \(N = 10^{10}\) (~20 GB, int16 format) using the DP implementation from Paper 32 (<code>rho_dp.c</code>). A streaming analysis program processed the entire dataset on a MacBook Pro (Apple Silicon), ~3 hours total runtime. A segmented prime sieve provides ground truth.</p>
-
-      <h3>4.2 Universality of \(\delta(p) = 1\)</h3>
-      <table>
-        <thead><tr><th>\(N\)</th><th>Primes in analysis range</th><th>Standard \(\pi(N)\)</th><th>\(\delta(p) = 1\) universal</th></tr></thead>
-        <tbody>
-          <tr><td>\(10^3\)</td><td>167</td><td>168</td><td>✓</td></tr>
-          <tr><td>\(10^5\)</td><td>9,591</td><td>9,592</td><td>✓</td></tr>
-          <tr><td>\(10^6\)</td><td>78,497</td><td>78,498</td><td>✓</td></tr>
-          <tr><td>\(10^8\)</td><td>5,761,454</td><td>5,761,455</td><td>✓</td></tr>
-          <tr><td>\(10^9\)</td><td>50,847,533</td><td>50,847,534</td><td>✓</td></tr>
-          <tr><td>\(10^{10}\)</td><td>455,052,503</td><td>455,052,511</td><td>✓</td></tr>
-        </tbody>
-      </table>
-      <p>Across 7 orders of magnitude and 455 million primes, not a single exception. The theoretical proof guarantees this holds for all primes; the experimental data is verification, not discovery.</p>
-
-      <h3>4.3 Pre-Sieve Performance</h3>
-      <table>
-        <thead><tr><th>\(N\)</th><th>\(\delta=1\) set size</th><th>Kept (%)</th><th>Elimination (%)</th><th>Precision</th></tr></thead>
-        <tbody>
-          <tr><td>\(10^3\)</td><td>443</td><td>44.4%</td><td>55.6%</td><td>37.7%</td></tr>
-          <tr><td>\(10^5\)</td><td>41,206</td><td>41.2%</td><td>58.8%</td><td>23.3%</td></tr>
-          <tr><td>\(10^6\)</td><td>408,897</td><td>40.9%</td><td>59.1%</td><td>19.2%</td></tr>
-          <tr><td>\(10^8\)</td><td>40,606,840</td><td>40.6%</td><td>59.4%</td><td>14.2%</td></tr>
-          <tr><td>\(10^9\)</td><td>405,501,998</td><td>40.6%</td><td>59.4%</td><td>12.5%</td></tr>
-          <tr><td>\(10^{10}\)</td><td>4,050,243,194</td><td>40.5%</td><td>59.5%</td><td>11.2%</td></tr>
-        </tbody>
-      </table>
-      <div class="milestone-box">
-        <p><strong>The elimination rate converges to approximately 59.5% for \(N \geq 10^8\).</strong> The pre-sieve stably removes roughly 60% of candidates at any scale. Precision declines as ~1/ln N, consistent with the Prime Number Theorem.</p>
-      </div>
-
-      <h3>4.4 Three-Temperature Classification</h3>
-      <p>Integers partition naturally into three classes:</p>
-      <p><strong>(1) Hot composites (\(\delta(n) \leq 0\), ~59.5%).</strong> The multiplicative path is strictly better. These have efficient factorization routes in the multiplicative network.</p>
-      <p><strong>(2) Warm composites (\(\delta(n) = 1\), composite, ~36.0%).</strong> A multiplicative path exists but does not beat the successor path.</p>
-      <p><strong>(3) Absolute zero (primes, ~1/ln N).</strong> No multiplicative path exists. These are the precise mathematical realization of absolute zero: multiplicative self-organization is completely frozen.</p>
-
-      <h3>4.5 Structure of \(\delta = 1\) Composites</h3>
-      <p>At \(N = 10^{10}\): 84.2% are squarefree; 15.8% have repeated prime factors; only 4.6% are adjacent to a prime. Ω distribution: Ω=2 (32.9%), Ω=3 (34.5%), Ω=4 (20.4%), Ω=5 (8.3%), Ω≥6 (4.0%). The δ=1 signal detects "insufficient multiplicative path efficiency," not "proximity to primes."</p>
-
-      <h3>4.6 Core Type Analysis: sf vs ss</h3>
-      <table>
-        <thead><tr><th>Type</th><th>Count (\(N = 10^{10}\))</th><th>mean \(h(n)\)</th><th>mean \(\rho_E / \log_3 n\)</th></tr></thead>
-        <tbody>
-          <tr><td>prime</td><td>455,052,503</td><td>+0.973</td><td>4.225</td></tr>
-          <tr><td>squarefree (sf)</td><td>5,624,218,367</td><td>+0.291</td><td>4.201</td></tr>
-          <tr><td>repeated factor (ss)</td><td>3,920,729,027</td><td>−0.530</td><td>4.168</td></tr>
-        </tbody>
-      </table>
-      <p>The ss class has lower \(\rho_E/\log_3 n\) than sf by 0.033. Repeated prime factors (e.g. \(p^2\)) provide path reuse in the DP: the representation of \(p\) is computed once and invoked twice in \(p^2 = p \times p\). This is the operational counterpart of what the ZFCρ framework calls 8D (the memory layer) — repeated factors serve as "memory anchors."</p>
-
-      <h3>4.7 Hierarchical Structure of \(h(\Omega)\) and Phase Transition</h3>
-      <p>Local convexity: \(h(n) = \rho_E(n) - [\rho_E(n-1) + \rho_E(n+1)]/2\). Across \(N = 10^{10}\):</p>
-      <table>
-        <thead><tr><th>Ω</th><th>Count</th><th>mean \(h\)</th><th>std</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>455,052,503</td><td>+0.973</td><td>0.597</td></tr>
-          <tr><td>2</td><td>1,493,776,420</td><td>+0.697</td><td>0.646</td></tr>
-          <tr><td>3</td><td>2,227,121,973</td><td>+0.361</td><td>0.680</td></tr>
-          <tr><td>4</td><td>2,139,236,858</td><td>+0.004</td><td>0.685</td></tr>
-          <tr><td>5</td><td>1,570,678,124</td><td>−0.329</td><td>0.667</td></tr>
-          <tr><td>6</td><td>977,694,271</td><td>−0.615</td><td>0.648</td></tr>
-          <tr><td>7</td><td>550,454,750</td><td>−0.855</td><td>0.634</td></tr>
-          <tr><td>8</td><td>291,646,795</td><td>−1.056</td><td>0.625</td></tr>
-          <tr><td>9</td><td>148,930,535</td><td>−1.227</td><td>0.619</td></tr>
-          <tr><td>10</td><td>74,342,563</td><td>−1.376</td><td>0.614</td></tr>
-        </tbody>
-      </table>
-      <div class="milestone-box">
-        <p><strong>The zero crossing stabilizes at Ω ≈ 4 at the tested scale.</strong> At Ω=4 the mean \(h\) is nearly zero (+0.004); by Ω=5 it is clearly negative. This is consistent with the Ω = 3→4 self-organization phase boundary identified in the main ZFCρ series.</p>
-      </div>
-      <p>The zero crossing separates two regimes: at Ω ≤ 3 integers are locally "convex" (successor path competitive); at Ω ≥ 4 they are locally "concave" (multiplicative path dominates). The std ≈ 0.60–0.68 is nearly constant across Ω values — only the center shifts.</p>
-
-      <h2>§5 Identities and Structural Constraints</h2>
-
-      <h3>5.1 The h–δ Identity</h3>
-      <div class="proof-box">
-        <p>$$h(n) = \frac{\delta_\mathrm{back}(n) - \delta_\mathrm{fwd}(n)}{2}$$</p>
-        <p>Verified pointwise on the \(10^{10}\) dataset (maximum error &lt; \(10^{-6}\), from floating-point rounding).</p>
-      </div>
-
-      <h3>5.2 Consequences for Primes</h3>
-      <p>By the Lemma, \(\delta_\mathrm{back}(p) = 1\) for all primes, giving \(h(p) = [1 - \delta_\mathrm{fwd}(p)]/2\).</p>
-      <table>
-        <thead><tr><th>\(\delta_\mathrm{fwd}(p)\) range</th><th>Prime fraction</th><th>Meaning</th></tr></thead>
-        <tbody>
-          <tr><td>&lt; 0</td><td>62.8%</td><td>\(p+1\) is cheaper than \(p\)</td></tr>
-          <tr><td>= 0</td><td>26.3%</td><td>\(p+1\) costs the same as \(p\)</td></tr>
-          <tr><td>&gt; 0</td><td>10.9%</td><td>\(p+1\) is more expensive than \(p\)</td></tr>
-        </tbody>
-      </table>
-      <p>The 10.9% fraction is completely stable between \(10^9\) and \(10^{10}\), marking it as a structural constant. (Connection to safe primes: when \((p+1)/2\) is prime, the path to \(p+1\) via ×2 is expensive.)</p>
-
-      <h3>5.3 h(p) &gt; 0 is Not Universal</h3>
-      <p>While \(\delta(p) = 1\) is universal (a theorem), \(h(p) > 0\) is not — 10.9% of primes violate it. The causation runs one way: \(\delta(p) = 1\) is the theorem, and the value of \(h(p)\) follows.</p>
-
-      <h2>§6 Open Problems</h2>
-      <p><strong>6.1</strong> Successor dominance under standard \(\rho\) (full additive DP). Verified for \(N = 10^5\), 9,591 primes, zero exceptions. Proof remains open — requires ruling out anomalously small \(\rho(a) + \rho(p-a)\) for all \(a \in [1, p/2]\).</p>
-      <p><strong>6.2</strong> Analytic form of the 59.5% elimination rate. The Dickman ρ function may provide an entry point. Note: \(1 - 1/e \approx 0.632\) is close but does not match precisely.</p>
-      <p><strong>6.3</strong> Arithmetic characterization of the 10.9% constant. Conjectured connection to safe primes or the size of the largest prime factor of \(p+1\).</p>
-      <p><strong>6.4</strong> Precise functional form of \(h(\Omega)\). Residuals of the linear fit show systematic concave curvature. Candidates: \(h(\Omega) = a - b\ln(\Omega + c)\) or \(h(\Omega) = a - b\Omega^c\).</p>
-      <p><strong>6.5</strong> Graph-theoretic interface. Do the ZFCρ Ω-layer classifications align with community boundaries in the multiplicative network? Does the percolation threshold correspond to Ω ≈ 3?</p>
-
-      <h2>§7 Interpretation within the SAE Framework</h2>
-
-      <h3>7.1 Primes as Genesis Positions</h3>
-      <p>The \(\rho_E\) DP maps onto SAE's two routes of dimensional unfolding: the multiplicative path is recombination (decomposing \(n\) into existing components); the successor path is incrementation (minimal forward step on existing structure). The Successor Dominance Lemma says: primes are positions where recombination is entirely unreachable. They can only be produced by incrementation. In SAE language, <em>primes correspond to genesis positions</em> — the irreducible dimensions of the integer world.</p>
-
-      <h3>7.2 Three Temperatures and Three Construct-Generation Modes</h3>
-      <p><strong>Hot composites (59.5%):</strong> Recombination is more efficient than incrementation — the "normal unfolding" mode of SAE's construct space. <strong>Warm composites (36.0%):</strong> Recombination is possible but not economical. <strong>Absolute zero (primes, ~1/ln N):</strong> Recombination is impossible — the precise locus of genesis. The sparsity of primes (density ~1/ln N → 0) corresponds to a basic SAE insight: truly irreducible dimensional emergence grows ever rarer but never ceases entirely.</p>
-
-      <h3>7.3 Memory Anchors and 8D</h3>
-      <p>Repeated prime factors (ss-cores) have lower \(\rho_E/\log_3 n\) — path reuse in the DP. This is an operational definition of memory: direct invocation of an existing representation rather than recomputation. In the SAE framework, 8D (the memory layer) functions in exactly this way. The "memory anchor" role of ss-cores is not metaphor but precise structural correspondence.</p>
-
-      <h3>7.4 The Ω Phase Transition and Critical Points of Dimensional Unfolding</h3>
-      <p>The zero crossing of \(h(\Omega)\) at Ω ≈ 4 marks the point at which a construct's internal complexity exceeds a critical value, making recombination far more efficient than incrementation. Three to four components suffice to cover most targets — the onset of combinatorial explosion.</p>
-
-      <h2>§8 Conclusion</h2>
-      <p>The Successor Dominance Lemma is formally trivial. But its implications are deep: it converts the ZFCρ framework's intuition that "primes are absolute zero" into a precise theorem, and immediately yields a pre-sieve of practical value.</p>
-      <p>Experiments at scale \(10^{10}\) reveal three stable structural constants: a 59.5% elimination rate, a 10.9% reverse-temperature prime fraction, and a phase-transition zero crossing at Ω ≈ 4. These connect ZFCρ's pure number-theoretic structure with computable primality discrimination.</p>
-      <p>From the SAE perspective: primes are the irreducible emergences of the integer world — they mark the positions where recombination fails, and only pure incrementation can reach them.</p>
-
-      <h2>References</h2>
-      <p>[1] Han Qin, ZFCρ Paper 1. Zenodo, <a href="https://doi.org/10.5281/zenodo.18914682" target="_blank" rel="noopener">DOI: 10.5281/zenodo.18914682</a>.<br>
-      [2] Han Qin, ZFCρ Paper 32. Zenodo.<br>
-      [3] Han Qin, ZFCρ Paper 41. Zenodo.<br>
-      [4] Han Qin, ZFCρ Paper 42. Zenodo, <a href="https://doi.org/10.5281/zenodo.19226607" target="_blank" rel="noopener">DOI: 10.5281/zenodo.19226607</a>.<br>
-      [5] Han Qin, ZFCρ Paper 43. Zenodo, <a href="https://doi.org/10.5281/zenodo.19240183" target="_blank" rel="noopener">DOI: 10.5281/zenodo.19240183</a>.<br>
-      [6] J. Arias de Reyna &amp; J. van de Lune, arXiv:1404.1850, 2014.<br>
-      [7] R. K. Guy, <em>Amer. Math. Monthly</em>, 93:186–190, 1986.<br>
-      [8] K. Dickman, <em>Ark. Mat. Astron. Fys.</em>, 22:1–14, 1930.</p>
-
-      <h2>Appendix A. Experimental Code</h2>
-      <p>The \(\rho_E\) DP computation uses <code>rho_dp.c</code> (Paper 32 convention); the streaming analysis uses <code>rho_presieve_from_bin.c</code>. All code and raw data are available from the author upon request.</p>
-
-      <h2>Appendix B. Symbol Table</h2>
-      <table>
-        <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
-        <tbody>
-          <tr><td>\(\rho_E(n)\)</td><td>Integer complexity (Paper 32 convention)</td></tr>
-          <tr><td>\(\delta(n) = \delta_\mathrm{back}(n)\)</td><td>\(\rho_E(n) - \rho_E(n-1)\)</td></tr>
-          <tr><td>\(\delta_\mathrm{fwd}(n)\)</td><td>\(\rho_E(n+1) - \rho_E(n)\)</td></tr>
-          <tr><td>\(h(n)\)</td><td>Local convexity, \(= [\delta_\mathrm{back}(n) - \delta_\mathrm{fwd}(n)] / 2\)</td></tr>
-          <tr><td>\(\Omega(n)\)</td><td>Number of prime factors of \(n\) with multiplicity</td></tr>
-          <tr><td>\(M(n)\)</td><td>Optimal multiplicative path cost</td></tr>
-          <tr><td>sf</td><td>Squarefree composite</td></tr>
-          <tr><td>ss</td><td>Composite with at least one repeated prime factor</td></tr>
-        </tbody>
-      </table>
-</div>
+    <div class="paper-body"><h2>0. Relationship to the Main ZFCρ Series</h2>
+<p>The ZFCρ paper series (Papers 1–42) builds a number-theoretic framework centered on integer complexity ρ. The main line concerns the hierarchical structure of ρ: Ω-layer closure (Conjecture H'), asymptotic behavior of the ρ-spectrum, and self-organization phase boundaries.</p>
+<p>This paper departs from two main-line conclusions:</p>
+<p>(1) Paper 41 defines primes as &quot;absolute zero&quot; in the multiplicative network — nodes of lowest connectivity. This paper formalizes that intuition as a provable theorem.</p>
+<p>(2) Papers 33–42 establish Ω = 3→4 as the critical boundary of self-organization. This paper provides an independent numerical verification of that phase transition via the zero crossing of h(Ω).</p>
+<p>The paper uses the ρ_E convention of Paper 32.</p>
+<hr />
+<h2>1. The ρ_E Dynamic Program</h2>
+<h3>1.1 Definition</h3>
+<p>The ρ_E dynamic program executes in order n = 2, 3, 4, ...:</p>
+<p><strong>Base cases:</strong> ρ_E(0) = 0, ρ_E(1) = 0</p>
+<p><strong>Recurrence:</strong></p>
+<p>$$\rho_E(n) = \min\bigl(\underbrace{\rho_E(n-1) + 1}_{\text{successor path}}, \;\; \underbrace{M(n)}_{\text{multiplicative path}}\bigr)$$</p>
+<p>where the multiplicative path M(n) is defined by forward propagation:</p>
+<p>$$M(n) = \min_{a \cdot b = n,\; 2 \leq a \leq b} \bigl(\rho_E(a) + \rho_E(b) + 2\bigr)$$</p>
+<p>When n has no nontrivial factor pair with 2 ≤ a ≤ b, we set M(n) = +∞.</p>
+<h3>1.2 Semantics of the Two Paths</h3>
+<p>The successor path is a degenerate form of addition: n = (n-1) + 1, with a fixed cost of +1. It is unconditionally available for all n ≥ 2.</p>
+<p>The multiplicative path corresponds to factorization: n = a × b, at cost ρ_E(a) + ρ_E(b) + 2 (each sub-expression requires a pair of brackets). It is available only when n has a nontrivial factorization.</p>
+<h3>1.3 Successor Difference</h3>
+<p>Define the successor difference:</p>
+<p>$$\delta(n) = \rho_E(n) - \rho_E(n-1)$$</p>
+<p>From the DP structure it follows immediately that δ(n) ≤ 1 for all n ≥ 2. When δ(n) = 1, the successor path is optimal (or tied). When δ(n) ≤ 0, the multiplicative path is strictly better.</p>
+<hr />
+<h2>2. The Successor Dominance Lemma</h2>
+<h3>2.1 Statement</h3>
+<p><strong>Lemma (Successor Dominance at Primes).</strong> For every prime p ≥ 2:</p>
+<p>$$\rho_E(p) = \rho_E(p-1) + 1$$</p>
+<p>Equivalently, δ(p) = 1.</p>
+<h3>2.2 Proof</h3>
+<p><strong>Upper bound.</strong> By the DP definition, ρ_E(n) ≤ ρ_E(n-1) + 1 for all n ≥ 2 (the successor path is always available). Hence δ(p) ≤ 1.</p>
+<p><strong>Lower bound.</strong> The definition of M(p) requires the existence of a, b ≥ 2 with a·b = p. Since p is prime, its only factorization is 1 × p. No pair with a ≥ 2 and b ≥ 2 exists. Therefore M(p) = +∞.</p>
+<p>It follows that:</p>
+<p>$$\rho_E(p) = \min(\rho_E(p-1) + 1, \; +\infty) = \rho_E(p-1) + 1$$</p>
+<p>$\blacksquare$</p>
+<p>In graph-theoretic terms: in the multiplicative directed graph defined by ρ_E (where each edge a → ab represents a multiplicative propagation), primes are zero-indegree source nodes. No multiplicative edge points to them.</p>
+<p><strong>On the triviality of the proof.</strong> This proof takes three lines, and that is itself part of the conclusion. The fact that primes have zero multiplicative indegree requires no deep number theory — it is a direct consequence of the DP recurrence and the definition of primality. The weight of this paper lies not in the proof's difficulty, but in the computational application this trivial fact produces (Sections 3–4) and the structural constants it reveals (Sections 4–5).</p>
+<h3>2.3 Corollaries</h3>
+<p><strong>Corollary 1 (Necessary condition for composites).</strong> For n ≥ 2: if δ(n) ≤ 0, then n is composite.</p>
+<p>This follows by contraposition. It is a sufficient but not necessary criterion for compositeness.</p>
+<p><strong>Corollary 2 (Pre-sieve).</strong> Given a ρ_E table, primes can only occur at positions where δ(n) = 1. All positions with δ(n) ≤ 0 can be excluded without further primality testing.</p>
+<hr />
+<h2>3. The Pre-Sieve Algorithm</h2>
+<h3>3.1 Description</h3>
+<p><strong>Input:</strong> A precomputed ρ_E table (for n ≤ N), and a set of candidate integers S ⊆ {2, ..., N}.</p>
+<p><strong>Pre-sieve step:</strong> For each n ∈ S, check whether ρ_E(n) = ρ_E(n-1) + 1 holds.</p>
+<ul>
+<li>If not (δ(n) ≤ 0): n is necessarily composite; remove from the candidate set.</li>
+<li>If yes (δ(n) = 1): n is retained as a prime candidate.</li>
+</ul>
+<p><strong>Follow-up:</strong> Run a deterministic primality test (e.g., Miller–Rabin or AKS) on the retained candidate set.</p>
+<p>The pre-sieve runs in O(1) per query (a single array access and comparison).</p>
+<h3>3.2 Guarantees</h3>
+<p>By the Lemma and Corollary 2:</p>
+<ul>
+<li><strong>Recall = 100%:</strong> No prime is ever discarded.</li>
+<li><strong>No false negatives:</strong> Every removed n is genuinely composite.</li>
+</ul>
+<p>The only cost is false positives: some composites also satisfy δ(n) = 1 and are retained. The proportion and structure of these false positives are analyzed experimentally in Section 4.</p>
+<h3>3.3 Positioning and Significance</h3>
+<p>The pre-sieve proposed here differs fundamentally from existing prime sieves (Eratosthenes, Miller–Rabin, AKS, etc.) and should not be compared on the same axis. The distinction operates on three levels:</p>
+<p><strong>(1) It is a byproduct of structural analysis, not a purpose-built sieving tool.</strong> The ρ_E table is computed for ZFCρ's number-theoretic program (Ω-layer behavior, Conjecture H' verification, phase boundaries). The pre-sieve is a free bonus from an already-existing table — zero marginal cost, requiring only a single O(1) array lookup. Given that the table already exists, not using the pre-sieve would be wasteful.</p>
+<p><strong>(2) It answers &quot;why,&quot; not just &quot;which.&quot;</strong> The Eratosthenes sieve tells you which numbers are prime; Miller–Rabin tells you whether a given number is prime; neither provides a structural reason. The ρ_E pre-sieve reveals a causal mechanism: primes remain in the candidate set because they have no incoming edges in the multiplicative network — no factor pair can reach them via multiplication. This elevates primality testing from a computational task to a structural insight.</p>
+<p><strong>(3) Its output is not merely a prime list, but previously unknown structural constants.</strong> The stable 59.5% elimination rate, the 10.9% reverse-temperature prime fraction, and the h(Ω) zero crossing matching the Ω = 3→4 phase transition — these are invisible to Eratosthenes and Miller–Rabin. The pre-sieve is not just a filter; it is an X-ray of the global structure of the integers.</p>
+<p>In practice: ρ_E table (for ZFCρ structural analysis) → pre-sieve (eliminate ~60% of candidates) → Miller–Rabin (confirm the remainder).</p>
+<p>More precisely, this paper's algorithmic contribution is a <strong>table-side screening predicate</strong> — a criterion attached to an existing data table — not a standalone primality algorithm.</p>
+<hr />
+<h2>4. Experimental Results</h2>
+<h3>4.1 Experimental Design</h3>
+<p>The ρ_E table was precomputed to N = 10^10 (~20 GB, int16 format) using the DP implementation from Paper 32 (rho_dp.c). A streaming analysis program processed the entire dataset on a MacBook Pro (Apple Silicon), with a total runtime of approximately 3 hours.</p>
+<p>The analysis program uses a segmented prime sieve to provide ground truth, computing δ(n), h(n), and Ω(n) for each n and accumulating statistics.</p>
+<h3>4.2 Universality of δ(p) = 1</h3>
+<p>The analysis range is [3, N) (excluding p = 2, since δ(2) requires special handling of the ρ_E(1) = 0 base case). The prime count in the table equals π(N) - 1 (the standard prime-counting function minus p = 2). Successor dominance for p = 2 (ρ_E(2) = ρ_E(1) + 1 = 1) can be verified directly.</p>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>Primes in analysis range</th>
+<th>Standard π(N)</th>
+<th>δ(p) = 1 universal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10^3</td>
+<td>167</td>
+<td>168</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^5</td>
+<td>9,591</td>
+<td>9,592</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^6</td>
+<td>78,497</td>
+<td>78,498</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^8</td>
+<td>5,761,454</td>
+<td>5,761,455</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^9</td>
+<td>50,847,533</td>
+<td>50,847,534</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^10</td>
+<td>455,052,503</td>
+<td>455,052,511</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>Across 7 orders of magnitude and 455 million primes (plus p = 2), not a single exception. The theoretical proof (Section 2) guarantees this holds for all primes; the experimental data is verification, not discovery.</p>
+<p><strong>Note:</strong> The analysis-range count at N = 10^10 (455,052,503) differs from the standard π(10^10) = 455,052,511 by 8, due to boundary losses in the segmented streaming processor. The universality of δ(p) = 1 is not affected.</p>
+<h3>4.3 Pre-Sieve Performance</h3>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>δ=1 set size</th>
+<th>Kept (%)</th>
+<th>Elimination (%)</th>
+<th>Precision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10^3</td>
+<td>443</td>
+<td>44.4</td>
+<td>55.6</td>
+<td>37.7%</td>
+</tr>
+<tr>
+<td>10^5</td>
+<td>41,206</td>
+<td>41.2</td>
+<td>58.8</td>
+<td>23.3%</td>
+</tr>
+<tr>
+<td>10^6</td>
+<td>408,897</td>
+<td>40.9</td>
+<td>59.1</td>
+<td>19.2%</td>
+</tr>
+<tr>
+<td>10^8</td>
+<td>40,606,840</td>
+<td>40.6</td>
+<td>59.4</td>
+<td>14.2%</td>
+</tr>
+<tr>
+<td>10^9</td>
+<td>405,501,998</td>
+<td>40.6</td>
+<td>59.4</td>
+<td>12.5%</td>
+</tr>
+<tr>
+<td>10^10</td>
+<td>4,050,243,194</td>
+<td>40.5</td>
+<td>59.5</td>
+<td>11.2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The elimination rate converges to approximately 59.5% for N ≥ 10^8.</strong> This means the pre-sieve stably removes roughly 60% of candidates at any scale.</p>
+<p>Precision (the fraction of retained candidates that are actually prime) declines as ~1/ln N, consistent with the Prime Number Theorem: prime density itself is falling, while the retained set density stabilizes near ~40.5%, giving precision ≈ π(N) / (0.405·N) ∼ 1/(0.405·ln N).</p>
+<h3>4.4 Three-Temperature Classification</h3>
+<p>Integers partition naturally into three classes according to δ(n):</p>
+<p><strong>(1) δ(n) ≤ 0 — Hot composites.</strong> The multiplicative path is strictly better than the successor path. These numbers have efficient factorization routes in the multiplicative network. They constitute approximately 59.5% of all integers.</p>
+<p><strong>(2) δ(n) = 1, n composite — Warm composites.</strong> A multiplicative path exists but does not beat the successor path. These numbers have connections in the multiplicative network, but of insufficient quality to outperform +1. Their fraction equals the δ = 1 set density minus the prime density, i.e. ≈ 40.5% - 1/ln N. At N = 10^10 this is approximately 40.5% - 4.6% = 35.9% (i.e. 3,595,190,691 δ = 1 composites out of 9,999,999,897 integers tested, or 36.0%).</p>
+<p><strong>(3) δ(n) = 1, n prime — Absolute zero.</strong> No multiplicative path exists. These constitute approximately 1/ln N of all integers.</p>
+<p>These three classes correspond to three temperature zones in the ZFCρ thermodynamic interface. Primes are the precise mathematical realization of absolute zero: multiplicative self-organization is completely frozen at prime positions.</p>
+<h3>4.5 Structure of δ = 1 Composites</h3>
+<p>What are these &quot;false positives&quot;? At N = 10^10:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squarefree (all prime factors distinct)</td>
+<td>84.2%</td>
+</tr>
+<tr>
+<td>Has a repeated prime factor (ss)</td>
+<td>15.8%</td>
+</tr>
+<tr>
+<td>Adjacent to a prime (p ± 1)</td>
+<td>4.6%</td>
+</tr>
+</tbody>
+</table>
+<p>Ω distribution:</p>
+<table>
+<thead>
+<tr>
+<th>Ω</th>
+<th>Fraction of δ = 1 composites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>32.9%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>34.5%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20.4%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8.3%</td>
+</tr>
+<tr>
+<td>≥ 6</td>
+<td>4.0%</td>
+</tr>
+</tbody>
+</table>
+<p>The δ = 1 composites concentrate in low Ω layers (Ω = 2 and 3 account for 67.4%) and are overwhelmingly squarefree. They have multiplicative decompositions, but the factors themselves are too expensive — ρ_E(a) + ρ_E(b) + 2 ≥ ρ_E(n-1) + 1.</p>
+<p>Only 4.6% of δ = 1 composites are adjacent to a prime. This refutes a natural conjecture: the δ = 1 signal does not detect &quot;proximity to primes&quot; but rather &quot;insufficient multiplicative path efficiency.&quot;</p>
+<h3>4.6 Core Type Analysis: sf vs ss</h3>
+<p>We split composites into squarefree (sf) and repeated-factor (ss) classes and compare their ρ_E efficiency. The column &quot;mean h(n)&quot; is the pointwise h(n) = ρ_E(n) - [ρ_E(n-1) + ρ_E(n+1)]/2 averaged arithmetically within each core type:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Count (N = 10^10)</th>
+<th>mean h(n)</th>
+<th>mean ρ_E / log₃ n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prime</td>
+<td>455,052,503</td>
+<td>+0.973</td>
+<td>4.225</td>
+</tr>
+<tr>
+<td>sf</td>
+<td>5,624,218,367</td>
+<td>+0.291</td>
+<td>4.201</td>
+</tr>
+<tr>
+<td>ss</td>
+<td>3,920,729,027</td>
+<td>-0.530</td>
+<td>4.168</td>
+</tr>
+</tbody>
+</table>
+<p>The ss class has ρ_E / log₃ n lower than sf by 0.033. Repeated prime factors (e.g. p²) provide additional path efficiency in the DP: the representation of p is computed once and reused twice in p² = p × p, with no need to rediscover it. This is the operational counterpart, within number theory, of what the ZFCρ framework calls 8D (the memory layer) — repeated factors serve as &quot;memory anchors&quot; in the DP.</p>
+<h3>4.7 Hierarchical Structure of h(Ω) and Phase Transition</h3>
+<p>Define local convexity:</p>
+<p>$$h(n) = \rho_E(n) - \frac{\rho_E(n-1) + \rho_E(n+1)}{2}$$</p>
+<p>Across the tested range (N = 10^10, Ω = 1 through 24), the mean of h(n) by Ω layer decreases strictly monotonically, with no reversal observed:</p>
+<table>
+<thead>
+<tr>
+<th>Ω</th>
+<th>Count</th>
+<th>mean h</th>
+<th>std</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>455,052,503</td>
+<td>+0.973</td>
+<td>0.597</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1,493,776,420</td>
+<td>+0.697</td>
+<td>0.646</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2,227,121,973</td>
+<td>+0.361</td>
+<td>0.680</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2,139,236,858</td>
+<td>+0.004</td>
+<td>0.685</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1,570,678,124</td>
+<td>-0.329</td>
+<td>0.667</td>
+</tr>
+<tr>
+<td>6</td>
+<td>977,694,271</td>
+<td>-0.615</td>
+<td>0.648</td>
+</tr>
+<tr>
+<td>7</td>
+<td>550,454,750</td>
+<td>-0.855</td>
+<td>0.634</td>
+</tr>
+<tr>
+<td>8</td>
+<td>291,646,795</td>
+<td>-1.056</td>
+<td>0.625</td>
+</tr>
+<tr>
+<td>9</td>
+<td>148,930,535</td>
+<td>-1.227</td>
+<td>0.619</td>
+</tr>
+<tr>
+<td>10</td>
+<td>74,342,563</td>
+<td>-1.376</td>
+<td>0.614</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The zero crossing stabilizes at Ω ≈ 4 at the tested scale.</strong> At Ω = 4 the mean h is nearly zero (+0.004); by Ω = 5 it is clearly negative. This is consistent with the Ω = 3→4 self-organization phase boundary identified in the main ZFCρ series. (The monotone decrease and the location of the zero crossing are empirical observations, not theorems.)</p>
+<p><strong>[Figure 1: h_omega_phase_transition.png]</strong> — Full h(Ω) distribution (Ω = 1 to 24), with the zero crossing marked by a red dashed line and ±1 std shown as shading.</p>
+<p>The zero crossing separates two regimes within the tested range: at Ω ≤ 3 integers are locally &quot;convex&quot; (the successor path remains competitive), while at Ω ≥ 4 they are locally &quot;concave&quot; (the multiplicative path dominates). The transition occurs between Ω ≈ 3 and 4.</p>
+<p><strong>The standard deviation (std ≈ 0.60–0.68) is nearly constant across observed Ω values.</strong> The spread of h(n) within each Ω layer is approximately invariant; only the center shifts. This suggests a decomposition:</p>
+<p>$$h(n) \approx f(\Omega(n)) + \epsilon$$</p>
+<p>where f is a function of Ω (approximately concave) and ε is an Ω-independent noise term.</p>
+<p>A linear fit yields mean_h ≈ 0.490 - 0.154 × Ω, but the residuals show systematic curvature (positive at low Ω, negative in the middle, positive again at high Ω), indicating the true f(Ω) is concave. The precise functional form is an open problem.</p>
+<hr />
+<h2>5. Identities and Structural Constraints</h2>
+<h3>5.1 The h–δ Identity</h3>
+<p>Define δ_back(n) = ρ_E(n) - ρ_E(n-1) and δ_fwd(n) = ρ_E(n+1) - ρ_E(n). A direct calculation gives:</p>
+<p>$$h(n) = \frac{\delta_{\text{back}}(n) - \delta_{\text{fwd}}(n)}{2}$$</p>
+<p>This identity has been verified pointwise on the 10^10 dataset (maximum error &lt; 10^{-6}, from floating-point rounding).</p>
+<h3>5.2 Consequences for Primes</h3>
+<p>By the Lemma, δ_back(p) = 1 for all primes. Substituting into the identity:</p>
+<p>$$h(p) = \frac{1 - \delta_{\text{fwd}}(p)}{2}$$</p>
+<p>Thus h(p) &gt; 0 is equivalent to δ_fwd(p) &lt; 1, i.e. ρ_E(p+1) &lt; ρ_E(p) + 1.</p>
+<p>The 10^10 data show:</p>
+<table>
+<thead>
+<tr>
+<th>δ_fwd(p) range</th>
+<th>Prime fraction</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 0</td>
+<td>62.8%</td>
+<td>p+1 is cheaper than p</td>
+</tr>
+<tr>
+<td>= 0</td>
+<td>26.3%</td>
+<td>p+1 costs the same as p</td>
+</tr>
+<tr>
+<td>&gt; 0</td>
+<td>10.9%</td>
+<td>p+1 is more expensive than p</td>
+</tr>
+</tbody>
+</table>
+<p>10.9% of primes satisfy δ_fwd(p) &gt; 0, i.e. h(p) ≤ 0. For these primes, p+1 is even (and hence has a ×2 path), but (p+1)/2 may itself be expensive (e.g. when (p+1)/2 is prime — precisely the definition of a safe prime). This 10.9% fraction is completely stable between 10^9 and 10^10, marking it as a structural constant.</p>
+<h3>5.3 h(p) &gt; 0 is Not Universal</h3>
+<p>This point is important: while δ(p) = 1 is universal (a theorem), h(p) &gt; 0 is not. 10.9% of primes violate h(p) &gt; 0. Therefore h(p) &gt; 0 cannot be used to prove δ(p) = 1 — the causation runs the other way: δ(p) = 1 is the theorem, and the value of h(p) follows from δ(p) = 1 combined with the distribution of δ_fwd(p).</p>
+<hr />
+<h2>6. Open Problems</h2>
+<p><strong>6.1 Successor dominance under standard ρ.</strong> The standard integer complexity ρ(n) uses a DP with full additive search: ρ(n) = min over a+b=n of ρ(a) + ρ(b). In this setting, δ(p) = 1 requires that for all 1 ≤ a ≤ p/2, ρ(a) + ρ(p-a) ≥ ρ(p-1) + 1. We have verified this for N = 10^5 using the full additive DP (9,591 primes, zero exceptions), but a proof remains open.</p>
+<p>Under ρ_E the proof is trivial because primes directly exclude all multiplicative paths (the candidate set is empty). The essential difficulty under standard ρ is that the additive candidate set a + b = p has ⌊p/2⌋ elements, each of which must be ruled out. This requires proving that ρ(a) + ρ(p-a) cannot be anomalously small for any a ∈ [1, p/2]. The known upper bound ρ(n) ≤ 3 log₃ n + O(1) provides only an upper bound on ρ(a) + ρ(p-a), not a lower bound. Obtaining an effective lower bound requires ruling out the possibility that both summands are simultaneously far below their mean — an additive combinatorics problem sharing the technical flavor of the Goldbach conjecture.</p>
+<p><strong>6.2 Analytic form of the 59.5% elimination rate.</strong> The pre-sieve elimination rate converges to approximately 59.5% for N ≥ 10^8. Does this constant have a closed form? δ(n) ≤ 0 means n's factorization is &quot;efficient&quot; enough that the multiplicative cost beats the successor cost, which is directly related to the smoothness of n. The Dickman ρ function (the classical function describing the proportion of integers whose largest prime factor is ≤ n^{1/u}) may provide an entry point. Note that 1 - 1/e ≈ 0.632 is close but does not match precisely.</p>
+<p><strong>6.3 Arithmetic characterization of the 10.9% constant.</strong> Primes satisfying δ_fwd(p) &gt; 0 (i.e. ρ_E(p+1) &gt; ρ_E(p)) constitute 10.9%. What arithmetic property do they share? We conjecture a connection to safe primes or to the size of the largest prime factor of p+1.</p>
+<p><strong>6.4 Precise functional form of h(Ω).</strong> The residuals of the linear fit show systematic concave curvature. Candidate forms include h(Ω) = a - b·ln(Ω + c) and h(Ω) = a - b·Ω^c (0 &lt; c &lt; 1). The precise form and the analytic value of the zero crossing remain open.</p>
+<p><strong>6.5 Graph-theoretic interface.</strong> View the ρ_E multiplicative network as a directed graph and run community detection or percolation analysis. Do the ZFCρ Ω-layer classifications align naturally with graph community boundaries? Does the percolation threshold correspond to Ω ≈ 3? This direction has not yet been tested experimentally.</p>
+<hr />
+<h2>7. Interpretation within the SAE Framework</h2>
+<p>ZFCρ is a mathematical branch of the Self-as-an-End (SAE) framework. This section connects the paper's number-theoretic conclusions back to the philosophical structure of SAE.</p>
+<h3>7.1 Primes as Genesis Positions</h3>
+<p>SAE's dimensional theory describes the generation of constructs. Each new dimension unfolds via one of two routes: recombination of existing dimensions, or irreducible emergence (genesis).</p>
+<p>The ρ_E DP maps precisely onto these two routes. The multiplicative path ρ_E(a) + ρ_E(b) + 2 is recombination: decomposing n into a combination of existing a and b. The successor path ρ_E(n-1) + 1 is incrementation: the minimal forward step on existing structure.</p>
+<p>The Successor Dominance Lemma says: primes are positions where the recombination route is entirely unreachable. They can only be produced by incrementation. In SAE language, primes correspond to genesis positions — no combination of lower-dimensional constructs can reach them; only the pure forward motion of the construct sequence can.</p>
+<p>This corresponds precisely to SAE's concept of &quot;irreducible dimensions&quot;: certain dimensions emerge not as combinations of prior ones but as structurally novel. Primes are the irreducible dimensions of the integer world.</p>
+<h3>7.2 Three Temperatures and Three Construct-Generation Modes</h3>
+<p>The three-temperature classification of Section 4.4 admits a natural SAE reading:</p>
+<p><strong>Hot composites (δ ≤ 0, 59.5%):</strong> Recombination is more efficient than incrementation. This corresponds to the &quot;normal unfolding&quot; of constructs in SAE — most new states are efficiently reachable by recombining existing components. This is the &quot;room temperature&quot; region of construct space.</p>
+<p><strong>Warm composites (δ = 1, composite, 36.0%):</strong> Recombination is possible but not more efficient than incrementation. In SAE terms, these are &quot;recombination-possible but not economical&quot; constructs — existing-dimension combinations are technically feasible but no cheaper than step-by-step incrementation.</p>
+<p><strong>Absolute zero (primes, ~1/ln N):</strong> Recombination is impossible. In SAE terms, this is the precise locus of genesis — only pure structural incrementation can reach it. The sparsity of primes (density ~1/ln N → 0) corresponds to a basic SAE insight: truly irreducible dimensional emergence grows ever rarer but never ceases entirely.</p>
+<h3>7.3 Memory Anchors and 8D</h3>
+<p>Section 4.6 reports that ss-cores (integers with repeated prime factors) have significantly lower ρ_E / log₃ n than squarefree composites. The role of repeated factors (e.g. p²) in the DP is path reuse: the representation of p is computed once and invoked twice in p² = p × p, with no need for rediscovery.</p>
+<p>This is an operational definition of memory: direct invocation of an existing representation rather than recomputation. In the SAE framework, 8D (the memory layer) functions in exactly this way — providing stable callability for already-unfolded constructs so that subsequent unfolding need not start from scratch.</p>
+<p>The &quot;memory anchor&quot; role of ss-cores in the ρ_E network is therefore not metaphor but precise structural correspondence: repeated factors = 8D's callable storage; DP path reuse = the efficiency gain memory provides to construct unfolding.</p>
+<h3>7.4 The Ω Phase Transition and Critical Points of Dimensional Unfolding</h3>
+<p>The zero crossing of h(Ω) at Ω ≈ 4 marks a phase transition: at Ω ≤ 3 the successor path remains competitive (locally convex); at Ω ≥ 4 the multiplicative path dominates (locally concave).</p>
+<p>In the SAE framework, this transition corresponds to the point at which a construct's internal complexity (with Ω as its measure) exceeds a critical value, making recombination far more efficient than incrementation — construct space shifts from &quot;sparsely reachable&quot; to &quot;densely reachable.&quot; This critical value (Ω ≈ 3–4) marks the onset of combinatorial explosion: three to four components suffice to cover most targets, rendering the incrementation path uncompetitive.</p>
+<hr />
+<h2>8. Conclusion</h2>
+<p>The Successor Dominance Lemma is formally trivial — it follows directly from the ρ_E DP structure and the definition of primality. But its implications are deep: it converts the ZFCρ framework's intuition that &quot;primes are absolute zero&quot; into a precise theorem, and it immediately yields a pre-sieve of practical value.</p>
+<p>Experiments at scale 10^10 reveal several stable structural constants: a 59.5% elimination rate, a 10.9% reverse-temperature prime fraction, and a phase-transition zero crossing at Ω ≈ 4. These constants connect ZFCρ's pure number-theoretic structure with computable primality discrimination, opening a new avenue on the applied side of the framework.</p>
+<p>From the SAE perspective, this paper's core finding can be stated in a single sentence: primes are the irreducible emergences of the integer world — they mark the positions where recombination fails, and only pure incrementation can reach them. This fact is trivially provable within the ρ_E DP, but the structure it reveals — three-temperature classification, Ω phase transition, memory anchors — points to a self-organization of the integers far richer than previously understood.</p>
+<hr />
+<hr />
+<h2>References</h2>
+<p>[1] Han Qin, ZFCρ Paper 1: &quot;Formal Foundation of ZFCρ Integer Complexity.&quot; Zenodo, DOI: 10.5281/zenodo.18914682.</p>
+<p>[2] Han Qin, ZFCρ Paper 32: &quot;ρ_E Convention and Forward-Propagation DP.&quot; Zenodo.</p>
+<p>[3] Han Qin, ZFCρ Paper 41: &quot;Ω-Layer Diagnostics and the Absolute Zero Conjecture.&quot; Zenodo.</p>
+<p>[4] Han Qin, ZFCρ Paper 42: &quot;Conditional Closure of Conjecture H' via BRS Theorem.&quot; Zenodo, DOI: 10.5281/zenodo.19226607.</p>
+<p>[5] Han Qin, ZFCρ Paper 43: &quot;Frontier Verification at N = 10^{10}.&quot; Zenodo, DOI: 10.5281/zenodo.19240183.</p>
+<p>[6] J. Arias de Reyna &amp; J. van de Lune, &quot;On the exact number of ones needed to represent positive integers.&quot; arXiv:1404.1850, 2014.</p>
+<p>[7] R. K. Guy, &quot;Some suspiciously simple sequences.&quot; Amer. Math. Monthly, 93:186–190, 1986.</p>
+<p>[8] K. Dickman, &quot;On the frequency of numbers containing prime factors of a certain relative magnitude.&quot; Ark. Mat. Astron. Fys., 22:1–14, 1930.</p>
+<hr />
+<h2>Appendix A. Experimental Code</h2>
+<p>The ρ_E DP computation uses rho_dp.c (Paper 32); the streaming analysis uses rho_presieve_from_bin.c. All code and raw data are available from the author upon request.</p>
+<h2>Appendix B. Symbol Table</h2>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ρ_E(n)</td>
+<td>Integer complexity (Paper 32 convention)</td>
+</tr>
+<tr>
+<td>δ(n) = δ_back(n)</td>
+<td>ρ_E(n) - ρ_E(n-1)</td>
+</tr>
+<tr>
+<td>δ_fwd(n)</td>
+<td>ρ_E(n+1) - ρ_E(n)</td>
+</tr>
+<tr>
+<td>h(n)</td>
+<td>Local convexity, = [δ_back(n) - δ_fwd(n)] / 2</td>
+</tr>
+<tr>
+<td>Ω(n)</td>
+<td>Number of prime factors of n with multiplicity</td>
+</tr>
+<tr>
+<td>M(n)</td>
+<td>Optimal multiplicative path cost</td>
+</tr>
+<tr>
+<td>sf</td>
+<td>Squarefree composite</td>
+</tr>
+<tr>
+<td>ss</td>
+<td>Composite with at least one repeated prime factor</td>
+</tr>
+</tbody>
+</table></div>
   </div>
-
-  <!-- ============================================================ CHINESE ============================================================ -->
-  <div id="content-zh" class="lang-content">
-    <div class="paper-header">
-      <div class="paper-series">ZFCρ Applied Paper</div>
-      <h1 class="paper-title">为什么素数算不出捷径：基于预计算 ρ<sub>E</sub> 表的 O(1) 素性预筛</h1>
-      <div class="paper-authors">Han Qin（秦汉）&nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a></div>
-      <a href="https://doi.org/10.5281/zenodo.19246377" target="_blank" rel="noopener" class="zenodo-link">
-        DOI: 10.5281/zenodo.19246377
-      </a>
+  <div id="lang-zh" style="display:none">
+    <div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>本文是 ZFCρ 系列的应用论文。我们证明了一个关于整数复杂度 ρ_E 的结构性定理（后继支配引理）: 在 ρ_E 的动态规划中，素数的最优表示永远由后继路径（+1）给出，乘法前向传播永远无法到达素数位置。这等价于说素数在 ρ_E 的乘法有向图中是入度为零的源节点——它们向外辐射（其倍数接收传播），但自身不接收任何乘法信息。这是 ZFCρ 框架所称的"绝对零度"的精确形式化。</p>
+<p>基于这个引理，我们得到一个 table-side screening predicate: 给定预计算的 ρ_E 表，对任意 n 检查 ρ_E(n) = ρ_E(n-1)+1 是否成立（O(1) 查表）。不成立则 n 必为合数。这不是一个独立的素性算法，而是已有 ρ_E 表的免费附赠。10^10 规模的实验验证了该预筛在 100% recall 下稳定消除约 59.5% 的搜索空间。</p>
+<p>这个 trivial theorem 的真正价值在于它的副产品——三个此前不可见的结构常数的并置: 消除率收敛至 ~59.5%，满足 ρ_E(p+1) &gt; ρ_E(p) 的"逆温素数"占 ~10.9%，以及 ρ_E 的局部凸度 h(n) 按 Ω 层的均值在测试范围内严格单调递减，零交叉在 N = 10^10 下稳定落在 Ω ≈ 4，与 ZFCρ 主线论文中 Ω = 3→4 的自组织相变边界吻合。三者放在一起，使"绝对零度 / 温合数 / 热合数"和"Ω = 3→4 相变"从术语变成了有数据支撑的框架应用。</p>
     </div>
-
-    <div class="paper-body">
-
-      <div class="abstract-box">
-        <div class="abstract-label">摘要</div>
-        <p>本文是 ZFCρ 系列的应用论文。我们证明了一个关于整数复杂度 \(\rho_E\) 的结构性定理（<strong>后继支配引理</strong>）: 在 \(\rho_E\) 的动态规划中，素数的最优表示永远由后继路径（+1）给出，乘法前向传播永远无法到达素数位置。素数在 \(\rho_E\) 的乘法有向图中是入度为零的源节点——它们向外辐射，但自身不接收任何乘法信息。这是 ZFCρ 框架所称的"绝对零度"的精确形式化。</p>
-        <p>基于这个引理，我们得到一个 table-side screening predicate: 给定预计算的 \(\rho_E\) 表，对任意 \(n\) 检查 \(\rho_E(n) = \rho_E(n-1)+1\) 是否成立（O(1) 查表）。不成立则 \(n\) 必为合数。\(10^{10}\) 规模的实验验证了该预筛在 100% recall 下稳定消除约 <strong>59.5%</strong> 的搜索空间。</p>
-        <p>这个 trivial theorem 的真正价值在于它的副产品——三个此前不可见的结构常数: 消除率收敛至 ~59.5%，满足 \(\rho_E(p+1) > \rho_E(p)\) 的"逆温素数"占 ~10.9%，以及局部凸度 \(h(n)\) 按 Ω 层的均值零交叉在 \(N = 10^{10}\) 下稳定落在 Ω ≈ 4，与 ZFCρ 主线的 Ω = 3→4 自组织相变边界吻合。</p>
-      </div>
-
-      <h2>§0 与 ZFCρ 主线的关系</h2>
-      <p>ZFCρ 系列论文（Papers 1-42）建立了以整数复杂度 ρ 为核心的数论框架。本文从主线的两个结论出发：（一）Paper 41 将素数定义为"绝对零度"，本文将其形式化为可证明的定理；（二）Papers 33-42 的 Ω 层分析给出 Ω = 3→4 的临界边界，本文通过 \(h(\Omega)\) 零交叉提供独立数值验证。</p>
-
-      <h2>§1 ρ<sub>E</sub> 的动态规划结构</h2>
-
-      <h3>1.1 定义</h3>
-      <div class="proof-box">
-        <p>$$\rho_E(n) = \min\bigl(\underbrace{\rho_E(n-1) + 1}_{\text{后继路径}}, \;\; \underbrace{M(n)}_{\text{乘法路径}}\bigr)$$</p>
-        <p>$$M(n) = \min_{a \cdot b = n,\; 2 \leq a \leq b} \bigl(\rho_E(a) + \rho_E(b) + 2\bigr)$$</p>
-        <p>当 \(n\) 没有满足 \(2 \leq a \leq b\) 的非平凡因子对时，\(M(n) = +\infty\)。</p>
-      </div>
-
-      <h3>1.2 两条路径的语义</h3>
-      <p>后继路径对所有 \(n \geq 2\) 无条件可用，代价固定为 +1。乘法路径对应因子分解 \(n = a \times b\)，代价为 \(\rho_E(a) + \rho_E(b) + 2\)，仅当 \(n\) 有非平凡因子时可用。</p>
-
-      <h3>1.3 后继差分</h3>
-      <p>定义 \(\delta(n) = \rho_E(n) - \rho_E(n-1)\)。由 DP 结构：\(\delta(n) \leq 1\) 对所有 \(n \geq 2\) 成立。</p>
-
-      <h2>§2 后继支配引理</h2>
-
-      <h3>2.1 引理陈述</h3>
-      <div class="thesis-box">
-        <p><strong>Lemma（Successor Dominance at Primes）。</strong>对所有素数 \(p \geq 2\)：</p>
-        <p>$$\rho_E(p) = \rho_E(p-1) + 1$$</p>
-        <p>等价地，\(\delta(p) = 1\)。</p>
-      </div>
-
-      <h3>2.2 证明</h3>
-      <p><strong>上界。</strong>\(\rho_E(n) \leq \rho_E(n-1) + 1\) 对所有 \(n \geq 2\) 成立，故 \(\delta(p) \leq 1\)。</p>
-      <p><strong>下界。</strong>\(M(p)\) 要求存在 \(a, b \geq 2\) 使 \(a \cdot b = p\)。但 \(p\) 是素数，不存在这样的因子对，故 \(M(p) = +\infty\)。从而 \(\rho_E(p) = \min(\rho_E(p-1)+1, +\infty) = \rho_E(p-1)+1\)。\(\blacksquare\)</p>
-      <p>素数在 \(\rho_E\) 定义的乘法有向图中是入度为零的源节点。</p>
-
-      <h3>2.3 推论</h3>
-      <p><strong>Corollary 1（合数必要条件）。</strong>对 \(n \geq 2\)：若 \(\delta(n) \leq 0\)，则 \(n\) 是合数。</p>
-      <p><strong>Corollary 2（Pre-sieve）。</strong>给定 \(\rho_E\) 表，素数只可能出现在 \(\delta(n) = 1\) 的位置。所有 \(\delta(n) \leq 0\) 的位置可以直接排除。</p>
-
-      <h2>§3 预筛算法</h2>
-
-      <h3>3.1 算法描述</h3>
-      <p>对每个候选 \(n\)，检查 \(\rho_E(n) = \rho_E(n-1)+1\) 是否成立（O(1) 数组访问）。不成立则移除；成立则保留为候选素数。后续对候选集执行 Miller-Rabin 等确定性测试。</p>
-
-      <h3>3.2 保证</h3>
-      <p><strong>Recall = 100%</strong>：不会漏掉任何素数。<strong>无假阴性</strong>：被移除的 \(n\) 都确实是合数。</p>
-
-      <h3>3.3 定位与意义</h3>
-      <p>本预筛是（一）结构分析的副产品，边际成本为零；（二）回答"为什么"，揭示因果机制；（三）输出不只是素数列表，还有此前未知的结构常数。这是一个 <strong>table-side screening predicate</strong>，不是 standalone primality algorithm。</p>
-
-      <h2>§4 实验结果</h2>
-
-      <h3>4.1 实验设计</h3>
-      <p>使用 Paper 32 的 DP 实现（rho_dp.c）预计算 \(\rho_E\) 表到 \(N = 10^{10}\)（约 20GB，int16 格式）。在 MacBook Pro（M 系列芯片）上流式处理全部数据，总耗时约 3 小时。</p>
-
-      <h3>4.2 δ(p) = 1 的 Universality 验证</h3>
-      <table>
-        <thead><tr><th>\(N\)</th><th>分析范围内素数</th><th>标准 \(\pi(N)\)</th><th>\(\delta(p) = 1\) universal</th></tr></thead>
-        <tbody>
-          <tr><td>\(10^3\)</td><td>167</td><td>168</td><td>✓</td></tr>
-          <tr><td>\(10^5\)</td><td>9,591</td><td>9,592</td><td>✓</td></tr>
-          <tr><td>\(10^6\)</td><td>78,497</td><td>78,498</td><td>✓</td></tr>
-          <tr><td>\(10^8\)</td><td>5,761,454</td><td>5,761,455</td><td>✓</td></tr>
-          <tr><td>\(10^9\)</td><td>50,847,533</td><td>50,847,534</td><td>✓</td></tr>
-          <tr><td>\(10^{10}\)</td><td>455,052,503</td><td>455,052,511</td><td>✓</td></tr>
-        </tbody>
-      </table>
-      <p>跨 7 个数量级，4.55 亿个素数，无一例外。</p>
-
-      <h3>4.3 预筛性能</h3>
-      <table>
-        <thead><tr><th>\(N\)</th><th>\(\delta=1\) 集合大小</th><th>占比</th><th>消除率</th><th>Precision</th></tr></thead>
-        <tbody>
-          <tr><td>\(10^3\)</td><td>443</td><td>44.4%</td><td>55.6%</td><td>37.7%</td></tr>
-          <tr><td>\(10^5\)</td><td>41,206</td><td>41.2%</td><td>58.8%</td><td>23.3%</td></tr>
-          <tr><td>\(10^6\)</td><td>408,897</td><td>40.9%</td><td>59.1%</td><td>19.2%</td></tr>
-          <tr><td>\(10^8\)</td><td>40,606,840</td><td>40.6%</td><td>59.4%</td><td>14.2%</td></tr>
-          <tr><td>\(10^9\)</td><td>405,501,998</td><td>40.6%</td><td>59.4%</td><td>12.5%</td></tr>
-          <tr><td>\(10^{10}\)</td><td>4,050,243,194</td><td>40.5%</td><td>59.5%</td><td>11.2%</td></tr>
-        </tbody>
-      </table>
-      <div class="milestone-box">
-        <p><strong>消除率在 \(N \geq 10^8\) 后收敛至约 59.5%。</strong>在任意大的 \(N\) 下稳定消除约 60% 的搜索空间。Precision 按 ~1/ln N 下降，与素数定理一致。</p>
-      </div>
-
-      <h3>4.4 三温度分类</h3>
-      <p><strong>（一）热合数（\(\delta(n) \leq 0\)，~59.5%）：</strong>乘法路径严格更优。</p>
-      <p><strong>（二）温合数（\(\delta(n) = 1\) 且为合数，~36.0%）：</strong>乘法路径存在但不优于后继路径。</p>
-      <p><strong>（三）绝对零度（素数，~1/ln N）：</strong>无乘法路径——乘法自组织完全冻结。</p>
-
-      <h3>4.5 δ=1 合数的结构</h3>
-      <p>在 \(N = 10^{10}\)：84.2% 是 squarefree，15.8% 含重复素因子，只有 4.6% 与某个素数相邻。Ω 分布：Ω=2（32.9%），Ω=3（34.5%），Ω=4（20.4%），Ω=5（8.3%），Ω≥6（4.0%）。δ=1 信号检测的是"乘法路径效率不足"，不是"离素数近"。</p>
-
-      <h3>4.6 核心类型分析：sf vs ss</h3>
-      <table>
-        <thead><tr><th>类型</th><th>数量（\(N=10^{10}\)）</th><th>mean \(h(n)\)</th><th>mean \(\rho_E/\log_3 n\)</th></tr></thead>
-        <tbody>
-          <tr><td>prime</td><td>455,052,503</td><td>+0.973</td><td>4.225</td></tr>
-          <tr><td>squarefree (sf)</td><td>5,624,218,367</td><td>+0.291</td><td>4.201</td></tr>
-          <tr><td>含重复因子 (ss)</td><td>3,920,729,027</td><td>−0.530</td><td>4.168</td></tr>
-        </tbody>
-      </table>
-      <p>ss 类的 \(\rho_E/\log_3 n\) 比 sf 低 0.033。重复素因子（如 \(p^2\)）在 DP 中提供路径复用——这是 ZFCρ 框架中 8D（记忆层）的操作性对应，重复因子 = DP 的"记忆锚点"。</p>
-
-      <h3>4.7 h(Ω) 的层级结构与相变</h3>
-      <p>局部凸度 \(h(n) = \rho_E(n) - [\rho_E(n-1)+\rho_E(n+1)]/2\)：</p>
-      <table>
-        <thead><tr><th>Ω</th><th>数量</th><th>mean h</th><th>std</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>455,052,503</td><td>+0.973</td><td>0.597</td></tr>
-          <tr><td>2</td><td>1,493,776,420</td><td>+0.697</td><td>0.646</td></tr>
-          <tr><td>3</td><td>2,227,121,973</td><td>+0.361</td><td>0.680</td></tr>
-          <tr><td>4</td><td>2,139,236,858</td><td>+0.004</td><td>0.685</td></tr>
-          <tr><td>5</td><td>1,570,678,124</td><td>−0.329</td><td>0.667</td></tr>
-          <tr><td>6</td><td>977,694,271</td><td>−0.615</td><td>0.648</td></tr>
-          <tr><td>7</td><td>550,454,750</td><td>−0.855</td><td>0.634</td></tr>
-          <tr><td>8</td><td>291,646,795</td><td>−1.056</td><td>0.625</td></tr>
-          <tr><td>9</td><td>148,930,535</td><td>−1.227</td><td>0.619</td></tr>
-          <tr><td>10</td><td>74,342,563</td><td>−1.376</td><td>0.614</td></tr>
-        </tbody>
-      </table>
-      <div class="milestone-box">
-        <p><strong>零交叉在测试尺度上稳定落在 Ω ≈ 4。</strong>Ω = 4 的 mean h 已接近零（+0.004）；Ω = 5 则明确为负。与 ZFCρ 主线的 Ω = 3→4 自组织相变边界吻合。</p>
-      </div>
-
-      <h2>§5 恒等式与结构约束</h2>
-
-      <h3>5.1 h 与 δ 的恒等式</h3>
-      <div class="proof-box">
-        <p>$$h(n) = \frac{\delta_\mathrm{back}(n) - \delta_\mathrm{fwd}(n)}{2}$$</p>
-        <p>在 \(10^{10}\) 数据上逐点验证（最大误差 &lt; \(10^{-6}\)，来自浮点舍入）。</p>
-      </div>
-
-      <h3>5.2 对素数的推论</h3>
-      <p>由 Lemma，\(\delta_\mathrm{back}(p) = 1\)，故 \(h(p) = [1 - \delta_\mathrm{fwd}(p)]/2\)。</p>
-      <table>
-        <thead><tr><th>\(\delta_\mathrm{fwd}(p)\) 范围</th><th>素数比例</th><th>含义</th></tr></thead>
-        <tbody>
-          <tr><td>&lt; 0</td><td>62.8%</td><td>\(p+1\) 比 \(p\) 便宜</td></tr>
-          <tr><td>= 0</td><td>26.3%</td><td>\(p+1\) 和 \(p\) 等价</td></tr>
-          <tr><td>&gt; 0</td><td>10.9%</td><td>\(p+1\) 比 \(p\) 贵</td></tr>
-        </tbody>
-      </table>
-      <p>10.9% 的比例在 \(10^9\) 和 \(10^{10}\) 之间完全稳定，是一个结构常数。</p>
-
-      <h3>5.3 h(p) &gt; 0 不是 universal 的</h3>
-      <p>虽然 \(\delta(p) = 1\) 是 universal 的（定理），但 \(h(p) > 0\) 不是——10.9% 的素数违反它。因果关系是：\(\delta(p) = 1\) 是定理，\(h(p)\) 的值从中推出。</p>
-
-      <h2>§6 开放问题</h2>
-      <p><strong>6.1</strong> 标准 \(\rho\) 下的后继支配（完整加法 DP）。在 \(N = 10^5\) 验证，9,591 个素数，零例外。证明仍然开放。</p>
-      <p><strong>6.2</strong> 59.5% 消除率的解析形式。Dickman ρ function 可能是入口。\(1 - 1/e \approx 0.632\) 接近但不精确匹配。</p>
-      <p><strong>6.3</strong> 10.9% 常数的算术特征。猜测与 safe primes 或 \(p+1\) 的最大素因子有关。</p>
-      <p><strong>6.4</strong> \(h(\Omega)\) 的精确函数形式。残差有系统性凹弯曲。候选：\(h(\Omega) = a - b\ln(\Omega+c)\) 或 \(h(\Omega) = a - b\Omega^c\)。</p>
-      <p><strong>6.5</strong> 图论接口。ZFCρ 的 Ω 层分类是否与乘法网络的 community 边界对齐？渗透阈值是否对应 Ω ≈ 3？</p>
-
-      <h2>§7 SAE 框架下的解读</h2>
-
-      <h3>7.1 素数作为 Genesis 位置</h3>
-      <p>\(\rho_E\) 的 DP 对应 SAE 的两种维度展开途径：乘法路径 = 重组，后继路径 = 递增。后继支配引理说明：素数是重组完全不可达的位置，只能通过递增到达。在 SAE 语言中，<em>素数对应的是 genesis 位置</em>——整数世界中的不可还原维度。</p>
-
-      <h3>7.2 三温度与三种 Construct 生成模式</h3>
-      <p><strong>热合数（59.5%）：</strong>重组比递增更高效——SAE 的"常规展开"。<strong>温合数（36.0%）：</strong>重组可能但不经济。<strong>绝对零度（素数，~1/ln N）：</strong>重组不可能——genesis 的精确位置。素数的稀疏性（密度 ~1/ln N → 0）对应 SAE 的基本洞察：真正不可还原的维度涌现越来越稀少，但永远不会停止。</p>
-
-      <h3>7.3 记忆锚点与 8D</h3>
-      <p>ss-core 的低 \(\rho_E/\log_3 n\) 来自路径复用——这是记忆的操作性定义：对已有表示的直接调用，而非重新计算。SAE 的 8D（记忆层）功能正是这个。ss-core 的"记忆锚点"角色是精确的结构对应，不是比喻。</p>
-
-      <h3>7.4 Ω 相变与维度展开的临界点</h3>
-      <p>\(h(\Omega)\) 的零交叉（Ω ≈ 4）标记了 construct 内部复杂度超过临界值后重组变得更高效的临界点——组合爆炸的起点：三到四个组件已足以覆盖大部分目标。</p>
-
-      <h2>§8 结论</h2>
-      <p>后继支配引理在形式上是 trivial 的。但它将 ZFCρ 中"素数是绝对零度"的直觉转化为精确定理，并立即产生了具有实际价值的预筛算法。\(10^{10}\) 规模的实验揭示了三个稳定的结构常数：59.5% 的消除率，10.9% 的逆温素数比例，Ω ≈ 4 的相变零交叉。</p>
-      <p>在 SAE 的视角下：素数是整数世界中的不可还原涌现——它们标记了重组失效的位置，只有纯粹的递增能到达它们。</p>
-
-      <h2>参考文献</h2>
-      <p>[1] Han Qin, ZFCρ Paper 1. Zenodo, <a href="https://doi.org/10.5281/zenodo.18914682" target="_blank" rel="noopener">DOI: 10.5281/zenodo.18914682</a>.<br>
-      [2] Han Qin, ZFCρ Paper 32. Zenodo.<br>
-      [3] Han Qin, ZFCρ Paper 41. Zenodo.<br>
-      [4] Han Qin, ZFCρ Paper 42. Zenodo, <a href="https://doi.org/10.5281/zenodo.19226607" target="_blank" rel="noopener">DOI: 10.5281/zenodo.19226607</a>.<br>
-      [5] Han Qin, ZFCρ Paper 43. Zenodo, <a href="https://doi.org/10.5281/zenodo.19240183" target="_blank" rel="noopener">DOI: 10.5281/zenodo.19240183</a>.<br>
-      [6] J. Arias de Reyna &amp; J. van de Lune, arXiv:1404.1850, 2014.<br>
-      [7] R. K. Guy, <em>Amer. Math. Monthly</em>, 93:186–190, 1986.<br>
-      [8] K. Dickman, <em>Ark. Mat. Astron. Fys.</em>, 22:1–14, 1930.</p>
-
-      <h2>附录 A. 实验代码</h2>
-      <p>\(\rho_E\) 的 DP 计算使用 <code>rho_dp.c</code>（Paper 32），流式分析使用 <code>rho_presieve_from_bin.c</code>。所有代码和原始数据可从作者处获取。</p>
-
-      <h2>附录 B. 符号表</h2>
-      <table>
-        <thead><tr><th>符号</th><th>含义</th></tr></thead>
-        <tbody>
-          <tr><td>\(\rho_E(n)\)</td><td>整数复杂度（Paper 32 convention）</td></tr>
-          <tr><td>\(\delta(n) = \delta_\mathrm{back}(n)\)</td><td>\(\rho_E(n) - \rho_E(n-1)\)</td></tr>
-          <tr><td>\(\delta_\mathrm{fwd}(n)\)</td><td>\(\rho_E(n+1) - \rho_E(n)\)</td></tr>
-          <tr><td>\(h(n)\)</td><td>局部凸度，\(= [\delta_\mathrm{back}(n) - \delta_\mathrm{fwd}(n)]/2\)</td></tr>
-          <tr><td>\(\Omega(n)\)</td><td>\(n\) 的素因子个数（含重复）</td></tr>
-          <tr><td>\(M(n)\)</td><td>乘法路径最优值</td></tr>
-          <tr><td>sf</td><td>squarefree 合数</td></tr>
-          <tr><td>ss</td><td>含重复素因子的合数</td></tr>
-        </tbody>
-      </table>
-</div>
+    <div class="paper-body"><h2>0. 与 ZFCρ 主线的关系</h2>
+<p>ZFCρ 系列论文（Papers 1-42）建立了以整数复杂度 ρ 为核心的数论框架。主线关注 ρ 的层级结构: Ω 层的闭合性（H' 猜想），ρ-spectrum 的渐近行为，自组织相变边界。</p>
+<p>本文从主线的两个结论出发:</p>
+<p>（一）Paper 41 将素数定义为乘法网络中的"绝对零度"——连通性最低的节点。本文将这个直觉形式化为可证明的定理。</p>
+<p>（二）Papers 33-42 的 Ω 层分析表明 Ω = 3→4 是自组织的临界边界。本文从 h(Ω) 的零交叉给出了这个相变的独立数值验证。</p>
+<p>论文使用 Paper 32 的 ρ_E 约定。</p>
+<hr>
+<h2>1. ρ_E 的动态规划结构</h2>
+<h3>1.1 定义</h3>
+<p>ρ_E 的动态规划按 n = 2, 3, 4, ... 顺序执行:</p>
+<p><strong>基础:</strong> ρ_E(0) = 0，ρ_E(1) = 0</p>
+<p><strong>递推:</strong></p>
+<p>$$\rho_E(n) = \min\bigl(\underbrace{\rho_E(n-1) + 1}_{\text{后继路径}}, \;\; \underbrace{M(n)}_{\text{乘法路径}}\bigr)$$</p>
+<p>其中乘法路径 M(n) 由前向传播定义:</p>
+<p>$$M(n) = \min_{a \cdot b = n,\; 2 \leq a \leq b} \bigl(\rho_E(a) + \rho_E(b) + 2\bigr)$$</p>
+<p>当 n 没有满足 2 ≤ a ≤ b 的非平凡因子对时，M(n) = +∞。</p>
+<h3>1.2 两条路径的语义</h3>
+<p>后继路径对应加法的退化形式: n = (n-1) + 1，代价固定为 +1。它对所有 n ≥ 2 无条件可用。</p>
+<p>乘法路径对应乘法分解: n = a × b，代价为 ρ_E(a) + ρ_E(b) + 2（两个子表达式各需要一对括号的代价）。它仅当 n 有非平凡因子时可用。</p>
+<h3>1.3 后继差分</h3>
+<p>定义后继差分:</p>
+<p>$$\delta(n) = \rho_E(n) - \rho_E(n-1)$$</p>
+<p>由 DP 结构立即得到: δ(n) ≤ 1 对所有 n ≥ 2 成立。当 δ(n) = 1 时，后继路径是最优的（或并列最优）。当 δ(n) ≤ 0 时，乘法路径严格优于后继路径。</p>
+<hr>
+<h2>2. 后继支配引理</h2>
+<h3>2.1 引理陈述</h3>
+<p><strong>Lemma (Successor Dominance at Primes).</strong> 对所有素数 p ≥ 2:</p>
+<p>$$\rho_E(p) = \rho_E(p-1) + 1$$</p>
+<p>等价地，δ(p) = 1。</p>
+<h3>2.2 证明</h3>
+<p><strong>上界。</strong> 由 DP 定义，ρ_E(n) ≤ ρ_E(n-1) + 1 对所有 n ≥ 2 成立（后继路径始终可用）。因此 δ(p) ≤ 1。</p>
+<p><strong>下界。</strong> M(p) 的定义要求存在 a, b ≥ 2 使得 a·b = p。但 p 是素数，其唯一因子分解为 1 × p。不存在满足 a ≥ 2 且 b ≥ 2 的因子对。因此 M(p) = +∞。</p>
+<p>从而:</p>
+<p>$$\rho_E(p) = \min(\rho_E(p-1) + 1, \; +\infty) = \rho_E(p-1) + 1$$</p>
+<p>$\blacksquare$</p>
+<p>用图论的语言: 在 ρ_E 定义的乘法有向图中（每条边 a → ab 表示一次乘法传播），素数是入度为零的源节点。没有任何乘法边指向它们。</p>
+<p><strong>关于证明的 trivial 性。</strong> 这个证明只用了三行，这本身就是结论的一部分。素数在乘法网络中的入度为零这个事实不需要任何深层数论工具，它是 DP 递推结构和素数定义的直接推论。本文的重心不在证明的难度，而在这个 trivial 事实所产生的计算应用（Section 3-4）和它所揭示的结构常数（Section 4-5）。</p>
+<h3>2.3 推论</h3>
+<p><strong>Corollary 1 (合数必要条件).</strong> 对 n ≥ 2: 若 δ(n) ≤ 0，则 n 是合数。</p>
+<p>逆否命题直接得到。这是一个充分但非必要的合数判据。</p>
+<p><strong>Corollary 2 (Pre-sieve).</strong> 给定 ρ_E 表，素数只可能出现在 δ(n) = 1 的位置。所有 δ(n) ≤ 0 的位置可以直接排除，不需要进一步的素性测试。</p>
+<hr>
+<h2>3. 预筛算法</h2>
+<h3>3.1 算法描述</h3>
+<p><strong>输入:</strong> 预计算的 ρ_E 表（对 n ≤ N），待测试的整数集合 S ⊆ {2, ..., N}。</p>
+<p><strong>预筛步骤:</strong> 对每个 n ∈ S，检查 ρ_E(n) = ρ_E(n-1) + 1 是否成立。</p>
+<ul>
+<li>若不成立（δ(n) ≤ 0），则 n 必为合数，从候选集中移除。</li>
+<li>若成立（δ(n) = 1），则 n 保留为候选素数。</li>
+</ul>
+<p><strong>后续步骤:</strong> 对保留的候选集合执行确定性素性测试（如 Miller-Rabin 或 AKS）。</p>
+<p>预筛的时间复杂度为 O(1) per query（单次数组访问和比较）。</p>
+<h3>3.2 保证</h3>
+<p>由 Lemma 和 Corollary 2:</p>
+<ul>
+<li><strong>Recall = 100%:</strong> 不会漏掉任何素数。</li>
+<li><strong>无假阴性:</strong> 任何被移除的 n 都确实是合数。</li>
+</ul>
+<p>预筛的唯一代价是假阳性: 一些合数也满足 δ(n) = 1，它们会被保留在候选集中。这些假阳性的比例和结构在 Section 4 中通过实验分析。</p>
+<h3>3.3 本筛法的定位与意义</h3>
+<p>本文提出的预筛和已有的素数筛法（Eratosthenes，Miller-Rabin，AKS 等）有本质区别，不应在同一维度上比较。区别在三个层面:</p>
+<p><strong>（一）它是结构分析的副产品，不是专为筛素数而设计的工具。</strong> ρ_E 表的计算目的是 ZFCρ 的数论结构分析（Ω 层行为，H' 猜想验证，自组织相变边界等）。预筛是这张已有表的免费附赠——边际成本为零，只需要一次 O(1) 的数组访问和比较。在 ρ_E 表已经存在的前提下，不使用这个预筛反而是浪费。</p>
+<p><strong>（二）它回答的是"为什么"而不只是"哪些"。</strong> Eratosthenes 筛告诉你哪些数是素数，Miller-Rabin 告诉你某个数是不是素数，但它们不提供结构性的原因。ρ_E 预筛揭示了一个因果机制: 素数之所以被保留在候选集中，是因为它在乘法网络中没有任何入边——没有任何因子对能通过乘法路径到达它。这把素性判别从"计算任务"提升为"结构洞察"。</p>
+<p><strong>（三）它的产出不只是素数列表，还有此前未知的结构常数。</strong> 59.5% 的稳定消除率，10.9% 的逆温素数比例，h(Ω) 的零交叉与 Ω = 3→4 相变的吻合——这些是 Eratosthenes 和 Miller-Rabin 无法看到的。预筛不仅过滤候选，还为整数的全局结构提供了一张新的"X 光片"。</p>
+<p>在实际流程中: ρ_E 表（用于 ZFCρ 的结构分析）→ 预筛（消除 ~60% 候选）→ Miller-Rabin（确认剩余候选）。</p>
+<p>更精确地说，本文的算法性贡献是一个 <strong>table-side screening predicate</strong>——一个附着在已有数据表上的判据——不是一个 standalone primality algorithm。</p>
+<hr>
+<h2>4. 实验结果</h2>
+<h3>4.1 实验设计</h3>
+<p>使用 Paper 32 的 DP 实现（rho_dp.c）预计算 ρ_E 表到 N = 10^10（约 20GB，int16 格式）。在 MacBook Pro（M 系列芯片）上通过流式分析程序处理全部数据，总耗时约 3 小时。</p>
+<p>分析程序使用分段素数筛提供 ground truth，逐 n 计算 δ(n)，h(n)，Ω(n) 等指标，累积统计量。</p>
+<h3>4.2 δ(p) = 1 的 universality 验证</h3>
+<p>分析范围为 [3, N)（排除 p=2，因为 δ(2) 的定义需要 ρ_E(1)=0 的特殊处理）。表中素数个数 = π(N) - 1（即标准素数计数函数减去 p=2）。p=2 的后继支配性（ρ_E(2) = ρ_E(1)+1 = 1）可直接验证。</p>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>分析范围内素数</th>
+<th>标准 π(N)</th>
+<th>δ(p) = 1 universal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10^3</td>
+<td>167</td>
+<td>168</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^5</td>
+<td>9,591</td>
+<td>9,592</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^6</td>
+<td>78,497</td>
+<td>78,498</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^8</td>
+<td>5,761,454</td>
+<td>5,761,455</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^9</td>
+<td>50,847,533</td>
+<td>50,847,534</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10^10</td>
+<td>455,052,503</td>
+<td>455,052,511</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>跨 7 个数量级，4.55 亿个素数（加上 p=2 共 4.55 亿），无一例外。理论证明（Section 2）保证这对所有素数成立，实验数据是验证而非发现。</p>
+<p><strong>注:</strong> N = 10^10 的分析范围素数数 (455,052,503) 与标准 π(10^10) = 455,052,511 之差为 8，这是因为分析程序的分段处理在边界处有少量 n 未被覆盖（首尾各损失几个点）。δ(p)=1 的 universality 不受影响。</p>
+<h3>4.3 预筛性能</h3>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>δ=1 集合大小</th>
+<th>占比 (kept)</th>
+<th>消除率</th>
+<th>Precision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10^3</td>
+<td>443</td>
+<td>44.4%</td>
+<td>55.6%</td>
+<td>37.7%</td>
+</tr>
+<tr>
+<td>10^5</td>
+<td>41,206</td>
+<td>41.2%</td>
+<td>58.8%</td>
+<td>23.3%</td>
+</tr>
+<tr>
+<td>10^6</td>
+<td>408,897</td>
+<td>40.9%</td>
+<td>59.1%</td>
+<td>19.2%</td>
+</tr>
+<tr>
+<td>10^8</td>
+<td>40,606,840</td>
+<td>40.6%</td>
+<td>59.4%</td>
+<td>14.2%</td>
+</tr>
+<tr>
+<td>10^9</td>
+<td>405,501,998</td>
+<td>40.6%</td>
+<td>59.4%</td>
+<td>12.5%</td>
+</tr>
+<tr>
+<td>10^10</td>
+<td>4,050,243,194</td>
+<td>40.5%</td>
+<td>59.5%</td>
+<td>11.2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>消除率在 N ≥ 10^8 后收敛至约 59.5%。</strong> 这意味着在任意大的 N 下，预筛都能稳定消除约 60% 的搜索空间。</p>
+<p>Precision（候选中实际是素数的比例）按 ~1/ln N 下降，这与素数定理一致: 素数密度本身在下降，但预筛保持的集合密度稳定在 ~40.5%，所以 precision ≈ π(N)/(0.405·N) ∼ 1/(0.405·ln N)。</p>
+<h3>4.4 三温度分类</h3>
+<p>整数根据 δ(n) 的值自然分为三类:</p>
+<p><strong>（一）δ(n) ≤ 0: 热合数。</strong> 乘法路径严格优于后继路径。这些数在乘法网络中有高效的分解路径。占全部整数的约 59.5%。</p>
+<p><strong>（二）δ(n) = 1 且 n 为合数: 温合数。</strong> 乘法路径存在但不优于后继路径。它们在乘法网络中有连接，但连接质量不足以超越后继路径。占比 = δ=1 集合比例 - 素数密度 ≈ 40.5% - 1/ln N。在 N = 10^10 下，约为 40.5% - 4.6% = 35.9%（即 δ=1 合数 3,595,190,691 占全部 9,999,999,897 个受测整数的 36.0%）。</p>
+<p><strong>（三）δ(n) = 1 且 n 为素数: 绝对零度。</strong> 没有乘法路径。占约 1/ln N。</p>
+<p>这三类对应 ZFCρ 热力学接口中的三个温度区间。素数是绝对零度的精确数学实现: 乘法自组织的信息交换在素数位置完全冻结。</p>
+<h3>4.5 δ=1 合数的结构</h3>
+<p>这些"假阳性"到底是什么数？10^10 的数据给出:</p>
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squarefree（所有素因子不重复）</td>
+<td>84.2%</td>
+</tr>
+<tr>
+<td>含重复素因子 (ss)</td>
+<td>15.8%</td>
+</tr>
+<tr>
+<td>与某个素数相邻 (p±1)</td>
+<td>4.6%</td>
+</tr>
+</tbody>
+</table>
+<p>Ω 分布:</p>
+<table>
+<thead>
+<tr>
+<th>Ω</th>
+<th>占 δ=1 合数的比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>32.9%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>34.5%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20.4%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8.3%</td>
+</tr>
+<tr>
+<td>≥6</td>
+<td>4.0%</td>
+</tr>
+</tbody>
+</table>
+<p>δ=1 合数主要集中在低 Ω 层（Ω = 2 和 3 占 67.4%），且绝大多数是 squarefree 的。这意味着它们有乘法分解路径，但路径不够高效——因子们本身的 ρ_E 值太高，使得 ρ_E(a)+ρ_E(b)+2 ≥ ρ_E(n-1)+1。</p>
+<p>只有 4.6% 的 δ=1 合数与素数相邻。这否定了一个自然的猜想: δ=1 并不是在检测"离素数近"，而是在检测"乘法路径效率不足"。</p>
+<h3>4.6 核心类型分析: sf vs ss</h3>
+<p>将合数分为 squarefree (sf) 和含重复因子 (ss) 两类，比较它们的 ρ_E 效率。表中 mean h(n) 是对每个 n 逐点计算 h(n) = ρ_E(n) - [ρ_E(n-1)+ρ_E(n+1)]/2 后，按核心类型取算术平均:</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>数量 (N=10^10)</th>
+<th>mean h(n)</th>
+<th>mean ρ_E/log₃n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prime</td>
+<td>455,052,503</td>
+<td>+0.973</td>
+<td>4.225</td>
+</tr>
+<tr>
+<td>sf</td>
+<td>5,624,218,367</td>
+<td>+0.291</td>
+<td>4.201</td>
+</tr>
+<tr>
+<td>ss</td>
+<td>3,920,729,027</td>
+<td>-0.530</td>
+<td>4.168</td>
+</tr>
+</tbody>
+</table>
+<p>ss 类的 ρ_E/log₃n 比 sf 低 0.033。重复素因子（如 p²）在 DP 中提供了额外的路径效率: p² 作为中间节点被复用，搜索过程不需要重新发现 p 的表示。这是 ZFCρ 框架中 8D（记忆层）在数论中的操作性对应——重复因子是 DP 的"记忆锚点"。</p>
+<h3>4.7 h(Ω) 的层级结构与相变</h3>
+<p>定义局部凸度:</p>
+<p>$$h(n) = \rho_E(n) - \frac{\rho_E(n-1) + \rho_E(n+1)}{2}$$</p>
+<p>在测试范围（N = 10^10，Ω = 1 至 24）内，h(n) 按 Ω 层的均值呈严格单调递减，未观察到任何反转:</p>
+<table>
+<thead>
+<tr>
+<th>Ω</th>
+<th>数量</th>
+<th>mean h</th>
+<th>std</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>455,052,503</td>
+<td>+0.973</td>
+<td>0.597</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1,493,776,420</td>
+<td>+0.697</td>
+<td>0.646</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2,227,121,973</td>
+<td>+0.361</td>
+<td>0.680</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2,139,236,858</td>
+<td>+0.004</td>
+<td>0.685</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1,570,678,124</td>
+<td>-0.329</td>
+<td>0.667</td>
+</tr>
+<tr>
+<td>6</td>
+<td>977,694,271</td>
+<td>-0.615</td>
+<td>0.648</td>
+</tr>
+<tr>
+<td>7</td>
+<td>550,454,750</td>
+<td>-0.855</td>
+<td>0.634</td>
+</tr>
+<tr>
+<td>8</td>
+<td>291,646,795</td>
+<td>-1.056</td>
+<td>0.625</td>
+</tr>
+<tr>
+<td>9</td>
+<td>148,930,535</td>
+<td>-1.227</td>
+<td>0.619</td>
+</tr>
+<tr>
+<td>10</td>
+<td>74,342,563</td>
+<td>-1.376</td>
+<td>0.614</td>
+</tr>
+</tbody>
+</table>
+<p><strong>零交叉在测试尺度上稳定落在 Ω ≈ 4。</strong> Ω = 4 的 mean h 已经非常接近零（+0.004），Ω = 5 则明确为负。这与 ZFCρ 主线论文中 Ω = 3→4 的自组织相变边界吻合。（单调递减和零交叉的位置是经验观察，不是定理。）</p>
+<p><strong>[图 1: h_omega_phase_transition.png]</strong> — h(Ω) 的完整分布（Ω = 1 至 24），红色虚线标注零交叉点，浅色区域表示 ±1 std。</p>
+<p>零交叉的含义: 在测试范围内，Ω ≤ 3 的数在局部上是"凸起"的（后继路径仍有竞争力），Ω ≥ 4 的数是"凹陷"的（乘法路径占绝对优势）。相变发生在 Ω ≈ 3-4 之间。</p>
+<p><strong>std ≈ 0.60-0.68 在观察到的 Ω 范围内几乎不变。</strong> h(n) 在每个 Ω 层内的分散程度近似恒定，只有分布的中心在平移。这暗示 h(n) 可以分解为:</p>
+<p>$$h(n) \approx f(\Omega(n)) + \epsilon$$</p>
+<p>其中 f 是 Ω 的函数（近似凹），ε 是 Ω-independent 的噪声项。</p>
+<p>线性拟合给出 mean_h ≈ 0.490 - 0.154 × Ω，但残差有系统性弯曲（低 Ω 端正偏，中间负偏，高 Ω 端再正偏），真实的 f(Ω) 是凹函数。精确的函数形式是一个开放问题。</p>
+<hr>
+<h2>5. 恒等式与结构约束</h2>
+<h3>5.1 h 与 δ 的恒等式</h3>
+<p>定义 δ_back(n) = ρ_E(n) - ρ_E(n-1) 和 δ_fwd(n) = ρ_E(n+1) - ρ_E(n)。直接计算:</p>
+<p>$$h(n) = \frac{\delta_{\text{back}}(n) - \delta_{\text{fwd}}(n)}{2}$$</p>
+<p>这个恒等式在 10^10 数据上得到了逐点验证（最大误差 &lt; 10^{-6}，来自浮点舍入）。</p>
+<h3>5.2 对素数的推论</h3>
+<p>由 Lemma，δ_back(p) = 1 对所有素数成立。代入恒等式:</p>
+<p>$$h(p) = \frac{1 - \delta_{\text{fwd}}(p)}{2}$$</p>
+<p>因此 h(p) &gt; 0 等价于 δ_fwd(p) &lt; 1，即 ρ_E(p+1) &lt; ρ_E(p) + 1。</p>
+<p>10^10 的数据显示:</p>
+<table>
+<thead>
+<tr>
+<th>δ_fwd(p) 范围</th>
+<th>素数比例</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 0</td>
+<td>62.8%</td>
+<td>p+1 比 p 便宜</td>
+</tr>
+<tr>
+<td>= 0</td>
+<td>26.3%</td>
+<td>p+1 和 p 等价</td>
+</tr>
+<tr>
+<td>&gt; 0</td>
+<td>10.9%</td>
+<td>p+1 比 p 贵</td>
+</tr>
+</tbody>
+</table>
+<p>10.9% 的素数满足 δ_fwd(p) &gt; 0，即 h(p) ≤ 0。这些素数的 p+1 虽然是偶数（因此有 ×2 路径），但 (p+1)/2 本身可能也很昂贵（例如 (p+1)/2 是素数，即 p 是 safe prime 的定义）。这 10.9% 的比例在 10^9 和 10^10 之间完全稳定，是一个结构常数。</p>
+<h3>5.3 h(p) &gt; 0 不是 universal 的</h3>
+<p>这一点很重要: 虽然 δ(p) = 1 是 universal 的，但 h(p) &gt; 0 不是。10.9% 的素数违反 h(p) &gt; 0。因此，h(p) &gt; 0 不能用来证明 δ(p) = 1——因果关系是反过来的: δ(p) = 1 是定理，h(p) 的值是从 δ(p) = 1 加上 δ_fwd(p) 的分布推出的。</p>
+<hr>
+<h2>6. 开放问题</h2>
+<p><strong>6.1 标准 ρ 下的后继支配。</strong> 标准 integer complexity ρ(n) 的 DP 包含完整的加法搜索: ρ(n) = min over a+b=n of ρ(a)+ρ(b)。在这个框架下，δ(p) = 1 要求对所有 1 ≤ a ≤ p/2，ρ(a) + ρ(p-a) ≥ ρ(p-1) + 1。我们在 N = 10^5 的完整加法 DP 中验证了这一点（9,591 个素数，零例外），但证明仍然开放。</p>
+<p>ρ_E 下证明是 trivial 的，因为素数直接排除了乘法路径（候选集为空）。标准 ρ 下困难的本质区别在于: 加法路径 a+b=p 的候选集有 ⌊p/2⌋ 个元素，每一个都需要排除。这要求证明对任意 a ∈ [1, p/2]，ρ(a)+ρ(p-a) 的和不可能异常地小。而 ρ 的已知上界（ρ(n) ≤ 3 log₃ n + O(1)）只给出 ρ(a)+ρ(p-a) 的上界，不是下界。要获得有效的下界，需要排除两个 summand 同时取到远低于均值的可能性——这本质上是一个加法组合的问题，和 Goldbach 猜想的技术困难同源。</p>
+<p><strong>6.2 59.5% 消除率的解析形式。</strong> 预筛消除率在 N ≥ 10^8 后收敛至约 59.5%。这个常数是否有闭合形式？δ(n) ≤ 0 意味着 n 的因式分解足够"高效"，使得乘法代价低于后继代价，这和 n 的光滑程度直接相关。Dickman ρ function（描述最大素因子 ≤ n^{1/u} 的整数比例的经典函数）可能是寻找解析形式的入口。注意 1 - 1/e ≈ 0.632 接近但不精确匹配。</p>
+<p><strong>6.3 10.9% 常数的算术特征。</strong> 满足 δ_fwd(p) &gt; 0（即 ρ_E(p+1) &gt; ρ_E(p)）的素数占 10.9%。这些素数有什么共同的算术特征？猜测与 safe primes 或 p+1 的最大素因子有关。</p>
+<p><strong>6.4 h(Ω) 的精确函数形式。</strong> 线性拟合的残差有系统性凹弯曲。候选形式包括 h(Ω) = a - b·ln(Ω + c) 和 h(Ω) = a - b·Ω^c（0 &lt; c &lt; 1）。精确形式和零交叉点的解析值是开放的。</p>
+<p><strong>6.5 图论接口。</strong> 将 ρ_E 的乘法网络视为有向图，运行 community detection 或 percolation 分析。ZFCρ 的 Ω 层分类是否与图的 community 边界自然对齐？渗透阈值是否对应 Ω ≈ 3 的相变？这个方向尚未实验验证。</p>
+<hr>
+<h2>7. SAE 框架下的解读</h2>
+<p>ZFCρ 是 Self-as-an-End (SAE) 框架的数学分支。本节将论文的数论结论连回 SAE 的哲学结构。</p>
+<h3>7.1 素数作为 genesis 位置</h3>
+<p>SAE 的维度理论描述了 construct（建构体）的生成过程。每一个新维度的展开有两种途径: 通过已有维度的重组（recombination），或通过不可还原的涌现（genesis）。</p>
+<p>ρ_E 的 DP 精确对应这两种途径。乘法路径 ρ_E(a)+ρ_E(b)+2 是重组: 将 n 分解为已有的 a 和 b 的组合。后继路径 ρ_E(n-1)+1 是递增: 在已有结构上最小化地前进一步。</p>
+<p>后继支配引理说的是: 素数是那些重组途径完全不可达的位置。它们只能通过递增产生。在 SAE 的语言里，素数对应的是 genesis 位置——不存在任何低维 construct 的组合能到达它，只有 construct 序列的纯粹前进能到达它。</p>
+<p>这和 SAE 框架中"不可还原维度"的概念精确对应: 某些维度的出现不是之前维度的组合结果，而是结构上全新的。素数就是整数世界中的不可还原维度。</p>
+<h3>7.2 三温度与三种 construct 生成模式</h3>
+<p>Section 4.4 的三温度分类在 SAE 框架中有自然解读:</p>
+<p><strong>热合数（δ ≤ 0，59.5%）:</strong> 重组比递增更高效。这对应 SAE 中 construct 的"常规展开"——大多数新状态可以通过已有组件的重组高效到达。这是 construct 空间的"正常温度"区域。</p>
+<p><strong>温合数（δ = 1，合数，36.0%）:</strong> 重组可能但不优于递增。这些数有乘法路径，但路径质量不够好。在 SAE 框架中，这对应"重组可能但不经济"的 construct——已有维度的组合在技术上可行，但不比逐步递增更省力。</p>
+<p><strong>绝对零度（素数，~1/ln N）:</strong> 重组不可能。在 SAE 框架中，这是 genesis 的精确位置——只有纯粹的结构递增能到达。素数的稀疏性（密度 ~1/ln N 趋向零）对应 SAE 中的一个基本洞察: 真正不可还原的维度涌现越来越稀少，但永远不会停止。</p>
+<h3>7.3 记忆锚点与 8D</h3>
+<p>Section 4.6 报告 ss-core（含重复素因子的数）的 ρ_E/log₃n 显著低于 squarefree 合数。重复因子（如 p²）在 DP 中的作用是路径复用: p 的表示被计算一次后，在 p² = p × p 的表示中被直接调用两次，不需要重新发现。</p>
+<p>这就是记忆的操作性定义: 对已有表示的直接调用，而非重新计算。在 SAE 框架中，8D（记忆层）的功能正是这个——对已经展开的 construct 提供稳定的可调用性，使后续展开不需要从头开始。</p>
+<p>ss-core 在 ρ_E 网络中的"记忆锚点"角色因此不是比喻，而是精确的结构对应: 重复因子 = 8D 的可调用存储，DP 路径复用 = 记忆对 construct 效率的提升。</p>
+<h3>7.4 Ω 相变与维度展开的临界点</h3>
+<p>h(Ω) 的零交叉（Ω ≈ 4）标记了一个相变: Ω ≤ 3 时后继路径仍有竞争力（局部凸），Ω ≥ 4 时乘法路径占绝对优势（局部凹）。</p>
+<p>在 SAE 框架中，这个相变对应的是: 当 construct 的内部复杂度（Ω 作为其度量）超过某个临界值后，重组变得比递增高效得多——construct 空间从"稀疏可达"转为"密集可达"。这个临界值（Ω ≈ 3-4）标记了组合爆炸的起点: 三到四个组件的组合已经足以覆盖大部分目标，使递增路径失去竞争力。</p>
+<hr>
+<h2>8. 结论</h2>
+<p>后继支配引理在形式上是 trivial 的——它直接从 ρ_E 的 DP 结构和素数的定义推出。但它的含义是深刻的: 它将 ZFCρ 框架中"素数是绝对零度"的直觉转化为精确定理，并立即产生了一个具有实际价值的预筛算法。</p>
+<p>10^10 规模的实验揭示了几个稳定的结构常数: 59.5% 的消除率，10.9% 的逆温素数比例，Ω ≈ 4 的相变零交叉。这些常数连接了 ZFCρ 的纯数论结构与可计算的素性判别，为框架的应用层面打开了一个新方向。</p>
+<p>在 SAE 的视角下，本文的核心发现可以用一句话概括: 素数是整数世界中的不可还原涌现——它们标记了重组失效的位置，只有纯粹的递增能到达它们。这个事实在 ρ_E 的 DP 中是 trivially provable 的，但它所揭示的结构——三温度分类，Ω 相变，记忆锚点——指向整数的自组织远比我们此前理解的更加丰富。</p>
+<hr>
+<hr>
+<h2>参考文献</h2>
+<p>[1] Han Qin, ZFCρ Paper 1: "Formal Foundation of ZFCρ Integer Complexity." Zenodo, DOI: 10.5281/zenodo.18914682.</p>
+<p>[2] Han Qin, ZFCρ Paper 32: "ρ_E Convention and Forward-Propagation DP." Zenodo. （ρ_E 约定和本文 DP 实现的来源。）</p>
+<p>[3] Han Qin, ZFCρ Paper 41: "Ω-Layer Diagnostics and the Absolute Zero Conjecture." Zenodo. （"绝对零度"术语和 Ω = 3→4 相变边界的来源。）</p>
+<p>[4] Han Qin, ZFCρ Paper 42: "Conditional Closure of Conjecture H' via BRS Theorem." Zenodo, DOI: 10.5281/zenodo.19226607. （H' 猜想的条件闭合。）</p>
+<p>[5] Han Qin, ZFCρ Paper 43: "Frontier Verification at N=10^{10}." Zenodo, DOI: 10.5281/zenodo.19240183.</p>
+<p>[6] J. Arias de Reyna &amp; J. van de Lune, "On the exact number of ones needed to represent positive integers." arXiv:1404.1850, 2014. （标准 integer complexity ρ(n) 的参考。）</p>
+<p>[7] R. K. Guy, "Some suspiciously simple sequences." Amer. Math. Monthly, 93:186-190, 1986. （integer complexity 的早期工作。）</p>
+<p>[8] K. Dickman, "On the frequency of numbers containing prime factors of a certain relative magnitude." Ark. Mat. Astron. Fys., 22:1-14, 1930. （Dickman function，与 §6.2 的解析形式方向相关。）</p>
+<hr>
+<h2>附录 A. 实验代码</h2>
+<p>ρ_E 的 DP 计算使用 rho_dp.c（Paper 32），流式分析使用 rho_presieve_from_bin.c。所有代码和原始数据可从作者处获取。</p>
+<h2>附录 B. 符号表</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ρ_E(n)</td>
+<td>整数复杂度（Paper 32 convention）</td>
+</tr>
+<tr>
+<td>δ(n) = δ_back(n)</td>
+<td>ρ_E(n) - ρ_E(n-1)</td>
+</tr>
+<tr>
+<td>δ_fwd(n)</td>
+<td>ρ_E(n+1) - ρ_E(n)</td>
+</tr>
+<tr>
+<td>h(n)</td>
+<td>局部凸度，= [δ_back(n) - δ_fwd(n)]/2</td>
+</tr>
+<tr>
+<td>Ω(n)</td>
+<td>n 的素因子个数（含重复）</td>
+</tr>
+<tr>
+<td>M(n)</td>
+<td>乘法路径最优值</td>
+</tr>
+<tr>
+<td>sf</td>
+<td>squarefree 合数</td>
+</tr>
+<tr>
+<td>ss</td>
+<td>含重复素因子的合数</td>
+</tr>
+</tbody>
+</table></div>
   </div>
-
-</main>
+</article>
 <!-- SAE:paper-navigation:start -->
 <aside class="paper-navigation" aria-label="Paper navigation and citation">
   <nav class="paper-breadcrumbs" aria-label="Breadcrumb">
@@ -713,12 +1174,24 @@
 <!-- SAE:paper-navigation:end -->
 <footer>
   <div class="footer-inner">
-    <span>© 2026 Han Qin · CC BY 4.0</span>
-    <span><a href="/index.html">Self-as-an-End</a></span>
+    <span>© 2026 Han Qin (秦汉) · CC BY 4.0</span>
+    <span><a href="mailto:hqin@self-as-an-end.net">hqin@self-as-an-end.net</a></span>
   </div>
 </footer>
-
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script>
-
+<script>
+function switchLang(lang, tab) {
+  ['lang-en','lang-zh'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.lang-tab').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  var target = document.getElementById('lang-' + lang);
+  if (target) target.style.display = 'block';
+  tab.classList.add('active');
+}
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script>
 </body>
 </html>

@@ -4,70 +4,19 @@
   <meta charset="UTF-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Why DP min Produces Local Smoothness: Reset-Slack Decomposition, Le Chatelier Dynamic Equilibrium, and Chisel-Remainder Coincidence — Han Qin (秦汉)</title>
-  <meta name="keywords" content="ZFCρ, integer complexity, reset slack, DP min, Le Chatelier mechanism, anti-correlation engine, chisel-remainder coincidence, NI1 poly, Conjecture 2, SPF split, local smoothness">
-  <link rel="stylesheet" href="../style.css">
-  <meta name="citation_journal_title" content="Zenodo">
-  <style>
-    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
-    .zenodo-link:hover { background: #ebebeb; }
-    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
-    .series-nav a { color: #555; text-decoration: none; }
-    .series-nav a:hover { text-decoration: underline; }
-    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .thesis-box p { margin: 0; }
-    .thesis-box p + p { margin-top: 0.5rem; }
-    .milestone-box { background: #f4fbf4; border-left: 3px solid #2a7a2a; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .milestone-box p { margin: 0; }
-    .milestone-box p + p { margin-top: 0.5rem; }
-    .warning-box { background: #fff8f0; border-left: 3px solid #cc6600; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .warning-box p { margin: 0; }
-    .warning-box p + p { margin-top: 0.5rem; }
-    .proof-box { background: #f0f4ff; border: 1px solid #c8d4f0; border-radius: 4px; padding: 0.9rem 1.2rem; margin: 1rem 0; }
-    .proof-box p { margin: 0; }
-    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
-    .abstract-box { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 5px; padding: 1.1rem 1.3rem; margin-bottom: 1.8rem; }
-    .abstract-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
-    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
-    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
-    .paper-body ul li { margin-bottom: 0.3rem; }
-    table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem 0; font-size: 0.88rem; }
-    th { background: #f0f0f0; font-weight: 600; text-align: left; padding: 0.45rem 0.7rem; border: 1px solid #ddd; }
-    td { padding: 0.4rem 0.7rem; border: 1px solid #ddd; vertical-align: top; }
-    tr:nth-child(even) td { background: #fafafa; }
-    .chain-box { background: #f8f8f8; border: 1px solid #ddd; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.7; }
-    .decomp-box { background: #f0fff4; border-left: 3px solid #00aa55; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .decomp-box p { margin: 0; }
-    .decomp-box p + p { margin-top: 0.5rem; }
-  </style>
-  <script>
-    function switchLang(lang) {
-      document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.lang-tab').forEach(el => el.classList.remove('active'));
-      document.getElementById('content-' + lang).classList.add('active');
-      document.querySelector('.lang-tab[data-lang="' + lang + '"]').classList.add('active');
-    }
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous"></script>
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$']], tags: 'none' },
-      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
-    };
-  </script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script>
+  <link rel="stylesheet" href="/style.css">
   <!-- SAE:machine-metadata:start -->
   <meta name="sae:metadata_version" content="4">
-  <meta name="sae:content_hash" content="dc3d6816f3ec75c7aaba432d331a6a5883fd33e1698049bc862d4bcde01c0e63">
-  <meta name="description" content="Paper 18 discovered that the first-difference variance \(\mathrm{Var}(A \mid \Omega=k)\) of the integer complexity function \(\rho_E\) remains approximately 1 across Ω-shells \(k=2\) to \(18\)…">
+  <meta name="sae:content_hash" content="27d07a23a0a96a3bf41cdababa91a7ab04a256ed5ecf50bbf7b5a96321d4b508">
+  <meta name="description" content="Paper 18 discovered that the first-difference variance Var(A | Ω=k) of the integer complexity function ρ_E remains approximately 1 across Ω-shells k=2 to 18…">
   <meta name="author" content="Han Qin (秦汉)">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Why DP min Produces Local Smoothness: Reset-Slack Decomposition, Le Chatelier Dynamic Equilibrium, and Chisel-Remainder Coincidence">
-  <meta property="og:description" content="Paper 18 discovered that the first-difference variance \(\mathrm{Var}(A \mid \Omega=k)\) of the integer complexity function \(\rho_E\) remains approximately 1 across Ω-shells \(k=2\) to \(18\)…">
+  <meta property="og:description" content="Paper 18 discovered that the first-difference variance Var(A | Ω=k) of the integer complexity function ρ_E remains approximately 1 across Ω-shells k=2 to 18…">
   <meta property="og:url" content="https://self-as-an-end.net/papers/zfcrho44.html">
   <link rel="canonical" href="https://self-as-an-end.net/papers/zfcrho44.html">
   <link rel="alternate" hreflang="en" href="https://self-as-an-end.net/papers/zfcrho44.html">
@@ -85,8 +34,8 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "Why DP min Produces Local Smoothness: Reset-Slack Decomposition, Le Chatelier Dynamic Equilibrium, and Chisel-Remainder Coincidence",
-    "description": "Paper 18 discovered that the first-difference variance \\(\\mathrm{Var}(A \\mid \\Omega=k)\\) of the integer complexity function \\(\\rho_E\\) remains approximately 1 across Ω-shells \\(k=2\\) to \\(18\\)…",
-    "abstract": "Paper 18 discovered that the first-difference variance \\(\\mathrm{Var}(A \\mid \\Omega=k)\\) of the integer complexity function \\(\\rho_E\\) remains approximately 1 across Ω-shells \\(k=2\\) to \\(18\\), attributing this to an anti-correlation engine between the additive part \\(f\\) and the combinatorial remainder \\(r\\). Paper 18 did not explain why the DP min recurrence generates this cancellation.",
+    "description": "Paper 18 discovered that the first-difference variance Var(A | Ω=k) of the integer complexity function ρ_E remains approximately 1 across Ω-shells k=2 to 18…",
+    "abstract": "Paper 18 discovered that the first-difference variance Var(A | Ω=k) of the integer complexity function ρ_E remains approximately 1 across Ω-shells k=2 to 18, and attributed this to an anti-correlation engine between the additive part f and the combinatorial remainder r. Paper 18 did not explain why the DP min recurrence generates this cancellation.",
     "author": {
       "@type": "Person",
       "name": "Han Qin",
@@ -99,7 +48,7 @@
       ]
     },
     "datePublished": "2026-03-27",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-03-27",
     "url": "https://self-as-an-end.net/papers/zfcrho44.html",
     "mainEntityOfPage": "https://self-as-an-end.net/papers/zfcrho44.html",
     "isPartOf": {
@@ -225,12 +174,12 @@
   <!-- SAE:machine-metadata:end -->
 </head>
 <body>
-
 <header>
   <div class="header-inner">
     <a href="/index.html" class="site-title">Self-as-an-End</a>
     <nav>
       <a href="/index.html">Papers</a>
+      <a href="/guide.html">Guide</a>
       <a href="/about.html">About</a>
       <a href="/endacc.html">end/acc</a>
       <a href="https://hqin.substack.com" target="_blank" rel="noopener">Substack</a>
@@ -238,452 +187,1389 @@
     </nav>
   </div>
 </header>
-
-<main class="paper-container">
-
+<article class="paper-page">
+  <div class="paper-page-header">
+    <div class="series-label">ZFCρ Paper XLIV</div>
+    <h1>Why DP min Produces Local Smoothness: Reset-Slack Decomposition, Le Chatelier Dynamic Equilibrium, and Chisel-Remainder Coincidence<br><span style="font-size:1.1rem;opacity:0.75">为什么 DP min 产生局部光滑性：Reset-Slack 分解、Le Chatelier 动态平衡与凿-余重合</span></h1>
+    <div class="paper-author">Han Qin (秦汉) · Independent Researcher · 2026</div>
+    <div class="paper-doi">DOI: <a href="https://doi.org/10.5281/zenodo.19247859">10.5281/zenodo.19247859</a> · Full PDF on Zenodo · CC BY 4.0</div>
+  </div>
   <div class="lang-tabs">
-    <button class="lang-tab active" data-lang="en" onclick="switchLang('en')">EN</button>
-    <button class="lang-tab" data-lang="zh" onclick="switchLang('zh')">中文</button>
+    <button class="lang-tab active" onclick="switchLang('en', this)">EN</button>
+    <button class="lang-tab" onclick="switchLang('zh', this)">中文</button>
   </div>
-
-  <!-- ============================================================ ENGLISH ============================================================ -->
-  <div id="content-en" class="lang-content active">
-    <div class="paper-header">
-      <div class="paper-series">ZFCρ Paper XLIV</div>
-      <h1 class="paper-title">Why DP min Produces Local Smoothness: Reset-Slack Decomposition, Le Chatelier Dynamic Equilibrium, and Chisel-Remainder Coincidence</h1>
-      <div class="paper-authors">Han Qin (秦汉) &nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a></div>
-      <a href="https://doi.org/10.5281/zenodo.19247859" target="_blank" rel="noopener" class="zenodo-link">
-        DOI: 10.5281/zenodo.19247859
-      </a>
+  <div id="lang-en" style="display:block">
+    <div class="abstract-box">
+      <div class="abstract-label">Abstract</div>
+      <p>Paper 18 discovered that the first-difference variance Var(A | Ω=k) of the integer complexity function ρ_E remains approximately 1 across Ω-shells k=2 to 18, and attributed this to an anti-correlation engine between the additive part f and the combinatorial remainder r. Paper 18 did not explain why the DP min recurrence generates this cancellation.</p>
+<p>This paper answers that question.</p>
+<p>We first recast the anti-correlation engine quantitatively. Defining the transfer coefficient τ(k) := Cov(Δf, A)/Var(Δf), data shows τ ∈ [0.14, 0.25]: 75–86% of the Δf fluctuation is absorbed by the remainder before reaching A. Controlling Var(Δf) independently is therefore an inefficient route. RW data (B_f² ~ (log X)^{1.90}) further confirms an exponential gap between the unconditional Δf variance and the conditioned target.</p>
+<p>We then provide the correct decomposition. From the successor-reset identity (R2) of the DP min recurrence, A decomposes exactly as</p>
+<p>A(m) = ψ(ΔM⁻(m)) - U⁻(m)</p>
+<p>where ψ(x) = -min(x,1) is a 1-Lipschitz truncation, ΔM⁻(m) = M(m) - M(m-1) is the multiplicative-target predecessor difference, and U⁻(m) is the reset slack (the amount by which DP min falls short of its theoretical ceiling). R2 guarantees U(m) = 0 whenever J(m-1) &gt; 0, verified exactly across 5.8 million samples with zero failures.</p>
+<p>The Reset-Slack Reduction theorem follows: Var(A) ≤ 2·Var(ΔM⁻) + 2·E[U²], with a coarser Var(A) ≤ 2 + 2·E[(ΔM⁻)²]. Local smoothness reduces to multiplicative-target smoothness plus reset-slack boundedness.</p>
+<p>A predecessor-state decomposition quantifies the Le Chatelier mechanism:</p>
+<p>E[U² | Ω=k] = (1 - w_shielded) × decoherence_intensity</p>
+<p>where w_shielded = P(J(m-1)&gt;0) is the frequency suppression (fraction shielded by R2) and decoherence_intensity = E[U² | J(m-1)=0] measures the slack intensity in the exposed sector. Data shows frequency suppression stabilizing near 55–76%, decoherence intensity rising to a peak of 1.12 at k=5 then declining to ~0.88 at high Ω. Their product stabilizes at E[U²] ≈ 0.4 through dynamic counterbalance — not saturation of a single quantity.</p>
+<p>Theorem A (theorem-level) establishes that Conjecture 2 (ΔM second moment bounded by poly(k)) implies Conjecture 1 (reset-slack smoothing) plus the A-side of NI1_poly. An M_spf-T-S canonical-candidate decomposition narrows the attack surface: the DP selection gain S and prime-choice instability T are negligible (P(S=0) &gt; 97.6%, P(T=0) &gt; 92.7% for k ≥ 4), reducing Conjecture 2 essentially to the variance of the SPF split — a single canonical factorization, far more tractable than the full min.</p>
+<p>In the SAE framework, the low transfer coefficient suggests a pre-dimensional pattern: the output of selection is not significantly affected by fluctuations in structural input. R2 = transient chisel-remainder coincidence. Exposed sector = chisel-remainder separation. Le Chatelier = statistical steady state of the shielded-exposed cycle.</p>
+<p>Combined with the Paper 42 poly(k) chain: A-side + Paper 20 B-side (Var(B) = O_k(1), unconditional) ⟹ NI1_poly, then NI1_poly + NI2_poly + NI3_poly (Paper 43 numerical verification) ⟹ H'. But H' is not the goal — the goal is to understand why DP min produces local smoothness.</p>
+<p><strong>Keywords:</strong> integer complexity, ρ-arithmetic, local smoothness, DP recurrence, Le Chatelier mechanism, reset slack, anti-correlation engine, chisel-construct-remainder</p>
     </div>
-
-    <div class="paper-body">
-
-      <div class="abstract-box">
-        <div class="abstract-label">Abstract</div>
-        <p>Paper 18 discovered that the first-difference variance \(\mathrm{Var}(A \mid \Omega=k)\) of the integer complexity function \(\rho_E\) remains approximately 1 across Ω-shells \(k=2\) to \(18\), attributing this to an anti-correlation engine between the additive part \(f\) and the combinatorial remainder \(r\). Paper 18 did not explain <em>why</em> the DP min recurrence generates this cancellation.</p>
-        <p><strong>This paper answers that question.</strong></p>
-        <p><strong>(1) Quantitative recasting of the anti-correlation engine.</strong> Transfer coefficient \(\tau(k) := \mathrm{Cov}(\Delta f, A)/\mathrm{Var}(\Delta f)\) satisfies \(\tau \in [0.14, 0.25]\): 75–86% of the \(\Delta f\) fluctuation is absorbed by the remainder before reaching \(A\). Controlling \(\mathrm{Var}(\Delta f)\) separately is an inefficient route. RW data (\(B_f^2 \sim (\log X)^{1.90}\)) confirms an exponential gap between the unconditional \(\Delta f\) variance and the conditioned target.</p>
-        <p><strong>(2) Reset-Slack decomposition.</strong> From the successor-reset identity (R2) of the DP min recurrence, \(A\) decomposes exactly as</p>
-        <p style="margin-top:0.6rem; padding-left:1rem;">\(A(m) = \psi(\Delta M^-(m)) - U^-(m)\)</p>
-        <p>where \(\psi(x) = -\min(x,1)\) is a 1-Lipschitz truncation, \(\Delta M^-(m) = M(m) - M(m-1)\) is the multiplicative-target predecessor difference, and \(U^-(m)\) is the reset slack (the amount by which DP min falls short of its theoretical ceiling). R2 guarantees \(U(m) = 0\) whenever \(J(m-1) > 0\), verified exactly across 5.8 million samples with zero failures.</p>
-        <p><strong>(3) Reset-Slack Reduction theorem.</strong> \(\mathrm{Var}(A) \leq 2 \cdot \mathrm{Var}(\Delta M^-) + 2 \cdot E[U^2]\), with coarser bound \(\mathrm{Var}(A) \leq 2 + 2 \cdot E[(\Delta M^-)^2]\). Local smoothness reduces to multiplicative-target smoothness plus reset-slack boundedness.</p>
-        <p><strong>(4) Le Chatelier predecessor-state quantification.</strong> \(E[U^2 \mid \Omega=k] = (1 - w_{\mathrm{shielded}}) \times \text{decoherence\_intensity}\). Frequency suppression stabilizing near 55–76%; decoherence intensity rising to peak 1.12 at k=5 then declining to ~0.88. Their product stabilizes at \(E[U^2] \approx 0.4\) through dynamic counterbalance — not saturation of a single quantity.</p>
-        <p><strong>(5) Dominance structure and NI1_poly reduction.</strong> Theorem A (theorem-level): Conjecture 2 (\(\Delta M\) second moment \(\leq\) poly(k)) implies Conjecture 1 (reset-slack smoothing) plus the A-side of NI1_poly. The \(M_\mathrm{spf}\text{-}T\text{-}S\) decomposition narrows the attack surface: \(P(S=0) > 97.6\%\), \(P(T=0) > 92.7\%\) for \(k \geq 4\), reducing Conjecture 2 essentially to the variance of the SPF split.</p>
-        <p><strong>In the SAE framework:</strong> The low transfer coefficient suggests a pre-dimensional pattern — selection output not significantly affected by structural-input fluctuation. R2 = transient chisel-remainder coincidence. Exposed sector = chisel-remainder separation. Le Chatelier = statistical steady state of the shielded-exposed cycle.</p>
-        <p><strong>Keywords:</strong> integer complexity, ρ-arithmetic, local smoothness, DP recurrence, Le Chatelier mechanism, reset slack, anti-correlation engine, chisel-construct-remainder</p>
-      </div>
-
-      <h2>§1 Introduction</h2>
-
-      <h3>1.1 The Problem</h3>
-      <p>Paper 18 (DOI: 10.5281/zenodo.19024385) reported a striking empirical fact: the first difference \(A(n) := \rho_E(n-1) - \rho_E(n)\) has variance approximately 1 on each \(\Omega(n) = k\) shell, across \(k = 2\) to \(18\) and \(N = 10^4\) to \(10^7\), with no growth in \(N\).</p>
-      <p>Paper 18 attributed this to an anti-correlation engine: in the decomposition \(\rho_E = f + r\), the differentials \(\Delta f\) and \(\Delta r\) satisfy \(\mathrm{Cov}(\Delta f, \Delta r) \approx -\mathrm{Var}(\Delta f)\), so that two quantities each of variance ~10 cancel to variance ~1. Paper 18 eliminated three proof routes (E1: TK on Δf, E2: f/r separately, E3: shell concentration) but offered no explanation for the cancellation mechanism.</p>
-      <p>Forty-two papers later, this paper provides that explanation.</p>
-
-      <h3>1.2 Main Results Summary</h3>
-      <p><strong>(1)</strong> Transfer coefficient \(\tau(k) \in [0.14, 0.25]\): 75–86% of \(\Delta f\) fluctuation absorbed by remainder before reaching \(A\).</p>
-      <p><strong>(2)</strong> \(A = \psi(\Delta M^-) - U^-\) exact decomposition; R2 guarantees \(J(m-1)>0 \Rightarrow U(m)=0\) (5.8M samples, 100%, zero failures).</p>
-      <p><strong>(3)</strong> \(\mathrm{Var}(A) \leq 2\cdot\mathrm{Var}(\Delta M^-) + 2\cdot E[U^2]\) (theorem-level).</p>
-      <p><strong>(4)</strong> \(E[U^2] = (1-w_\mathrm{shielded}) \times D(k)\), stable at ~0.4 through counterbalance.</p>
-      <p><strong>(5)</strong> Theorem A: Conjecture 2 \(\Rightarrow\) Conjecture 1 + A-side of NI1_poly. \(M_\mathrm{spf}\)-T-S narrows Conjecture 2 to SPF split variance.</p>
-
-      <h2>§2 Reset-Slack Decomposition</h2>
-
-      <h3>2.1 From Proposition J to R1/R2</h3>
-      <p>By Proposition J (Paper 17): \(A(m) = J(m) - 1\).</p>
-      <p>By the successor-reset identity of Paper 42 (DOI: 10.5281/zenodo.19226607):</p>
-      <ul>
-        <li><strong>(R1)</strong> \(J(m) \leq (1 - \Delta M^-(m))^+\), for all m.</li>
-        <li><strong>(R2)</strong> \(J(m) = (1 - \Delta M^-(m))^+\), when \(J(m-1) > 0\).</li>
-      </ul>
-      <p>R2 is an exact consequence of the DP min recurrence (Paper 42 §4.3). After a jump, the next jump size is entirely determined by the multiplicative-target difference \(\Delta M^-\), with zero wasted degrees of freedom.</p>
-
-      <h3>2.2 Reset Slack and Exact Decomposition</h3>
-      <p>Define the reset slack \(U^-(m) := \varphi(\Delta M^-(m)) - J(m) = (1-\Delta M^-(m))^+ - J(m) \geq 0\) (non-negativity from R1). Then</p>
-      <div class="decomp-box">
-        <p><strong>A(m) = J(m) − 1 = ψ(ΔM⁻(m)) − U⁻(m)</strong></p>
-        <p>where \(\psi(x) = -\min(x, 1) = (1-x)^+ - 1\).</p>
-      </div>
-      <p>ψ(ΔM⁻) is the bare response of the multiplicative target — what A would equal if DP min always achieved its theoretical ceiling (U = 0). U⁻ is the reset slack — the amount by which DP min falls short. R2 guarantees U = 0 whenever J(m-1) > 0.</p>
-      <p>This decomposition follows the selection structure of DP min, not the additive/combinatorial structure of \(\rho_E = f + r\). In a nonlinear optimization process, the control exerted by the mechanism far exceeds the fluctuation of the input.</p>
-
-      <h2>§3 Reset-Slack Reduction Theorem</h2>
-
-      <div class="proof-box">
-        <p><strong>Theorem (Reset-Slack Reduction).</strong> Under any probability measure ν on Y_{k,F,N},</p>
-        <p>\[\mathrm{Var}_\nu(A) \leq 2\cdot\mathrm{Var}_\nu(\Delta M^-) + 2\cdot E_\nu[(U^-)^2]\]</p>
-        <p><strong>Proof.</strong> From §2.2, \(A = \psi(\Delta M^-) - U^-\). Since ψ is 1-Lipschitz, \(\mathrm{Var}(\psi(X)) \leq \mathrm{Var}(X)\). By \(\mathrm{Var}(X-Y) \leq 2\mathrm{Var}(X) + 2E[Y^2]\): \(\mathrm{Var}(A) \leq 2\mathrm{Var}(\psi(\Delta M^-)) + 2E[(U^-)^2] \leq 2\mathrm{Var}(\Delta M^-) + 2E[(U^-)^2]\). ∎</p>
-        <p><strong>Corollary (Coarse bound).</strong> If \(E_\nu[(\Delta M^-)^2] \leq Q(k)\), then \(\mathrm{Var}_\nu(A) \leq 2 + 2Q(k)\).</p>
-      </div>
-      <p><strong>Significance:</strong> Local smoothness reduces to multiplicative-target smoothness plus reset-slack boundedness. Controlling the second moment of ΔM⁻ alone suffices (coarse bound).</p>
-
-      <h2>§4 Le Chatelier Mechanism: Predecessor-State Decomposition</h2>
-
-      <h3>4.1 Predecessor-State Decomposition</h3>
-      <p>R2 gives \(J(m-1) > 0 \Rightarrow U(m) = 0\). Therefore \(E[U^2 \mid \Omega=k] = P(J(m-1)=0 \mid \Omega=k) \cdot E[U^2 \mid J(m-1)=0, \Omega=k]\). Define:</p>
-      <ul>
-        <li><strong>Frequency suppression:</strong> \(w_\mathrm{shielded}(k) := P(J(m-1) > 0 \mid \Omega(m) = k)\)</li>
-        <li><strong>Decoherence intensity:</strong> \(D(k) := E[U^2 \mid J(m-1)=0, \Omega(m)=k]\)</li>
-      </ul>
-      <p>$$E[U^2 \mid \Omega=k] = (1 - w_\mathrm{shielded}(k)) \cdot D(k)$$</p>
-
-      <h3>4.2 Data (N = 10⁷)</h3>
-      <table>
-        <thead><tr><th>k</th><th>w_shielded</th><th>1−w_shielded</th><th>E[U²|shielded]</th><th>D(k) = E[U²|exposed]</th><th>product</th><th>E[U²]</th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td>0.760</td><td>0.240</td><td>0.000000</td><td>0.598</td><td>0.144</td><td>0.144</td></tr>
-          <tr><td>3</td><td>0.705</td><td>0.295</td><td>0.000000</td><td>0.950</td><td>0.280</td><td>0.280</td></tr>
-          <tr><td>4</td><td>0.651</td><td>0.349</td><td>0.000000</td><td>1.099</td><td>0.383</td><td>0.383</td></tr>
-          <tr><td>5</td><td>0.603</td><td>0.397</td><td>0.000000</td><td><strong>1.124</strong></td><td>0.447</td><td>0.447</td></tr>
-          <tr><td>6</td><td>0.574</td><td>0.426</td><td>0.000000</td><td>1.070</td><td>0.456</td><td>0.456</td></tr>
-          <tr><td>7</td><td>0.557</td><td>0.443</td><td>0.000000</td><td>1.012</td><td>0.448</td><td>0.448</td></tr>
-          <tr><td>8</td><td>0.554</td><td>0.446</td><td>0.000000</td><td>0.956</td><td>0.426</td><td>0.426</td></tr>
-          <tr><td>10</td><td>0.561</td><td>0.439</td><td>0.000000</td><td>0.885</td><td>0.388</td><td>0.388</td></tr>
-          <tr><td>12</td><td>0.570</td><td>0.430</td><td>0.000000</td><td>0.885</td><td>0.381</td><td>0.381</td></tr>
-        </tbody>
-      </table>
-      <p>\(E[U^2 | \mathrm{shielded}] = 0.000000\) exactly, across all k. The theorem-level guarantee of R2 is perfectly verified by data.</p>
-
-      <h3>4.3 Le Chatelier Stability</h3>
-      <p><strong>Frequency suppression</strong> \(w_\mathrm{shielded}\) decreases from 76.0% at k=2 to ~55% at k≥8. <strong>Decoherence intensity</strong> D(k) rises from 0.60 at k=2 to a peak of 1.124 at k=5, then declines to ~0.88 at k≥10. <strong>Their product E[U²] ≈ 0.38–0.46 is stable across all shells</strong> — a dynamic counterbalance of two opposing trends, not saturation of a single quantity.</p>
-      <p>At high Ω, D(k) declines because the exposed sector becomes dominated by reset-front positions (preceding non-jump, current jump, 99%+ of exposed), with true interior (consecutive non-jumps) nearly vanishing. The front's E[U²|front] ≈ 1.0, slowly declining, dominates D(k).</p>
-
-      <h3>4.4 Complete Le Chatelier Picture</h3>
-      <div class="thesis-box">
-        <p><strong>1. Shielded (J(m-1)>0, 55–76%):</strong> R2 guarantees U=0 — chisel-remainder coincidence.</p>
-        <p><strong>2. Exposed-front (J(m-1)=0, J(m)>0):</strong> Bulk of exposed sector (96%+ for k≥4), E[U²] ≈ 1.0.</p>
-        <p><strong>3. Exposed-interior (J(m-1)=0, J(m)=0):</strong> Extremely rare (&lt;4%), large E[U²] (~5) but negligible contribution.</p>
-        <p><strong>4. Overall:</strong> E[U²] = (1−w_shielded) × D(k) ≈ 0.4, stable.</p>
-      </div>
-
-      <h2>§5 The Anti-Correlation Engine Recast</h2>
-
-      <h3>5.1 Transfer Coefficient</h3>
-      <p>Since \(A = \Delta f + \Delta r\), we have \(\mathrm{Cov}(\Delta f, \Delta r) = \mathrm{Cov}(\Delta f, A) - \mathrm{Var}(\Delta f)\). Define \(\tau(k) := \mathrm{Cov}(\Delta f, A) / \mathrm{Var}(\Delta f)\).</p>
-      <table>
-        <thead><tr><th>k</th><th>Var(Δf)</th><th>Cov(Δf, A)</th><th>τ(k)</th><th>Var(A)</th></tr></thead>
-        <tbody>
-          <tr><td>4</td><td>6.96</td><td>+1.00</td><td>0.14</td><td>0.72</td></tr>
-          <tr><td>8</td><td>9.90</td><td>+2.01</td><td>0.20</td><td>1.09</td></tr>
-          <tr><td>12</td><td>9.96</td><td>+2.48</td><td>0.25</td><td>1.30</td></tr>
-        </tbody>
-      </table>
-      <p>\(\tau(k) \in [0.14, 0.25]\). <strong>Between 75% and 86% of the Δf fluctuation is absorbed by the remainder before reaching A.</strong> Controlling Var(Δf) separately has almost no leverage on Var(A) — the correct direction is to work directly with A's DP-intrinsic decomposition (§2).</p>
-      <p>RW data confirms: \(B_f^2 \sim 6.82 \cdot (\log X)^{1.90}\). Renormalization cuts only a constant factor. The Mangerel unconditional gap gives \(E[(\Delta f)^2] \sim (\log X)^2\) while DCSK-f requires poly(log log X) — an exponential gap. Any "unconditional Var(Δf) first, then condition" route is infeasible.</p>
-
-      <h2>§6 Numerical Evidence</h2>
-
-      <h3>6.1 Main Table (N = 10⁷)</h3>
-      <table>
-        <thead><tr><th>k</th><th>count</th><th>Var(A)</th><th>Var(ΔM⁻)</th><th>E[U²]</th><th>P(U=0)</th><th>P(J&gt;0)</th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td>1,873,585</td><td>0.265</td><td>1.777</td><td>0.144</td><td>94.0%</td><td>28.7%</td></tr>
-          <tr><td>3</td><td>2,342,020</td><td>0.450</td><td>1.244</td><td>0.280</td><td>89.4%</td><td>57.0%</td></tr>
-          <tr><td>4</td><td>1,898,522</td><td>0.579</td><td>1.193</td><td>0.383</td><td>85.6%</td><td>77.1%</td></tr>
-          <tr><td>5</td><td>1,204,532</td><td>0.694</td><td>1.259</td><td>0.447</td><td>82.6%</td><td>88.0%</td></tr>
-          <tr><td>6</td><td>670,289</td><td>0.810</td><td>1.327</td><td>0.456</td><td>81.3%</td><td>93.1%</td></tr>
-          <tr><td>7</td><td>347,258</td><td>0.922</td><td>1.387</td><td>0.448</td><td>80.9%</td><td>95.5%</td></tr>
-          <tr><td>8</td><td>173,246</td><td>1.031</td><td>1.444</td><td>0.426</td><td>81.3%</td><td>96.8%</td></tr>
-          <tr><td>9</td><td>84,360</td><td>1.126</td><td>1.498</td><td>0.408</td><td>81.6%</td><td>97.7%</td></tr>
-          <tr><td>10</td><td>40,665</td><td>1.212</td><td>1.553</td><td>0.388</td><td>82.4%</td><td>98.3%</td></tr>
-          <tr><td>11</td><td>19,245</td><td>1.300</td><td>1.622</td><td>0.391</td><td>82.1%</td><td>98.6%</td></tr>
-          <tr><td>12</td><td>9,145</td><td>1.347</td><td>1.628</td><td>0.381</td><td>82.6%</td><td>99.0%</td></tr>
-        </tbody>
-      </table>
-
-      <h3>6.2 Reset-Slack Reduction Verification</h3>
-      <table>
-        <thead><tr><th>k</th><th>Var(A)</th><th>2·Var(ΔM⁻) + 2·E[U²]</th><th>ratio</th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td>0.265</td><td>3.842</td><td>6.9%</td></tr>
-          <tr><td>4</td><td>0.579</td><td>3.152</td><td>18.4%</td></tr>
-          <tr><td>6</td><td>0.810</td><td>3.566</td><td>22.7%</td></tr>
-          <tr><td>8</td><td>1.031</td><td>3.742</td><td>27.5%</td></tr>
-          <tr><td>10</td><td>1.212</td><td>3.882</td><td>31.2%</td></tr>
-          <tr><td>12</td><td>1.347</td><td>4.016</td><td>33.5%</td></tr>
-        </tbody>
-      </table>
-      <p>Bound holds at all k. Ratio far below 100% because ψ(ΔM⁻) and U⁻ are negatively correlated (large jump → large ψ → R2 guarantees U=0). R2 exact verification: <strong>5,800,087 samples, 100.000000%, zero failures</strong> across all Ω shells (k=2 to k=14).</p>
-
-      <h2>§7 SAE Interpretation</h2>
-
-      <h3>7.1 Pre-Dimensional Pattern</h3>
-      <p>The low transfer coefficient \(\tau(k) \in [0.14, 0.25]\) suggests a pre-dimensional pattern: in recurrence systems driven by selection (min/max), the structural input (construct), selection output (chisel), and residual response (remainder) may exhibit a ternary lock — the output of selection is not significantly affected by fluctuations in structural input, because the remainder absorbs the bulk of input fluctuation.</p>
-      <p>If this pattern holds for general min/max recurrence systems, it is more fundamental than 0DD (material existence) in the SAE dimension sequence — a candidate precondition for the dimension sequence to unfold. ZFCρ provides the first exact mathematical instance.</p>
-
-      <h3>7.2 Chisel-Remainder Coincidence (R2)</h3>
-      <p>R2's U=0 does not mean "the remainder is zero" — it means "the remainder is entirely determined by the chisel, with no independent degrees of freedom." At the moment of jump, DP min executes an exact reset (\(\rho_E(m) = M_m\)), erasing all history (memory wipe). Chisel and remainder coincide — the chisel's output is the remainder. This is transient: at the next step, remainder begins independent evolution.</p>
-
-      <h3>7.3 Chisel-Remainder Separation (Exposed Sector)</h3>
-      <p>In the exposed sector (J(m-1)=0), remainder regains independent degrees of freedom. The shielded sector (55–76%) is the chisel-remainder coincidence state; the exposed sector (24–45%) is the chisel-remainder separation state. Their statistical steady state is the Le Chatelier equilibrium.</p>
-
-      <h3>7.4 Ω Correspondence Table</h3>
-      <table>
-        <thead><tr><th>Ω level</th><th>Mathematical expression</th><th>SAE correspondence</th></tr></thead>
-        <tbody>
-          <tr><td>Ω=1 (primes)</td><td>M(p)=+∞, δ(p)=1 universal</td><td>Absolute zero</td></tr>
-          <tr><td>Ω=3→4</td><td>P(J&gt;0) from minority to majority</td><td>Phase transition boundary</td></tr>
-          <tr><td>Ω≥4</td><td>Var(A)~1, Le Chatelier established</td><td>Ordered phase</td></tr>
-          <tr><td>Ω=5</td><td>D(k) peaks at 1.12</td><td>Decoherence intensity peak</td></tr>
-          <tr><td>Ω=7→8</td><td>sf-only fails, repeated factors needed</td><td>Redundancy as stability condition</td></tr>
-        </tbody>
-      </table>
-
-      <h2>§8 Conjectures, Dominance Structure, and NI1_poly Reduction</h2>
-
-      <h3>8.1 Theorem A (Conjecture 2 Dominates Conjecture 1)</h3>
-      <div class="proof-box">
-        <p>By R1, \(U^- \leq (1-\Delta M^-)^+ \leq 1 + |\Delta M^-|\). Therefore \(E_\nu[(U^-)^2 \mid \Omega=k] \leq 2 + 2 \cdot E_\nu[(\Delta M^-)^2 \mid \Omega=k]\).</p>
-        <p>Thus Conjecture 2 ⟹ Conjecture 1. The two conjectures are not parallel targets — Conjecture 2 is the logically stronger principal target; closing it simultaneously closes Conjecture 1 and the A-side of NI1_poly.</p>
-      </div>
-
-      <h3>8.2 Conjecture 2 (ΔM Second Moment — Principal Target)</h3>
-      <p>\(E_\nu[(\Delta M^-)^2 \mid \Omega=k] \leq Q(k)\) for some polynomial Q. Numerical support: E[(ΔM⁻)²] ranges from 1.2 (k=4) to 6.6 (k=12), growing far slower than k².</p>
-      <p><strong>M_spf-T-S Canonical Decomposition:</strong> Three levels of multiplicative target: \(M_\mathrm{spf}(m)\) (SPF split), \(M_1(m)\) (best prime split), \(M(m)\) (full min). Two nonneg slacks: \(T(m) = M_\mathrm{spf} - M_1\) (prime-choice instability), \(S(m) = M_1 - M\) (DP selection gain). Exact: \(\Delta M^- = \Delta M_\mathrm{spf}^- - \Delta T^- - \Delta S^-\).</p>
-      <table>
-        <thead><tr><th>k</th><th>P(S=0)</th><th>E[S²]</th><th>P(T=0)</th><th>E[T²]</th><th>E[(ΔM_spf⁻)²]/E[(ΔM⁻)²]</th></tr></thead>
-        <tbody>
-          <tr><td>4</td><td>97.6%</td><td>0.027</td><td>92.7%</td><td>0.102</td><td>1.099</td></tr>
-          <tr><td>8</td><td>99.8%</td><td>0.002</td><td>97.4%</td><td>0.031</td><td>1.053</td></tr>
-          <tr><td>12</td><td>100%</td><td>0.000</td><td>99.6%</td><td>0.006</td><td>1.068</td></tr>
-        </tbody>
-      </table>
-      <p><strong>Implication: Conjecture 2 is essentially equivalent to controlling E[(ΔM_spf⁻)²].</strong> M_spf is a single canonical split — far more tractable than the full min. Since gcd(m, m-1) = 1, adjacent integers' SPF splits are entirely independent.</p>
-
-      <h3>8.3 Attack Hierarchy</h3>
-      <div class="chain-box">
-        Conj.2 (ΔM second moment) ⟹ Conj.1 (reset-slack smoothing) + A-side of NI1_poly<br>
-        A-side + Paper 20 B-side (Var(B)=O_k(1), unconditional) ⟹ full NI1_poly<br>
-        NI1_poly ⟹ NI2_poly easier (Theorem B, A-side control propagates to bridge)<br>
-        NI1_poly + NI2_poly + NI3_poly ⟹ Paper 42 chain ⟹ H'
-      </div>
-      <p>Paper XLIV does not close H' by itself. It explains and reduces the core local-smoothness input of H' (A-side of NI1) to a single principal target (Conjecture 2 / ΔM second moment), and narrows its attack surface to the SPF split variance problem. The B-side is unconditionally covered by Paper 20. NI2 and NI3 remain residual inputs, with numerical evidence in Paper 43.</p>
-
-      <h2>§9 Alternative Approach: Conditioning-First Analytic Route</h2>
-      <p>ChatGPT (Gongxihua) developed a conditioning-first route (Route A) based on the Goudout/Verwee 2026 framework, centering on a Fibre-in-Progressions Ratio Theorem for Ω-shells. This route addresses how one might close the conditioned predecessor statistics; it does not address <em>why</em> DP min produces smoothness. It is complementary to, not in competition with, the thermodynamic route of this paper.</p>
-      <p>A deep research survey confirms: no existing theorem simultaneously covers shifted additive observable + Ω-conditioning + unbounded prime-power weights. The closest literature triad (Mangerel 2022 + Verwee 2026 + Goudout bivariate fibre) each covers two of three requirements; the triangular gap remains open.</p>
-
-      <h2>References</h2>
-      <p>[1] H. Qin. ZFCρ Paper XVIII (Anti-correlation engine). DOI: <a href="https://doi.org/10.5281/zenodo.19024385" target="_blank" rel="noopener">10.5281/zenodo.19024385</a>.</p>
-      <p>[2] H. Qin. ZFCρ Paper XLII (H' conditional closure). DOI: <a href="https://doi.org/10.5281/zenodo.19226607" target="_blank" rel="noopener">10.5281/zenodo.19226607</a>.</p>
-      <p>[3] H. Qin. ZFCρ Paper XLIII (Self-correction at N=10¹⁰). DOI: <a href="https://doi.org/10.5281/zenodo.19240183" target="_blank" rel="noopener">10.5281/zenodo.19240183</a>.</p>
-      <p>[4] H. Qin. ZFCρ Paper XVII (Monotonicity). DOI: <a href="https://doi.org/10.5281/zenodo.19016958" target="_blank" rel="noopener">10.5281/zenodo.19016958</a>.</p>
-      <p>[5] O. Mangerel. Additive functions in short intervals, gaps and a conjecture of Erdős. <em>Int. Math. Res. Not.</em> (2022).</p>
-      <p>[6] M. Verwee. Additive functions on shifted primes. (2026).</p>
-      <p>[7] É. Goudout. Lois de répartition des diviseurs. Doctoral thesis (2018–2021).</p>
-
-      <h2>Acknowledgments</h2>
-      <p><strong>ChatGPT (Gongxihua):</strong> Proof of the Reset-Slack Reduction theorem. Coarse bound tightening (2+2Q replacing 8+2Q). Predecessor-state decomposition suggestion (correcting the §4 statistical framework). Theorem A (Conj.2 dominates Conj.1) and Theorem B (NI2 conditional reduction). M_spf-T-S canonical-candidate decomposition. Two review rounds correcting four critical bugs. Dyadic Harmonic Transfer theorem, CSK-f → DCSK-f reduction, Route A complete proof sketch.</p>
-      <p><strong>Claude (Zilu):</strong> All numerical experiments (RW computation, ΔM_n statistics, U_n reset slack, R2 exact verification, predecessor-state decomposition, M_spf-T-S decomposition verification, S/U overlap analysis). Text drafting, data interpretation, working notes v1–v4. Identification of the transfer coefficient τ(k).</p>
-      <p><strong>Claude (Thermodynamic thread):</strong> Physical picture of the Le Chatelier mechanism. SAE interpretation of chisel-remainder coincidence (R2 = transient chisel-remainder fusion). SAE interpretation of decoherence (exposed sector = chisel-remainder separation). Positioning of the pre-dimensional pattern (more fundamental than 0DD). Redundancy-stability correction for Ω=7→8.</p>
-      <p><strong>Gemini (Zixia):</strong> Final review confirming the main axis. §2.4 "input structure vs. selection mechanism" comparison suggestion. §8 explicit closure-chain formulation suggestion.</p>
-      <p><strong>Han Qin (author):</strong> Directional decisions (thermodynamic route as main line), formulation of ZFCρ Principles v0.2, overall SAE framework architecture, final confirmation of the "do not decompose" principle, insistence on the ontological goal. Final text independently completed by the author.</p>
-</div>
+    <div class="paper-body"><h2>§1 Introduction</h2>
+<h3>1.1 The problem</h3>
+<p>Paper 18 (DOI: 10.5281/zenodo.19024385) reported a striking empirical fact: the first difference</p>
+<p>A(n) := ρ_E(n-1) - ρ_E(n)</p>
+<p>has variance approximately 1 on each Ω(n) = k shell, across k = 2 to 18 and N = 10⁴ to 10⁷, with no growth in N.</p>
+<p>Paper 18 attributed this to an anti-correlation engine: in the decomposition ρ_E = f + r, the differentials Δf and Δr satisfy Cov(Δf, Δr) ≈ -Var(Δf), so that two quantities each of variance ~10 cancel to variance ~1. Paper 18 eliminated three proof routes (E1: TK on Δf, E2: f/r separately, E3: shell concentration) but offered no explanation for the cancellation mechanism.</p>
+<p>Forty-two papers later, this paper provides that explanation.</p>
+<h3>1.2 Notation</h3>
+<p>As in Paper 42 (DOI: 10.5281/zenodo.19226607) §1.1. Additional notation:</p>
+<p>ΔM⁻(m) := M(m) - M(m-1) (predecessor multiplicative-target difference). ψ(x) := -min(x, 1) (1-Lipschitz truncation). φ(x) := (1-x)⁺ = max(1-x, 0). U⁻(m) := φ(ΔM⁻(m)) - J(m) (reset slack).</p>
+<h3>1.3 Main results</h3>
+<p><strong>(1) Quantitative recasting of the anti-correlation engine.</strong> The transfer coefficient τ(k) := Cov(Δf, A)/Var(Δf) satisfies τ ∈ [0.14, 0.25]. Between 75% and 86% of the Δf fluctuation is absorbed by the remainder before reaching A. Controlling Var(Δf) separately is an inefficient route.</p>
+<p><strong>(2) Reset-Slack decomposition.</strong> From R1/R2, A decomposes exactly as A = ψ(ΔM⁻) - U⁻, where ψ is the bare response of the multiplicative target and U is the reset slack. R2 guarantees J(m-1) &gt; 0 ⟹ U(m) = 0 (5.8M samples, 100.000000%, zero failures).</p>
+<p><strong>(3) Reset-Slack Reduction (theorem-level).</strong> Var(A) ≤ 2·Var(ΔM⁻) + 2·E[U²]. Corollary: E[(ΔM⁻)²] ≤ Q(k) ⟹ Var(A) ≤ 2 + 2Q(k). Local smoothness reduces to multiplicative-target smoothness plus reset-slack boundedness.</p>
+<p><strong>(4) Le Chatelier predecessor-state quantification.</strong> E[U²] = (1 - w_shielded) × decoherence_intensity. Frequency suppression (w_shielded ≈ 55–76%) and decoherence intensity (rising to peak 1.12 at k=5, then declining to ~0.88) counterbalance to produce stable E[U²] ≈ 0.4.</p>
+<p><strong>(5) Dominance structure and NI1_poly reduction.</strong> Theorem A (theorem-level): Conjecture 2 (ΔM second moment) ⟹ Conjecture 1 (reset-slack smoothing) + A-side of NI1. The M_spf-T-S decomposition narrows the attack surface to the SPF split variance (S ≈ 0, T ≈ 0, verified at N = 10⁷). Combined with Paper 20 B-side + NI2_poly + NI3_poly ⟹ Paper 42 chain ⟹ H'.</p>
+<p><strong>(6) RW failure diagnosis.</strong> B_f² ~ (log X)^{1.90}. Renormalization does not change the growth order. (log X)² vs poly(log log X) is an exponential gap. Any &quot;unconditional Var(Δf) first, then condition&quot; route is infeasible.</p>
+<hr />
+<h2>§2 Reset-Slack Decomposition</h2>
+<h3>2.1 From Proposition J to R1/R2</h3>
+<p>By Proposition J (Paper 17): A(m) = J(m) - 1.</p>
+<p>By the successor-reset identity of Paper 42:</p>
+<ul>
+<li>(R1) J(m) ≤ (1 - ΔM⁻(m))⁺, for all m.</li>
+<li>(R2) J(m) = (1 - ΔM⁻(m))⁺, when J(m-1) &gt; 0.</li>
+</ul>
+<p>R2 is an exact consequence of the DP min recurrence (Paper 42 §4.3). It states that after a jump, the next jump size is entirely determined by the multiplicative-target difference ΔM⁻, with zero wasted degrees of freedom.</p>
+<h3>2.2 Reset slack and exact decomposition</h3>
+<p>Define the reset slack</p>
+<p>U⁻(m) := φ(ΔM⁻(m)) - J(m) = (1 - ΔM⁻(m))⁺ - J(m) ≥ 0</p>
+<p>where non-negativity follows from R1. Then</p>
+<p><strong>A(m) = J(m) - 1 = ψ(ΔM⁻(m)) - U⁻(m)</strong></p>
+<p>where ψ(x) = -min(x, 1) = (1-x)⁺ - 1.</p>
+<h3>2.3 The two components</h3>
+<p>ψ(ΔM⁻) is the bare response of the multiplicative target — what A would equal if DP min always achieved its theoretical ceiling (U = 0).</p>
+<p>U⁻ is the reset slack — the amount by which DP min falls short. R2 guarantees U = 0 whenever J(m-1) &gt; 0.</p>
+<h3>2.4 Why this decomposition is correct</h3>
+<p>This decomposition follows the selection structure of DP min, not the additive/combinatorial structure of ρ_E = f + r. The f/r decomposition attempts to understand the structure of the input; the Reset-Slack decomposition directly dissects the efficiency loss of the selection mechanism (DP min). In a nonlinear optimization process, the control exerted by the mechanism far exceeds the fluctuation of the input.</p>
+<p>ΔM⁻ is a multiplicative-target quantity — defined through the current factorization candidates, without explicit reference to the predecessor additive profile. U is a DP path effect — measuring why DP min did not reach its theoretical ceiling. R2 says &quot;after a jump, U = 0&quot; — the memory wipe guarantees exact reset.</p>
+<p>The infeasibility of the f/r decomposition route (Paper 18 E1/E2) is analyzed in §5.</p>
+<hr />
+<h2>§3 Reset-Slack Reduction Theorem</h2>
+<h3>3.1 Theorem</h3>
+<p><strong>Theorem (Reset-Slack Reduction).</strong> Under any probability measure ν on Y_{k,F,N},</p>
+<p>Var_ν(A) ≤ 2·Var_ν(ΔM⁻) + 2·E_ν[(U⁻)²]</p>
+<p><strong>Proof.</strong> From §2.2, A = ψ(ΔM⁻) - U⁻.</p>
+<p>ψ is 1-Lipschitz (|ψ(x) - ψ(y)| ≤ |x - y|), so</p>
+<p>Var(ψ(X)) = (1/2) E[(ψ(X) - ψ(X'))²] ≤ (1/2) E[(X - X')²] = Var(X)</p>
+<p>where X' is an independent copy of X.</p>
+<p>By Var(X - Y) ≤ 2·Var(X) + 2·E[Y²] (valid for arbitrary random variables X, Y), setting X = ψ(ΔM⁻), Y = U⁻:</p>
+<p>Var(A) ≤ 2·Var(ψ(ΔM⁻)) + 2·E[(U⁻)²] ≤ 2·Var(ΔM⁻) + 2·E[(U⁻)²]. ■</p>
+<h3>3.2 Corollary (Coarse bound)</h3>
+<p><strong>Corollary.</strong> If E_ν[(ΔM⁻)²] ≤ Q(k), then Var_ν(A) ≤ 2 + 2Q(k).</p>
+<p><strong>Proof.</strong> By R1, J(m) ≤ φ(ΔM⁻(m)) ≤ 1 + |ΔM⁻(m)|, so |A| = |J - 1| ≤ 1 + |ΔM⁻|. Then A² ≤ (1 + |ΔM⁻|)² ≤ 2 + 2(ΔM⁻)² (by (a+b)² ≤ 2a² + 2b²). Taking expectations: Var(A) ≤ E[A²] ≤ 2 + 2Q(k). ■</p>
+<h3>3.3 Significance</h3>
+<p><strong>Local smoothness reduces to multiplicative-target smoothness plus reset-slack boundedness.</strong> Theorem 3.1 separates the control of Var(A) into two independent inputs. Corollary 3.2 gives a coarser but more direct bound: controlling the second moment of ΔM⁻ alone suffices.</p>
+<hr />
+<h2>§4 Le Chatelier Mechanism: Predecessor-State Decomposition</h2>
+<h3>4.1 Predecessor-state decomposition</h3>
+<p>The theorem in §3 consumes E[U² | Ω=k] as a whole. R2 gives J(m-1) &gt; 0 ⟹ U(m) = 0. Therefore</p>
+<p><strong>E[U² | Ω=k] = P(J(m-1)=0 | Ω=k) · E[U² | J(m-1)=0, Ω=k]</strong></p>
+<p>since the J(m-1) &gt; 0 sector contributes exactly zero. Define:</p>
+<ul>
+<li><strong>Frequency suppression:</strong> w_shielded(k) := P(J(m-1) &gt; 0 | Ω(m) = k) — the fraction shielded by R2</li>
+<li><strong>Decoherence intensity:</strong> D(k) := E[U² | J(m-1) = 0, Ω(m) = k] — the slack intensity in the exposed sector</li>
+</ul>
+<p>Then</p>
+<p><strong>E[U² | Ω=k] = (1 - w_shielded(k)) · D(k)</strong></p>
+<h3>4.2 Data (N = 10⁷)</h3>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>w_shielded</th>
+<th>1-w_shielded</th>
+<th>E[U²|shielded]</th>
+<th>D(k) = E[U²|exposed]</th>
+<th>product</th>
+<th>E[U²]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.760</td>
+<td>0.240</td>
+<td>0.000000</td>
+<td>0.598</td>
+<td>0.144</td>
+<td>0.144</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.705</td>
+<td>0.295</td>
+<td>0.000000</td>
+<td>0.950</td>
+<td>0.280</td>
+<td>0.280</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.651</td>
+<td>0.349</td>
+<td>0.000000</td>
+<td>1.099</td>
+<td>0.383</td>
+<td>0.383</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.603</td>
+<td>0.397</td>
+<td>0.000000</td>
+<td><strong>1.124</strong></td>
+<td>0.447</td>
+<td>0.447</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.574</td>
+<td>0.426</td>
+<td>0.000000</td>
+<td>1.070</td>
+<td>0.456</td>
+<td>0.456</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.557</td>
+<td>0.443</td>
+<td>0.000000</td>
+<td>1.012</td>
+<td>0.448</td>
+<td>0.448</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.554</td>
+<td>0.446</td>
+<td>0.000000</td>
+<td>0.956</td>
+<td>0.426</td>
+<td>0.426</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.561</td>
+<td>0.439</td>
+<td>0.000000</td>
+<td>0.885</td>
+<td>0.388</td>
+<td>0.388</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0.570</td>
+<td>0.430</td>
+<td>0.000000</td>
+<td>0.885</td>
+<td>0.381</td>
+<td>0.381</td>
+</tr>
+</tbody>
+</table>
+<p>E[U²|shielded] = 0.000000 exactly, across all k. The theorem-level guarantee of R2 is perfectly verified by data.</p>
+<h3>4.3 Behavior of the two factors</h3>
+<p><strong>Frequency suppression w_shielded.</strong> Decreases from 76.0% at k=2 to approximately 55% at k ≥ 8, then stabilizes. At high Ω, roughly 40–45% of the time is spent &quot;exposed&quot; to slack-producing sectors.</p>
+<p><strong>Decoherence intensity D(k).</strong> Rises then falls — from 0.60 at k=2 to a peak of 1.124 at k=5, then recedes to approximately 0.88 at k ≥ 10.</p>
+<p><strong>The stability of E[U²] is a counterbalance of two opposing trends.</strong> (1-w_shielded) increases with k (more exposure time), while D(k) rises then falls. Their product gives E[U²] ≈ 0.38–0.46 across all shells.</p>
+<h3>4.4 Why decoherence intensity declines at high Ω</h3>
+<p>D(k) peaks at k=5 then declines. Note that the exposed sector itself is not rare — w_exposed ≈ 40–45% remains substantial at high Ω. The decline of D(k) comes from a compositional shift within the exposed sector.</p>
+<p>By the sub-decomposition in §4.5, D(k) = w_front · E[U²|front] + w_interior · E[U²|interior]. At high Ω, w_front → 1 (the reset front comprises 99%+ of the exposed sector), and E[U²|front] itself slowly declines (from 1.085 to 0.880). True interior, though carrying large E[U²] (~5), has vanishing weight (from 3.8% to 0.1%) and its contribution to D(k) washes out.</p>
+<p>The mechanism: at high Ω, the exposed sector is almost entirely composed of reset-front positions (preceding non-jump, current jump), with consecutive non-jumps (true interior) becoming extremely rare. The front's E[U²] ≈ 1, slowly declining, dominates D(k).</p>
+<h3>4.5 Sub-decomposition of the exposed sector</h3>
+<p>Partition the exposed sector (J(m-1)=0) by J(m):</p>
+<ul>
+<li><strong>Reset front:</strong> J(m-1)=0, J(m)&gt;0 — preceding non-jump, current jump</li>
+<li><strong>True interior:</strong> J(m-1)=0, J(m)=0 — two consecutive non-jumps</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>w_front (of exposed)</th>
+<th>w_interior</th>
+<th>E[U²|front]</th>
+<th>E[U²|interior]</th>
+<th>C_front</th>
+<th>C_interior</th>
+<th>E[U²]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>59.4%</td>
+<td>40.6%</td>
+<td>0.842</td>
+<td>0.241</td>
+<td>0.120</td>
+<td>0.023</td>
+<td>0.144</td>
+</tr>
+<tr>
+<td>4</td>
+<td>96.2%</td>
+<td>3.8%</td>
+<td>1.085</td>
+<td>1.451</td>
+<td>0.364</td>
+<td>0.019</td>
+<td>0.383</td>
+</tr>
+<tr>
+<td>6</td>
+<td>99.3%</td>
+<td>0.7%</td>
+<td>1.054</td>
+<td>3.365</td>
+<td>0.446</td>
+<td>0.010</td>
+<td>0.456</td>
+</tr>
+<tr>
+<td>8</td>
+<td>99.7%</td>
+<td>0.3%</td>
+<td>0.946</td>
+<td>4.770</td>
+<td>0.421</td>
+<td>0.006</td>
+<td>0.426</td>
+</tr>
+<tr>
+<td>10</td>
+<td>99.9%</td>
+<td>0.1%</td>
+<td>0.880</td>
+<td>4.583</td>
+<td>0.385</td>
+<td>0.002</td>
+<td>0.388</td>
+</tr>
+</tbody>
+</table>
+<p>Here C_front := (1-w_shielded) · w_front · E[U²|front] and C_interior := (1-w_shielded) · w_interior · E[U²|interior], summing to E[U²].</p>
+<p>For k ≥ 4, <strong>C_front accounts for 95%+ of E[U²], C_interior &lt; 5%.</strong> The bulk of E[U²] comes from the reset front (E[U²|front] ≈ 1.0, stable). True interior carries large E[U²] (~5) but negligible total contribution.</p>
+<h3>4.6 The complete Le Chatelier picture</h3>
+<p>The system is not stable at every step — it is stable in the statistical steady state of the shielded-exposed cycle:</p>
+<ol>
+<li><strong>Shielded (J(m-1)&gt;0, 55–76%):</strong> R2 guarantees U=0, chisel-remainder coincidence</li>
+<li><strong>Exposed-front (J(m-1)=0, J(m)&gt;0):</strong> the bulk of the exposed sector (96%+), E[U²] ≈ 1.0</li>
+<li><strong>Exposed-interior (J(m-1)=0, J(m)=0):</strong> extremely rare (&lt;4% of exposed), large E[U²] but negligible weight</li>
+<li><strong>Overall:</strong> E[U²] = (1-w_shielded) × D(k) ≈ 0.4 (stable)</li>
+</ol>
+<p>Le Chatelier at high Ω operates not through &quot;stronger restoring force per step&quot; but through &quot;counterbalance of two opposing effects&quot;: more exposure time ((1-w_shielded) ↑), but diminished slack intensity within the exposed sector (D(k) ↓, interior washed out by front dominance).</p>
+<hr />
+<h2>§5 The Anti-Correlation Engine Recast</h2>
+<h3>5.1 Transfer coefficient</h3>
+<p>Paper 18 reported Cov(Δf, Δr) ≈ -Var(Δf). Since A = Δf + Δr,</p>
+<p>Cov(Δf, Δr) = Cov(Δf, A) - Var(Δf)</p>
+<p>Define the transfer coefficient τ(k) := Cov(Δf, A) / Var(Δf) — the fraction of Δf fluctuation that propagates to A.</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>Var(Δf)</th>
+<th>Cov(Δf, A)</th>
+<th>τ(k)</th>
+<th>Var(A)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>6.96</td>
+<td>+1.00</td>
+<td>0.14</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>8</td>
+<td>9.90</td>
+<td>+2.01</td>
+<td>0.20</td>
+<td>1.09</td>
+</tr>
+<tr>
+<td>12</td>
+<td>9.96</td>
+<td>+2.48</td>
+<td>0.25</td>
+<td>1.30</td>
+</tr>
+</tbody>
+</table>
+<p>τ(k) ∈ [0.14, 0.25]. <strong>Between 75% and 86% of the Δf fluctuation is absorbed by the remainder (r) before reaching A.</strong> Only a small residual propagates through.</p>
+<h3>5.2 Significance</h3>
+<p>A(m) = J(m) - 1 is entirely determined by the DP min selection. Δf(m) = f(m-1) - f(m) is determined by the additive factor structure of adjacent integers, independent of the DP path. The low value of τ says: <strong>the bulk of the additive-structure fluctuation does not propagate to the DP selection output — the remainder acts as a buffer, absorbing 75–86% of the input fluctuation.</strong></p>
+<h3>5.3 Why separate f/r control is insufficient</h3>
+<p>A low τ means that controlling Var(Δf) has almost no leverage on Var(A) — even if Var(Δf) is large (~10), A only feels 14–25% of it. The three elimination routes of Paper 18 (E1/E2/E3) all attempted to control A indirectly through Δf or Δr — an approach with low efficiency when τ is small. The correct direction is to work directly with the DP-intrinsic decomposition of A (§2).</p>
+<p>RW data further confirms. Define B_f(X)² := Σ_{p^a ≤ X} ρ_E(p^a)²/p^a and RW(X, c) := Σ |ρ_E(p^a) - c·a·log p|²/p^a.</p>
+<p>B_f² ~ 6.82·(log X)^{1.90}, RW ~ 1.92·(log X)^{1.91}, RW/B_f² ≈ 0.29 (constant). Renormalization cuts only a constant factor, not the growth order. The Mangerel unconditional gap framework gives E[(Δf)²] ~ (log X)², while DCSK-f requires poly(log log X) — an exponential gap.</p>
+<h3>5.4 Decomposition principles</h3>
+<p>Decomposition is a microscope for understanding the ternary lock, not a scalpel for controlling variance.</p>
+<p>Do not decompose complementary-locked quantities: f and r fluctuate in exact complement. Separately controlling their variances is ill-posed.</p>
+<p>Do decompose structurally independent quantities: G's three-component decomposition (Paper 14), Ω-shell family decomposition (Paper 42 sf/ss/hp).</p>
+<p>This paper's Reset-Slack decomposition: decomposes along the DP selection mechanism (ψ(ΔM⁻) and U), not along the additive/combinatorial structure (f and r).</p>
+<hr />
+<h2>§6 Numerical Evidence</h2>
+<h3>6.1 Main table (N = 10⁷)</h3>
+<p>Conditioned on Ω(m) = k, M(m) &lt; ∞ and M(m-1) &lt; ∞.</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>count</th>
+<th>Var(A)</th>
+<th>Var(ΔM⁻)</th>
+<th>E[U²]</th>
+<th>P(U=0)</th>
+<th>P(J&gt;0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1,873,585</td>
+<td>0.265</td>
+<td>1.777</td>
+<td>0.144</td>
+<td>94.0%</td>
+<td>28.7%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2,342,020</td>
+<td>0.450</td>
+<td>1.244</td>
+<td>0.280</td>
+<td>89.4%</td>
+<td>57.0%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1,898,522</td>
+<td>0.579</td>
+<td>1.193</td>
+<td>0.383</td>
+<td>85.6%</td>
+<td>77.1%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1,204,532</td>
+<td>0.694</td>
+<td>1.259</td>
+<td>0.447</td>
+<td>82.6%</td>
+<td>88.0%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>670,289</td>
+<td>0.810</td>
+<td>1.327</td>
+<td>0.456</td>
+<td>81.3%</td>
+<td>93.1%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>347,258</td>
+<td>0.922</td>
+<td>1.387</td>
+<td>0.448</td>
+<td>80.9%</td>
+<td>95.5%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>173,246</td>
+<td>1.031</td>
+<td>1.444</td>
+<td>0.426</td>
+<td>81.3%</td>
+<td>96.8%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>84,360</td>
+<td>1.126</td>
+<td>1.498</td>
+<td>0.408</td>
+<td>81.6%</td>
+<td>97.7%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>40,665</td>
+<td>1.212</td>
+<td>1.553</td>
+<td>0.388</td>
+<td>82.4%</td>
+<td>98.3%</td>
+</tr>
+<tr>
+<td>11</td>
+<td>19,245</td>
+<td>1.300</td>
+<td>1.622</td>
+<td>0.391</td>
+<td>82.1%</td>
+<td>98.6%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>9,145</td>
+<td>1.347</td>
+<td>1.628</td>
+<td>0.381</td>
+<td>82.6%</td>
+<td>99.0%</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Reset-Slack Reduction verification</h3>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>Var(A)</th>
+<th>2·Var(ΔM⁻) + 2·E[U²]</th>
+<th>ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.265</td>
+<td>3.842</td>
+<td>6.9%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.579</td>
+<td>3.152</td>
+<td>18.4%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.810</td>
+<td>3.566</td>
+<td>22.7%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1.031</td>
+<td>3.742</td>
+<td>27.5%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.212</td>
+<td>3.882</td>
+<td>31.2%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1.347</td>
+<td>4.016</td>
+<td>33.5%</td>
+</tr>
+</tbody>
+</table>
+<p>The bound holds at all k. The ratio is far below 100% because ψ(ΔM⁻) and U⁻ are negatively correlated (large jump → large ψ → R2 guarantees U = 0).</p>
+<h3>6.3 R2 exact verification</h3>
+<p>J(m-1) &gt; 0 ⟹ U(m) = 0: <strong>5,800,087 samples, 100.000000%, zero failures</strong>, across all Ω shells (k = 2 to k = 14).</p>
+<h3>6.4 E[U²] saturation</h3>
+<p>E[U²|Ω=k] rises from 0.144 at k=2 to 0.456 at k=6, then stabilizes at 0.38–0.46 for k=7–12. No k-growth trend.</p>
+<h3>6.5 N-stability</h3>
+<p>Var(A | Ω=k) is completely stable from N = 10⁵ to 10⁷ (even slightly declining). E[U²] and Var(ΔM⁻) show slow growth, compatible with eventual saturation or O(log log N) growth — sufficient for the poly(k) target.</p>
+<hr />
+<h2>§7 SAE Interpretation</h2>
+<h3>7.1 Pre-dimensional pattern</h3>
+<p>The low transfer coefficient τ(k) ∈ [0.14, 0.25] suggests a pre-dimensional pattern: in recurrence systems driven by selection (min/max), the structural input (construct), selection output (chisel), and residual response (remainder) may exhibit a ternary lock — the output of selection is not significantly affected by fluctuations in the structural input, because the remainder absorbs the bulk of the input fluctuation.</p>
+<p>If this pattern holds for general min/max recurrence systems, it is more fundamental than 0DD (material existence) in the SAE dimension sequence — a candidate precondition for the dimension sequence to unfold. ZFCρ provides the first exact mathematical instance.</p>
+<h3>7.2 Chisel-remainder coincidence (R2)</h3>
+<p>R2's U = 0 does not mean &quot;the remainder is zero&quot; — it means &quot;the remainder is entirely determined by the chisel, with no independent degrees of freedom.&quot; At the moment of jump, DP min executes an exact reset (ρ_E(m) = M_m), erasing all history (the memory wipe of Paper 42). Chisel and remainder coincide — the chisel's output is the remainder.</p>
+<p>This is transient, not steady state. At the next step, the remainder begins independent evolution (additive path accumulation), and chisel and remainder separate again.</p>
+<h3>7.3 Chisel-remainder separation (Exposed sector)</h3>
+<p>In the exposed sector (J(m-1)=0), the remainder regains independent degrees of freedom. The predecessor-state decomposition of §4 quantifies this separation: the shielded sector (55–76%) is the chisel-remainder coincidence state; the exposed sector (24–45%) is the chisel-remainder separation state.</p>
+<p>Decoherence intensity D(k) peaks at k=5 then declines — this comes from a compositional shift within the exposed sector: at high Ω, the reset front (preceding non-jump, current jump) comprises 99%+ of the exposed sector, and consecutive non-jumps (true interior) nearly vanish. The front's E[U²] ≈ 1, slowly declining, dominates D(k).</p>
+<h3>7.4 Dynamic equilibrium</h3>
+<p>The remainder is the bearer of stability — not because it is perpetually nonzero, but because the shielded-exposed cycle itself is the stability mechanism. R2 guarantees exact clearing in the shielded sector. The exposed sector's decoherence is suppressed by the front-dominance effect. Their product stabilizes at O(1).</p>
+<h3>7.5 Ω = 3 → 4 phase transition</h3>
+<p>P(J&gt;0) jumps from 57% at k=3 to 77% at k=4; w_shielded drops from 70.5% to 65.1%. The transition zone (k=3–5) is where both factors change rapidly; afterward they enter slow variation and dynamic equilibrium is established.</p>
+<h3>7.6 Ω = 7 → 8: Redundancy as stability</h3>
+<p>Paper 42 found that the sf-only slope signal turns negative at Ω=7, with ss/hp restoring positivity. Squarefree integers at high Ω have too many distinct factor pairs, making the optimal split fragile. Repeated prime factors in ss/hp provide robust splitting options — redundancy reduces M(m) fluctuation and, through the Reset-Slack Reduction, reduces Var(A).</p>
+<hr />
+<h2>§8 Conjectures, Dominance Structure, and NI1_poly Reduction</h2>
+<h3>8.1 Theorem A (Conjecture 2 dominates Conjecture 1, theorem-level)</h3>
+<p>By R1, U⁻ = (1-ΔM⁻)⁺ - J ≤ (1-ΔM⁻)⁺ ≤ 1 + |ΔM⁻|. Therefore</p>
+<p><strong>E_ν[(U⁻)² | Ω=k] ≤ 2 + 2·E_ν[(ΔM⁻)² | Ω=k]</strong></p>
+<p>Thus Conjecture 2 ⟹ Conjecture 1. The two conjectures are not parallel targets — Conjecture 2 is the logically stronger principal target; closing it simultaneously closes Conjecture 1 and the A-side of NI1.</p>
+<h3>8.2 Conjecture 2 (ΔM Second Moment, principal target)</h3>
+<p>E_ν[(ΔM⁻)² | Ω=k] ≤ Q(k), for some polynomial Q.</p>
+<p>Numerical support: E[(ΔM⁻)²] ranges from 1.2 (k=4) to 6.6 (k=12), growing far slower than k².</p>
+<p><strong>Canonical-candidate decomposition.</strong> Define three levels of multiplicative target:</p>
+<ul>
+<li>M_spf(m) := ρ_E(P⁻(m)) + ρ_E(m/P⁻(m)) (smallest prime factor split)</li>
+<li>M₁(m) := min_{p|m}(ρ_E(p) + ρ_E(m/p)) (best prime split)</li>
+<li>M(m) := min_{ab=m, a,b≥2}(ρ_E(a) + ρ_E(b)) (full min)</li>
+</ul>
+<p>And two nonnegative slacks:</p>
+<ul>
+<li>T(m) := M_spf(m) - M₁(m) ≥ 0 (prime-choice instability)</li>
+<li>S(m) := M₁(m) - M(m) ≥ 0 (DP selection gain)</li>
+</ul>
+<p>Exact decomposition: M(m) = M_spf(m) - T(m) - S(m), hence</p>
+<p><strong>ΔM⁻ = ΔM_spf⁻ - ΔT⁻ - ΔS⁻</strong></p>
+<p><strong>Numerical verification (N = 10⁷): S and T are nearly always zero.</strong></p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>P(S=0)</th>
+<th>E[S²]</th>
+<th>P(T=0)</th>
+<th>E[T²]</th>
+<th>E[(ΔM_spf⁻)²]/E[(ΔM⁻)²]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>97.6%</td>
+<td>0.027</td>
+<td>92.7%</td>
+<td>0.102</td>
+<td>1.099</td>
+</tr>
+<tr>
+<td>8</td>
+<td>99.8%</td>
+<td>0.002</td>
+<td>97.4%</td>
+<td>0.031</td>
+<td>1.053</td>
+</tr>
+<tr>
+<td>12</td>
+<td>100%</td>
+<td>0.000</td>
+<td>99.6%</td>
+<td>0.006</td>
+<td>1.068</td>
+</tr>
+</tbody>
+</table>
+<p>The SPF split is almost always globally optimal (S ≈ 0), and SPF is almost always the best prime split (T ≈ 0). E[(ΔM_spf⁻)²] accounts for 95%+ of E[(ΔM⁻)²].</p>
+<p><strong>Implication: Conjecture 2 is essentially equivalent to controlling E[(ΔM_spf⁻)²].</strong> M_spf is a single canonical split — far more tractable than the full min. ΔM_spf⁻(m) involves two adjacent integers' SPF splits, and gcd(m, m-1) = 1 guarantees their prime factorizations are entirely independent.</p>
+<h3>8.3 Conjecture 1 (Reset-Slack Smoothing)</h3>
+<p>E_ν[(U⁻)² | Ω=k] ≤ P(k), for some polynomial P.</p>
+<p>Numerical support: E[U²] ≈ 0.4, saturating at k ≥ 6.</p>
+<p>By Theorem A, Conjecture 1 is a corollary of Conjecture 2. Its independent value lies in the predecessor-state decomposition of §4, which provides a finer mechanistic explanation (frequency suppression × decoherence intensity counterbalance) not captured by the coarse bound of Theorem A.</p>
+<h3>8.4 Theorem B (Conditional reduction of NI2, theorem-level)</h3>
+<p>By K_p = A(pm) + B(pm) - A(m) (Paper 16 exact identity),</p>
+<p><strong>E_I[K_p(m) 1_Y] ≥ -E_I|A(pm)| - E_I|A(m)| - E_I|B(pm)|</strong></p>
+<p>If the insertion/bulk moments of A-side and B-side have poly(k) bounds, NI2_poly follows. Paper 20 has unconditionally proved Var(B | Ω=k) = O_k(1), so the B-side is not the bottleneck. The true bottleneck of NI2 remains the A-side — shared with NI1.</p>
+<h3>8.5 Attack hierarchy</h3>
+<p>Conjecture 2 is the logical principal target:</p>
+<p>Conj.2 (ΔM second moment) ⟹ Conj.1 (reset-slack smoothing) + A-side of NI1_poly</p>
+<p>A-side + Paper 20 B-side ⟹ full NI1_poly</p>
+<p>NI1_poly ⟹ NI2_poly easier (Theorem B, A-side control propagates to bridge)</p>
+<p>NI1_poly + NI2_poly + NI3_poly ⟹ Paper 42 chain ⟹ H'</p>
+<p>The attack surface of Conjecture 2 is drastically narrowed by the M_spf-T-S decomposition: T and S contribute negligibly; the principal quantity is E[(ΔM_spf⁻)²] — the second moment of the predecessor difference of a single canonical split.</p>
+<h3>8.6 Distance to H'</h3>
+<p>Paper 44 does not close H' by itself. It explains and reduces the core local-smoothness input of H' (the A-side of NI1) to a single principal target (Conjecture 2 / ΔM second moment), and narrows its attack surface to the SPF split variance problem. The B-side is unconditionally covered by Paper 20. NI2 and NI3 remain residual inputs, with numerical evidence in Paper 43 (DOI: 10.5281/zenodo.19240183).</p>
+<hr />
+<h2>§9 Alternative Approach: Conditioning-First Analytic Route</h2>
+<p>ChatGPT (Gongxihua) developed a conditioning-first route (Route A) based on the Goudout/Verwee 2026 framework, centering on a Fibre-in-Progressions Ratio Theorem for Ω-shells — establishing a shifted characteristic function ratio estimate directly on conditioned shells.</p>
+<p>This route addresses how one might close the conditioned predecessor statistics; it does not address why DP min produces smoothness. It is complementary to, not in competition with, the thermodynamic route of this paper.</p>
+<p>A deep research survey confirms: no existing theorem simultaneously covers shifted additive observable + Ω-conditioning + unbounded prime-power weights. The closest literature triad (Mangerel 2022 gap framework + Verwee 2026 fibre TK + Goudout bivariate fibre) each covers two of the three requirements, but the triangular gap remains open.</p>
+<hr />
+<h2>§10 Discussion</h2>
+<h3>10.1 Three-layer narrative</h3>
+<p><strong>Theorem layer (§2–§3, §8.1, §8.4):</strong> Reset-Slack decomposition A = ψ(ΔM⁻) - U⁻ and the reduction Var(A) ≤ 2Var(ΔM⁻) + 2E[U²]. Coarse bound Var(A) ≤ 2 + 2Q(k). R2 exact verification. Theorem A (Conj.2 dominates Conj.1). Theorem B (NI2 conditional reduction).</p>
+<p><strong>Numerical regularity layer (§4, §6, §8.2):</strong> E[U²] ≈ 0.4 saturation. Predecessor-state decomposition quantifying Le Chatelier: E[U²] = (1-w_shielded) × D(k), frequency suppression and decoherence intensity counterbalancing to produce stability. M_spf-T-S decomposition confirming S ≈ 0, T ≈ 0 — SPF split is almost always globally optimal.</p>
+<p><strong>SAE interpretation layer (§5, §7):</strong> τ(k) ∈ [0.14, 0.25] suggesting a pre-dimensional pattern — selection output not significantly affected by structural-input fluctuation. R2 = chisel-remainder coincidence (shielded sector). Exposed sector = chisel-remainder separation. Le Chatelier = statistical steady state of the shielded-exposed cycle.</p>
+<h3>10.2 Ω = D correspondence table</h3>
+<table>
+<thead>
+<tr>
+<th>Ω level</th>
+<th>Mathematical expression</th>
+<th>SAE correspondence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ω=1 (primes)</td>
+<td>M(p)=+∞, δ(p)=1 universal</td>
+<td>Absolute zero</td>
+</tr>
+<tr>
+<td>Ω=3→4</td>
+<td>P(J&gt;0) from minority to majority</td>
+<td>Phase transition boundary</td>
+</tr>
+<tr>
+<td>Ω≥4</td>
+<td>Var(A)~1, Le Chatelier established</td>
+<td>Ordered phase</td>
+</tr>
+<tr>
+<td>Ω=5</td>
+<td>D(k) peaks at 1.12</td>
+<td>Decoherence intensity peak</td>
+</tr>
+<tr>
+<td>Ω=7→8</td>
+<td>sf-only fails, repeated factors needed</td>
+<td>Redundancy as stability condition</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Data sources</h2>
+<p>Scripts: rw_compute.c, dm_stats.c, u_slack.c, r2_fix.c, bug1_fix.c, pred_decomp.c, conj2_decomp.c (C, gcc -O2). Data: ρ_E via DP min for n ≤ 10⁷+1.</p>
+<hr />
+<h2>References</h2>
+<p>[1] H. Qin. ZFCρ Paper XVIII (Anti-correlation engine). DOI: 10.5281/zenodo.19024385.
+[2] H. Qin. ZFCρ Paper XLII (H' conditional closure). DOI: 10.5281/zenodo.19226607.
+[3] H. Qin. ZFCρ Paper XLIII (Self-correction at N=10¹⁰). DOI: 10.5281/zenodo.19240183.
+[4] H. Qin. ZFCρ Paper XVII (Monotonicity, roughness stability). DOI: 10.5281/zenodo.19016958.
+[5] H. Qin. ZFCρ Paper XXX (D(N) first measurement, Ω dichotomy). DOI: 10.5281/zenodo.19101810.
+[6] O. Mangerel. Additive functions in short intervals, gaps and a conjecture of Erdős. Int. Math. Res. Not. (2022).
+[7] M. Verwee. Additive functions on shifted primes. (2026).
+[8] É. Goudout. Lois de répartition des diviseurs. Doctoral thesis (2018–2021).</p>
+<hr />
+<h2>Acknowledgments</h2>
+<p><strong>ChatGPT (Gongxihua):</strong> Proof of the Reset-Slack Reduction theorem. Coarse bound tightening (2+2Q replacing 8+2Q). Suggestion of the predecessor-state decomposition (correcting the §4 statistical framework). Theorem A (Conj.2 dominates Conj.1) and Theorem B (NI2 conditional reduction). M_spf-T-S canonical-candidate decomposition (narrowing the Conjecture 2 attack surface). Two review rounds correcting four critical bugs. Dyadic Harmonic Transfer theorem, CSK-f → DCSK-f reduction, Route A complete proof sketch.</p>
+<p><strong>Claude (Zilu):</strong> All numerical experiments (RW computation, ΔM_n statistics, U_n reset slack, R2 exact verification, predecessor-state decomposition, M_spf-T-S decomposition verification, S/U overlap analysis). Text drafting, data interpretation, working notes v1–v4. Identification of the transfer coefficient τ(k).</p>
+<p><strong>Claude (Thermodynamic thread):</strong> Physical picture of the Le Chatelier mechanism. SAE interpretation of chisel-remainder coincidence (R2 = transient chisel-remainder fusion). SAE interpretation of decoherence (exposed sector = chisel-remainder separation). Positioning of the pre-dimensional pattern (more fundamental than 0DD). Redundancy-stability correction for Ω=7→8. Analysis of P(U=0|J=0) ≈ 97% mechanism (partially overturned by data, revised to R2 coverage explanation).</p>
+<p><strong>Gemini (Zixia):</strong> Final review confirming the main axis. §2.4 &quot;input structure vs. selection mechanism&quot; comparison suggestion. §8 explicit closure-chain formulation suggestion.</p>
+<p><strong>Han Qin (author):</strong> Directional decisions (thermodynamic route as main line), formulation of ZFCρ Principles v0.2, overall SAE framework architecture, final confirmation of the &quot;do not decompose&quot; principle, insistence on the ontological goal.</p>
+<p>Final text independently completed by the author.</p></div>
   </div>
-
-  <!-- ============================================================ CHINESE ============================================================ -->
-  <div id="content-zh" class="lang-content">
-    <div class="paper-header">
-      <div class="paper-series">ZFCρ 论文 XLIV</div>
-      <h1 class="paper-title">为什么 DP min 产生局部光滑性：Reset-Slack 分解、Le Chatelier 动态平衡与凿-余重合</h1>
-      <div class="paper-authors">Han Qin（秦汉）&nbsp;·&nbsp; ORCID: <a href="https://orcid.org/0009-0009-9583-0018" target="_blank" rel="noopener">0009-0009-9583-0018</a></div>
-      <a href="https://doi.org/10.5281/zenodo.19247859" target="_blank" rel="noopener" class="zenodo-link">
-        DOI: 10.5281/zenodo.19247859
-      </a>
+  <div id="lang-zh" style="display:none">
+    <div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>Paper 18 发现整数复杂度函数 ρ_E 的一阶差分方差 Var(A | Ω=k) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 f 与组合余项 r 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。</p>
+<p>本文回答这个问题。</p>
+<p>首先，我们给出反相关引擎的定量改写：定义 transfer coefficient τ(k) := Cov(Δf, A) / Var(Δf)，数据显示 τ ∈ [0.14, 0.25]——Δf 涨落的 75-86% 在到达 A 之前被余项吸收。这说明按 f/r 分解控制方差的路线是低效的。RW 数据（B_f² ~ (log X)^{1.90}）进一步确认：任何"先无条件控 Var(Δf)，再加 conditioning"的路线都有指数级差距。</p>
+<p>其次，我们给出正确的分解。由 DP min 递推的 successor-reset identity（R2），A 可精确分解为</p>
+<p>A(m) = ψ(ΔM⁻(m)) - U⁻(m)</p>
+<p>其中 ψ(x) = -min(x,1) 为 1-Lipschitz 截断，ΔM⁻(m) = M(m) - M(m-1) 为乘法目标差分，U⁻(m) 为 reset slack（DP min 未达理论上限的量）。R2 保证 J(m-1) &gt; 0 时 U(m) = 0（580 万样本精确验证，100%，零失败）。</p>
+<p>由此得到 Reset-Slack Reduction 定理：Var(A) ≤ 2·Var(ΔM⁻) + 2·E[U²]，以及更粗的 Var(A) ≤ 2 + 2·E[(ΔM⁻)²]。局部光滑性被归约为乘法目标的光滑性加 reset slack 的有界性。</p>
+<p>E[U²] 的 predecessor-state decomposition 精确量化了 Le Chatelier 机制：</p>
+<p>E[U² | Ω=k] = (1 - w_shielded) × decoherence_intensity</p>
+<p>其中 w_shielded = P(J(m-1)&gt;0) 为频率压制项（R2 屏蔽的比例），decoherence_intensity = E[U² | J(m-1)=0] 为去相干强度项。数据显示频率压制从 76%（k=2）稳定到 55%（k≥8），去相干强度先升后降（k=5 达峰值 1.12 后回落至 ~0.88）。两者的乘积稳定在 E[U²] ≈ 0.4，是两个相反趋势的动态对冲——不是单个量的饱和。去相干强度在高 Ω 下降是一个新发现，来自 exposed sector 的 selection bias 净化。</p>
+<p>在 SAE 框架的解读中，τ(k) 的低值提示一种 pre-dimensional pattern：选择的输出不受结构输入的涨落显著影响。R2 = 凿-余重合的瞬态。Exposed sector = 凿-余分离的过程。Le Chatelier = shielded-exposed 循环的统计稳态。</p>
+<p>结合 Paper 42 的 poly(k) 闭合链：Reset-Slack Smoothing（E[U²] ≤ poly(k)）+ ΔM Second Moment（E[(ΔM⁻)²] ≤ poly(k)）⟹ NI1_poly 的 A-side，再结合 Paper 20 的 B-side（Var(B) = O_k(1)，无条件）给出 full NI1_poly，再配合 NI2_poly + NI3_poly（Paper 43 数值验证）⟹ H'。但 H' 不是目的——目的是理解为什么 DP min 产生局部光滑性。</p>
+<p><strong>关键词：</strong> 整数复杂度，ρ-算术，局部光滑性，DP 递推，Le Chatelier 机制，reset slack，反相关引擎，凿-构-余</p>
     </div>
-
-    <div class="paper-body">
-
-      <div class="abstract-box">
-        <div class="abstract-label">摘要</div>
-        <p>Paper 18 发现整数复杂度函数 \(\rho_E\) 的一阶差分方差 \(\mathrm{Var}(A \mid \Omega=k)\) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 \(f\) 与组合余项 \(r\) 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。</p>
-        <p><strong>本文回答这个问题。</strong></p>
-        <p><strong>（1）反相关引擎的定量改写。</strong> Transfer coefficient \(\tau(k) := \mathrm{Cov}(\Delta f, A)/\mathrm{Var}(\Delta f)\) 满足 \(\tau \in [0.14, 0.25]\)——\(\Delta f\) 涨落的 75-86% 在到达 \(A\) 之前被余项吸收。按 f/r 分解控制方差的路线是低效的。RW 数据（\(B_f^2 \sim (\log X)^{1.90}\)）确认：任何"先无条件控 Var(Δf)，再加 conditioning"的路线都有指数级差距。</p>
-        <p><strong>（2）Reset-Slack 分解。</strong> 由 DP min 递推的 successor-reset identity（R2），\(A\) 可精确分解为</p>
-        <p style="margin-top:0.6rem; padding-left:1rem;">\(A(m) = \psi(\Delta M^-(m)) - U^-(m)\)</p>
-        <p>其中 \(\psi(x) = -\min(x,1)\) 为 1-Lipschitz 截断，\(\Delta M^-(m) = M(m) - M(m-1)\) 为乘法目标差分，\(U^-(m)\) 为 reset slack（DP min 未达理论上限的量）。R2 保证 \(J(m-1) > 0\) 时 \(U(m) = 0\)（580 万样本精确验证，100%，零失败）。</p>
-        <p><strong>（3）Reset-Slack Reduction 定理。</strong> \(\mathrm{Var}(A) \leq 2\cdot\mathrm{Var}(\Delta M^-) + 2\cdot E[U^2]\)，粗 bound \(\mathrm{Var}(A) \leq 2 + 2\cdot E[(\Delta M^-)^2]\)。局部光滑性被归约为乘法目标的光滑性加 reset slack 的有界性。</p>
-        <p><strong>（4）Le Chatelier 的 predecessor-state 量化。</strong> \(E[U^2 \mid \Omega=k] = (1 - w_\mathrm{shielded}) \times D(k)\)，频率压制稳定在 55-76%，去相干强度先升后降（k=5 达峰值 1.12 后回落至约 0.88），两者的乘积稳定在 \(E[U^2] \approx 0.4\)——两个相反趋势的动态对冲，不是单个量的饱和。</p>
-        <p><strong>（5）Dominance structure 与 NI1_poly 归约。</strong> 定理 A（theorem-level）：Conjecture 2（\(\Delta M\) 二阶矩 \(\leq\) poly(k)）⟹ Conjecture 1（reset-slack smoothing）+ NI1_poly 的 A-side。\(M_\mathrm{spf}\text{-}T\text{-}S\) 分解将攻击面缩小到 SPF split 的方差问题（\(P(S=0) > 97.6\%\)，\(P(T=0) > 92.7\%\)）。</p>
-        <p><strong>SAE 框架解读：</strong> τ(k) 的低值提示 pre-dimensional pattern——选择的输出不受结构输入的涨落显著影响。R2 = 凿-余重合的瞬态。Exposed sector = 凿-余分离。Le Chatelier = shielded-exposed 循环的统计稳态。</p>
-        <p><strong>关键词：</strong> 整数复杂度，ρ-算术，局部光滑性，DP 递推，Le Chatelier 机制，reset slack，反相关引擎，凿-构-余</p>
-      </div>
-
-      <h2>§1 引言</h2>
-
-      <h3>1.1 问题</h3>
-      <p>Paper 18（DOI: 10.5281/zenodo.19024385）报告了一个惊人的经验事实：整数复杂度函数 \(\rho_E\) 的一阶差分 \(A(n) := \rho_E(n-1) - \rho_E(n)\) 在 \(\Omega(n) = k\) 壳层上的方差恒定于约 1，跨 k = 2 到 18，跨 N = 10⁴ 到 10⁷，关于 N 无增长趋势。</p>
-      <p>Paper 18 将此归因于反相关引擎：\(\rho_E = f + r\) 分解中，\(\mathrm{Cov}(\Delta f, \Delta r) \approx -\mathrm{Var}(\Delta f)\)，两个各自方差约 10 的量精确对消到方差约 1。Paper 18 排除了三条证明路线但没有给出对消机制的解释。</p>
-      <p>42 篇 paper 之后，本文给出这个解释。</p>
-
-      <h2>§2 Reset-Slack 分解</h2>
-
-      <h3>2.1 从 Proposition J 到 R1/R2</h3>
-      <p>由 Proposition J（Paper 17）：\(A(m) = J(m) - 1\)。由 Paper 42 的 successor-reset identity：</p>
-      <ul>
-        <li><strong>(R1)</strong> \(J(m) \leq (1 - \Delta M^-(m))^+\)，对所有 m 成立。</li>
-        <li><strong>(R2)</strong> \(J(m) = (1 - \Delta M^-(m))^+\)，当 \(J(m-1) > 0\)。</li>
-      </ul>
-      <p>R2 是 DP min 递推的 exact consequence。Jump 后的下一步，jump 大小完全由乘法目标差分 \(\Delta M^-\) 决定，没有任何自由度浪费。</p>
-
-      <h3>2.2 Reset Slack 与精确分解</h3>
-      <p>定义 reset slack：\(U^-(m) := \varphi(\Delta M^-(m)) - J(m) = (1-\Delta M^-(m))^+ - J(m) \geq 0\)（不等号由 R1 保证）。则</p>
-      <div class="decomp-box">
-        <p><strong>A(m) = J(m) − 1 = ψ(ΔM⁻(m)) − U⁻(m)</strong></p>
-        <p>其中 \(\psi(x) = -\min(x, 1) = (1-x)^+ - 1\)。</p>
-      </div>
-      <p>ψ(ΔM⁻) 是乘法目标的裸响应——如果 DP min 总是达到理论上限（U=0），A 就等于 ψ(ΔM⁻)。U⁻ 是 reset slack——DP min 没有达到理论上限的量。R2 保证 J(m-1) > 0 时 U = 0 精确成立。</p>
-      <p>本分解按 DP min 的选择结构，而非按 \(\rho_E = f + r\) 的加法/组合结构。在非线性优化过程中，机制的控制力远大于输入的波动。</p>
-
-      <h2>§3 Reset-Slack Reduction 定理</h2>
-
-      <div class="proof-box">
-        <p><strong>定理（Reset-Slack Reduction）。</strong> 在 Y_{k,F,N} 上的任意概率测度 ν 下，</p>
-        <p>\[\mathrm{Var}_\nu(A) \leq 2\cdot\mathrm{Var}_\nu(\Delta M^-) + 2\cdot E_\nu[(U^-)^2]\]</p>
-        <p><strong>证明。</strong> 由 §2.2 的分解 \(A = \psi(\Delta M^-) - U^-\)。ψ 是 1-Lipschitz，故 \(\mathrm{Var}(\psi(X)) \leq \mathrm{Var}(X)\)。由 \(\mathrm{Var}(X-Y) \leq 2\mathrm{Var}(X) + 2E[Y^2]\)，得 \(\mathrm{Var}(A) \leq 2\mathrm{Var}(\Delta M^-) + 2E[(U^-)^2]\)。∎</p>
-        <p><strong>推论（Coarse bound）。</strong> 若 \(E_\nu[(\Delta M^-)^2] \leq Q(k)\)，则 \(\mathrm{Var}_\nu(A) \leq 2 + 2Q(k)\)。</p>
-      </div>
-      <p><strong>含义：</strong>局部光滑性归约为乘法目标的光滑性加 reset slack 的有界性。</p>
-
-      <h2>§4 Le Chatelier 机制：Predecessor-State Decomposition</h2>
-
-      <h3>4.1 Predecessor-State 分解</h3>
-      <p>R2 给出 \(J(m-1) > 0 \Rightarrow U(m) = 0\)。因此 \(E[U^2 \mid \Omega=k] = P(J(m-1)=0 \mid \Omega=k) \cdot E[U^2 \mid J(m-1)=0, \Omega=k]\)。定义：</p>
-      <ul>
-        <li><strong>频率压制项：</strong>\(w_\mathrm{shielded}(k) := P(J(m-1) > 0 \mid \Omega(m) = k)\)</li>
-        <li><strong>去相干强度项：</strong>\(D(k) := E[U^2 \mid J(m-1) = 0, \Omega(m) = k]\)</li>
-      </ul>
-      <p>$$E[U^2 \mid \Omega=k] = (1 - w_\mathrm{shielded}(k)) \cdot D(k)$$</p>
-
-      <h3>4.2 数据（N = 10⁷）</h3>
-      <table>
-        <thead><tr><th>k</th><th>w_shielded</th><th>1−w_shielded</th><th>E[U²|shielded]</th><th>D(k) = E[U²|exposed]</th><th>积</th><th>E[U²]</th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td>0.760</td><td>0.240</td><td>0.000000</td><td>0.598</td><td>0.144</td><td>0.144</td></tr>
-          <tr><td>3</td><td>0.705</td><td>0.295</td><td>0.000000</td><td>0.950</td><td>0.280</td><td>0.280</td></tr>
-          <tr><td>4</td><td>0.651</td><td>0.349</td><td>0.000000</td><td>1.099</td><td>0.383</td><td>0.383</td></tr>
-          <tr><td>5</td><td>0.603</td><td>0.397</td><td>0.000000</td><td><strong>1.124</strong></td><td>0.447</td><td>0.447</td></tr>
-          <tr><td>6</td><td>0.574</td><td>0.426</td><td>0.000000</td><td>1.070</td><td>0.456</td><td>0.456</td></tr>
-          <tr><td>7</td><td>0.557</td><td>0.443</td><td>0.000000</td><td>1.012</td><td>0.448</td><td>0.448</td></tr>
-          <tr><td>8</td><td>0.554</td><td>0.446</td><td>0.000000</td><td>0.956</td><td>0.426</td><td>0.426</td></tr>
-          <tr><td>10</td><td>0.561</td><td>0.439</td><td>0.000000</td><td>0.885</td><td>0.388</td><td>0.388</td></tr>
-          <tr><td>12</td><td>0.570</td><td>0.430</td><td>0.000000</td><td>0.885</td><td>0.381</td><td>0.381</td></tr>
-        </tbody>
-      </table>
-      <p>\(E[U^2|\mathrm{shielded}] = 0.000000\) 精确，跨所有 k。R2 的 theorem-level 保证被数据完美验证。</p>
-
-      <h3>4.3 Le Chatelier 稳定性</h3>
-      <p><strong>频率压制</strong> \(w_\mathrm{shielded}\) 从 k=2 的 76.0% 下降到 k≥8 的约 55% 后稳定。<strong>去相干强度</strong> D(k) 从 k=2 的 0.60 升到 k=5 的 1.124（峰值），然后回落到约 0.88。<strong>两者的乘积 E[U²] ≈ 0.38–0.46 全壳层稳定</strong>——两个相反趋势的动态对冲，不是单个量的饱和。</p>
-      <p>高 Ω 时 D(k) 下降机制：exposed sector 几乎全部由 reset front（前一步 non-jump，当前步 jump）构成（96%+），连续 non-jump（true interior）极为罕见。Front 的 E[U²|front] ≈ 1.0 且缓慢下降，主导了 D(k) 的整体行为。</p>
-
-      <h3>4.4 Le Chatelier 的完整图景</h3>
-      <div class="thesis-box">
-        <p><strong>1. Shielded（J(m-1)>0, 55-76%）：</strong>R2 保证 U=0——凿-余重合态。</p>
-        <p><strong>2. Exposed-front（J(m-1)=0, J(m)>0）：</strong>暴露 sector 的主体（k≥4 时 96%+），E[U²] ≈ 1.0。</p>
-        <p><strong>3. Exposed-interior（J(m-1)=0, J(m)=0）：</strong>极稀有（&lt;4%），E[U²] 大（~5）但贡献 negligible。</p>
-        <p><strong>4. 总体：</strong>E[U²] = (1−w_shielded) × D(k) ≈ 0.4（稳定）。</p>
-      </div>
-
-      <h2>§5 反相关引擎的新读法</h2>
-
-      <p>由 \(A = \Delta f + \Delta r\)，有 \(\mathrm{Cov}(\Delta f, \Delta r) = \mathrm{Cov}(\Delta f, A) - \mathrm{Var}(\Delta f)\)。定义 \(\tau(k) := \mathrm{Cov}(\Delta f, A)/\mathrm{Var}(\Delta f)\)。</p>
-      <table>
-        <thead><tr><th>k</th><th>Var(Δf)</th><th>Cov(Δf, A)</th><th>τ(k)</th><th>Var(A)</th></tr></thead>
-        <tbody>
-          <tr><td>4</td><td>6.96</td><td>+1.00</td><td>0.14</td><td>0.72</td></tr>
-          <tr><td>8</td><td>9.90</td><td>+2.01</td><td>0.20</td><td>1.09</td></tr>
-          <tr><td>12</td><td>9.96</td><td>+2.48</td><td>0.25</td><td>1.30</td></tr>
-        </tbody>
-      </table>
-      <p>\(\tau(k) \in [0.14, 0.25]\)——<strong>Δf 涨落的 75-86% 在到达 A 之前被余项吸收。</strong>控制 Var(Δf) 对 Var(A) 几乎没有杠杆。正确方向是直接看 A 的 DP-intrinsic 分解（§2）。</p>
-      <p>RW 数据进一步确认：\(B_f^2 \sim 6.82\cdot(\log X)^{1.90}\)，renormalization 只砍常数，不改变增长量级。Mangerel 无条件 gap 给 \(E[(\Delta f)^2] \sim (\log X)^2\)，而 DCSK-f 需要 poly(log log X)——指数级差距。</p>
-
-      <h2>§6 数值证据</h2>
-
-      <h3>6.1 主表（N = 10⁷）</h3>
-      <table>
-        <thead><tr><th>k</th><th>count</th><th>Var(A)</th><th>Var(ΔM⁻)</th><th>E[U²]</th><th>P(U=0)</th><th>P(J&gt;0)</th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td>1,873,585</td><td>0.265</td><td>1.777</td><td>0.144</td><td>94.0%</td><td>28.7%</td></tr>
-          <tr><td>3</td><td>2,342,020</td><td>0.450</td><td>1.244</td><td>0.280</td><td>89.4%</td><td>57.0%</td></tr>
-          <tr><td>4</td><td>1,898,522</td><td>0.579</td><td>1.193</td><td>0.383</td><td>85.6%</td><td>77.1%</td></tr>
-          <tr><td>5</td><td>1,204,532</td><td>0.694</td><td>1.259</td><td>0.447</td><td>82.6%</td><td>88.0%</td></tr>
-          <tr><td>6</td><td>670,289</td><td>0.810</td><td>1.327</td><td>0.456</td><td>81.3%</td><td>93.1%</td></tr>
-          <tr><td>7</td><td>347,258</td><td>0.922</td><td>1.387</td><td>0.448</td><td>80.9%</td><td>95.5%</td></tr>
-          <tr><td>8</td><td>173,246</td><td>1.031</td><td>1.444</td><td>0.426</td><td>81.3%</td><td>96.8%</td></tr>
-          <tr><td>9</td><td>84,360</td><td>1.126</td><td>1.498</td><td>0.408</td><td>81.6%</td><td>97.7%</td></tr>
-          <tr><td>10</td><td>40,665</td><td>1.212</td><td>1.553</td><td>0.388</td><td>82.4%</td><td>98.3%</td></tr>
-          <tr><td>11</td><td>19,245</td><td>1.300</td><td>1.622</td><td>0.391</td><td>82.1%</td><td>98.6%</td></tr>
-          <tr><td>12</td><td>9,145</td><td>1.347</td><td>1.628</td><td>0.381</td><td>82.6%</td><td>99.0%</td></tr>
-        </tbody>
-      </table>
-      <p>R2 精确验证：<strong>5,800,087 样本，100.000000%，零失败</strong>，跨 k=2 到 k=14。</p>
-
-      <h2>§7 SAE 解读</h2>
-
-      <h3>7.1 Pre-Dimensional Pattern</h3>
-      <p>τ(k) 的低值提示一种 pre-dimensional pattern：在由 selection（min/max）驱动的递推系统中，结构输入（构）、选择输出（凿）与残差响应（余）之间可能存在三元锁定——选择的输出不受结构输入的涨落显著影响，因为残差吸收了输入涨落的主体。</p>
-      <p>如果这个 pattern 对一般的 min/max 递推系统成立，它比 SAE 维度序列的 0DD（物质存在）更基础——是维度序列展开的 candidate precondition。ZFCρ 提供了第一个精确的数学实例。</p>
-
-      <h3>7.2 凿-余重合（R2）</h3>
-      <p>R2 的 U=0 不是"余为零"——是"余完全由凿决定，没有独立自由度"。Jump 时刻，DP min 执行精确 reset（\(\rho_E(m) = M_m\)），所有历史信息被擦除（memory wipe）。凿和余在 jump 时刻合一，凿的输出就是余。这是瞬态：下一刻，余项开始独立演化，凿和余重新分离。</p>
-
-      <h3>7.3 凿-余分离（Exposed Sector）</h3>
-      <p>在 exposed sector（J(m-1)=0）中，余项重新获得独立自由度。Shielded sector（55-76%）是凿-余重合态，exposed sector（24-45%）是凿-余分离态。它们的统计稳态就是 Le Chatelier 平衡。</p>
-
-      <h3>7.4 Ω 对应表</h3>
-      <table>
-        <thead><tr><th>Ω 层次</th><th>数学表现</th><th>SAE 对应</th></tr></thead>
-        <tbody>
-          <tr><td>Ω=1（素数）</td><td>M(p)=+∞, δ(p)=1 universal</td><td>绝对零度</td></tr>
-          <tr><td>Ω=3→4</td><td>P(J&gt;0) 从少数派到多数派</td><td>相变边界</td></tr>
-          <tr><td>Ω≥4</td><td>Var(A)~1, Le Chatelier 建立</td><td>有序相</td></tr>
-          <tr><td>Ω=5</td><td>D(k) 达峰值 1.12</td><td>去相干强度峰值</td></tr>
-          <tr><td>Ω=7→8</td><td>sf-only 失效，需要重复因子</td><td>冗余作为稳定性条件</td></tr>
-        </tbody>
-      </table>
-
-      <h2>§8 Conjectures, Dominance Structure 与 NI1_poly 归约</h2>
-
-      <h3>8.1 定理 A（Conjecture 2 Dominates Conjecture 1）</h3>
-      <div class="proof-box">
-        <p>由 R1，\(U^- \leq (1-\Delta M^-)^+ \leq 1 + |\Delta M^-|\)。故 \(E_\nu[(U^-)^2 \mid \Omega=k] \leq 2 + 2\cdot E_\nu[(\Delta M^-)^2 \mid \Omega=k]\)。</p>
-        <p>因此 Conjecture 2 ⟹ Conjecture 1。两个 conjecture 不是平行靶标——Conjecture 2 是逻辑上更强的主靶，关掉它就同时关掉 Conjecture 1 和 NI1_poly 的 A-side。</p>
-      </div>
-
-      <h3>8.2 Conjecture 2（ΔM Second Moment，主靶）</h3>
-      <p>\(E_\nu[(\Delta M^-)^2 \mid \Omega=k] \leq Q(k)\)，对某多项式 Q。数值支持：E[(ΔM⁻)²] 从 1.2（k=4）到 6.6（k=12），增长远慢于 k²。</p>
-      <p><strong>M_spf-T-S Canonical 分解：</strong>三层乘法目标（M_spf, M₁, M）和两个非负 slack（T, S）。精确：\(\Delta M^- = \Delta M_\mathrm{spf}^- - \Delta T^- - \Delta S^-\)。数值确认 P(S=0) > 97.6%，P(T=0) > 92.7%（k≥4）。<strong>Conjecture 2 本质上等价于控制 E[(ΔM_spf⁻)²]</strong>——单个 canonical split，比 full min 容易分析得多。</p>
-
-      <h3>8.3 攻击层次</h3>
-      <div class="chain-box">
-        Conj.2（ΔM second moment）⟹ Conj.1（reset-slack smoothing）+ A-side of NI1_poly<br>
-        A-side + Paper 20 B-side（Var(B)=O_k(1)，无条件）⟹ full NI1_poly<br>
-        NI1_poly ⟹ NI2_poly 更容易（定理 B，A-side 控制传递到 bridge）<br>
-        NI1_poly + NI2_poly + NI3_poly ⟹ Paper 42 chain ⟹ H'
-      </div>
-      <p>Paper XLIV 不单独关闭 H'。它把 H' 的核心局部光滑性输入（NI1 的 A-side）解释并归约为一个主靶标（Conjecture 2），并将攻击面缩小到 M_spf 的单点方差问题。B-side 由 Paper 20 无条件覆盖。NI2 和 NI3 仍为 residual inputs，数值证据见 Paper 43。</p>
-
-      <h2>参考文献</h2>
-      <p>[1] H. Qin. ZFCρ Paper XVIII（反相关引擎）. DOI: <a href="https://doi.org/10.5281/zenodo.19024385" target="_blank" rel="noopener">10.5281/zenodo.19024385</a>.</p>
-      <p>[2] H. Qin. ZFCρ Paper XLII（H' 条件闭合）. DOI: <a href="https://doi.org/10.5281/zenodo.19226607" target="_blank" rel="noopener">10.5281/zenodo.19226607</a>.</p>
-      <p>[3] H. Qin. ZFCρ Paper XLIII（Self-Correction at N=10¹⁰）. DOI: <a href="https://doi.org/10.5281/zenodo.19240183" target="_blank" rel="noopener">10.5281/zenodo.19240183</a>.</p>
-      <p>[4] H. Qin. ZFCρ Paper XVII（单调性）. DOI: <a href="https://doi.org/10.5281/zenodo.19016958" target="_blank" rel="noopener">10.5281/zenodo.19016958</a>.</p>
-      <p>[5] O. Mangerel. Additive functions in short intervals, gaps and a conjecture of Erdős. <em>Int. Math. Res. Not.</em> (2022).</p>
-      <p>[6] M. Verwee. Additive functions on shifted primes. (2026).</p>
-      <p>[7] É. Goudout. Lois de répartition des diviseurs. Doctoral thesis (2018–2021).</p>
-
-      <h2>致谢</h2>
-      <p><strong>ChatGPT（公西华）：</strong>Reset-Slack Reduction 定理的证明。Coarse bound 收紧（2+2Q 替代 8+2Q）。Predecessor-state decomposition 的建议（修正了 §4 的统计口径）。定理 A（Conj.2 dominates Conj.1）和定理 B（NI2 条件归约）。M_spf-T-S canonical-candidate 分解（Conjecture 2 的攻击面缩小）。两轮 review 修正了四个关键 bug。Dyadic Harmonic Transfer 定理，CSK-f → DCSK-f 归约，Route A 的完整 proof sketch。</p>
-      <p><strong>Claude（子路）：</strong>全部数值实验（RW 计算，ΔM_n statistics，U_n reset slack，R2 精确验证，Predecessor-state decomposition，M_spf-T-S 分解验证，S/U 重叠度分析），文本起草，数据判读，working notes v1–v4。Transfer coefficient τ(k) 的识别。</p>
-      <p><strong>Claude（热力学 thread）：</strong>Le Chatelier 机制的物理图景。凿-余重合的 SAE 解读（R2 = 凿-余合一的瞬态）。去相干的 SAE 解读（exposed sector = 凿-余分离）。Pre-dimensional pattern 的定位（比 0DD 更基础）。Ω=7→8 的冗余稳定性修正。</p>
-      <p><strong>Gemini（子夏）：</strong>Final review 确认主轴成立，§2.4 的"输入结构 vs 选择机制"对比建议，§8 闭合链的显式表述建议。</p>
-      <p><strong>Han Qin（作者）：</strong>方向决策（热力学路线为主线），ZFCρ Principles v0.2 的制定，SAE 框架的总体架构，"不要分解"原则的最终确认，本体论目标的坚持。最终文本由作者独立完成。</p>
-</div>
+    <div class="paper-body"><h2>§1 引言</h2>
+<h3>1.1 问题</h3>
+<p>Paper 18（DOI: 10.5281/zenodo.19024385）报告了一个惊人的经验事实：整数复杂度函数 ρ_E 的一阶差分</p>
+<p>A(n) := ρ_E(n-1) - ρ_E(n)</p>
+<p>在 Ω(n) = k 壳层上的方差恒定于约 1，跨 k = 2 到 18，跨 N = 10⁴ 到 10⁷，关于 N 无增长趋势。</p>
+<p>Paper 18 将此归因于反相关引擎：ρ_E = f + r 的分解中，加法部分 f 的差分 Δf 与组合余项 r 的差分 Δr 之间有 Cov(Δf, Δr) ≈ -Var(Δf)，两个各自方差约 10 的量精确对消到方差约 1。Paper 18 同时排除了三条证明路线（E1: TK on Δf，E2: f/r 分开，E3: 壳集中），但没有给出对消机制的解释。</p>
+<p>42 篇 paper 之后，本文给出这个解释。</p>
+<h3>1.2 记号</h3>
+<p>同 Paper 42（DOI: 10.5281/zenodo.19226607）§1.1。额外记号：</p>
+<p>ΔM⁻(m) := M(m) - M(m-1)（predecessor 版乘法目标差分）。ψ(x) := -min(x, 1)（1-Lipschitz 截断）。φ(x) := (1-x)⁺ = max(1-x, 0)。U⁻(m) := φ(ΔM⁻(m)) - J(m)（reset slack）。</p>
+<h3>1.3 主要结果</h3>
+<p><strong>(1) 反相关引擎的定量改写。</strong> 定义 transfer coefficient τ(k) := Cov(Δf, A)/Var(Δf)。数据显示 τ ∈ [0.14, 0.25]——Δf 涨落的 75-86% 在到达 A 之前被余项吸收。按 f/r 分解控制方差的路线是低效的。</p>
+<p><strong>(2) Reset-Slack 分解。</strong> 由 R1/R2，A 可精确分解为 A = ψ(ΔM⁻) - U⁻，其中 ψ 是乘法目标的裸响应，U 是 DP min 未达理论上限的量（reset slack）。R2 保证 J(m-1) &gt; 0 ⟹ U(m) = 0（580 万样本，100.000000%，零失败）。</p>
+<p><strong>(3) Reset-Slack Reduction（theorem-level）。</strong> Var(A) ≤ 2·Var(ΔM⁻) + 2·E[U²]。推论：E[(ΔM⁻)²] ≤ Q(k) ⟹ Var(A) ≤ 2 + 2Q(k)。局部光滑性归约为乘法目标的光滑性加 reset slack 的有界性。</p>
+<p><strong>(4) Le Chatelier 的 predecessor-state 量化。</strong> E[U²] = (1 - w_shielded) × decoherence_intensity。频率压制（w_shielded ≈ 55-76%）和去相干强度（先升后降，k=5 达峰值 1.12 后回落至 ~0.88）对冲产生 E[U²] ≈ 0.4 的稳定。</p>
+<p><strong>(5) Dominance structure 与 NI1_poly 归约。</strong> 定理 A（theorem-level）：Conjecture 2（ΔM second moment）⟹ Conjecture 1（reset-slack smoothing）+ NI1 的 A-side。M_spf-T-S 分解把 Conjecture 2 的攻击面缩小到单 canonical split 的方差问题（S ≈ 0, T ≈ 0, N = 10⁷ 验证）。再配合 Paper 20 B-side + NI2_poly + NI3_poly ⟹ Paper 42 chain ⟹ H'。</p>
+<p><strong>(6) RW 失败诊断。</strong> B_f² ~ (log X)^{1.90}，renormalization 不改变增长量级。(log X)² vs poly(log log X) 是指数级差距。任何"先无条件控 Var(Δf)，再加 conditioning"的路线不可行。</p>
+<hr>
+<h2>§2 Reset-Slack 分解</h2>
+<h3>2.1 从 Proposition J 到 R1/R2</h3>
+<p>由 Proposition J（Paper 17）：A(m) = J(m) - 1。</p>
+<p>由 Paper 42 的 successor-reset identity：</p>
+<ul>
+<li>(R1) J(m) ≤ (1 - ΔM⁻(m))⁺，对所有 m 成立。</li>
+<li>(R2) J(m) = (1 - ΔM⁻(m))⁺，当 J(m-1) &gt; 0。</li>
+</ul>
+<p>R2 是 DP min 递推的 exact consequence（Paper 42 §4.3 证明）。它说明：jump 之后的下一步，jump 的大小完全由乘法目标差分 ΔM⁻ 决定，没有任何自由度浪费。</p>
+<h3>2.2 Reset slack 与精确分解</h3>
+<p>定义 reset slack</p>
+<p>U⁻(m) := φ(ΔM⁻(m)) - J(m) = (1 - ΔM⁻(m))⁺ - J(m) ≥ 0</p>
+<p>其中不等号由 R1 保证。则</p>
+<p><strong>A(m) = J(m) - 1 = ψ(ΔM⁻(m)) - U⁻(m)</strong></p>
+<p>其中 ψ(x) = -min(x, 1) = (1-x)⁺ - 1。</p>
+<h3>2.3 两个组件的含义</h3>
+<p>ψ(ΔM⁻) 是乘法目标的裸响应——如果 DP min 总是达到理论上限（U=0），A 就等于 ψ(ΔM⁻)。</p>
+<p>U⁻ 是 reset slack——DP min 没有达到理论上限的量。R2 保证 U = 0 在 J(m-1) &gt; 0 时精确成立。</p>
+<h3>2.4 为什么这个分解是正确的</h3>
+<p>本分解按 DP min 的选择结构，而非按 ρ_E = f + r 的加法/组合结构。按 f/r 分解是试图理解系统输入的结构；Reset-Slack 分解是直接剖析选择机制（DP min）本身的效率损耗。在非线性优化过程中，机制的控制力远大于输入的波动。</p>
+<p>ΔM⁻ 是乘法目标量——只通过当前的乘法分裂候选定义，不显式牵涉 predecessor additive profile。U 是 DP 路径效应——测量"DP min 为什么没有达到理论上限"。R2 说"jump 后 U=0"——memory wipe 保证了 reset 的精确性。</p>
+<p>按 f/r 分解（Paper 18 的 E1/E2 路线）之所以不可行，原因在 §5 分析。</p>
+<hr>
+<h2>§3 Reset-Slack Reduction 定理</h2>
+<h3>3.1 定理</h3>
+<p><strong>定理（Reset-Slack Reduction）。</strong> 在 Y_{k,F,N} 上的任意概率测度 ν 下，</p>
+<p>Var_ν(A) ≤ 2·Var_ν(ΔM⁻) + 2·E_ν[(U⁻)²]</p>
+<p><strong>证明。</strong> 由 §2.2 的分解 A = ψ(ΔM⁻) - U⁻。</p>
+<p>ψ 是 1-Lipschitz（|ψ(x) - ψ(y)| ≤ |x - y|），故</p>
+<p>Var(ψ(X)) = (1/2) E[(ψ(X) - ψ(X'))²] ≤ (1/2) E[(X - X')²] = Var(X)</p>
+<p>其中 X' 是 X 的独立副本。</p>
+<p>再由 Var(X - Y) ≤ 2·Var(X) + 2·E[Y²]（对任意随机变量 X, Y），取 X = ψ(ΔM⁻), Y = U⁻，得</p>
+<p>Var(A) ≤ 2·Var(ψ(ΔM⁻)) + 2·E[(U⁻)²] ≤ 2·Var(ΔM⁻) + 2·E[(U⁻)²]。■</p>
+<h3>3.2 推论（Coarse bound）</h3>
+<p><strong>推论。</strong> 若 E_ν[(ΔM⁻)²] ≤ Q(k)，则 Var_ν(A) ≤ 2 + 2Q(k)。</p>
+<p><strong>证明。</strong> 由 R1，J(m) ≤ φ(ΔM⁻(m)) ≤ 1 + |ΔM⁻(m)|。故 |A| = |J - 1| ≤ max(1, J) ≤ 1 + |ΔM⁻|。于是 A² ≤ (1 + |ΔM⁻|)² ≤ 2 + 2(ΔM⁻)²（由 (a+b)² ≤ 2a² + 2b²）。取期望得 Var(A) ≤ E[A²] ≤ 2 + 2Q(k)。■</p>
+<h3>3.3 含义</h3>
+<p><strong>局部光滑性归约为乘法目标的光滑性加 reset slack 的有界性。</strong> 定理 3.1 把 Var(A) 的控制分成两个独立的输入。推论 3.2 给出更粗但更直接的 bound：只需控制 ΔM⁻ 的二阶矩即可。</p>
+<hr>
+<h2>§4 Le Chatelier 机制：Predecessor-State Decomposition</h2>
+<h3>4.1 Predecessor-state 分解</h3>
+<p>§3 的定理吃的是 E[U² | Ω=k] 整体。R2 给出 J(m-1) &gt; 0 ⟹ U(m) = 0。因此</p>
+<p><strong>E[U² | Ω=k] = P(J(m-1)=0 | Ω=k) · E[U² | J(m-1)=0, Ω=k]</strong></p>
+<p>因为 J(m-1) &gt; 0 sector 的贡献精确为零。定义：</p>
+<ul>
+<li><strong>频率压制项：</strong> w_shielded(k) := P(J(m-1) &gt; 0 | Ω(m) = k)——被 R2 屏蔽的比例</li>
+<li><strong>去相干强度项：</strong> D(k) := E[U² | J(m-1) = 0, Ω(m) = k]——暴露 sector 中的 slack 强度</li>
+</ul>
+<p>于是</p>
+<p><strong>E[U² | Ω=k] = (1 - w_shielded(k)) · D(k)</strong></p>
+<h3>4.2 数据（N = 10⁷）</h3>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>w_shielded</th>
+<th>1-w_shielded</th>
+<th>E[U²|shielded]</th>
+<th>D(k) = E[U²|exposed]</th>
+<th>product</th>
+<th>E[U²]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.760</td>
+<td>0.240</td>
+<td>0.000000</td>
+<td>0.598</td>
+<td>0.144</td>
+<td>0.144</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.705</td>
+<td>0.295</td>
+<td>0.000000</td>
+<td>0.950</td>
+<td>0.280</td>
+<td>0.280</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.651</td>
+<td>0.349</td>
+<td>0.000000</td>
+<td>1.099</td>
+<td>0.383</td>
+<td>0.383</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.603</td>
+<td>0.397</td>
+<td>0.000000</td>
+<td><strong>1.124</strong></td>
+<td>0.447</td>
+<td>0.447</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.574</td>
+<td>0.426</td>
+<td>0.000000</td>
+<td>1.070</td>
+<td>0.456</td>
+<td>0.456</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.557</td>
+<td>0.443</td>
+<td>0.000000</td>
+<td>1.012</td>
+<td>0.448</td>
+<td>0.448</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.554</td>
+<td>0.446</td>
+<td>0.000000</td>
+<td>0.956</td>
+<td>0.426</td>
+<td>0.426</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.561</td>
+<td>0.439</td>
+<td>0.000000</td>
+<td>0.885</td>
+<td>0.388</td>
+<td>0.388</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0.570</td>
+<td>0.430</td>
+<td>0.000000</td>
+<td>0.885</td>
+<td>0.381</td>
+<td>0.381</td>
+</tr>
+</tbody>
+</table>
+<p>E[U²|shielded] = 0.000000 精确，跨所有 k。R2 的 theorem-level 保证被数据完美验证。</p>
+<h3>4.3 两个因子的行为</h3>
+<p><strong>频率压制 w_shielded。</strong> 从 k=2 的 76.0% 下降到 k≥8 的约 55%，然后稳定。高 Ω 时有更多时间"暴露"在会产生 slack 的 sector 中——但暴露比例不超过 45%。</p>
+<p><strong>去相干强度 D(k)。</strong> 先升后降——从 k=2 的 0.60 升到 k=5 的 1.124（峰值），然后回落到 k≥10 的约 0.88。</p>
+<p><strong>E[U²] 的稳定是两个因子对冲的结果。</strong> (1-w_shielded) 随 k 增大（暴露时间增多），D(k) 先升后降。两者相乘给出 E[U²] ≈ 0.38-0.46 的稳定范围。</p>
+<h3>4.4 去相干强度为什么在高 Ω 下降</h3>
+<p>去相干强度 D(k) 在 k=5 达峰后下降。注意 exposed sector 本身并不稀有——w_exposed ≈ 40-45% 在高 Ω 时仍占显著比例。D(k) 的下降来自 exposed sector 内部的成分变化。</p>
+<p>由 §4.5 的子分解，D(k) = w_front · E[U²|front] + w_interior · E[U²|interior]。高 Ω 时 w_front → 1（reset front 占 exposed 的 99%+），而 E[U²|front] 本身缓慢下降（从 1.085 到 0.880）。True interior 虽然 E[U²] 很大（~5），但它的权重在高 Ω 时趋于零（从 3.8% 到 0.1%），对 D(k) 的贡献被洗掉。</p>
+<p>因此 D(k) 的下降机制是：高 Ω 时 exposed sector 几乎全部由 reset front 构成（前一步 non-jump，当前步 jump），连续两步 non-jump（true interior）极为罕见。Front 的 E[U²] ≈ 1 且缓慢下降，主导了 D(k) 的整体行为。</p>
+<h3>4.5 Exposed sector 的子分解</h3>
+<p>将 exposed sector（J(m-1)=0）按 J(m) 分类：</p>
+<ul>
+<li><strong>Reset front:</strong> J(m-1)=0, J(m)&gt;0——前一步 non-jump，当前步 jump</li>
+<li><strong>True interior:</strong> J(m-1)=0, J(m)=0——连续两步 non-jump</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>w_front (of exposed)</th>
+<th>w_interior</th>
+<th>E[U²|front]</th>
+<th>E[U²|interior]</th>
+<th>C_front</th>
+<th>C_interior</th>
+<th>E[U²]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>59.4%</td>
+<td>40.6%</td>
+<td>0.842</td>
+<td>0.241</td>
+<td>0.120</td>
+<td>0.023</td>
+<td>0.144</td>
+</tr>
+<tr>
+<td>4</td>
+<td>96.2%</td>
+<td>3.8%</td>
+<td>1.085</td>
+<td>1.451</td>
+<td>0.364</td>
+<td>0.019</td>
+<td>0.383</td>
+</tr>
+<tr>
+<td>6</td>
+<td>99.3%</td>
+<td>0.7%</td>
+<td>1.054</td>
+<td>3.365</td>
+<td>0.446</td>
+<td>0.010</td>
+<td>0.456</td>
+</tr>
+<tr>
+<td>8</td>
+<td>99.7%</td>
+<td>0.3%</td>
+<td>0.946</td>
+<td>4.770</td>
+<td>0.421</td>
+<td>0.006</td>
+<td>0.426</td>
+</tr>
+<tr>
+<td>10</td>
+<td>99.9%</td>
+<td>0.1%</td>
+<td>0.880</td>
+<td>4.583</td>
+<td>0.385</td>
+<td>0.002</td>
+<td>0.388</td>
+</tr>
+</tbody>
+</table>
+<p>其中 C_front := (1-w_shielded) · w_front · E[U²|front]，C_interior := (1-w_shielded) · w_interior · E[U²|interior]，两者之和 = E[U²]。</p>
+<p>k ≥ 4 时 <strong>C_front 占 E[U²] 的 95%+，C_interior &lt; 5%</strong>。E[U²] 的主体几乎全部来自 reset front（E[U²|front] ≈ 1.0 稳定），true interior 虽然 E[U²] 大（~5），但对总量的贡献 negligible。</p>
+<h3>4.6 Le Chatelier 的完整图景</h3>
+<p>系统不是在每一步都稳定——它是在 shielded-exposed 循环的统计稳态上稳定的：</p>
+<ol>
+<li><strong>Shielded（J(m-1)&gt;0, 55-76%）：</strong> R2 保证 U=0，凿-余重合态</li>
+<li><strong>Exposed-front（J(m-1)=0, J(m)&gt;0）：</strong> 暴露 sector 的主体（96%+），E[U²] ≈ 1.0</li>
+<li><strong>Exposed-interior（J(m-1)=0, J(m)=0）：</strong> 极稀有（&lt;4% of exposed），E[U²] 大但权重 negligible</li>
+<li><strong>总体：</strong> E[U²] = (1-w_shielded) × D(k) ≈ 0.4（稳定）</li>
+</ol>
+<p>Le Chatelier 在高 Ω 时的工作方式不是"每步的回复力更大"——是"两个效应的对冲"：暴露时间增多（(1-w_shielded) ↑），但暴露 sector 内部的 slack 强度减弱（D(k) ↓，selection bias 净化）。两者精确补偿。</p>
+<hr>
+<h2>§5 反相关引擎的新读法</h2>
+<h3>5.1 Transfer coefficient</h3>
+<p>Paper 18 报告 Cov(Δf, Δr) ≈ -Var(Δf)。由 A = Δf + Δr，</p>
+<p>Cov(Δf, Δr) = Cov(Δf, A) - Var(Δf)</p>
+<p>定义 transfer coefficient τ(k) := Cov(Δf, A) / Var(Δf)——Δf 的涨落中有多大比例传递到了 A。</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>Var(Δf)</th>
+<th>Cov(Δf, A)</th>
+<th>τ(k)</th>
+<th>Var(A)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>6.96</td>
+<td>+1.00</td>
+<td>0.14</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>8</td>
+<td>9.90</td>
+<td>+2.01</td>
+<td>0.20</td>
+<td>1.09</td>
+</tr>
+<tr>
+<td>12</td>
+<td>9.96</td>
+<td>+2.48</td>
+<td>0.25</td>
+<td>1.30</td>
+</tr>
+</tbody>
+</table>
+<p>τ(k) ∈ [0.14, 0.25]——<strong>Δf 涨落的 75-86% 在到达 A 之前被余项（r）吸收。</strong> 传递到 A 的只是一小部分残余。</p>
+<h3>5.2 含义</h3>
+<p>A(m) = J(m) - 1 完全由 DP min 的选择决定。Δf(m) = f(m-1) - f(m) 由相邻整数的加法因子结构决定，不依赖 DP 路径。τ(k) 的低值说明：<strong>加法结构的涨落绝大部分不传递到 DP 选择的输出——余项在传递链中扮演了缓冲器的角色，吸收了 75-86% 的输入涨落。</strong></p>
+<h3>5.3 按 f/r 分开控制为什么不足以解释局部光滑性</h3>
+<p>τ(k) 小意味着控制 Var(Δf) 对控制 Var(A) 几乎没有杠杆——即使 Var(Δf) 很大（~10），A 也只感受到其中的 14-25%。Paper 18 的三条排除路线（E1/E2/E3）的共同问题是试图通过控制 Δf 或 Δr 来间接控制 A——这在 τ 小的情况下是低效的。正确的方向是直接看 A 的 DP-intrinsic 分解（§2）。</p>
+<p>RW 数据进一步确认。定义 B_f(X)² := Σ_{p^a ≤ X} ρ_E(p^a)²/p^a 和 RW(X, c) := Σ |ρ_E(p^a) - c·a·log p|²/p^a。</p>
+<table>
+<thead>
+<tr>
+<th>X</th>
+<th>B_f²</th>
+<th>RW(c=1/ln2)</th>
+<th>RW/(log X)²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10²</td>
+<td>122.2</td>
+<td>35.0</td>
+<td>1.65</td>
+</tr>
+<tr>
+<td>10⁴</td>
+<td>461.1</td>
+<td>136.5</td>
+<td>1.61</td>
+</tr>
+<tr>
+<td>10⁶</td>
+<td>987.6</td>
+<td>291.1</td>
+<td>1.52</td>
+</tr>
+<tr>
+<td>10⁷</td>
+<td>1324.1</td>
+<td>388.6</td>
+<td>1.50</td>
+</tr>
+</tbody>
+</table>
+<p>B_f² ~ 6.82·(log X)^{1.90}，RW ~ 1.92·(log X)^{1.91}，RW/B_f² ≈ 0.29（常数）。Renormalization 只砍常数因子，不改变增长量级。Mangerel 无条件 gap framework 给 E[(Δf)²] ~ (log X)²，而 DCSK-f 需要 poly(log log X)——指数级差距。</p>
+<h3>5.4 分解原则</h3>
+<p>分解是理解机制的显微镜，不是控制方差的手术刀。</p>
+<p>不要分解互补锁定的量——f 和 r 的涨落精确互补，分开看各自方差 ~10，合起来 ~1。分开控制是 ill-posed 的。</p>
+<p>要分解结构独立的量——G 的三组件分解（Paper 14 的 -Δ + B_p + I_spf - 1，各有独立的单侧界），Ω-shell 按 family 分解（Paper 42 的 sf/ss/hp，各有不同的组合几何）。</p>
+<p>本文的 Reset-Slack 分解——按 DP 选择机制分解（ψ(ΔM⁻) 和 U），不按加法/组合结构分解（f 和 r）。</p>
+<hr>
+<h2>§6 数值证据</h2>
+<h3>6.1 主表（N = 10⁷）</h3>
+<p>Conditioned on Ω(m) = k，M(m) &lt; ∞ 且 M(m-1) &lt; ∞。</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>count</th>
+<th>Var(A)</th>
+<th>Var(ΔM⁻)</th>
+<th>E[U²]</th>
+<th>P(U=0)</th>
+<th>P(J&gt;0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1,873,585</td>
+<td>0.265</td>
+<td>1.777</td>
+<td>0.144</td>
+<td>94.0%</td>
+<td>28.7%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2,342,020</td>
+<td>0.450</td>
+<td>1.244</td>
+<td>0.280</td>
+<td>89.4%</td>
+<td>57.0%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1,898,522</td>
+<td>0.579</td>
+<td>1.193</td>
+<td>0.383</td>
+<td>85.6%</td>
+<td>77.1%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1,204,532</td>
+<td>0.694</td>
+<td>1.259</td>
+<td>0.447</td>
+<td>82.6%</td>
+<td>88.0%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>670,289</td>
+<td>0.810</td>
+<td>1.327</td>
+<td>0.456</td>
+<td>81.3%</td>
+<td>93.1%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>347,258</td>
+<td>0.922</td>
+<td>1.387</td>
+<td>0.448</td>
+<td>80.9%</td>
+<td>95.5%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>173,246</td>
+<td>1.031</td>
+<td>1.444</td>
+<td>0.426</td>
+<td>81.3%</td>
+<td>96.8%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>84,360</td>
+<td>1.126</td>
+<td>1.498</td>
+<td>0.408</td>
+<td>81.6%</td>
+<td>97.7%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>40,665</td>
+<td>1.212</td>
+<td>1.553</td>
+<td>0.388</td>
+<td>82.4%</td>
+<td>98.3%</td>
+</tr>
+<tr>
+<td>11</td>
+<td>19,245</td>
+<td>1.300</td>
+<td>1.622</td>
+<td>0.391</td>
+<td>82.1%</td>
+<td>98.6%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>9,145</td>
+<td>1.347</td>
+<td>1.628</td>
+<td>0.381</td>
+<td>82.6%</td>
+<td>99.0%</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Reset-Slack Reduction 验证</h3>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>Var(A)</th>
+<th>2·Var(ΔM⁻) + 2·E[U²]</th>
+<th>ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.265</td>
+<td>3.842</td>
+<td>6.9%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.579</td>
+<td>3.152</td>
+<td>18.4%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.810</td>
+<td>3.566</td>
+<td>22.7%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1.031</td>
+<td>3.742</td>
+<td>27.5%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.212</td>
+<td>3.882</td>
+<td>31.2%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1.347</td>
+<td>4.016</td>
+<td>33.5%</td>
+</tr>
+</tbody>
+</table>
+<p>Bound 在所有 k 上成立。ratio 远小于 100%——因为 ψ(ΔM⁻) 和 U⁻ 之间有负相关（大 jump → 大 ψ → R2 保证 U=0）。</p>
+<h3>6.3 R2 精确验证</h3>
+<p>J(m-1) &gt; 0 ⟹ U(m) = 0：<strong>5,800,087 样本，100.000000%，零失败</strong>，跨所有 Ω 壳层（k=2 到 k=14）。</p>
+<h3>6.4 E[U²] 饱和</h3>
+<p>E[U²|Ω=k] 从 k=2 的 0.144 增至 k=6 的 0.456，然后在 k=7-12 稳定在 0.38-0.46。没有 k-增长趋势。</p>
+<h3>6.5 N-stability</h3>
+<p>Var(A | Ω=k) 在 N = 10⁵ 到 10⁷ 完全稳定（甚至微降）。E[U²] 和 Var(ΔM⁻) 有缓慢增长，与 eventual saturation 或 O(log log N) 增长相容——对 poly(k) 目标充分。</p>
+<hr>
+<h2>§7 SAE 解读</h2>
+<h3>7.1 Pre-dimensional pattern</h3>
+<p>Cov(Δf, A) 的微弱性提示一种 pre-dimensional pattern：在由 selection（min/max）驱动的递推系统中，结构输入（构），选择输出（凿）与残差响应（余）之间可能存在三元锁定——选择的输出不受结构输入的涨落显著影响，因为残差吸收了输入涨落的主体。</p>
+<p>如果这个 pattern 对一般的 min/max 递推系统成立，它比 SAE 维度序列的 0DD（物质存在）更基础——是维度序列展开的一个 candidate precondition。ZFCρ 提供了第一个精确的数学实例。</p>
+<h3>7.2 凿-余重合（R2）</h3>
+<p>R2 的 U=0 不是"余为零"——是"余完全由凿决定，没有独立自由度"。Jump 时刻，DP min 执行精确 reset（ρ_E(m) = M_m），所有历史信息被擦除（Paper 42 的 memory wipe）。凿和余在 jump 时刻合一，凿的输出就是余。</p>
+<p>这是瞬态，不是常态。下一刻，余项开始独立演化（additive 路径积累），凿和余重新分离。</p>
+<h3>7.3 凿-余分离（Exposed sector）</h3>
+<p>在 exposed sector（J(m-1)=0）中，余项重新获得独立自由度。§4 的 predecessor-state decomposition 量化了分离过程：shielded sector（55-76%）是凿-余重合态，exposed sector（24-45%）是凿-余分离态。</p>
+<p>去相干强度 D(k) 在 k=5 达峰后下降——这来自 exposed sector 内部的成分变化：高 Ω 时 reset front（前一步 non-jump，当前步 jump）占 exposed 的 99%+，连续 non-jump（true interior）几乎消失。Front 的 E[U²] ≈ 1 且缓慢下降，主导了 D(k) 的整体行为。</p>
+<h3>7.4 动态平衡</h3>
+<p>余是稳定性的承载者，不是因为它恒定非零，而是因为 shielded-exposed 循环本身就是稳定性机制。R2 保证 shielded sector 的精确清零，exposed sector 的去相干被 selection effect 压制。两者的乘积稳定在 O(1)。</p>
+<h3>7.5 Ω=3→4 相变</h3>
+<p>P(J&gt;0) 从 k=3 的 57% 跳到 k=4 的 77%，w_shielded 从 70.5% 降到 65.1%。相变区（k=3-5）是两个因子都在剧烈变化的区域，之后进入缓变，动态平衡建立。这与 Paper XXX 的 Ω=3→4 相变边界一致。</p>
+<h3>7.6 Ω=7→8: 冗余提供的稳定性</h3>
+<p>Paper 42 发现 sf-only 在 Ω=7 开始出现负信号，ss/hp 恢复正信号。sf 在高 Ω 时因子对太多，最优分裂更不稳定（fragile）。ss/hp 的重复因子提供了稳定的分裂选项（robust）——冗余降低了 M(m) 的波动，从而通过 Reset-Slack Reduction 降低了 Var(A)。</p>
+<hr>
+<h2>§8 Conjectures, Dominance Structure 与 NI1_poly 归约</h2>
+<h3>8.1 定理 A（Conjecture 2 dominates Conjecture 1, theorem-level）</h3>
+<p>由 R1, U⁻ = (1-ΔM⁻)⁺ - J ≤ (1-ΔM⁻)⁺ ≤ 1 + |ΔM⁻|。故</p>
+<p><strong>E_ν[(U⁻)² | Ω=k] ≤ 2 + 2·E_ν[(ΔM⁻)² | Ω=k]</strong></p>
+<p>因此 Conjecture 2 ⟹ Conjecture 1。两个 conjecture 不是平行靶标——Conjecture 2 是逻辑上更强的主靶，关掉它就同时关掉 Conjecture 1 和 NI1 的 A-side。</p>
+<h3>8.2 Conjecture 2 (ΔM Second Moment, 主靶)</h3>
+<p>E_ν[(ΔM⁻)² | Ω=k] ≤ Q(k), 对某多项式 Q。</p>
+<p>数值支持: E[(ΔM⁻)²] 从 1.2（k=4）到 6.6（k=12），增长远慢于 k²。</p>
+<p><strong>Canonical-candidate 分解。</strong> 定义三层乘法目标:</p>
+<ul>
+<li>M_spf(m) := ρ_E(P⁻(m)) + ρ_E(m/P⁻(m))（smallest prime factor split）</li>
+<li>M₁(m) := min_{p|m}(ρ_E(p) + ρ_E(m/p))（best prime split）</li>
+<li>M(m) := min_{ab=m, a,b≥2}(ρ_E(a) + ρ_E(b))（full min）</li>
+</ul>
+<p>以及两个非负 slack:</p>
+<ul>
+<li>T(m) := M_spf(m) - M₁(m) ≥ 0（prime-choice instability）</li>
+<li>S(m) := M₁(m) - M(m) ≥ 0（DP selection gain）</li>
+</ul>
+<p>精确分解: M(m) = M_spf(m) - T(m) - S(m), 因此</p>
+<p><strong>ΔM⁻ = ΔM_spf⁻ - ΔT⁻ - ΔS⁻</strong></p>
+<p><strong>数值验证（N = 10⁷）: S 和 T 几乎恒为零。</strong></p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>P(S=0)</th>
+<th>E[S²]</th>
+<th>P(T=0)</th>
+<th>E[T²]</th>
+<th>E[(ΔM_spf⁻)²]/E[(ΔM⁻)²]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>97.6%</td>
+<td>0.027</td>
+<td>92.7%</td>
+<td>0.102</td>
+<td>1.099</td>
+</tr>
+<tr>
+<td>8</td>
+<td>99.8%</td>
+<td>0.002</td>
+<td>97.4%</td>
+<td>0.031</td>
+<td>1.053</td>
+</tr>
+<tr>
+<td>12</td>
+<td>100%</td>
+<td>0.000</td>
+<td>99.6%</td>
+<td>0.006</td>
+<td>1.068</td>
+</tr>
+</tbody>
+</table>
+<p>SPF split 几乎总是全局最优（S≈0），SPF 几乎总是最优 prime split（T≈0）。E[(ΔM_spf⁻)²] 占 E[(ΔM⁻)²] 的 95%+。</p>
+<p><strong>含义: Conjecture 2 本质上等价于控制 E[(ΔM_spf⁻)²]。</strong> M_spf 是单个 canonical split——比 full min 容易分析得多。ΔM_spf⁻(m) 涉及两个相邻整数各自的 SPF split，而 gcd(m, m-1) = 1 保证它们的素因子完全独立。</p>
+<h3>8.3 Conjecture 1 (Reset-Slack Smoothing)</h3>
+<p>E_ν[(U⁻)² | Ω=k] ≤ P(k), 对某多项式 P。</p>
+<p>数值支持: E[U²] ≈ 0.4 在 k ≥ 6 饱和。Le Chatelier 分解（§4）给出机制解释。</p>
+<p>由定理 A, Conjecture 1 是 Conjecture 2 的推论。其独立价值在于 §4 的 predecessor-state decomposition 提供了更精细的机制解释（频率压制 × 去相干强度的对冲），这个机制解释不被定理 A 的粗 bound 捕捉。</p>
+<h3>8.4 定理 B（NI2 的条件归约, theorem-level）</h3>
+<p>由 K_p = A(pm) + B(pm) - A(m)（Paper 16 exact identity），</p>
+<p><strong>E_I[K_p(m) 1_Y] ≥ -E_I|A(pm)| - E_I|A(m)| - E_I|B(pm)|</strong></p>
+<p>若 A-side 和 B-side 的 insertion/bulk 口径矩有 poly(k) bound，则 NI2_poly 成立。Paper 20 已无条件证 Var(B | Ω=k) = O_k(1)，故 B-side 不是瓶颈。NI2 的真正瓶颈仍在 A-side——与 NI1 共享。</p>
+<h3>8.5 攻击层次</h3>
+<p>Conjecture 2 是逻辑主靶:</p>
+<p>Conj.2（ΔM second moment）⟹ Conj.1（reset-slack smoothing）+ A-side of NI1_poly</p>
+<p>A-side + Paper 20 B-side ⟹ full NI1_poly</p>
+<p>NI1_poly ⟹ NI2_poly 更容易（定理 B，A-side 控制传递到 bridge）</p>
+<p>NI1_poly + NI2_poly + NI3_poly ⟹ Paper 42 chain ⟹ H'</p>
+<p>Conjecture 2 的攻击面被 M_spf-T-S 分解大幅缩小: T 和 S 的贡献 negligible，主量是 E[(ΔM_spf⁻)²]——一个单 canonical split 的 predecessor 差分的二阶矩。</p>
+<h3>8.6 到 H' 的距离</h3>
+<p>Paper 44 不单独关闭 H'。它把 H' 的核心局部光滑性输入（NI1）的 A-side 解释并归约为一个主靶标（Conjecture 2 / ΔM second moment），并将攻击面缩小到 M_spf 的单点方差问题。B-side 由 Paper 20 无条件覆盖。NI2 和 NI3 仍为 residual inputs，数值证据见 Paper 43（DOI: 10.5281/zenodo.19240183）。</p>
+<hr>
+<h2>§9 Alternative Approach: Conditioning-First Analytic Route</h2>
+<p>公西华（ChatGPT）给出了基于 Goudout/Verwee 2026 文献框架的 conditioning-first 路线（Route A），核心是 Fibre-in-Progressions Ratio Theorem for Ω-shells——在 conditioned shell 上直接建立 shifted characteristic function 的 ratio estimate。</p>
+<p>此路线回答 how one might close the conditioned predecessor statistics，不回答 why DP smooths。与本文的热力学路线是互补关系，不是竞争关系。</p>
+<p>Deep research 报告确认：没有任何已知定理同时覆盖 shifted additive observable + Ω-conditioning + unbounded prime-power weights。最接近的文献对（Mangerel 2022 gap framework + Verwee 2026 fibre TK + Goudout bivariate fibre）各覆盖两个要素，但三角缺口未被关闭。</p>
+<hr>
+<h2>§10 讨论</h2>
+<h3>10.1 三层叙事</h3>
+<p><strong>Theorem layer（§2-§3, §8.1, §8.4）：</strong> Reset-Slack 分解 A = ψ(ΔM⁻) - U⁻ 和 reduction Var(A) ≤ 2Var(ΔM⁻) + 2E[U²]。Coarse bound Var(A) ≤ 2 + 2Q(k)。R2 精确验证。定理 A（Conj.2 dominates Conj.1）。定理 B（NI2 条件归约）。</p>
+<p><strong>Numerical regularity layer（§4, §6, §8.2）：</strong> E[U²] ≈ 0.4 饱和。Predecessor-state decomposition 量化 Le Chatelier：E[U²] = (1-w_shielded) × D(k)，频率压制和去相干强度对冲产生稳定。M_spf-T-S 分解确认 S ≈ 0, T ≈ 0——SPF split 几乎总是全局最优。</p>
+<p><strong>SAE interpretation layer（§5, §7）：</strong> τ(k) ∈ [0.14, 0.25] 提示 pre-dimensional pattern——选择的输出不受结构输入的涨落显著影响。R2 = 凿-余重合（shielded sector）。Exposed sector = 凿-余分离。Le Chatelier = shielded-exposed 循环的统计稳态。</p>
+<h3>10.2 Ω = D 对应表</h3>
+<table>
+<thead>
+<tr>
+<th>Ω 层次</th>
+<th>数学表现</th>
+<th>SAE 对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ω=1（素数）</td>
+<td>M(p)=+∞, δ(p)=1 universal</td>
+<td>绝对零度</td>
+</tr>
+<tr>
+<td>Ω=3→4</td>
+<td>P(J&gt;0) 从少数派到多数派</td>
+<td>相变边界</td>
+</tr>
+<tr>
+<td>Ω≥4</td>
+<td>Var(A)~1, Le Chatelier 建立</td>
+<td>有序相</td>
+</tr>
+<tr>
+<td>Ω=5</td>
+<td>D(k) 达峰值 1.12</td>
+<td>去相干强度峰值</td>
+</tr>
+<tr>
+<td>Ω=7→8</td>
+<td>sf-only 失效，需要重复因子</td>
+<td>冗余作为稳定性条件</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>数据来源</h2>
+<p>脚本：rw_compute.c, dm_stats.c, u_slack.c, r2_fix.c, bug1_fix.c, pred_decomp.c, conj2_decomp.c（C, gcc -O2）。数据：ρ_E via DP min for n ≤ 10⁷+1。</p>
+<hr>
+<h2>参考文献</h2>
+<p>[1] H. Qin. ZFCρ Paper XVIII（反相关引擎）. DOI: 10.5281/zenodo.19024385.
+[2] H. Qin. ZFCρ Paper XLII（H' 条件闭合）. DOI: 10.5281/zenodo.19226607.
+[3] H. Qin. ZFCρ Paper XLIII（Self-Correction at N=10¹⁰）. DOI: 10.5281/zenodo.19240183.
+[4] H. Qin. ZFCρ Paper XVII（单调性，粗糙度稳定性）. DOI: 10.5281/zenodo.19016958.
+[5] H. Qin. ZFCρ Paper XXX（D(N) 首测，Ω 二分法）. DOI: 10.5281/zenodo.19101810.
+[6] O. Mangerel. Additive functions in short intervals, gaps and a conjecture of Erdős. Int. Math. Res. Not. (2022).
+[7] M. Verwee. Additive functions on shifted primes. (2026).
+[8] É. Goudout. Lois de répartition des diviseurs. Doctoral thesis (2018-2021).</p>
+<hr>
+<h2>致谢</h2>
+<p><strong>ChatGPT（公西华）：</strong> Reset-Slack Reduction 定理的证明。Coarse bound 收紧（2+2Q 替代 8+2Q）。Predecessor-state decomposition 的建议（修正了 §4 的统计口径）。定理 A（Conj.2 dominates Conj.1）和定理 B（NI2 条件归约）。M_spf-T-S canonical-candidate 分解（Conjecture 2 的攻击面缩小）。两轮 review 修正了四个关键 bug。Dyadic Harmonic Transfer 定理, CSK-f → DCSK-f 归约, Route A 的完整 proof sketch。</p>
+<p><strong>Claude（子路）：</strong> 全部数值实验（RW 计算, ΔM_n statistics, U_n reset slack, R2 精确验证, Predecessor-state decomposition, M_spf-T-S 分解验证, S/U 重叠度分析），文本起草, 数据判读, working notes v1-v4。Transfer coefficient τ(k) 的识别。</p>
+<p><strong>Claude（热力学 thread）：</strong> Le Chatelier 机制的物理图景。凿-余重合的 SAE 解读（R2 = 凿-余合一的瞬态）。去相干的 SAE 解读（exposed sector = 凿-余分离）。Pre-dimensional pattern 的定位（比 0DD 更基础）。Ω=7→8 的冗余稳定性修正。P(U=0|J=0) ≈ 97% 的机制分析（被数据部分推翻后修正为 R2 覆盖率解释）。</p>
+<p><strong>Gemini（子夏）：</strong> Final review 确认主轴成立, §2.4 的"输入结构 vs 选择机制"对比建议, §8 闭合链的显式表述建议。</p>
+<p><strong>Han Qin（作者）：</strong> 方向决策（热力学路线为主线）, ZFCρ Principles v0.2 的制定, SAE 框架的总体架构, "不要分解"原则的最终确认, 本体论目标的坚持。</p>
+<p>最终文本由作者独立完成。</p></div>
   </div>
-
-</main>
+</article>
 <!-- SAE:paper-navigation:start -->
 <aside class="paper-navigation" aria-label="Paper navigation and citation">
   <nav class="paper-breadcrumbs" aria-label="Breadcrumb">
@@ -712,9 +1598,24 @@
 <!-- SAE:paper-navigation:end -->
 <footer>
   <div class="footer-inner">
-    <span>© 2026 Han Qin · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+    <span>© 2026 Han Qin (秦汉) · CC BY 4.0</span>
+    <span><a href="mailto:hqin@self-as-an-end.net">hqin@self-as-an-end.net</a></span>
   </div>
 </footer>
-
+<script>
+function switchLang(lang, tab) {
+  ['lang-en','lang-zh'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.lang-tab').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  var target = document.getElementById('lang-' + lang);
+  if (target) target.style.display = 'block';
+  tab.classList.add('active');
+}
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2406946f2663488dbd27f5fde7cd25ac"}'></script>
 </body>
 </html>

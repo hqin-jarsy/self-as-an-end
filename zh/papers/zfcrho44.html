@@ -8,54 +8,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>为什么 DP min 产生局部光滑性：Reset-Slack 分解、Le Chatelier 动态平衡与凿-余重合 — 秦汉 (Han Qin)</title>
   <link rel="stylesheet" href="/style.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous"></script>
-  <script>
-    window.MathJax = {
-      tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$']], tags: 'none' },
-      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
-    };
-  </script>
-  <style>
-    .zenodo-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.9rem; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; font-size: 0.82rem; color: #444; text-decoration: none; margin-top: 0.5rem; }
-    .zenodo-link:hover { background: #ebebeb; }
-    .series-nav { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; font-size: 0.85rem; color: #888; }
-    .series-nav a { color: #555; text-decoration: none; }
-    .series-nav a:hover { text-decoration: underline; }
-    .thesis-box { background: #f8f8ff; border-left: 3px solid #2c2c8c; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .thesis-box p { margin: 0; }
-    .thesis-box p + p { margin-top: 0.5rem; }
-    .milestone-box { background: #f4fbf4; border-left: 3px solid #2a7a2a; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .milestone-box p { margin: 0; }
-    .milestone-box p + p { margin-top: 0.5rem; }
-    .warning-box { background: #fff8f0; border-left: 3px solid #cc6600; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .warning-box p { margin: 0; }
-    .warning-box p + p { margin-top: 0.5rem; }
-    .proof-box { background: #f0f4ff; border: 1px solid #c8d4f0; border-radius: 4px; padding: 0.9rem 1.2rem; margin: 1rem 0; }
-    .proof-box p { margin: 0; }
-    .note-box { background: #fffef0; border: 1px solid #e8e0b0; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-size: 0.9rem; }
-    .abstract-box { background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 5px; padding: 1.1rem 1.3rem; margin-bottom: 1.8rem; }
-    .abstract-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 0.5rem; }
-    .paper-body h3 { margin-top: 1.6rem; margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 600; color: #333; }
-    .paper-body ul { margin: 0.6rem 0 0.6rem 1.5rem; }
-    .paper-body ul li { margin-bottom: 0.3rem; }
-    table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem 0; font-size: 0.88rem; }
-    th { background: #f0f0f0; font-weight: 600; text-align: left; padding: 0.45rem 0.7rem; border: 1px solid #ddd; }
-    td { padding: 0.4rem 0.7rem; border: 1px solid #ddd; vertical-align: top; }
-    tr:nth-child(even) td { background: #fafafa; }
-    .chain-box { background: #f8f8f8; border: 1px solid #ddd; border-radius: 4px; padding: 0.8rem 1.1rem; margin: 1rem 0; font-family: monospace; font-size: 0.9rem; line-height: 1.7; }
-    .decomp-box { background: #f0fff4; border-left: 3px solid #00aa55; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
-    .decomp-box p { margin: 0; }
-    .decomp-box p + p { margin-top: 0.5rem; }
-  </style>
   <!-- SAE:machine-metadata:start -->
   <meta name="sae:metadata_version" content="4">
-  <meta name="description" content="Paper 18 发现整数复杂度函数 \(\rho_E\) 的一阶差分方差 \(\mathrm{Var}(A \mid \Omega=k)\) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 \(f\) 与组合余项 \(r\) 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。">
+  <meta name="description" content="Paper 18 发现整数复杂度函数 ρ_E 的一阶差分方差 Var(A | Ω=k) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 f 与组合余项 r 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。">
   <meta name="author" content="秦汉 (Han Qin)">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="为什么 DP min 产生局部光滑性：Reset-Slack 分解、Le Chatelier 动态平衡与凿-余重合">
-  <meta property="og:description" content="Paper 18 发现整数复杂度函数 \(\rho_E\) 的一阶差分方差 \(\mathrm{Var}(A \mid \Omega=k)\) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 \(f\) 与组合余项 \(r\) 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。">
+  <meta property="og:description" content="Paper 18 发现整数复杂度函数 ρ_E 的一阶差分方差 Var(A | Ω=k) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 f 与组合余项 r 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。">
   <meta property="og:url" content="https://self-as-an-end.net/zh/papers/zfcrho44.html">
   <link rel="canonical" href="https://self-as-an-end.net/zh/papers/zfcrho44.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://self-as-an-end.net/zh/papers/zfcrho44.html">
@@ -74,8 +35,8 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "为什么 DP min 产生局部光滑性：Reset-Slack 分解、Le Chatelier 动态平衡与凿-余重合",
-    "description": "Paper 18 发现整数复杂度函数 \\(\\rho_E\\) 的一阶差分方差 \\(\\mathrm{Var}(A \\mid \\Omega=k)\\) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 \\(f\\) 与组合余项 \\(r\\) 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。",
-    "abstract": "Paper 18 发现整数复杂度函数 \\(\\rho_E\\) 的一阶差分方差 \\(\\mathrm{Var}(A \\mid \\Omega=k)\\) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 \\(f\\) 与组合余项 \\(r\\) 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。",
+    "description": "Paper 18 发现整数复杂度函数 ρ_E 的一阶差分方差 Var(A | Ω=k) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 f 与组合余项 r 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。",
+    "abstract": "Paper 18 发现整数复杂度函数 ρ_E 的一阶差分方差 Var(A | Ω=k) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 f 与组合余项 r 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。 首先，我们给出反相关引擎的定量改写：定义 transfer coefficient τ(k) := Cov(Δf, A) / Var(Δf)，数据显示 τ ∈ [0.14, 0.25]——Δf 涨落的 75-86% 在到达 A 之前被余项吸收。这说明按 f/r 分解控制方差的路线是低效的。RW 数据（B_f² ~ (log X)^{1.90}）进一步确认：任何\"先无条件控 Var(Δf)，再加 conditioning\"的路线都有指数级差距。",
     "author": {
       "@type": "Person",
       "name": "Han Qin",
@@ -88,7 +49,7 @@
       ]
     },
     "datePublished": "2026-03-27",
-    "dateModified": "2026-10-24",
+    "dateModified": "2026-03-27",
     "url": "https://self-as-an-end.net/zh/papers/zfcrho44.html",
     "mainEntityOfPage": "https://self-as-an-end.net/zh/papers/zfcrho44.html",
     "isPartOf": {
@@ -239,194 +200,707 @@
       <span class="lang-tab active" aria-current="page">中文</span>
     </div>
     <div id="lang-zh" class="lang-content active" lang="zh-Hans" style="display:block">
-<div class="paper-body">
-
-      <div class="abstract-box">
-        <div class="abstract-label">摘要</div>
-        <p>Paper 18 发现整数复杂度函数 \(\rho_E\) 的一阶差分方差 \(\mathrm{Var}(A \mid \Omega=k)\) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 \(f\) 与组合余项 \(r\) 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。</p>
-        <p><strong>本文回答这个问题。</strong></p>
-        <p><strong>（1）反相关引擎的定量改写。</strong> Transfer coefficient \(\tau(k) := \mathrm{Cov}(\Delta f, A)/\mathrm{Var}(\Delta f)\) 满足 \(\tau \in [0.14, 0.25]\)——\(\Delta f\) 涨落的 75-86% 在到达 \(A\) 之前被余项吸收。按 f/r 分解控制方差的路线是低效的。RW 数据（\(B_f^2 \sim (\log X)^{1.90}\)）确认：任何"先无条件控 Var(Δf)，再加 conditioning"的路线都有指数级差距。</p>
-        <p><strong>（2）Reset-Slack 分解。</strong> 由 DP min 递推的 successor-reset identity（R2），\(A\) 可精确分解为</p>
-        <p style="margin-top:0.6rem; padding-left:1rem;">\(A(m) = \psi(\Delta M^-(m)) - U^-(m)\)</p>
-        <p>其中 \(\psi(x) = -\min(x,1)\) 为 1-Lipschitz 截断，\(\Delta M^-(m) = M(m) - M(m-1)\) 为乘法目标差分，\(U^-(m)\) 为 reset slack（DP min 未达理论上限的量）。R2 保证 \(J(m-1) > 0\) 时 \(U(m) = 0\)（580 万样本精确验证，100%，零失败）。</p>
-        <p><strong>（3）Reset-Slack Reduction 定理。</strong> \(\mathrm{Var}(A) \leq 2\cdot\mathrm{Var}(\Delta M^-) + 2\cdot E[U^2]\)，粗 bound \(\mathrm{Var}(A) \leq 2 + 2\cdot E[(\Delta M^-)^2]\)。局部光滑性被归约为乘法目标的光滑性加 reset slack 的有界性。</p>
-        <p><strong>（4）Le Chatelier 的 predecessor-state 量化。</strong> \(E[U^2 \mid \Omega=k] = (1 - w_\mathrm{shielded}) \times D(k)\)，频率压制稳定在 55-76%，去相干强度先升后降（k=5 达峰值 1.12 后回落至约 0.88），两者的乘积稳定在 \(E[U^2] \approx 0.4\)——两个相反趋势的动态对冲，不是单个量的饱和。</p>
-        <p><strong>（5）Dominance structure 与 NI1_poly 归约。</strong> 定理 A（theorem-level）：Conjecture 2（\(\Delta M\) 二阶矩 \(\leq\) poly(k)）⟹ Conjecture 1（reset-slack smoothing）+ NI1_poly 的 A-side。\(M_\mathrm{spf}\text{-}T\text{-}S\) 分解将攻击面缩小到 SPF split 的方差问题（\(P(S=0) > 97.6\%\)，\(P(T=0) > 92.7\%\)）。</p>
-        <p><strong>SAE 框架解读：</strong> τ(k) 的低值提示 pre-dimensional pattern——选择的输出不受结构输入的涨落显著影响。R2 = 凿-余重合的瞬态。Exposed sector = 凿-余分离。Le Chatelier = shielded-exposed 循环的统计稳态。</p>
-        <p><strong>关键词：</strong> 整数复杂度，ρ-算术，局部光滑性，DP 递推，Le Chatelier 机制，reset slack，反相关引擎，凿-构-余</p>
-      </div>
-
-      <h2>§1 引言</h2>
-
-      <h3>1.1 问题</h3>
-      <p>Paper 18（DOI: 10.5281/zenodo.19024385）报告了一个惊人的经验事实：整数复杂度函数 \(\rho_E\) 的一阶差分 \(A(n) := \rho_E(n-1) - \rho_E(n)\) 在 \(\Omega(n) = k\) 壳层上的方差恒定于约 1，跨 k = 2 到 18，跨 N = 10⁴ 到 10⁷，关于 N 无增长趋势。</p>
-      <p>Paper 18 将此归因于反相关引擎：\(\rho_E = f + r\) 分解中，\(\mathrm{Cov}(\Delta f, \Delta r) \approx -\mathrm{Var}(\Delta f)\)，两个各自方差约 10 的量精确对消到方差约 1。Paper 18 排除了三条证明路线但没有给出对消机制的解释。</p>
-      <p>42 篇 paper 之后，本文给出这个解释。</p>
-
-      <h2>§2 Reset-Slack 分解</h2>
-
-      <h3>2.1 从 Proposition J 到 R1/R2</h3>
-      <p>由 Proposition J（Paper 17）：\(A(m) = J(m) - 1\)。由 Paper 42 的 successor-reset identity：</p>
-      <ul>
-        <li><strong>(R1)</strong> \(J(m) \leq (1 - \Delta M^-(m))^+\)，对所有 m 成立。</li>
-        <li><strong>(R2)</strong> \(J(m) = (1 - \Delta M^-(m))^+\)，当 \(J(m-1) > 0\)。</li>
-      </ul>
-      <p>R2 是 DP min 递推的 exact consequence。Jump 后的下一步，jump 大小完全由乘法目标差分 \(\Delta M^-\) 决定，没有任何自由度浪费。</p>
-
-      <h3>2.2 Reset Slack 与精确分解</h3>
-      <p>定义 reset slack：\(U^-(m) := \varphi(\Delta M^-(m)) - J(m) = (1-\Delta M^-(m))^+ - J(m) \geq 0\)（不等号由 R1 保证）。则</p>
-      <div class="decomp-box">
-        <p><strong>A(m) = J(m) − 1 = ψ(ΔM⁻(m)) − U⁻(m)</strong></p>
-        <p>其中 \(\psi(x) = -\min(x, 1) = (1-x)^+ - 1\)。</p>
-      </div>
-      <p>ψ(ΔM⁻) 是乘法目标的裸响应——如果 DP min 总是达到理论上限（U=0），A 就等于 ψ(ΔM⁻)。U⁻ 是 reset slack——DP min 没有达到理论上限的量。R2 保证 J(m-1) > 0 时 U = 0 精确成立。</p>
-      <p>本分解按 DP min 的选择结构，而非按 \(\rho_E = f + r\) 的加法/组合结构。在非线性优化过程中，机制的控制力远大于输入的波动。</p>
-
-      <h2>§3 Reset-Slack Reduction 定理</h2>
-
-      <div class="proof-box">
-        <p><strong>定理（Reset-Slack Reduction）。</strong> 在 Y_{k,F,N} 上的任意概率测度 ν 下，</p>
-        <p>\[\mathrm{Var}_\nu(A) \leq 2\cdot\mathrm{Var}_\nu(\Delta M^-) + 2\cdot E_\nu[(U^-)^2]\]</p>
-        <p><strong>证明。</strong> 由 §2.2 的分解 \(A = \psi(\Delta M^-) - U^-\)。ψ 是 1-Lipschitz，故 \(\mathrm{Var}(\psi(X)) \leq \mathrm{Var}(X)\)。由 \(\mathrm{Var}(X-Y) \leq 2\mathrm{Var}(X) + 2E[Y^2]\)，得 \(\mathrm{Var}(A) \leq 2\mathrm{Var}(\Delta M^-) + 2E[(U^-)^2]\)。∎</p>
-        <p><strong>推论（Coarse bound）。</strong> 若 \(E_\nu[(\Delta M^-)^2] \leq Q(k)\)，则 \(\mathrm{Var}_\nu(A) \leq 2 + 2Q(k)\)。</p>
-      </div>
-      <p><strong>含义：</strong>局部光滑性归约为乘法目标的光滑性加 reset slack 的有界性。</p>
-
-      <h2>§4 Le Chatelier 机制：Predecessor-State Decomposition</h2>
-
-      <h3>4.1 Predecessor-State 分解</h3>
-      <p>R2 给出 \(J(m-1) > 0 \Rightarrow U(m) = 0\)。因此 \(E[U^2 \mid \Omega=k] = P(J(m-1)=0 \mid \Omega=k) \cdot E[U^2 \mid J(m-1)=0, \Omega=k]\)。定义：</p>
-      <ul>
-        <li><strong>频率压制项：</strong>\(w_\mathrm{shielded}(k) := P(J(m-1) > 0 \mid \Omega(m) = k)\)</li>
-        <li><strong>去相干强度项：</strong>\(D(k) := E[U^2 \mid J(m-1) = 0, \Omega(m) = k]\)</li>
-      </ul>
-      <p>$$E[U^2 \mid \Omega=k] = (1 - w_\mathrm{shielded}(k)) \cdot D(k)$$</p>
-
-      <h3>4.2 数据（N = 10⁷）</h3>
-      <table>
-        <thead><tr><th>k</th><th>w_shielded</th><th>1−w_shielded</th><th>E[U²|shielded]</th><th>D(k) = E[U²|exposed]</th><th>积</th><th>E[U²]</th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td>0.760</td><td>0.240</td><td>0.000000</td><td>0.598</td><td>0.144</td><td>0.144</td></tr>
-          <tr><td>3</td><td>0.705</td><td>0.295</td><td>0.000000</td><td>0.950</td><td>0.280</td><td>0.280</td></tr>
-          <tr><td>4</td><td>0.651</td><td>0.349</td><td>0.000000</td><td>1.099</td><td>0.383</td><td>0.383</td></tr>
-          <tr><td>5</td><td>0.603</td><td>0.397</td><td>0.000000</td><td><strong>1.124</strong></td><td>0.447</td><td>0.447</td></tr>
-          <tr><td>6</td><td>0.574</td><td>0.426</td><td>0.000000</td><td>1.070</td><td>0.456</td><td>0.456</td></tr>
-          <tr><td>7</td><td>0.557</td><td>0.443</td><td>0.000000</td><td>1.012</td><td>0.448</td><td>0.448</td></tr>
-          <tr><td>8</td><td>0.554</td><td>0.446</td><td>0.000000</td><td>0.956</td><td>0.426</td><td>0.426</td></tr>
-          <tr><td>10</td><td>0.561</td><td>0.439</td><td>0.000000</td><td>0.885</td><td>0.388</td><td>0.388</td></tr>
-          <tr><td>12</td><td>0.570</td><td>0.430</td><td>0.000000</td><td>0.885</td><td>0.381</td><td>0.381</td></tr>
-        </tbody>
-      </table>
-      <p>\(E[U^2|\mathrm{shielded}] = 0.000000\) 精确，跨所有 k。R2 的 theorem-level 保证被数据完美验证。</p>
-
-      <h3>4.3 Le Chatelier 稳定性</h3>
-      <p><strong>频率压制</strong> \(w_\mathrm{shielded}\) 从 k=2 的 76.0% 下降到 k≥8 的约 55% 后稳定。<strong>去相干强度</strong> D(k) 从 k=2 的 0.60 升到 k=5 的 1.124（峰值），然后回落到约 0.88。<strong>两者的乘积 E[U²] ≈ 0.38–0.46 全壳层稳定</strong>——两个相反趋势的动态对冲，不是单个量的饱和。</p>
-      <p>高 Ω 时 D(k) 下降机制：exposed sector 几乎全部由 reset front（前一步 non-jump，当前步 jump）构成（96%+），连续 non-jump（true interior）极为罕见。Front 的 E[U²|front] ≈ 1.0 且缓慢下降，主导了 D(k) 的整体行为。</p>
-
-      <h3>4.4 Le Chatelier 的完整图景</h3>
-      <div class="thesis-box">
-        <p><strong>1. Shielded（J(m-1)>0, 55-76%）：</strong>R2 保证 U=0——凿-余重合态。</p>
-        <p><strong>2. Exposed-front（J(m-1)=0, J(m)>0）：</strong>暴露 sector 的主体（k≥4 时 96%+），E[U²] ≈ 1.0。</p>
-        <p><strong>3. Exposed-interior（J(m-1)=0, J(m)=0）：</strong>极稀有（&lt;4%），E[U²] 大（~5）但贡献 negligible。</p>
-        <p><strong>4. 总体：</strong>E[U²] = (1−w_shielded) × D(k) ≈ 0.4（稳定）。</p>
-      </div>
-
-      <h2>§5 反相关引擎的新读法</h2>
-
-      <p>由 \(A = \Delta f + \Delta r\)，有 \(\mathrm{Cov}(\Delta f, \Delta r) = \mathrm{Cov}(\Delta f, A) - \mathrm{Var}(\Delta f)\)。定义 \(\tau(k) := \mathrm{Cov}(\Delta f, A)/\mathrm{Var}(\Delta f)\)。</p>
-      <table>
-        <thead><tr><th>k</th><th>Var(Δf)</th><th>Cov(Δf, A)</th><th>τ(k)</th><th>Var(A)</th></tr></thead>
-        <tbody>
-          <tr><td>4</td><td>6.96</td><td>+1.00</td><td>0.14</td><td>0.72</td></tr>
-          <tr><td>8</td><td>9.90</td><td>+2.01</td><td>0.20</td><td>1.09</td></tr>
-          <tr><td>12</td><td>9.96</td><td>+2.48</td><td>0.25</td><td>1.30</td></tr>
-        </tbody>
-      </table>
-      <p>\(\tau(k) \in [0.14, 0.25]\)——<strong>Δf 涨落的 75-86% 在到达 A 之前被余项吸收。</strong>控制 Var(Δf) 对 Var(A) 几乎没有杠杆。正确方向是直接看 A 的 DP-intrinsic 分解（§2）。</p>
-      <p>RW 数据进一步确认：\(B_f^2 \sim 6.82\cdot(\log X)^{1.90}\)，renormalization 只砍常数，不改变增长量级。Mangerel 无条件 gap 给 \(E[(\Delta f)^2] \sim (\log X)^2\)，而 DCSK-f 需要 poly(log log X)——指数级差距。</p>
-
-      <h2>§6 数值证据</h2>
-
-      <h3>6.1 主表（N = 10⁷）</h3>
-      <table>
-        <thead><tr><th>k</th><th>count</th><th>Var(A)</th><th>Var(ΔM⁻)</th><th>E[U²]</th><th>P(U=0)</th><th>P(J&gt;0)</th></tr></thead>
-        <tbody>
-          <tr><td>2</td><td>1,873,585</td><td>0.265</td><td>1.777</td><td>0.144</td><td>94.0%</td><td>28.7%</td></tr>
-          <tr><td>3</td><td>2,342,020</td><td>0.450</td><td>1.244</td><td>0.280</td><td>89.4%</td><td>57.0%</td></tr>
-          <tr><td>4</td><td>1,898,522</td><td>0.579</td><td>1.193</td><td>0.383</td><td>85.6%</td><td>77.1%</td></tr>
-          <tr><td>5</td><td>1,204,532</td><td>0.694</td><td>1.259</td><td>0.447</td><td>82.6%</td><td>88.0%</td></tr>
-          <tr><td>6</td><td>670,289</td><td>0.810</td><td>1.327</td><td>0.456</td><td>81.3%</td><td>93.1%</td></tr>
-          <tr><td>7</td><td>347,258</td><td>0.922</td><td>1.387</td><td>0.448</td><td>80.9%</td><td>95.5%</td></tr>
-          <tr><td>8</td><td>173,246</td><td>1.031</td><td>1.444</td><td>0.426</td><td>81.3%</td><td>96.8%</td></tr>
-          <tr><td>9</td><td>84,360</td><td>1.126</td><td>1.498</td><td>0.408</td><td>81.6%</td><td>97.7%</td></tr>
-          <tr><td>10</td><td>40,665</td><td>1.212</td><td>1.553</td><td>0.388</td><td>82.4%</td><td>98.3%</td></tr>
-          <tr><td>11</td><td>19,245</td><td>1.300</td><td>1.622</td><td>0.391</td><td>82.1%</td><td>98.6%</td></tr>
-          <tr><td>12</td><td>9,145</td><td>1.347</td><td>1.628</td><td>0.381</td><td>82.6%</td><td>99.0%</td></tr>
-        </tbody>
-      </table>
-      <p>R2 精确验证：<strong>5,800,087 样本，100.000000%，零失败</strong>，跨 k=2 到 k=14。</p>
-
-      <h2>§7 SAE 解读</h2>
-
-      <h3>7.1 Pre-Dimensional Pattern</h3>
-      <p>τ(k) 的低值提示一种 pre-dimensional pattern：在由 selection（min/max）驱动的递推系统中，结构输入（构）、选择输出（凿）与残差响应（余）之间可能存在三元锁定——选择的输出不受结构输入的涨落显著影响，因为残差吸收了输入涨落的主体。</p>
-      <p>如果这个 pattern 对一般的 min/max 递推系统成立，它比 SAE 维度序列的 0DD（物质存在）更基础——是维度序列展开的 candidate precondition。ZFCρ 提供了第一个精确的数学实例。</p>
-
-      <h3>7.2 凿-余重合（R2）</h3>
-      <p>R2 的 U=0 不是"余为零"——是"余完全由凿决定，没有独立自由度"。Jump 时刻，DP min 执行精确 reset（\(\rho_E(m) = M_m\)），所有历史信息被擦除（memory wipe）。凿和余在 jump 时刻合一，凿的输出就是余。这是瞬态：下一刻，余项开始独立演化，凿和余重新分离。</p>
-
-      <h3>7.3 凿-余分离（Exposed Sector）</h3>
-      <p>在 exposed sector（J(m-1)=0）中，余项重新获得独立自由度。Shielded sector（55-76%）是凿-余重合态，exposed sector（24-45%）是凿-余分离态。它们的统计稳态就是 Le Chatelier 平衡。</p>
-
-      <h3>7.4 Ω 对应表</h3>
-      <table>
-        <thead><tr><th>Ω 层次</th><th>数学表现</th><th>SAE 对应</th></tr></thead>
-        <tbody>
-          <tr><td>Ω=1（素数）</td><td>M(p)=+∞, δ(p)=1 universal</td><td>绝对零度</td></tr>
-          <tr><td>Ω=3→4</td><td>P(J&gt;0) 从少数派到多数派</td><td>相变边界</td></tr>
-          <tr><td>Ω≥4</td><td>Var(A)~1, Le Chatelier 建立</td><td>有序相</td></tr>
-          <tr><td>Ω=5</td><td>D(k) 达峰值 1.12</td><td>去相干强度峰值</td></tr>
-          <tr><td>Ω=7→8</td><td>sf-only 失效，需要重复因子</td><td>冗余作为稳定性条件</td></tr>
-        </tbody>
-      </table>
-
-      <h2>§8 Conjectures, Dominance Structure 与 NI1_poly 归约</h2>
-
-      <h3>8.1 定理 A（Conjecture 2 Dominates Conjecture 1）</h3>
-      <div class="proof-box">
-        <p>由 R1，\(U^- \leq (1-\Delta M^-)^+ \leq 1 + |\Delta M^-|\)。故 \(E_\nu[(U^-)^2 \mid \Omega=k] \leq 2 + 2\cdot E_\nu[(\Delta M^-)^2 \mid \Omega=k]\)。</p>
-        <p>因此 Conjecture 2 ⟹ Conjecture 1。两个 conjecture 不是平行靶标——Conjecture 2 是逻辑上更强的主靶，关掉它就同时关掉 Conjecture 1 和 NI1_poly 的 A-side。</p>
-      </div>
-
-      <h3>8.2 Conjecture 2（ΔM Second Moment，主靶）</h3>
-      <p>\(E_\nu[(\Delta M^-)^2 \mid \Omega=k] \leq Q(k)\)，对某多项式 Q。数值支持：E[(ΔM⁻)²] 从 1.2（k=4）到 6.6（k=12），增长远慢于 k²。</p>
-      <p><strong>M_spf-T-S Canonical 分解：</strong>三层乘法目标（M_spf, M₁, M）和两个非负 slack（T, S）。精确：\(\Delta M^- = \Delta M_\mathrm{spf}^- - \Delta T^- - \Delta S^-\)。数值确认 P(S=0) > 97.6%，P(T=0) > 92.7%（k≥4）。<strong>Conjecture 2 本质上等价于控制 E[(ΔM_spf⁻)²]</strong>——单个 canonical split，比 full min 容易分析得多。</p>
-
-      <h3>8.3 攻击层次</h3>
-      <div class="chain-box">
-        Conj.2（ΔM second moment）⟹ Conj.1（reset-slack smoothing）+ A-side of NI1_poly<br>
-        A-side + Paper 20 B-side（Var(B)=O_k(1)，无条件）⟹ full NI1_poly<br>
-        NI1_poly ⟹ NI2_poly 更容易（定理 B，A-side 控制传递到 bridge）<br>
-        NI1_poly + NI2_poly + NI3_poly ⟹ Paper 42 chain ⟹ H'
-      </div>
-      <p>Paper XLIV 不单独关闭 H'。它把 H' 的核心局部光滑性输入（NI1 的 A-side）解释并归约为一个主靶标（Conjecture 2），并将攻击面缩小到 M_spf 的单点方差问题。B-side 由 Paper 20 无条件覆盖。NI2 和 NI3 仍为 residual inputs，数值证据见 Paper 43。</p>
-
-      <h2>参考文献</h2>
-      <p>[1] H. Qin. ZFCρ Paper XVIII（反相关引擎）. DOI: <a href="https://doi.org/10.5281/zenodo.19024385" target="_blank" rel="noopener">10.5281/zenodo.19024385</a>.</p>
-      <p>[2] H. Qin. ZFCρ Paper XLII（H' 条件闭合）. DOI: <a href="https://doi.org/10.5281/zenodo.19226607" target="_blank" rel="noopener">10.5281/zenodo.19226607</a>.</p>
-      <p>[3] H. Qin. ZFCρ Paper XLIII（Self-Correction at N=10¹⁰）. DOI: <a href="https://doi.org/10.5281/zenodo.19240183" target="_blank" rel="noopener">10.5281/zenodo.19240183</a>.</p>
-      <p>[4] H. Qin. ZFCρ Paper XVII（单调性）. DOI: <a href="https://doi.org/10.5281/zenodo.19016958" target="_blank" rel="noopener">10.5281/zenodo.19016958</a>.</p>
-      <p>[5] O. Mangerel. Additive functions in short intervals, gaps and a conjecture of Erdős. <em>Int. Math. Res. Not.</em> (2022).</p>
-      <p>[6] M. Verwee. Additive functions on shifted primes. (2026).</p>
-      <p>[7] É. Goudout. Lois de répartition des diviseurs. Doctoral thesis (2018–2021).</p>
-
-      <h2>致谢</h2>
-      <p><strong>ChatGPT（公西华）：</strong>Reset-Slack Reduction 定理的证明。Coarse bound 收紧（2+2Q 替代 8+2Q）。Predecessor-state decomposition 的建议（修正了 §4 的统计口径）。定理 A（Conj.2 dominates Conj.1）和定理 B（NI2 条件归约）。M_spf-T-S canonical-candidate 分解（Conjecture 2 的攻击面缩小）。两轮 review 修正了四个关键 bug。Dyadic Harmonic Transfer 定理，CSK-f → DCSK-f 归约，Route A 的完整 proof sketch。</p>
-      <p><strong>Claude（子路）：</strong>全部数值实验（RW 计算，ΔM_n statistics，U_n reset slack，R2 精确验证，Predecessor-state decomposition，M_spf-T-S 分解验证，S/U 重叠度分析），文本起草，数据判读，working notes v1–v4。Transfer coefficient τ(k) 的识别。</p>
-      <p><strong>Claude（热力学 thread）：</strong>Le Chatelier 机制的物理图景。凿-余重合的 SAE 解读（R2 = 凿-余合一的瞬态）。去相干的 SAE 解读（exposed sector = 凿-余分离）。Pre-dimensional pattern 的定位（比 0DD 更基础）。Ω=7→8 的冗余稳定性修正。</p>
-      <p><strong>Gemini（子夏）：</strong>Final review 确认主轴成立，§2.4 的"输入结构 vs 选择机制"对比建议，§8 闭合链的显式表述建议。</p>
-      <p><strong>Han Qin（作者）：</strong>方向决策（热力学路线为主线），ZFCρ Principles v0.2 的制定，SAE 框架的总体架构，"不要分解"原则的最终确认，本体论目标的坚持。最终文本由作者独立完成。</p>
-</div>
+<div class="abstract-box">
+      <div class="abstract-label">摘要</div>
+      <p>Paper 18 发现整数复杂度函数 ρ_E 的一阶差分方差 Var(A | Ω=k) 在 Ω-壳层上恒定于约 1，并将此归因于加法部分 f 与组合余项 r 之间的反相关引擎。但 Paper 18 没有回答为什么 DP min 递推会产生这种精确对消。</p>
+<p>本文回答这个问题。</p>
+<p>首先，我们给出反相关引擎的定量改写：定义 transfer coefficient τ(k) := Cov(Δf, A) / Var(Δf)，数据显示 τ ∈ [0.14, 0.25]——Δf 涨落的 75-86% 在到达 A 之前被余项吸收。这说明按 f/r 分解控制方差的路线是低效的。RW 数据（B_f² ~ (log X)^{1.90}）进一步确认：任何"先无条件控 Var(Δf)，再加 conditioning"的路线都有指数级差距。</p>
+<p>其次，我们给出正确的分解。由 DP min 递推的 successor-reset identity（R2），A 可精确分解为</p>
+<p>A(m) = ψ(ΔM⁻(m)) - U⁻(m)</p>
+<p>其中 ψ(x) = -min(x,1) 为 1-Lipschitz 截断，ΔM⁻(m) = M(m) - M(m-1) 为乘法目标差分，U⁻(m) 为 reset slack（DP min 未达理论上限的量）。R2 保证 J(m-1) &gt; 0 时 U(m) = 0（580 万样本精确验证，100%，零失败）。</p>
+<p>由此得到 Reset-Slack Reduction 定理：Var(A) ≤ 2·Var(ΔM⁻) + 2·E[U²]，以及更粗的 Var(A) ≤ 2 + 2·E[(ΔM⁻)²]。局部光滑性被归约为乘法目标的光滑性加 reset slack 的有界性。</p>
+<p>E[U²] 的 predecessor-state decomposition 精确量化了 Le Chatelier 机制：</p>
+<p>E[U² | Ω=k] = (1 - w_shielded) × decoherence_intensity</p>
+<p>其中 w_shielded = P(J(m-1)&gt;0) 为频率压制项（R2 屏蔽的比例），decoherence_intensity = E[U² | J(m-1)=0] 为去相干强度项。数据显示频率压制从 76%（k=2）稳定到 55%（k≥8），去相干强度先升后降（k=5 达峰值 1.12 后回落至 ~0.88）。两者的乘积稳定在 E[U²] ≈ 0.4，是两个相反趋势的动态对冲——不是单个量的饱和。去相干强度在高 Ω 下降是一个新发现，来自 exposed sector 的 selection bias 净化。</p>
+<p>在 SAE 框架的解读中，τ(k) 的低值提示一种 pre-dimensional pattern：选择的输出不受结构输入的涨落显著影响。R2 = 凿-余重合的瞬态。Exposed sector = 凿-余分离的过程。Le Chatelier = shielded-exposed 循环的统计稳态。</p>
+<p>结合 Paper 42 的 poly(k) 闭合链：Reset-Slack Smoothing（E[U²] ≤ poly(k)）+ ΔM Second Moment（E[(ΔM⁻)²] ≤ poly(k)）⟹ NI1_poly 的 A-side，再结合 Paper 20 的 B-side（Var(B) = O_k(1)，无条件）给出 full NI1_poly，再配合 NI2_poly + NI3_poly（Paper 43 数值验证）⟹ H'。但 H' 不是目的——目的是理解为什么 DP min 产生局部光滑性。</p>
+<p><strong>关键词：</strong> 整数复杂度，ρ-算术，局部光滑性，DP 递推，Le Chatelier 机制，reset slack，反相关引擎，凿-构-余</p>
+    </div>
+    <div class="paper-body"><h2>§1 引言</h2>
+<h3>1.1 问题</h3>
+<p>Paper 18（DOI: 10.5281/zenodo.19024385）报告了一个惊人的经验事实：整数复杂度函数 ρ_E 的一阶差分</p>
+<p>A(n) := ρ_E(n-1) - ρ_E(n)</p>
+<p>在 Ω(n) = k 壳层上的方差恒定于约 1，跨 k = 2 到 18，跨 N = 10⁴ 到 10⁷，关于 N 无增长趋势。</p>
+<p>Paper 18 将此归因于反相关引擎：ρ_E = f + r 的分解中，加法部分 f 的差分 Δf 与组合余项 r 的差分 Δr 之间有 Cov(Δf, Δr) ≈ -Var(Δf)，两个各自方差约 10 的量精确对消到方差约 1。Paper 18 同时排除了三条证明路线（E1: TK on Δf，E2: f/r 分开，E3: 壳集中），但没有给出对消机制的解释。</p>
+<p>42 篇 paper 之后，本文给出这个解释。</p>
+<h3>1.2 记号</h3>
+<p>同 Paper 42（DOI: 10.5281/zenodo.19226607）§1.1。额外记号：</p>
+<p>ΔM⁻(m) := M(m) - M(m-1)（predecessor 版乘法目标差分）。ψ(x) := -min(x, 1)（1-Lipschitz 截断）。φ(x) := (1-x)⁺ = max(1-x, 0)。U⁻(m) := φ(ΔM⁻(m)) - J(m)（reset slack）。</p>
+<h3>1.3 主要结果</h3>
+<p><strong>(1) 反相关引擎的定量改写。</strong> 定义 transfer coefficient τ(k) := Cov(Δf, A)/Var(Δf)。数据显示 τ ∈ [0.14, 0.25]——Δf 涨落的 75-86% 在到达 A 之前被余项吸收。按 f/r 分解控制方差的路线是低效的。</p>
+<p><strong>(2) Reset-Slack 分解。</strong> 由 R1/R2，A 可精确分解为 A = ψ(ΔM⁻) - U⁻，其中 ψ 是乘法目标的裸响应，U 是 DP min 未达理论上限的量（reset slack）。R2 保证 J(m-1) &gt; 0 ⟹ U(m) = 0（580 万样本，100.000000%，零失败）。</p>
+<p><strong>(3) Reset-Slack Reduction（theorem-level）。</strong> Var(A) ≤ 2·Var(ΔM⁻) + 2·E[U²]。推论：E[(ΔM⁻)²] ≤ Q(k) ⟹ Var(A) ≤ 2 + 2Q(k)。局部光滑性归约为乘法目标的光滑性加 reset slack 的有界性。</p>
+<p><strong>(4) Le Chatelier 的 predecessor-state 量化。</strong> E[U²] = (1 - w_shielded) × decoherence_intensity。频率压制（w_shielded ≈ 55-76%）和去相干强度（先升后降，k=5 达峰值 1.12 后回落至 ~0.88）对冲产生 E[U²] ≈ 0.4 的稳定。</p>
+<p><strong>(5) Dominance structure 与 NI1_poly 归约。</strong> 定理 A（theorem-level）：Conjecture 2（ΔM second moment）⟹ Conjecture 1（reset-slack smoothing）+ NI1 的 A-side。M_spf-T-S 分解把 Conjecture 2 的攻击面缩小到单 canonical split 的方差问题（S ≈ 0, T ≈ 0, N = 10⁷ 验证）。再配合 Paper 20 B-side + NI2_poly + NI3_poly ⟹ Paper 42 chain ⟹ H'。</p>
+<p><strong>(6) RW 失败诊断。</strong> B_f² ~ (log X)^{1.90}，renormalization 不改变增长量级。(log X)² vs poly(log log X) 是指数级差距。任何"先无条件控 Var(Δf)，再加 conditioning"的路线不可行。</p>
+<hr>
+<h2>§2 Reset-Slack 分解</h2>
+<h3>2.1 从 Proposition J 到 R1/R2</h3>
+<p>由 Proposition J（Paper 17）：A(m) = J(m) - 1。</p>
+<p>由 Paper 42 的 successor-reset identity：</p>
+<ul>
+<li>(R1) J(m) ≤ (1 - ΔM⁻(m))⁺，对所有 m 成立。</li>
+<li>(R2) J(m) = (1 - ΔM⁻(m))⁺，当 J(m-1) &gt; 0。</li>
+</ul>
+<p>R2 是 DP min 递推的 exact consequence（Paper 42 §4.3 证明）。它说明：jump 之后的下一步，jump 的大小完全由乘法目标差分 ΔM⁻ 决定，没有任何自由度浪费。</p>
+<h3>2.2 Reset slack 与精确分解</h3>
+<p>定义 reset slack</p>
+<p>U⁻(m) := φ(ΔM⁻(m)) - J(m) = (1 - ΔM⁻(m))⁺ - J(m) ≥ 0</p>
+<p>其中不等号由 R1 保证。则</p>
+<p><strong>A(m) = J(m) - 1 = ψ(ΔM⁻(m)) - U⁻(m)</strong></p>
+<p>其中 ψ(x) = -min(x, 1) = (1-x)⁺ - 1。</p>
+<h3>2.3 两个组件的含义</h3>
+<p>ψ(ΔM⁻) 是乘法目标的裸响应——如果 DP min 总是达到理论上限（U=0），A 就等于 ψ(ΔM⁻)。</p>
+<p>U⁻ 是 reset slack——DP min 没有达到理论上限的量。R2 保证 U = 0 在 J(m-1) &gt; 0 时精确成立。</p>
+<h3>2.4 为什么这个分解是正确的</h3>
+<p>本分解按 DP min 的选择结构，而非按 ρ_E = f + r 的加法/组合结构。按 f/r 分解是试图理解系统输入的结构；Reset-Slack 分解是直接剖析选择机制（DP min）本身的效率损耗。在非线性优化过程中，机制的控制力远大于输入的波动。</p>
+<p>ΔM⁻ 是乘法目标量——只通过当前的乘法分裂候选定义，不显式牵涉 predecessor additive profile。U 是 DP 路径效应——测量"DP min 为什么没有达到理论上限"。R2 说"jump 后 U=0"——memory wipe 保证了 reset 的精确性。</p>
+<p>按 f/r 分解（Paper 18 的 E1/E2 路线）之所以不可行，原因在 §5 分析。</p>
+<hr>
+<h2>§3 Reset-Slack Reduction 定理</h2>
+<h3>3.1 定理</h3>
+<p><strong>定理（Reset-Slack Reduction）。</strong> 在 Y_{k,F,N} 上的任意概率测度 ν 下，</p>
+<p>Var_ν(A) ≤ 2·Var_ν(ΔM⁻) + 2·E_ν[(U⁻)²]</p>
+<p><strong>证明。</strong> 由 §2.2 的分解 A = ψ(ΔM⁻) - U⁻。</p>
+<p>ψ 是 1-Lipschitz（|ψ(x) - ψ(y)| ≤ |x - y|），故</p>
+<p>Var(ψ(X)) = (1/2) E[(ψ(X) - ψ(X'))²] ≤ (1/2) E[(X - X')²] = Var(X)</p>
+<p>其中 X' 是 X 的独立副本。</p>
+<p>再由 Var(X - Y) ≤ 2·Var(X) + 2·E[Y²]（对任意随机变量 X, Y），取 X = ψ(ΔM⁻), Y = U⁻，得</p>
+<p>Var(A) ≤ 2·Var(ψ(ΔM⁻)) + 2·E[(U⁻)²] ≤ 2·Var(ΔM⁻) + 2·E[(U⁻)²]。■</p>
+<h3>3.2 推论（Coarse bound）</h3>
+<p><strong>推论。</strong> 若 E_ν[(ΔM⁻)²] ≤ Q(k)，则 Var_ν(A) ≤ 2 + 2Q(k)。</p>
+<p><strong>证明。</strong> 由 R1，J(m) ≤ φ(ΔM⁻(m)) ≤ 1 + |ΔM⁻(m)|。故 |A| = |J - 1| ≤ max(1, J) ≤ 1 + |ΔM⁻|。于是 A² ≤ (1 + |ΔM⁻|)² ≤ 2 + 2(ΔM⁻)²（由 (a+b)² ≤ 2a² + 2b²）。取期望得 Var(A) ≤ E[A²] ≤ 2 + 2Q(k)。■</p>
+<h3>3.3 含义</h3>
+<p><strong>局部光滑性归约为乘法目标的光滑性加 reset slack 的有界性。</strong> 定理 3.1 把 Var(A) 的控制分成两个独立的输入。推论 3.2 给出更粗但更直接的 bound：只需控制 ΔM⁻ 的二阶矩即可。</p>
+<hr>
+<h2>§4 Le Chatelier 机制：Predecessor-State Decomposition</h2>
+<h3>4.1 Predecessor-state 分解</h3>
+<p>§3 的定理吃的是 E[U² | Ω=k] 整体。R2 给出 J(m-1) &gt; 0 ⟹ U(m) = 0。因此</p>
+<p><strong>E[U² | Ω=k] = P(J(m-1)=0 | Ω=k) · E[U² | J(m-1)=0, Ω=k]</strong></p>
+<p>因为 J(m-1) &gt; 0 sector 的贡献精确为零。定义：</p>
+<ul>
+<li><strong>频率压制项：</strong> w_shielded(k) := P(J(m-1) &gt; 0 | Ω(m) = k)——被 R2 屏蔽的比例</li>
+<li><strong>去相干强度项：</strong> D(k) := E[U² | J(m-1) = 0, Ω(m) = k]——暴露 sector 中的 slack 强度</li>
+</ul>
+<p>于是</p>
+<p><strong>E[U² | Ω=k] = (1 - w_shielded(k)) · D(k)</strong></p>
+<h3>4.2 数据（N = 10⁷）</h3>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>w_shielded</th>
+<th>1-w_shielded</th>
+<th>E[U²|shielded]</th>
+<th>D(k) = E[U²|exposed]</th>
+<th>product</th>
+<th>E[U²]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.760</td>
+<td>0.240</td>
+<td>0.000000</td>
+<td>0.598</td>
+<td>0.144</td>
+<td>0.144</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.705</td>
+<td>0.295</td>
+<td>0.000000</td>
+<td>0.950</td>
+<td>0.280</td>
+<td>0.280</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.651</td>
+<td>0.349</td>
+<td>0.000000</td>
+<td>1.099</td>
+<td>0.383</td>
+<td>0.383</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.603</td>
+<td>0.397</td>
+<td>0.000000</td>
+<td><strong>1.124</strong></td>
+<td>0.447</td>
+<td>0.447</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.574</td>
+<td>0.426</td>
+<td>0.000000</td>
+<td>1.070</td>
+<td>0.456</td>
+<td>0.456</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.557</td>
+<td>0.443</td>
+<td>0.000000</td>
+<td>1.012</td>
+<td>0.448</td>
+<td>0.448</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.554</td>
+<td>0.446</td>
+<td>0.000000</td>
+<td>0.956</td>
+<td>0.426</td>
+<td>0.426</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.561</td>
+<td>0.439</td>
+<td>0.000000</td>
+<td>0.885</td>
+<td>0.388</td>
+<td>0.388</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0.570</td>
+<td>0.430</td>
+<td>0.000000</td>
+<td>0.885</td>
+<td>0.381</td>
+<td>0.381</td>
+</tr>
+</tbody>
+</table>
+<p>E[U²|shielded] = 0.000000 精确，跨所有 k。R2 的 theorem-level 保证被数据完美验证。</p>
+<h3>4.3 两个因子的行为</h3>
+<p><strong>频率压制 w_shielded。</strong> 从 k=2 的 76.0% 下降到 k≥8 的约 55%，然后稳定。高 Ω 时有更多时间"暴露"在会产生 slack 的 sector 中——但暴露比例不超过 45%。</p>
+<p><strong>去相干强度 D(k)。</strong> 先升后降——从 k=2 的 0.60 升到 k=5 的 1.124（峰值），然后回落到 k≥10 的约 0.88。</p>
+<p><strong>E[U²] 的稳定是两个因子对冲的结果。</strong> (1-w_shielded) 随 k 增大（暴露时间增多），D(k) 先升后降。两者相乘给出 E[U²] ≈ 0.38-0.46 的稳定范围。</p>
+<h3>4.4 去相干强度为什么在高 Ω 下降</h3>
+<p>去相干强度 D(k) 在 k=5 达峰后下降。注意 exposed sector 本身并不稀有——w_exposed ≈ 40-45% 在高 Ω 时仍占显著比例。D(k) 的下降来自 exposed sector 内部的成分变化。</p>
+<p>由 §4.5 的子分解，D(k) = w_front · E[U²|front] + w_interior · E[U²|interior]。高 Ω 时 w_front → 1（reset front 占 exposed 的 99%+），而 E[U²|front] 本身缓慢下降（从 1.085 到 0.880）。True interior 虽然 E[U²] 很大（~5），但它的权重在高 Ω 时趋于零（从 3.8% 到 0.1%），对 D(k) 的贡献被洗掉。</p>
+<p>因此 D(k) 的下降机制是：高 Ω 时 exposed sector 几乎全部由 reset front 构成（前一步 non-jump，当前步 jump），连续两步 non-jump（true interior）极为罕见。Front 的 E[U²] ≈ 1 且缓慢下降，主导了 D(k) 的整体行为。</p>
+<h3>4.5 Exposed sector 的子分解</h3>
+<p>将 exposed sector（J(m-1)=0）按 J(m) 分类：</p>
+<ul>
+<li><strong>Reset front:</strong> J(m-1)=0, J(m)&gt;0——前一步 non-jump，当前步 jump</li>
+<li><strong>True interior:</strong> J(m-1)=0, J(m)=0——连续两步 non-jump</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>w_front (of exposed)</th>
+<th>w_interior</th>
+<th>E[U²|front]</th>
+<th>E[U²|interior]</th>
+<th>C_front</th>
+<th>C_interior</th>
+<th>E[U²]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>59.4%</td>
+<td>40.6%</td>
+<td>0.842</td>
+<td>0.241</td>
+<td>0.120</td>
+<td>0.023</td>
+<td>0.144</td>
+</tr>
+<tr>
+<td>4</td>
+<td>96.2%</td>
+<td>3.8%</td>
+<td>1.085</td>
+<td>1.451</td>
+<td>0.364</td>
+<td>0.019</td>
+<td>0.383</td>
+</tr>
+<tr>
+<td>6</td>
+<td>99.3%</td>
+<td>0.7%</td>
+<td>1.054</td>
+<td>3.365</td>
+<td>0.446</td>
+<td>0.010</td>
+<td>0.456</td>
+</tr>
+<tr>
+<td>8</td>
+<td>99.7%</td>
+<td>0.3%</td>
+<td>0.946</td>
+<td>4.770</td>
+<td>0.421</td>
+<td>0.006</td>
+<td>0.426</td>
+</tr>
+<tr>
+<td>10</td>
+<td>99.9%</td>
+<td>0.1%</td>
+<td>0.880</td>
+<td>4.583</td>
+<td>0.385</td>
+<td>0.002</td>
+<td>0.388</td>
+</tr>
+</tbody>
+</table>
+<p>其中 C_front := (1-w_shielded) · w_front · E[U²|front]，C_interior := (1-w_shielded) · w_interior · E[U²|interior]，两者之和 = E[U²]。</p>
+<p>k ≥ 4 时 <strong>C_front 占 E[U²] 的 95%+，C_interior &lt; 5%</strong>。E[U²] 的主体几乎全部来自 reset front（E[U²|front] ≈ 1.0 稳定），true interior 虽然 E[U²] 大（~5），但对总量的贡献 negligible。</p>
+<h3>4.6 Le Chatelier 的完整图景</h3>
+<p>系统不是在每一步都稳定——它是在 shielded-exposed 循环的统计稳态上稳定的：</p>
+<ol>
+<li><strong>Shielded（J(m-1)&gt;0, 55-76%）：</strong> R2 保证 U=0，凿-余重合态</li>
+<li><strong>Exposed-front（J(m-1)=0, J(m)&gt;0）：</strong> 暴露 sector 的主体（96%+），E[U²] ≈ 1.0</li>
+<li><strong>Exposed-interior（J(m-1)=0, J(m)=0）：</strong> 极稀有（&lt;4% of exposed），E[U²] 大但权重 negligible</li>
+<li><strong>总体：</strong> E[U²] = (1-w_shielded) × D(k) ≈ 0.4（稳定）</li>
+</ol>
+<p>Le Chatelier 在高 Ω 时的工作方式不是"每步的回复力更大"——是"两个效应的对冲"：暴露时间增多（(1-w_shielded) ↑），但暴露 sector 内部的 slack 强度减弱（D(k) ↓，selection bias 净化）。两者精确补偿。</p>
+<hr>
+<h2>§5 反相关引擎的新读法</h2>
+<h3>5.1 Transfer coefficient</h3>
+<p>Paper 18 报告 Cov(Δf, Δr) ≈ -Var(Δf)。由 A = Δf + Δr，</p>
+<p>Cov(Δf, Δr) = Cov(Δf, A) - Var(Δf)</p>
+<p>定义 transfer coefficient τ(k) := Cov(Δf, A) / Var(Δf)——Δf 的涨落中有多大比例传递到了 A。</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>Var(Δf)</th>
+<th>Cov(Δf, A)</th>
+<th>τ(k)</th>
+<th>Var(A)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>6.96</td>
+<td>+1.00</td>
+<td>0.14</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>8</td>
+<td>9.90</td>
+<td>+2.01</td>
+<td>0.20</td>
+<td>1.09</td>
+</tr>
+<tr>
+<td>12</td>
+<td>9.96</td>
+<td>+2.48</td>
+<td>0.25</td>
+<td>1.30</td>
+</tr>
+</tbody>
+</table>
+<p>τ(k) ∈ [0.14, 0.25]——<strong>Δf 涨落的 75-86% 在到达 A 之前被余项（r）吸收。</strong> 传递到 A 的只是一小部分残余。</p>
+<h3>5.2 含义</h3>
+<p>A(m) = J(m) - 1 完全由 DP min 的选择决定。Δf(m) = f(m-1) - f(m) 由相邻整数的加法因子结构决定，不依赖 DP 路径。τ(k) 的低值说明：<strong>加法结构的涨落绝大部分不传递到 DP 选择的输出——余项在传递链中扮演了缓冲器的角色，吸收了 75-86% 的输入涨落。</strong></p>
+<h3>5.3 按 f/r 分开控制为什么不足以解释局部光滑性</h3>
+<p>τ(k) 小意味着控制 Var(Δf) 对控制 Var(A) 几乎没有杠杆——即使 Var(Δf) 很大（~10），A 也只感受到其中的 14-25%。Paper 18 的三条排除路线（E1/E2/E3）的共同问题是试图通过控制 Δf 或 Δr 来间接控制 A——这在 τ 小的情况下是低效的。正确的方向是直接看 A 的 DP-intrinsic 分解（§2）。</p>
+<p>RW 数据进一步确认。定义 B_f(X)² := Σ_{p^a ≤ X} ρ_E(p^a)²/p^a 和 RW(X, c) := Σ |ρ_E(p^a) - c·a·log p|²/p^a。</p>
+<table>
+<thead>
+<tr>
+<th>X</th>
+<th>B_f²</th>
+<th>RW(c=1/ln2)</th>
+<th>RW/(log X)²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10²</td>
+<td>122.2</td>
+<td>35.0</td>
+<td>1.65</td>
+</tr>
+<tr>
+<td>10⁴</td>
+<td>461.1</td>
+<td>136.5</td>
+<td>1.61</td>
+</tr>
+<tr>
+<td>10⁶</td>
+<td>987.6</td>
+<td>291.1</td>
+<td>1.52</td>
+</tr>
+<tr>
+<td>10⁷</td>
+<td>1324.1</td>
+<td>388.6</td>
+<td>1.50</td>
+</tr>
+</tbody>
+</table>
+<p>B_f² ~ 6.82·(log X)^{1.90}，RW ~ 1.92·(log X)^{1.91}，RW/B_f² ≈ 0.29（常数）。Renormalization 只砍常数因子，不改变增长量级。Mangerel 无条件 gap framework 给 E[(Δf)²] ~ (log X)²，而 DCSK-f 需要 poly(log log X)——指数级差距。</p>
+<h3>5.4 分解原则</h3>
+<p>分解是理解机制的显微镜，不是控制方差的手术刀。</p>
+<p>不要分解互补锁定的量——f 和 r 的涨落精确互补，分开看各自方差 ~10，合起来 ~1。分开控制是 ill-posed 的。</p>
+<p>要分解结构独立的量——G 的三组件分解（Paper 14 的 -Δ + B_p + I_spf - 1，各有独立的单侧界），Ω-shell 按 family 分解（Paper 42 的 sf/ss/hp，各有不同的组合几何）。</p>
+<p>本文的 Reset-Slack 分解——按 DP 选择机制分解（ψ(ΔM⁻) 和 U），不按加法/组合结构分解（f 和 r）。</p>
+<hr>
+<h2>§6 数值证据</h2>
+<h3>6.1 主表（N = 10⁷）</h3>
+<p>Conditioned on Ω(m) = k，M(m) &lt; ∞ 且 M(m-1) &lt; ∞。</p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>count</th>
+<th>Var(A)</th>
+<th>Var(ΔM⁻)</th>
+<th>E[U²]</th>
+<th>P(U=0)</th>
+<th>P(J&gt;0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1,873,585</td>
+<td>0.265</td>
+<td>1.777</td>
+<td>0.144</td>
+<td>94.0%</td>
+<td>28.7%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2,342,020</td>
+<td>0.450</td>
+<td>1.244</td>
+<td>0.280</td>
+<td>89.4%</td>
+<td>57.0%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1,898,522</td>
+<td>0.579</td>
+<td>1.193</td>
+<td>0.383</td>
+<td>85.6%</td>
+<td>77.1%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1,204,532</td>
+<td>0.694</td>
+<td>1.259</td>
+<td>0.447</td>
+<td>82.6%</td>
+<td>88.0%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>670,289</td>
+<td>0.810</td>
+<td>1.327</td>
+<td>0.456</td>
+<td>81.3%</td>
+<td>93.1%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>347,258</td>
+<td>0.922</td>
+<td>1.387</td>
+<td>0.448</td>
+<td>80.9%</td>
+<td>95.5%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>173,246</td>
+<td>1.031</td>
+<td>1.444</td>
+<td>0.426</td>
+<td>81.3%</td>
+<td>96.8%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>84,360</td>
+<td>1.126</td>
+<td>1.498</td>
+<td>0.408</td>
+<td>81.6%</td>
+<td>97.7%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>40,665</td>
+<td>1.212</td>
+<td>1.553</td>
+<td>0.388</td>
+<td>82.4%</td>
+<td>98.3%</td>
+</tr>
+<tr>
+<td>11</td>
+<td>19,245</td>
+<td>1.300</td>
+<td>1.622</td>
+<td>0.391</td>
+<td>82.1%</td>
+<td>98.6%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>9,145</td>
+<td>1.347</td>
+<td>1.628</td>
+<td>0.381</td>
+<td>82.6%</td>
+<td>99.0%</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Reset-Slack Reduction 验证</h3>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>Var(A)</th>
+<th>2·Var(ΔM⁻) + 2·E[U²]</th>
+<th>ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.265</td>
+<td>3.842</td>
+<td>6.9%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.579</td>
+<td>3.152</td>
+<td>18.4%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.810</td>
+<td>3.566</td>
+<td>22.7%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1.031</td>
+<td>3.742</td>
+<td>27.5%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.212</td>
+<td>3.882</td>
+<td>31.2%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1.347</td>
+<td>4.016</td>
+<td>33.5%</td>
+</tr>
+</tbody>
+</table>
+<p>Bound 在所有 k 上成立。ratio 远小于 100%——因为 ψ(ΔM⁻) 和 U⁻ 之间有负相关（大 jump → 大 ψ → R2 保证 U=0）。</p>
+<h3>6.3 R2 精确验证</h3>
+<p>J(m-1) &gt; 0 ⟹ U(m) = 0：<strong>5,800,087 样本，100.000000%，零失败</strong>，跨所有 Ω 壳层（k=2 到 k=14）。</p>
+<h3>6.4 E[U²] 饱和</h3>
+<p>E[U²|Ω=k] 从 k=2 的 0.144 增至 k=6 的 0.456，然后在 k=7-12 稳定在 0.38-0.46。没有 k-增长趋势。</p>
+<h3>6.5 N-stability</h3>
+<p>Var(A | Ω=k) 在 N = 10⁵ 到 10⁷ 完全稳定（甚至微降）。E[U²] 和 Var(ΔM⁻) 有缓慢增长，与 eventual saturation 或 O(log log N) 增长相容——对 poly(k) 目标充分。</p>
+<hr>
+<h2>§7 SAE 解读</h2>
+<h3>7.1 Pre-dimensional pattern</h3>
+<p>Cov(Δf, A) 的微弱性提示一种 pre-dimensional pattern：在由 selection（min/max）驱动的递推系统中，结构输入（构），选择输出（凿）与残差响应（余）之间可能存在三元锁定——选择的输出不受结构输入的涨落显著影响，因为残差吸收了输入涨落的主体。</p>
+<p>如果这个 pattern 对一般的 min/max 递推系统成立，它比 SAE 维度序列的 0DD（物质存在）更基础——是维度序列展开的一个 candidate precondition。ZFCρ 提供了第一个精确的数学实例。</p>
+<h3>7.2 凿-余重合（R2）</h3>
+<p>R2 的 U=0 不是"余为零"——是"余完全由凿决定，没有独立自由度"。Jump 时刻，DP min 执行精确 reset（ρ_E(m) = M_m），所有历史信息被擦除（Paper 42 的 memory wipe）。凿和余在 jump 时刻合一，凿的输出就是余。</p>
+<p>这是瞬态，不是常态。下一刻，余项开始独立演化（additive 路径积累），凿和余重新分离。</p>
+<h3>7.3 凿-余分离（Exposed sector）</h3>
+<p>在 exposed sector（J(m-1)=0）中，余项重新获得独立自由度。§4 的 predecessor-state decomposition 量化了分离过程：shielded sector（55-76%）是凿-余重合态，exposed sector（24-45%）是凿-余分离态。</p>
+<p>去相干强度 D(k) 在 k=5 达峰后下降——这来自 exposed sector 内部的成分变化：高 Ω 时 reset front（前一步 non-jump，当前步 jump）占 exposed 的 99%+，连续 non-jump（true interior）几乎消失。Front 的 E[U²] ≈ 1 且缓慢下降，主导了 D(k) 的整体行为。</p>
+<h3>7.4 动态平衡</h3>
+<p>余是稳定性的承载者，不是因为它恒定非零，而是因为 shielded-exposed 循环本身就是稳定性机制。R2 保证 shielded sector 的精确清零，exposed sector 的去相干被 selection effect 压制。两者的乘积稳定在 O(1)。</p>
+<h3>7.5 Ω=3→4 相变</h3>
+<p>P(J&gt;0) 从 k=3 的 57% 跳到 k=4 的 77%，w_shielded 从 70.5% 降到 65.1%。相变区（k=3-5）是两个因子都在剧烈变化的区域，之后进入缓变，动态平衡建立。这与 Paper XXX 的 Ω=3→4 相变边界一致。</p>
+<h3>7.6 Ω=7→8: 冗余提供的稳定性</h3>
+<p>Paper 42 发现 sf-only 在 Ω=7 开始出现负信号，ss/hp 恢复正信号。sf 在高 Ω 时因子对太多，最优分裂更不稳定（fragile）。ss/hp 的重复因子提供了稳定的分裂选项（robust）——冗余降低了 M(m) 的波动，从而通过 Reset-Slack Reduction 降低了 Var(A)。</p>
+<hr>
+<h2>§8 Conjectures, Dominance Structure 与 NI1_poly 归约</h2>
+<h3>8.1 定理 A（Conjecture 2 dominates Conjecture 1, theorem-level）</h3>
+<p>由 R1, U⁻ = (1-ΔM⁻)⁺ - J ≤ (1-ΔM⁻)⁺ ≤ 1 + |ΔM⁻|。故</p>
+<p><strong>E_ν[(U⁻)² | Ω=k] ≤ 2 + 2·E_ν[(ΔM⁻)² | Ω=k]</strong></p>
+<p>因此 Conjecture 2 ⟹ Conjecture 1。两个 conjecture 不是平行靶标——Conjecture 2 是逻辑上更强的主靶，关掉它就同时关掉 Conjecture 1 和 NI1 的 A-side。</p>
+<h3>8.2 Conjecture 2 (ΔM Second Moment, 主靶)</h3>
+<p>E_ν[(ΔM⁻)² | Ω=k] ≤ Q(k), 对某多项式 Q。</p>
+<p>数值支持: E[(ΔM⁻)²] 从 1.2（k=4）到 6.6（k=12），增长远慢于 k²。</p>
+<p><strong>Canonical-candidate 分解。</strong> 定义三层乘法目标:</p>
+<ul>
+<li>M_spf(m) := ρ_E(P⁻(m)) + ρ_E(m/P⁻(m))（smallest prime factor split）</li>
+<li>M₁(m) := min_{p|m}(ρ_E(p) + ρ_E(m/p))（best prime split）</li>
+<li>M(m) := min_{ab=m, a,b≥2}(ρ_E(a) + ρ_E(b))（full min）</li>
+</ul>
+<p>以及两个非负 slack:</p>
+<ul>
+<li>T(m) := M_spf(m) - M₁(m) ≥ 0（prime-choice instability）</li>
+<li>S(m) := M₁(m) - M(m) ≥ 0（DP selection gain）</li>
+</ul>
+<p>精确分解: M(m) = M_spf(m) - T(m) - S(m), 因此</p>
+<p><strong>ΔM⁻ = ΔM_spf⁻ - ΔT⁻ - ΔS⁻</strong></p>
+<p><strong>数值验证（N = 10⁷）: S 和 T 几乎恒为零。</strong></p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th>P(S=0)</th>
+<th>E[S²]</th>
+<th>P(T=0)</th>
+<th>E[T²]</th>
+<th>E[(ΔM_spf⁻)²]/E[(ΔM⁻)²]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>97.6%</td>
+<td>0.027</td>
+<td>92.7%</td>
+<td>0.102</td>
+<td>1.099</td>
+</tr>
+<tr>
+<td>8</td>
+<td>99.8%</td>
+<td>0.002</td>
+<td>97.4%</td>
+<td>0.031</td>
+<td>1.053</td>
+</tr>
+<tr>
+<td>12</td>
+<td>100%</td>
+<td>0.000</td>
+<td>99.6%</td>
+<td>0.006</td>
+<td>1.068</td>
+</tr>
+</tbody>
+</table>
+<p>SPF split 几乎总是全局最优（S≈0），SPF 几乎总是最优 prime split（T≈0）。E[(ΔM_spf⁻)²] 占 E[(ΔM⁻)²] 的 95%+。</p>
+<p><strong>含义: Conjecture 2 本质上等价于控制 E[(ΔM_spf⁻)²]。</strong> M_spf 是单个 canonical split——比 full min 容易分析得多。ΔM_spf⁻(m) 涉及两个相邻整数各自的 SPF split，而 gcd(m, m-1) = 1 保证它们的素因子完全独立。</p>
+<h3>8.3 Conjecture 1 (Reset-Slack Smoothing)</h3>
+<p>E_ν[(U⁻)² | Ω=k] ≤ P(k), 对某多项式 P。</p>
+<p>数值支持: E[U²] ≈ 0.4 在 k ≥ 6 饱和。Le Chatelier 分解（§4）给出机制解释。</p>
+<p>由定理 A, Conjecture 1 是 Conjecture 2 的推论。其独立价值在于 §4 的 predecessor-state decomposition 提供了更精细的机制解释（频率压制 × 去相干强度的对冲），这个机制解释不被定理 A 的粗 bound 捕捉。</p>
+<h3>8.4 定理 B（NI2 的条件归约, theorem-level）</h3>
+<p>由 K_p = A(pm) + B(pm) - A(m)（Paper 16 exact identity），</p>
+<p><strong>E_I[K_p(m) 1_Y] ≥ -E_I|A(pm)| - E_I|A(m)| - E_I|B(pm)|</strong></p>
+<p>若 A-side 和 B-side 的 insertion/bulk 口径矩有 poly(k) bound，则 NI2_poly 成立。Paper 20 已无条件证 Var(B | Ω=k) = O_k(1)，故 B-side 不是瓶颈。NI2 的真正瓶颈仍在 A-side——与 NI1 共享。</p>
+<h3>8.5 攻击层次</h3>
+<p>Conjecture 2 是逻辑主靶:</p>
+<p>Conj.2（ΔM second moment）⟹ Conj.1（reset-slack smoothing）+ A-side of NI1_poly</p>
+<p>A-side + Paper 20 B-side ⟹ full NI1_poly</p>
+<p>NI1_poly ⟹ NI2_poly 更容易（定理 B，A-side 控制传递到 bridge）</p>
+<p>NI1_poly + NI2_poly + NI3_poly ⟹ Paper 42 chain ⟹ H'</p>
+<p>Conjecture 2 的攻击面被 M_spf-T-S 分解大幅缩小: T 和 S 的贡献 negligible，主量是 E[(ΔM_spf⁻)²]——一个单 canonical split 的 predecessor 差分的二阶矩。</p>
+<h3>8.6 到 H' 的距离</h3>
+<p>Paper 44 不单独关闭 H'。它把 H' 的核心局部光滑性输入（NI1）的 A-side 解释并归约为一个主靶标（Conjecture 2 / ΔM second moment），并将攻击面缩小到 M_spf 的单点方差问题。B-side 由 Paper 20 无条件覆盖。NI2 和 NI3 仍为 residual inputs，数值证据见 Paper 43（DOI: 10.5281/zenodo.19240183）。</p>
+<hr>
+<h2>§9 Alternative Approach: Conditioning-First Analytic Route</h2>
+<p>公西华（ChatGPT）给出了基于 Goudout/Verwee 2026 文献框架的 conditioning-first 路线（Route A），核心是 Fibre-in-Progressions Ratio Theorem for Ω-shells——在 conditioned shell 上直接建立 shifted characteristic function 的 ratio estimate。</p>
+<p>此路线回答 how one might close the conditioned predecessor statistics，不回答 why DP smooths。与本文的热力学路线是互补关系，不是竞争关系。</p>
+<p>Deep research 报告确认：没有任何已知定理同时覆盖 shifted additive observable + Ω-conditioning + unbounded prime-power weights。最接近的文献对（Mangerel 2022 gap framework + Verwee 2026 fibre TK + Goudout bivariate fibre）各覆盖两个要素，但三角缺口未被关闭。</p>
+<hr>
+<h2>§10 讨论</h2>
+<h3>10.1 三层叙事</h3>
+<p><strong>Theorem layer（§2-§3, §8.1, §8.4）：</strong> Reset-Slack 分解 A = ψ(ΔM⁻) - U⁻ 和 reduction Var(A) ≤ 2Var(ΔM⁻) + 2E[U²]。Coarse bound Var(A) ≤ 2 + 2Q(k)。R2 精确验证。定理 A（Conj.2 dominates Conj.1）。定理 B（NI2 条件归约）。</p>
+<p><strong>Numerical regularity layer（§4, §6, §8.2）：</strong> E[U²] ≈ 0.4 饱和。Predecessor-state decomposition 量化 Le Chatelier：E[U²] = (1-w_shielded) × D(k)，频率压制和去相干强度对冲产生稳定。M_spf-T-S 分解确认 S ≈ 0, T ≈ 0——SPF split 几乎总是全局最优。</p>
+<p><strong>SAE interpretation layer（§5, §7）：</strong> τ(k) ∈ [0.14, 0.25] 提示 pre-dimensional pattern——选择的输出不受结构输入的涨落显著影响。R2 = 凿-余重合（shielded sector）。Exposed sector = 凿-余分离。Le Chatelier = shielded-exposed 循环的统计稳态。</p>
+<h3>10.2 Ω = D 对应表</h3>
+<table>
+<thead>
+<tr>
+<th>Ω 层次</th>
+<th>数学表现</th>
+<th>SAE 对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ω=1（素数）</td>
+<td>M(p)=+∞, δ(p)=1 universal</td>
+<td>绝对零度</td>
+</tr>
+<tr>
+<td>Ω=3→4</td>
+<td>P(J&gt;0) 从少数派到多数派</td>
+<td>相变边界</td>
+</tr>
+<tr>
+<td>Ω≥4</td>
+<td>Var(A)~1, Le Chatelier 建立</td>
+<td>有序相</td>
+</tr>
+<tr>
+<td>Ω=5</td>
+<td>D(k) 达峰值 1.12</td>
+<td>去相干强度峰值</td>
+</tr>
+<tr>
+<td>Ω=7→8</td>
+<td>sf-only 失效，需要重复因子</td>
+<td>冗余作为稳定性条件</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>数据来源</h2>
+<p>脚本：rw_compute.c, dm_stats.c, u_slack.c, r2_fix.c, bug1_fix.c, pred_decomp.c, conj2_decomp.c（C, gcc -O2）。数据：ρ_E via DP min for n ≤ 10⁷+1。</p>
+<hr>
+<h2>参考文献</h2>
+<p>[1] H. Qin. ZFCρ Paper XVIII（反相关引擎）. DOI: 10.5281/zenodo.19024385.
+[2] H. Qin. ZFCρ Paper XLII（H' 条件闭合）. DOI: 10.5281/zenodo.19226607.
+[3] H. Qin. ZFCρ Paper XLIII（Self-Correction at N=10¹⁰）. DOI: 10.5281/zenodo.19240183.
+[4] H. Qin. ZFCρ Paper XVII（单调性，粗糙度稳定性）. DOI: 10.5281/zenodo.19016958.
+[5] H. Qin. ZFCρ Paper XXX（D(N) 首测，Ω 二分法）. DOI: 10.5281/zenodo.19101810.
+[6] O. Mangerel. Additive functions in short intervals, gaps and a conjecture of Erdős. Int. Math. Res. Not. (2022).
+[7] M. Verwee. Additive functions on shifted primes. (2026).
+[8] É. Goudout. Lois de répartition des diviseurs. Doctoral thesis (2018-2021).</p>
+<hr>
+<h2>致谢</h2>
+<p><strong>ChatGPT（公西华）：</strong> Reset-Slack Reduction 定理的证明。Coarse bound 收紧（2+2Q 替代 8+2Q）。Predecessor-state decomposition 的建议（修正了 §4 的统计口径）。定理 A（Conj.2 dominates Conj.1）和定理 B（NI2 条件归约）。M_spf-T-S canonical-candidate 分解（Conjecture 2 的攻击面缩小）。两轮 review 修正了四个关键 bug。Dyadic Harmonic Transfer 定理, CSK-f → DCSK-f 归约, Route A 的完整 proof sketch。</p>
+<p><strong>Claude（子路）：</strong> 全部数值实验（RW 计算, ΔM_n statistics, U_n reset slack, R2 精确验证, Predecessor-state decomposition, M_spf-T-S 分解验证, S/U 重叠度分析），文本起草, 数据判读, working notes v1-v4。Transfer coefficient τ(k) 的识别。</p>
+<p><strong>Claude（热力学 thread）：</strong> Le Chatelier 机制的物理图景。凿-余重合的 SAE 解读（R2 = 凿-余合一的瞬态）。去相干的 SAE 解读（exposed sector = 凿-余分离）。Pre-dimensional pattern 的定位（比 0DD 更基础）。Ω=7→8 的冗余稳定性修正。P(U=0|J=0) ≈ 97% 的机制分析（被数据部分推翻后修正为 R2 覆盖率解释）。</p>
+<p><strong>Gemini（子夏）：</strong> Final review 确认主轴成立, §2.4 的"输入结构 vs 选择机制"对比建议, §8 闭合链的显式表述建议。</p>
+<p><strong>Han Qin（作者）：</strong> 方向决策（热力学路线为主线）, ZFCρ Principles v0.2 的制定, SAE 框架的总体架构, "不要分解"原则的最终确认, 本体论目标的坚持。</p>
+<p>最终文本由作者独立完成。</p></div>
     </div>
   </article>
 </main>
