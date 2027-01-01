@@ -261,11 +261,14 @@ def index_structure() -> tuple[dict[str, dict[str, Any]], dict[tuple[str, str, s
                 current_zh_domain = format_zh_domain(current_en_domain, zh_dom)
             current_anchor = attribute(opening_tag, "id") or current_anchor
             current_zh_anchor = f"tier-{tier_index}"
+            # The Chinese half of an optional positioning note under the tier heading.
+            note = re.search(r'<p class="tier-note">.*?<span lang="zh">(.*?)</span></p>', block, re.S)
             tiers.append(
                 {
                     "id": current_zh_anchor,
                     "enDomain": current_en_domain,
                     "zhDomain": current_zh_domain,
+                    "zhNote": plain_text(note.group(1)) if note else "",
                     "sections": [],
                 }
             )
@@ -1601,7 +1604,8 @@ def render_zh_index(
         sections_out.append(
             f'<div class="tier-header" id="{escape_attr(tier["id"])}">\n'
             f'  <h2>{html.escape(tier["zhDomain"])} <span style="font-size:0.75em; font-weight:400; color:#888;" lang="en">{html.escape(tier["enDomain"])}</span></h2>\n'
-            "</div>"
+            + (f'  <p class="tier-note">{html.escape(tier["zhNote"])}</p>\n' if tier["zhNote"] else "")
+            + "</div>"
         )
         for sec in tier["sections"]:
             paper_rows: list[str] = []
@@ -1738,6 +1742,7 @@ def render_zh_index(
         "  <style>\n"
         "    .tier-header { margin: 3.5rem 0 0.5rem; padding: 0.5rem 1.5rem 0.6rem; background: #f0f0f8; border-left: 4px solid #2c2c8c; border-radius: 0 4px 4px 0; }\n"
         "    .tier-header h2 { margin: 0; font-size: 1.15rem; color: #1a1a4a; letter-spacing: 0.03em; }\n"
+        "    .tier-note { margin: 0.6rem 0 0; font-size: 0.9rem; line-height: 1.7; color: #444; }\n"
         "    .section-header h3 { font-family: var(--sans); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; color: var(--mid); }\n"
         "    .reading-nav { max-width: 860px; margin: 2rem auto 0; padding: 1.4rem 2rem 1.5rem; background: #f7f7fb; border: 1px solid #dddde8; border-radius: 6px; }\n"
         "    .reading-nav h2 { margin: 0 0 0.85rem; font-size: 1rem; color: #1a1a4a; letter-spacing: 0.04em; font-weight: 700; font-family: var(--sans); }\n"
@@ -1770,10 +1775,10 @@ def render_zh_index(
         "    <h1>Self-as-an-End 理论系列 · 中文论文库</h1>\n"
         '    <p class="author">秦汉 (Han Qin) &nbsp;·&nbsp; 独立研究者</p>\n'
         '    <div class="entry-points" role="navigation" aria-label="阅读起点">\n'
-        '      <a class="entry-point" href="papers/methodology.html">\n'
-        '        <span class="entry-label">第一性原理起点</span>\n'
-        "        <strong>方法论总论（Methodology M）</strong>\n"
-        "        <small>掌握凿构循环、余项与 1DD–16DD 序列的核心概念。</small>\n"
+        '      <a class="entry-point" href="papers/paper1.html">\n'
+        '        <span class="entry-label">体系起点</span>\n'
+        "        <strong>基础论文 1《系统、涌现与人的条件》</strong>\n"
+        "        <small>整个体系的思考从这里开始；接着读基础论文 2、3，再读方法论总论。</small>\n"
         "      </a>\n"
         '      <a class="entry-point" href="papers/sae-essays-1.html">\n'
         '        <span class="entry-label">无专业背景入口</span>\n'

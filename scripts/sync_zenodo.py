@@ -263,13 +263,29 @@ def citation_pdf_url(record: dict[str, Any]) -> str:
         stem = Path(str(item.get("key") or "")).stem.casefold()
         return bool(re.search(r"(?:^|[-_ .])(en|eng|english)(?:$|[-_ .])", stem))
 
+    def is_chinese_name(item: dict[str, Any]) -> bool:
+        """Chinese edition: Chinese characters, or a -zh / -cn / chinese tag in the name."""
+        stem = Path(str(item.get("key") or "")).stem.casefold()
+        return bool(
+            re.search(r"[\u2e80-\u2fdf\u3400-\u9fff]", stem)
+            or re.search(r"[-_ .](zh|cn)(?:$|[-_ .])", stem)
+            or re.search(r"[-_]chinese(?:$|[-_.])", stem)  # not "Chinese" as a word in a title
+        )
+
     def is_supplement(item: dict[str, Any]) -> bool:
         stem = Path(str(item.get("key") or "")).stem.casefold()
-        return bool(re.search(r"appendix|supplement|supporting|slides|poster", stem))
+        return bool(re.search(r"appendix|supplement|supporting|slides|poster(?!ior)", stem))
 
     candidates = [item for item in files if is_english_name(item) and not is_supplement(item)]
     if len(candidates) != 1:
-        candidates = [item for item in files if is_ascii_name(item) and not is_supplement(item)]
+        candidates = [
+            item
+            for item in files
+            if is_ascii_name(item) and not is_chinese_name(item) and not is_supplement(item)
+        ]
+    if len(candidates) != 1:
+        # English titles often carry an em dash, a middle dot or a Greek letter.
+        candidates = [item for item in files if not is_chinese_name(item) and not is_supplement(item)]
     if len(candidates) != 1:
         candidates = files if len(files) == 1 else []
     if len(candidates) != 1:
